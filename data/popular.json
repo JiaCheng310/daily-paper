@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28T13:28:35+00:00",
+ "updated_at": "2026-11-28T17:44:06+00:00",
  "newest": "2026-11-27",
  "periods": {
   "7": {
@@ -36,9 +36,9 @@
       "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 235,
-     "ax_visits": 2488,
-     "heat": 483.8,
+     "ax_votes": 248,
+     "ax_visits": 2527,
+     "heat": 500.7,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -57,6 +57,63 @@
      "sections": [
       "rl"
      ]
+    },
+    {
+     "id": "2611.34923",
+     "title": "Mixture-of-Loops Transformer",
+     "authors": [
+      "Lianghui Zhu",
+      "Shijie Wang",
+      "Xinggang Wang",
+      "Jinze Bai",
+      "Bo Wang",
+      "Xiang Bai"
+     ],
+     "abstract": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at https://github.com/hustvl/MoLT",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-11-25T18:58:53Z",
+     "updated": "2026-11-25T18:58:53Z",
+     "comment": "Code is available at https://github.com/hustvl/MoLT",
+     "code_url": "https://github.com/hustvl/MoLT",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining",
+      "interpretability"
+     ],
+     "summary": {
+      "en": "Mixture-of-Loops Transformer reuses keys and values as memory across depths and loops; U-MoLT beats OLMo3 with 1.7x CE token efficiency at 700M and +2.1 points on 10-task accuracy at 3B MoE.",
+      "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 76,
+     "ax_votes": 184,
+     "ax_visits": 1814,
+     "heat": 441.4,
+     "orgs": [
+      {
+       "name": "Huazhong University of Science & Technology",
+       "ror": "00p991c53"
+      },
+      {
+       "logo": "data/logos/bytedance.com.png",
+       "name": "ByteDance"
+      },
+      {
+       "logo": "data/logos/utoronto.ca.png",
+       "name": "University of Toronto",
+       "ror": "03dbr7087"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34923.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
+     "listed": "2026-11-26",
+     "sections": []
     },
     {
      "id": "2611.32606",
@@ -94,9 +151,9 @@
       "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 161,
-     "ax_visits": 2030,
-     "heat": 364.0,
+     "ax_votes": 182,
+     "ax_visits": 2074,
+     "heat": 389.4,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -122,63 +179,6 @@
      "thumb_w": 640,
      "thumb_h": 281,
      "listed": "2026-11-25",
-     "sections": []
-    },
-    {
-     "id": "2611.34923",
-     "title": "Mixture-of-Loops Transformer",
-     "authors": [
-      "Lianghui Zhu",
-      "Shijie Wang",
-      "Xinggang Wang",
-      "Jinze Bai",
-      "Bo Wang",
-      "Xiang Bai"
-     ],
-     "abstract": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at https://github.com/hustvl/MoLT",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.CL"
-     ],
-     "published": "2026-11-25T18:58:53Z",
-     "updated": "2026-11-25T18:58:53Z",
-     "comment": "Code is available at https://github.com/hustvl/MoLT",
-     "code_url": "https://github.com/hustvl/MoLT",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining",
-      "interpretability"
-     ],
-     "summary": {
-      "en": "Mixture-of-Loops Transformer reuses keys and values as memory across depths and loops; U-MoLT beats OLMo3 with 1.7x CE token efficiency at 700M and +2.1 points on 10-task accuracy at 3B MoE.",
-      "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 76,
-     "ax_votes": 108,
-     "ax_visits": 1311,
-     "heat": 315.1,
-     "orgs": [
-      {
-       "name": "Huazhong University of Science & Technology",
-       "ror": "00p991c53"
-      },
-      {
-       "logo": "data/logos/bytedance.com.png",
-       "name": "ByteDance"
-      },
-      {
-       "logo": "data/logos/utoronto.ca.png",
-       "name": "University of Toronto",
-       "ror": "03dbr7087"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34923.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-26",
      "sections": []
     },
     {
@@ -209,9 +209,9 @@
       "zh": "研究以神经符号式 harness 管理上下文的组合泛化能力：仅用短任务强化学习训练 RLM，即可泛化到长 2-64 倍的任务；用合成数据训练 RLM-27B，在 CTC-Bench 和 ExpertLongBench 上平均提升 Qwen3.8-27B 26.9%，推理 token 约减半。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 101,
-     "ax_visits": 2132,
-     "heat": 314.2,
+     "ax_votes": 109,
+     "ax_visits": 2178,
+     "heat": 326.8,
      "orgs": [
       {
        "name": "MIT CSAIL",
@@ -262,8 +262,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 229,
      "ax_votes": 1,
-     "ax_visits": 80,
-     "heat": 238.0,
+     "ax_visits": 82,
+     "heat": 238.2,
      "orgs": [
       {
        "logo": "data/logos/pku.edu.cn.png",
@@ -320,9 +320,9 @@
       "zh": "研究RL后训练产生的rollout中保留多少知识，发现直接用最大似然拟合归档rollout（maximum likelihood replay），不区分对错、按生成顺序回放，即可复现在线RL的性能，单次更新即可追踪完整学习曲线。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 75,
-     "ax_visits": 1082,
-     "heat": 183.2,
+     "ax_votes": 91,
+     "ax_visits": 1127,
+     "heat": 203.7,
      "orgs": [
       {
        "name": "Tufa Labs"
@@ -345,76 +345,6 @@
      "sections": [
       "rl"
      ]
-    },
-    {
-     "id": "2611.30111",
-     "title": "RoboThink: Let the Agent Think, Let the Policy Act",
-     "authors": [
-      "Yunbei Zhang",
-      "Zijian Jin",
-      "Janet Wang",
-      "Xingchen Zhao",
-      "Zhenyu Zhang",
-      "Weirui Ye",
-      "Yilun Du"
-     ],
-     "abstract": "Robot policies act in real time but fail without knowing why, whereas a reasoning agent that watches the robot can often tell what went wrong. Existing systems either hand the agent control, which takes minutes per episode, or let it send instructions. Yet a policy follows a new instruction only from a fresh start, since a half-finished task leaves it in states outside its training data. Nor can an instruction fix how the robot moves. If a drift keeps pulling the hand to the left, \"push right, slightly\" is not a task the policy has learned. We propose RoboThink, in which the agent thinks and the policy learns to act on the agent's guidance. An instruction channel tells the policy what to do. When the user says \"the milk, not the butter\" after the robot has started, the agent rewrites the instruction and the robot undoes its own motion, with no training. A feedback channel tells it how to move. It is taught from the agent alone with agent-labelled DAgger, role tokens and counterfactual feedback, and is read only by the policy's action module. On LIBERO, RoboThink with Claude Opus 5.5 raises success from 0.09 to 0.87 under an unknown constant drift and from 0.42 to 0.84 under a random one. It also completes misheard and changed requests in 0.91 to 1.00 of the episodes. Acting alone, GPT-6 Astra needs 2.1 min per success and over a million tokens per episode, whereas RoboThink needs 55 s and 8k tokens. The same recipe works across policies, for both vision-language-action models and world action models, and across robots, from one arm to two arms and a mobile manipulator. On all 50 RoboTwin 2.0 tasks with two arms, success rises from 0.12 to 0.74 under the constant drift and from 0.31 to 0.56 under the random one. Finally, the agent is a plug-in. A policy taught by one agent works with other agents, including open-weight ones, and grows stronger with a stronger agent, without retraining.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO",
-      "cs.AI"
-     ],
-     "published": "2026-11-23T06:10:48Z",
-     "updated": "2026-11-24T17:50:11Z",
-     "comment": "This version was posted before the coauthors completed their review of the paper",
-     "tags": [
-      "robotics",
-      "agents",
-      "VLA",
-      "manipulation"
-     ],
-     "summary": {
-      "en": "RoboThink lets an agent think while a policy acts: the agent rewrites instructions and supplies motion feedback trained via agent-labelled DAgger, raising LIBERO success from 0.09 to 0.87 under drift with 55 s and 8k tokens per success.",
-      "zh": "RoboThink 让智能体负责思考、策略网络负责执行：智能体通过指令通道改写任务指令、通过反馈通道给动作反馈，借助 agent-labelled DAgger 训练；在 LIBERO 上把恒定漂移下的成功率从 0.09 提到 0.87，在 RoboTwin 2.0 双臂任务上从 0.12 提到 0.74，单个成功仅需 55 秒和 8k tokens。"
-     },
-     "summary_source": "deepseek-flash",
-     "ax_votes": 79,
-     "ax_visits": 862,
-     "heat": 165.2,
-     "orgs": [
-      {
-       "logo": "data/logos/tulane.edu.png",
-       "name": "Tulane University",
-       "ror": "04vmvtb21"
-      },
-      {
-       "name": "New York University",
-       "ror": "0190ak572"
-      },
-      {
-       "name": "Northeastern University"
-      },
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      },
-      {
-       "logo": "data/logos/mit.edu.png",
-       "name": "MIT",
-       "ror": "042nb2s44"
-      },
-      {
-       "logo": "data/logos/harvard.edu.png",
-       "name": "Harvard University",
-       "ror": "03vek6s52"
-      }
-     ],
-     "thumb": "data/thumbs/2611.30111.jpg",
-     "thumb_w": 640,
-     "thumb_h": 320,
-     "listed": "2026-11-24",
-     "sections": []
     },
     {
      "id": "2611.34051",
@@ -454,10 +384,10 @@
       "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 134,
-     "ax_votes": 9,
-     "ax_visits": 187,
-     "heat": 161.7,
+     "hf_upvotes": 135,
+     "ax_votes": 16,
+     "ax_visits": 216,
+     "heat": 172.6,
      "orgs": [
       {
        "name": "MemTensor"
@@ -484,6 +414,76 @@
      "thumb_w": 640,
      "thumb_h": 348,
      "listed": "2026-11-27",
+     "sections": []
+    },
+    {
+     "id": "2611.30111",
+     "title": "RoboThink: Let the Agent Think, Let the Policy Act",
+     "authors": [
+      "Yunbei Zhang",
+      "Zijian Jin",
+      "Janet Wang",
+      "Xingchen Zhao",
+      "Zhenyu Zhang",
+      "Weirui Ye",
+      "Yilun Du"
+     ],
+     "abstract": "Robot policies act in real time but fail without knowing why, whereas a reasoning agent that watches the robot can often tell what went wrong. Existing systems either hand the agent control, which takes minutes per episode, or let it send instructions. Yet a policy follows a new instruction only from a fresh start, since a half-finished task leaves it in states outside its training data. Nor can an instruction fix how the robot moves. If a drift keeps pulling the hand to the left, \"push right, slightly\" is not a task the policy has learned. We propose RoboThink, in which the agent thinks and the policy learns to act on the agent's guidance. An instruction channel tells the policy what to do. When the user says \"the milk, not the butter\" after the robot has started, the agent rewrites the instruction and the robot undoes its own motion, with no training. A feedback channel tells it how to move. It is taught from the agent alone with agent-labelled DAgger, role tokens and counterfactual feedback, and is read only by the policy's action module. On LIBERO, RoboThink with Claude Opus 5.5 raises success from 0.09 to 0.87 under an unknown constant drift and from 0.42 to 0.84 under a random one. It also completes misheard and changed requests in 0.91 to 1.00 of the episodes. Acting alone, GPT-6 Astra needs 2.1 min per success and over a million tokens per episode, whereas RoboThink needs 55 s and 8k tokens. The same recipe works across policies, for both vision-language-action models and world action models, and across robots, from one arm to two arms and a mobile manipulator. On all 50 RoboTwin 2.0 tasks with two arms, success rises from 0.12 to 0.74 under the constant drift and from 0.31 to 0.56 under the random one. Finally, the agent is a plug-in. A policy taught by one agent works with other agents, including open-weight ones, and grows stronger with a stronger agent, without retraining.",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO",
+      "cs.AI"
+     ],
+     "published": "2026-11-23T06:10:48Z",
+     "updated": "2026-11-24T17:50:11Z",
+     "comment": "This version was posted before the coauthors completed their review of the paper",
+     "tags": [
+      "robotics",
+      "agents",
+      "VLA",
+      "manipulation"
+     ],
+     "summary": {
+      "en": "RoboThink lets an agent think while a policy acts: the agent rewrites instructions and supplies motion feedback trained via agent-labelled DAgger, raising LIBERO success from 0.09 to 0.87 under drift with 55 s and 8k tokens per success.",
+      "zh": "RoboThink 让智能体负责思考、策略网络负责执行：智能体通过指令通道改写任务指令、通过反馈通道给动作反馈，借助 agent-labelled DAgger 训练；在 LIBERO 上把恒定漂移下的成功率从 0.09 提到 0.87，在 RoboTwin 2.0 双臂任务上从 0.12 提到 0.74，单个成功仅需 55 秒和 8k tokens。"
+     },
+     "summary_source": "deepseek-flash",
+     "ax_votes": 80,
+     "ax_visits": 870,
+     "heat": 167.0,
+     "orgs": [
+      {
+       "logo": "data/logos/tulane.edu.png",
+       "name": "Tulane University",
+       "ror": "04vmvtb21"
+      },
+      {
+       "name": "New York University",
+       "ror": "0190ak572"
+      },
+      {
+       "name": "Northeastern University"
+      },
+      {
+       "logo": "data/logos/stanford.edu.png",
+       "name": "Stanford University",
+       "ror": "00f54p054"
+      },
+      {
+       "logo": "data/logos/mit.edu.png",
+       "name": "MIT",
+       "ror": "042nb2s44"
+      },
+      {
+       "logo": "data/logos/harvard.edu.png",
+       "name": "Harvard University",
+       "ror": "03vek6s52"
+      }
+     ],
+     "thumb": "data/thumbs/2611.30111.jpg",
+     "thumb_w": 640,
+     "thumb_h": 320,
+     "listed": "2026-11-24",
      "sections": []
     },
     {
@@ -527,8 +527,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 107,
      "ax_votes": 16,
-     "ax_visits": 181,
-     "heat": 141.1,
+     "ax_visits": 189,
+     "heat": 141.9,
      "orgs": [
       {
        "name": "NTU",
@@ -610,8 +610,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 1,
      "ax_votes": 57,
-     "ax_visits": 727,
-     "heat": 130.7,
+     "ax_visits": 732,
+     "heat": 131.2,
      "orgs": [
       {
        "name": "Tsinghua University",
@@ -754,9 +754,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 113,
-     "ax_votes": 1,
-     "ax_visits": 43,
-     "heat": 118.3,
+     "ax_votes": 2,
+     "ax_visits": 49,
+     "heat": 119.9,
      "orgs": [],
      "thumb": "data/thumbs/2611.34232.jpg",
      "thumb_w": 640,
@@ -899,9 +899,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 82,
-     "ax_votes": 12,
-     "ax_visits": 181,
-     "heat": 112.1,
+     "ax_votes": 16,
+     "ax_visits": 196,
+     "heat": 117.6,
      "orgs": [
       {
        "name": "Shanghai AI Lab"
@@ -946,9 +946,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 10,
-     "ax_votes": 42,
-     "ax_visits": 599,
-     "heat": 111.9,
+     "ax_votes": 43,
+     "ax_visits": 611,
+     "heat": 114.1,
      "orgs": [
       {
        "logo": "data/logos/hku.hk.png",
@@ -1006,8 +1006,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 94,
      "ax_votes": 6,
-     "ax_visits": 90,
-     "heat": 109.0,
+     "ax_visits": 92,
+     "heat": 109.2,
      "orgs": [
       {
        "name": "China Telecom"
@@ -1063,8 +1063,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 95,
      "ax_votes": 2,
-     "ax_visits": 90,
-     "heat": 106.0,
+     "ax_visits": 103,
+     "heat": 107.3,
      "orgs": [
       {
        "name": "Beijing University of Posts and Telecommunications",
@@ -1079,6 +1079,64 @@
      "thumb_h": 392,
      "listed": "2026-11-25",
      "sections": []
+    },
+    {
+     "id": "2611.34907",
+     "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
+     "authors": [
+      "Shaoteng Liu",
+      "Shuai Yang",
+      "Wei Huang",
+      "Luozhou Wang",
+      "Song Han",
+      "Yukang Chen"
+     ],
+     "abstract": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-11-25T18:54:03Z",
+     "updated": "2026-11-25T18:54:03Z",
+     "comment": "28 pages, 12 figures. Project page: https://nvlabs.github.io/LongLive/Agentic-LongLive/",
+     "tags": [
+      "video generation",
+      "agents",
+      "efficiency",
+      "multimodal"
+     ],
+     "summary": {
+      "en": "Agentic LongLive keeps entity memory on separate GPUs and prefills it into the generator's attention sink, raising LongLive-2.0 persistent-state accuracy by 26.3 points with about 1% extra generation time.",
+      "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 26,
+     "ax_votes": 35,
+     "ax_visits": 413,
+     "heat": 102.3,
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      },
+      {
+       "logo": "data/logos/mit.edu.png",
+       "name": "MIT",
+       "ror": "042nb2s44"
+      },
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34907.jpg",
+     "thumb_w": 567,
+     "thumb_h": 377,
+     "listed": "2026-11-26",
+     "sections": [
+      "rl"
+     ]
     },
     {
      "id": "2611.31094",
@@ -1116,9 +1174,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 25,
-     "ax_votes": 34,
-     "ax_visits": 388,
-     "heat": 97.8,
+     "ax_votes": 37,
+     "ax_visits": 402,
+     "heat": 102.2,
      "orgs": [
       {
        "name": "NUS",
@@ -1162,9 +1220,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 87,
-     "ax_votes": 2,
-     "ax_visits": 64,
-     "heat": 95.4,
+     "ax_votes": 3,
+     "ax_visits": 68,
+     "heat": 96.8,
      "orgs": [
       {
        "name": "NUS",
@@ -1210,8 +1268,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 63,
      "ax_votes": 10,
-     "ax_visits": 211,
-     "heat": 94.1,
+     "ax_visits": 215,
+     "heat": 94.5,
      "orgs": [
       {
        "logo": "data/logos/polyu.edu.hk.png",
@@ -1224,64 +1282,6 @@
      "thumb_h": 355,
      "listed": "2026-11-23",
      "sections": []
-    },
-    {
-     "id": "2611.34907",
-     "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
-     "authors": [
-      "Shaoteng Liu",
-      "Shuai Yang",
-      "Wei Huang",
-      "Luozhou Wang",
-      "Song Han",
-      "Yukang Chen"
-     ],
-     "abstract": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-11-25T18:54:03Z",
-     "updated": "2026-11-25T18:54:03Z",
-     "comment": "28 pages, 12 figures. Project page: https://nvlabs.github.io/LongLive/Agentic-LongLive/",
-     "tags": [
-      "video generation",
-      "agents",
-      "efficiency",
-      "multimodal"
-     ],
-     "summary": {
-      "en": "Agentic LongLive keeps entity memory on separate GPUs and prefills it into the generator's attention sink, raising LongLive-2.0 persistent-state accuracy by 26.3 points with about 1% extra generation time.",
-      "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 25,
-     "ax_votes": 23,
-     "ax_visits": 370,
-     "heat": 85.0,
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      },
-      {
-       "logo": "data/logos/mit.edu.png",
-       "name": "MIT",
-       "ror": "042nb2s44"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34907.jpg",
-     "thumb_w": 567,
-     "thumb_h": 377,
-     "listed": "2026-11-26",
-     "sections": [
-      "rl"
-     ]
     },
     {
      "id": "2611.29338",
@@ -1323,8 +1323,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 46,
      "ax_votes": 10,
-     "ax_visits": 252,
-     "heat": 81.2,
+     "ax_visits": 259,
+     "heat": 81.9,
      "orgs": [
       {
        "name": "Tsinghua University",
@@ -1377,9 +1377,9 @@
       "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 235,
-     "ax_visits": 2488,
-     "heat": 483.8,
+     "ax_votes": 248,
+     "ax_visits": 2527,
+     "heat": 500.7,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -1398,6 +1398,63 @@
      "sections": [
       "rl"
      ]
+    },
+    {
+     "id": "2611.34923",
+     "title": "Mixture-of-Loops Transformer",
+     "authors": [
+      "Lianghui Zhu",
+      "Shijie Wang",
+      "Xinggang Wang",
+      "Jinze Bai",
+      "Bo Wang",
+      "Xiang Bai"
+     ],
+     "abstract": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at https://github.com/hustvl/MoLT",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-11-25T18:58:53Z",
+     "updated": "2026-11-25T18:58:53Z",
+     "comment": "Code is available at https://github.com/hustvl/MoLT",
+     "code_url": "https://github.com/hustvl/MoLT",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining",
+      "interpretability"
+     ],
+     "summary": {
+      "en": "Mixture-of-Loops Transformer reuses keys and values as memory across depths and loops; U-MoLT beats OLMo3 with 1.7x CE token efficiency at 700M and +2.1 points on 10-task accuracy at 3B MoE.",
+      "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 76,
+     "ax_votes": 184,
+     "ax_visits": 1814,
+     "heat": 441.4,
+     "orgs": [
+      {
+       "name": "Huazhong University of Science & Technology",
+       "ror": "00p991c53"
+      },
+      {
+       "logo": "data/logos/bytedance.com.png",
+       "name": "ByteDance"
+      },
+      {
+       "logo": "data/logos/utoronto.ca.png",
+       "name": "University of Toronto",
+       "ror": "03dbr7087"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34923.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
+     "listed": "2026-11-26",
+     "sections": []
     },
     {
      "id": "2611.32606",
@@ -1435,9 +1492,9 @@
       "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 161,
-     "ax_visits": 2030,
-     "heat": 364.0,
+     "ax_votes": 182,
+     "ax_visits": 2074,
+     "heat": 389.4,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -1463,63 +1520,6 @@
      "thumb_w": 640,
      "thumb_h": 281,
      "listed": "2026-11-25",
-     "sections": []
-    },
-    {
-     "id": "2611.34923",
-     "title": "Mixture-of-Loops Transformer",
-     "authors": [
-      "Lianghui Zhu",
-      "Shijie Wang",
-      "Xinggang Wang",
-      "Jinze Bai",
-      "Bo Wang",
-      "Xiang Bai"
-     ],
-     "abstract": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at https://github.com/hustvl/MoLT",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.CL"
-     ],
-     "published": "2026-11-25T18:58:53Z",
-     "updated": "2026-11-25T18:58:53Z",
-     "comment": "Code is available at https://github.com/hustvl/MoLT",
-     "code_url": "https://github.com/hustvl/MoLT",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining",
-      "interpretability"
-     ],
-     "summary": {
-      "en": "Mixture-of-Loops Transformer reuses keys and values as memory across depths and loops; U-MoLT beats OLMo3 with 1.7x CE token efficiency at 700M and +2.1 points on 10-task accuracy at 3B MoE.",
-      "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 76,
-     "ax_votes": 108,
-     "ax_visits": 1311,
-     "heat": 315.1,
-     "orgs": [
-      {
-       "name": "Huazhong University of Science & Technology",
-       "ror": "00p991c53"
-      },
-      {
-       "logo": "data/logos/bytedance.com.png",
-       "name": "ByteDance"
-      },
-      {
-       "logo": "data/logos/utoronto.ca.png",
-       "name": "University of Toronto",
-       "ror": "03dbr7087"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34923.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-26",
      "sections": []
     },
     {
@@ -1550,9 +1550,9 @@
       "zh": "研究以神经符号式 harness 管理上下文的组合泛化能力：仅用短任务强化学习训练 RLM，即可泛化到长 2-64 倍的任务；用合成数据训练 RLM-27B，在 CTC-Bench 和 ExpertLongBench 上平均提升 Qwen3.8-27B 26.9%，推理 token 约减半。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 101,
-     "ax_visits": 2132,
-     "heat": 314.2,
+     "ax_votes": 109,
+     "ax_visits": 2178,
+     "heat": 326.8,
      "orgs": [
       {
        "name": "MIT CSAIL",
@@ -1593,9 +1593,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 7,
-     "ax_votes": 74,
-     "ax_visits": 1924,
-     "heat": 273.4,
+     "ax_votes": 77,
+     "ax_visits": 1934,
+     "heat": 277.4,
      "orgs": [
       {
        "name": "Independent Researcher"
@@ -1643,8 +1643,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 229,
      "ax_votes": 1,
-     "ax_visits": 80,
-     "heat": 238.0,
+     "ax_visits": 82,
+     "heat": 238.2,
      "orgs": [
       {
        "logo": "data/logos/pku.edu.cn.png",
@@ -1694,10 +1694,10 @@
       "efficiency",
       "VLM"
      ],
-     "hf_upvotes": 127,
-     "ax_votes": 44,
-     "ax_visits": 540,
-     "heat": 225.0,
+     "hf_upvotes": 128,
+     "ax_votes": 45,
+     "ax_visits": 544,
+     "heat": 227.4,
      "orgs": [
       {
        "name": "NUS",
@@ -1806,9 +1806,9 @@
       "zh": "研究RL后训练产生的rollout中保留多少知识，发现直接用最大似然拟合归档rollout（maximum likelihood replay），不区分对错、按生成顺序回放，即可复现在线RL的性能，单次更新即可追踪完整学习曲线。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 75,
-     "ax_visits": 1082,
-     "heat": 183.2,
+     "ax_votes": 91,
+     "ax_visits": 1127,
+     "heat": 203.7,
      "orgs": [
       {
        "name": "Tufa Labs"
@@ -1864,9 +1864,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 41,
-     "ax_votes": 66,
-     "ax_visits": 675,
-     "heat": 174.5,
+     "ax_votes": 69,
+     "ax_visits": 691,
+     "heat": 179.1,
      "orgs": [
       {
        "logo": "data/logos/apple.com.png",
@@ -1877,6 +1877,76 @@
      "thumb_w": 247,
      "thumb_h": 440,
      "listed": "2026-11-20",
+     "sections": []
+    },
+    {
+     "id": "2611.34051",
+     "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+     "authors": [
+      "Xichong Zhang",
+      "Xixuan Hao",
+      "Zhichen Liu",
+      "Le Zhou",
+      "Zeyu Zhang",
+      "Boyu Chen",
+      "Mingfei Lu",
+      "Zehao Lin",
+      "Bo Tang",
+      "Yonggang Zhang",
+      "Linyun Liu",
+      "Feiyu Xiong",
+      "Jianlin Su",
+      "Zhiyu Li"
+     ],
+     "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose \\model{}, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that \\model{} achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-11-25T09:30:49Z",
+     "updated": "2026-11-25T09:30:49Z",
+     "comment": "",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "Stable Gated DeltaNet-2 fixes GDN-2's exponential recurrent state growth via symmetric erasure and decay-regulated residual writing, with an O(√T) bound. On 1.6B models it raises 128K RULER by 6.80 and nine-task accuracy by 0.62.",
+      "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 135,
+     "ax_votes": 16,
+     "ax_visits": 216,
+     "heat": 172.6,
+     "orgs": [
+      {
+       "name": "MemTensor"
+      },
+      {
+       "name": "University of Science and Technology of China",
+       "ror": "04c4dkn09"
+      },
+      {
+       "logo": "data/logos/hkust.edu.hk.png",
+       "name": "HKUST",
+       "ror": "00q4vv597"
+      },
+      {
+       "name": "Southern University of Science and Technology",
+       "ror": "049tv2d57"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34051.jpg",
+     "thumb_w": 640,
+     "thumb_h": 348,
+     "listed": "2026-11-27",
      "sections": []
     },
     {
@@ -1950,8 +2020,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 57,
      "ax_votes": 56,
-     "ax_visits": 578,
-     "heat": 170.8,
+     "ax_visits": 583,
+     "heat": 171.3,
      "orgs": [
       {
        "name": "Tsinghua University",
@@ -2030,9 +2100,9 @@
       "zh": "RoboThink 让智能体负责思考、策略网络负责执行：智能体通过指令通道改写任务指令、通过反馈通道给动作反馈，借助 agent-labelled DAgger 训练；在 LIBERO 上把恒定漂移下的成功率从 0.09 提到 0.87，在 RoboTwin 2.0 双臂任务上从 0.12 提到 0.74，单个成功仅需 55 秒和 8k tokens。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 79,
-     "ax_visits": 862,
-     "heat": 165.2,
+     "ax_votes": 80,
+     "ax_visits": 870,
+     "heat": 167.0,
      "orgs": [
       {
        "logo": "data/logos/tulane.edu.png",
@@ -2066,76 +2136,6 @@
      "thumb_w": 640,
      "thumb_h": 320,
      "listed": "2026-11-24",
-     "sections": []
-    },
-    {
-     "id": "2611.34051",
-     "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
-     "authors": [
-      "Xichong Zhang",
-      "Xixuan Hao",
-      "Zhichen Liu",
-      "Le Zhou",
-      "Zeyu Zhang",
-      "Boyu Chen",
-      "Mingfei Lu",
-      "Zehao Lin",
-      "Bo Tang",
-      "Yonggang Zhang",
-      "Linyun Liu",
-      "Feiyu Xiong",
-      "Jianlin Su",
-      "Zhiyu Li"
-     ],
-     "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose \\model{}, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that \\model{} achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.LG"
-     ],
-     "published": "2026-11-25T09:30:49Z",
-     "updated": "2026-11-25T09:30:49Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "Stable Gated DeltaNet-2 fixes GDN-2's exponential recurrent state growth via symmetric erasure and decay-regulated residual writing, with an O(√T) bound. On 1.6B models it raises 128K RULER by 6.80 and nine-task accuracy by 0.62.",
-      "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 134,
-     "ax_votes": 9,
-     "ax_visits": 187,
-     "heat": 161.7,
-     "orgs": [
-      {
-       "name": "MemTensor"
-      },
-      {
-       "name": "University of Science and Technology of China",
-       "ror": "04c4dkn09"
-      },
-      {
-       "logo": "data/logos/hkust.edu.hk.png",
-       "name": "HKUST",
-       "ror": "00q4vv597"
-      },
-      {
-       "name": "Southern University of Science and Technology",
-       "ror": "049tv2d57"
-      },
-      {
-       "name": "Shanghai Jiao Tong University",
-       "ror": "0220qvk04"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34051.jpg",
-     "thumb_w": 640,
-     "thumb_h": 348,
-     "listed": "2026-11-27",
      "sections": []
     },
     {
@@ -2179,8 +2179,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 107,
      "ax_votes": 16,
-     "ax_visits": 181,
-     "heat": 141.1,
+     "ax_visits": 189,
+     "heat": 141.9,
      "orgs": [
       {
        "name": "NTU",
@@ -2262,8 +2262,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 1,
      "ax_votes": 57,
-     "ax_visits": 727,
-     "heat": 130.7,
+     "ax_visits": 732,
+     "heat": 131.2,
      "orgs": [
       {
        "name": "Tsinghua University",
@@ -2484,54 +2484,6 @@
      "sections": []
     },
     {
-     "id": "2611.26629",
-     "title": "Posterior Matching Distillation",
-     "authors": [
-      "Hidir Yesiltepe",
-      "Julius Berner",
-      "Arash Vahdat",
-      "Pinar Yanardag"
-     ],
-     "abstract": "Diffusion distillation accelerates image and video generation by compressing a pretrained teacher's iterative sampling process into a few network evaluations. Distribution-based methods achieve this by matching the student's output distribution to the teacher's. This matching is often driven by reverse-KL objectives, whose mode-seeking bias favors dominant teacher modes at the expense of diversity across samples. We introduce Posterior Matching Distillation (PMD), a new member of the distribution-based distillation family that combines mode-covering posterior sampling with any-step generation. At zero population loss, PMD recovers the teacher's full posterior of clean images at each trained noise level. Its stochastic student supports any-step sampling budgets within the trained timestep grid without further training. To learn these posteriors, PMD matches exponentially reweighted averages of student samples conditioned on a fixed noisy state to corresponding teacher posterior means. Under Gaussian corruption, exponentially tilted posterior mean is a single teacher evaluation at a shifted input. We prove that, matching tilted means over an open neighborhood uniquely identifies the full posterior. PMD thus supervises the entire conditional distribution through a family of mean constraints, without any auxiliary student-score network. Experiments on SDXL and FLUX.2 [klein] 4B demonstrate that PMD achieves the best FID among 4-step methods on both models, while maintaining competitive or leading performance across prompt-alignment and perceptual-quality metrics.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-11-19T18:59:57Z",
-     "updated": "2026-11-19T18:59:57Z",
-     "comment": "Project Page: https://pmd-distillation.github.io/",
-     "tags": [
-      "diffusion",
-      "image generation",
-      "efficiency"
-     ],
-     "summary": {
-      "en": "Posterior Matching Distillation combines mode-covering posterior sampling with any-step generation by matching exponentially tilted student sample means, achieving the best 4-step FID on SDXL and FLUX.2 [klein] 4B.",
-      "zh": "PMD 将模式覆盖的后验采样与任意步数生成结合，通过匹配指数重加权学生样本均值来学习教师后验，在 SDXL 和 FLUX.2 [klein] 4B 上取得 4 步方法中最佳 FID。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 47,
-     "ax_votes": 35,
-     "ax_visits": 369,
-     "heat": 118.9,
-     "orgs": [
-      {
-       "logo": "data/logos/vt.edu.png",
-       "name": "Virginia Tech",
-       "ror": "02smfhw86"
-      },
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2611.26629.jpg",
-     "thumb_w": 640,
-     "thumb_h": 203,
-     "listed": "2026-11-20",
-     "sections": []
-    },
-    {
      "id": "2611.34232",
      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
      "authors": [
@@ -2631,14 +2583,62 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 113,
-     "ax_votes": 1,
-     "ax_visits": 43,
-     "heat": 118.3,
+     "ax_votes": 2,
+     "ax_visits": 49,
+     "heat": 119.9,
      "orgs": [],
      "thumb": "data/thumbs/2611.34232.jpg",
      "thumb_w": 640,
      "thumb_h": 368,
      "listed": "2026-11-27",
+     "sections": []
+    },
+    {
+     "id": "2611.26629",
+     "title": "Posterior Matching Distillation",
+     "authors": [
+      "Hidir Yesiltepe",
+      "Julius Berner",
+      "Arash Vahdat",
+      "Pinar Yanardag"
+     ],
+     "abstract": "Diffusion distillation accelerates image and video generation by compressing a pretrained teacher's iterative sampling process into a few network evaluations. Distribution-based methods achieve this by matching the student's output distribution to the teacher's. This matching is often driven by reverse-KL objectives, whose mode-seeking bias favors dominant teacher modes at the expense of diversity across samples. We introduce Posterior Matching Distillation (PMD), a new member of the distribution-based distillation family that combines mode-covering posterior sampling with any-step generation. At zero population loss, PMD recovers the teacher's full posterior of clean images at each trained noise level. Its stochastic student supports any-step sampling budgets within the trained timestep grid without further training. To learn these posteriors, PMD matches exponentially reweighted averages of student samples conditioned on a fixed noisy state to corresponding teacher posterior means. Under Gaussian corruption, exponentially tilted posterior mean is a single teacher evaluation at a shifted input. We prove that, matching tilted means over an open neighborhood uniquely identifies the full posterior. PMD thus supervises the entire conditional distribution through a family of mean constraints, without any auxiliary student-score network. Experiments on SDXL and FLUX.2 [klein] 4B demonstrate that PMD achieves the best FID among 4-step methods on both models, while maintaining competitive or leading performance across prompt-alignment and perceptual-quality metrics.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-11-19T18:59:57Z",
+     "updated": "2026-11-19T18:59:57Z",
+     "comment": "Project Page: https://pmd-distillation.github.io/",
+     "tags": [
+      "diffusion",
+      "image generation",
+      "efficiency"
+     ],
+     "summary": {
+      "en": "Posterior Matching Distillation combines mode-covering posterior sampling with any-step generation by matching exponentially tilted student sample means, achieving the best 4-step FID on SDXL and FLUX.2 [klein] 4B.",
+      "zh": "PMD 将模式覆盖的后验采样与任意步数生成结合，通过匹配指数重加权学生样本均值来学习教师后验，在 SDXL 和 FLUX.2 [klein] 4B 上取得 4 步方法中最佳 FID。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 47,
+     "ax_votes": 35,
+     "ax_visits": 371,
+     "heat": 119.1,
+     "orgs": [
+      {
+       "logo": "data/logos/vt.edu.png",
+       "name": "Virginia Tech",
+       "ror": "02smfhw86"
+      },
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2611.26629.jpg",
+     "thumb_w": 640,
+     "thumb_h": 203,
+     "listed": "2026-11-20",
      "sections": []
     }
    ]
