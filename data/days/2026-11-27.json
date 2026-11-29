@@ -41,10 +41,10 @@
     "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 137,
+   "hf_upvotes": 138,
    "ax_votes": 17,
    "ax_visits": 261,
-   "heat": 180.1,
+   "heat": 181.1,
    "orgs": [
     {
      "name": "MemTensor"
@@ -172,10 +172,10 @@
     "zh": "OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 和 Web 的跨平台计算机代理实时基准，v1 每平台 48 个任务、另含 12 个跨平台工作流，任务平均需 67.54 步；最强代理 Claude Opus 5.5 平均成功率 68.5%，低于人类 77.3%，在 iOS 和 macOS 上差距超过 25 点。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 115,
+   "hf_upvotes": 116,
    "ax_votes": 2,
    "ax_visits": 77,
-   "heat": 124.7,
+   "heat": 125.7,
    "orgs": [],
    "thumb": "data/thumbs/2611.34232.jpg",
    "thumb_w": 640,
@@ -224,10 +224,10 @@
     "zh": "在VBVR-Pro-Bench上，Codex(gpt-6-astra)、Claude Code(Fable 5.1)与Gemini CLI(Gemini 3.1 Pro)等编程agent通过编写程序渲染答案视频，得分0.923/0.894/0.893，分别比最强视频生成模型高0.22以上；开源模型最优GLM-5仅0.572。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 65,
+   "hf_upvotes": 66,
    "ax_votes": 4,
    "ax_visits": 150,
-   "heat": 84.0,
+   "heat": 85.0,
    "orgs": [
     {
      "logo": "data/logos/ucl.ac.uk.png",
@@ -526,10 +526,10 @@
     "efficiency",
     "pretraining"
    ],
-   "hf_upvotes": 4,
+   "hf_upvotes": 5,
    "ax_votes": 12,
    "ax_visits": 149,
-   "heat": 30.9,
+   "heat": 31.9,
    "orgs": [
     {
      "logo": "data/logos/hku.hk.png",
@@ -724,6 +724,75 @@
    "sections": []
   },
   {
+   "id": "2611.32993",
+   "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+   "authors": [
+    "Juntao Jiang",
+    "Wenqi Zhong",
+    "Guangyu Guo",
+    "Dexia Chen",
+    "Yilong Hu",
+    "Yunhao Bai",
+    "Zhenyu Yi",
+    "Jianwei Xu",
+    "Tony C. W. Mok",
+    "Muxuan Gao",
+    "Ling Zhang",
+    "Yong Liu",
+    "Jiangning Zhang",
+    "Zhongwei Qiu"
+   ],
+   "abstract": "Structured clinical decisions from volumetric computed tomography (CT) require anatomically grounded predictions and calibrated confidence estimates. However, existing 3D medical multimodal models often suffer from uncalibrated autoregressive decoding and shortcut reliance on irrelevant anatomical regions. We introduce Radev, a decision-native multimodal model that integrates anatomy-guided visual compression, direct candidate prediction, and counterfactual confidence supervision. To bridge global context with fine-grained slice details, a frozen 3D encoder extracts reusable organ-level features, which are dynamically selected by the query to attend to 2D slice features within predicted anatomical bounds. The resulting compact visual tokens enable the language backbone to estimate candidate probabilities in a single forward pass without autoregressive decoding. We further propose Counterfactual-Calibrated Training (CCT) to compare predictions under intact and intervened organ representations. CCT encourages confidence to decrease when removing target-organ evidence degrades decision quality, while penalizing excessive confidence drops under unrelated-organ removal. To facilitate rigorous evaluation, we construct CT-Verdict, a comprehensive benchmark spanning binary finding presence, multiple-choice questions, and ordinal severity assessment across both in-distribution and external cohorts. Extensive experiments demonstrate that Radev significantly outperforms state-of-the-art methods in both decision accuracy and confidence calibration, while generalizing robustly under distribution shifts. Project page at https://juntaojianggavin.github.io/projects/Radev/ .",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T17:23:36Z",
+   "updated": "2026-11-25T07:57:08Z",
+   "comment": "21 pages, 6 figures",
+   "tags": [
+    "multimodal",
+    "LLM",
+    "alignment",
+    "dataset"
+   ],
+   "hf_upvotes": 5,
+   "ax_votes": 0,
+   "ax_visits": 44,
+   "heat": 9.4,
+   "listed": "2026-11-27",
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
+    },
+    {
+     "name": "Hupan Lab"
+    },
+    {
+     "name": "East China Normal University",
+     "ror": "02n96ep67"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32993.jpg",
+   "thumb_w": 640,
+   "thumb_h": 414,
+   "summary": {
+    "en": "Radev combines anatomy-guided visual compression, direct candidate prediction, and counterfactual confidence calibration to estimate probabilities in a single forward pass, significantly outperforming state-of-the-art methods on decision accuracy and calibration on the new CT-Verdict benchmark.",
+    "zh": "Radev 通过解剖引导的视觉压缩、直接候选预测和反事实置信度校准，实现无需自回归解码的单次前向概率估计；在新建的 CT-Verdict 基准上，其决策准确率与置信度校准均显著优于现有方法，并在分布偏移下保持稳健。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": []
+  },
+  {
    "id": "2611.28849",
    "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
    "authors": [
@@ -822,75 +891,6 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "hf_upvotes": 4
-  },
-  {
-   "id": "2611.32993",
-   "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
-   "authors": [
-    "Juntao Jiang",
-    "Wenqi Zhong",
-    "Guangyu Guo",
-    "Dexia Chen",
-    "Yilong Hu",
-    "Yunhao Bai",
-    "Zhenyu Yi",
-    "Jianwei Xu",
-    "Tony C. W. Mok",
-    "Muxuan Gao",
-    "Ling Zhang",
-    "Yong Liu",
-    "Jiangning Zhang",
-    "Zhongwei Qiu"
-   ],
-   "abstract": "Structured clinical decisions from volumetric computed tomography (CT) require anatomically grounded predictions and calibrated confidence estimates. However, existing 3D medical multimodal models often suffer from uncalibrated autoregressive decoding and shortcut reliance on irrelevant anatomical regions. We introduce Radev, a decision-native multimodal model that integrates anatomy-guided visual compression, direct candidate prediction, and counterfactual confidence supervision. To bridge global context with fine-grained slice details, a frozen 3D encoder extracts reusable organ-level features, which are dynamically selected by the query to attend to 2D slice features within predicted anatomical bounds. The resulting compact visual tokens enable the language backbone to estimate candidate probabilities in a single forward pass without autoregressive decoding. We further propose Counterfactual-Calibrated Training (CCT) to compare predictions under intact and intervened organ representations. CCT encourages confidence to decrease when removing target-organ evidence degrades decision quality, while penalizing excessive confidence drops under unrelated-organ removal. To facilitate rigorous evaluation, we construct CT-Verdict, a comprehensive benchmark spanning binary finding presence, multiple-choice questions, and ordinal severity assessment across both in-distribution and external cohorts. Extensive experiments demonstrate that Radev significantly outperforms state-of-the-art methods in both decision accuracy and confidence calibration, while generalizing robustly under distribution shifts. Project page at https://juntaojianggavin.github.io/projects/Radev/ .",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T17:23:36Z",
-   "updated": "2026-11-25T07:57:08Z",
-   "comment": "21 pages, 6 figures",
-   "tags": [
-    "multimodal",
-    "LLM",
-    "alignment",
-    "dataset"
-   ],
-   "hf_upvotes": 5,
-   "ax_votes": 0,
-   "ax_visits": 44,
-   "heat": 9.4,
-   "listed": "2026-11-27",
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "logo": "data/logos/alibaba.com.png",
-     "name": "Alibaba"
-    },
-    {
-     "name": "Hupan Lab"
-    },
-    {
-     "name": "East China Normal University",
-     "ror": "02n96ep67"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32993.jpg",
-   "thumb_w": 640,
-   "thumb_h": 414,
-   "summary": {
-    "en": "Radev combines anatomy-guided visual compression, direct candidate prediction, and counterfactual confidence calibration to estimate probabilities in a single forward pass, significantly outperforming state-of-the-art methods on decision accuracy and calibration on the new CT-Verdict benchmark.",
-    "zh": "Radev 通过解剖引导的视觉压缩、直接候选预测和反事实置信度校准，实现无需自回归解码的单次前向概率估计；在新建的 CT-Verdict 基准上，其决策准确率与置信度校准均显著优于现有方法，并在分布偏移下保持稳健。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": []
   },
   {
    "id": "2611.30483",
@@ -996,6 +996,48 @@
    "summary": {
     "en": "InitFree-SfM combines learned correspondences, metric depth, and depth-consistent tracks with a depth-augmented OSE (dOSE), achieving reconstruction accuracy competitive with established SfM pipelines and beating prior InitFree BA methods.",
     "zh": "InitFree-SfM 将学习到的对应关系、metric depth 与深度一致性 track 构建结合，提出深度增强的 dOSE 约束，在低重叠图像集上重建精度接近成熟 SfM 流程并超过现有 InitFree BA 方法。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": []
+  },
+  {
+   "id": "2611.30025",
+   "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+   "authors": [
+    "Byunggu Yu",
+    "Justin Kim"
+   ],
+   "abstract": "Conventional artificial neurons separate spatial feature aggregation from continuous physical time, limiting their ability to model irregular observations. We introduce the Damped Atomic Wave Integration Neuron (DAWIN), a continuous-time primitive for replacing standard neural layers in MLPs, Transformers, and graph neural networks. DAWIN couples spatial projection with elapsed-time-dependent wave excitation and integrates it into a local complex state through closed-form damped evolution, avoiding numerical differential equation solvers. We show that DAWIN generalizes static sinusoidal and memoryless wave neurons on interval-augmented inputs, derive closed-form gradients, and establish bounded-input bounded-output stability for positive damping and sampling intervals bounded away from zero. An associative Triton prefix-scan implementation, DAWINLinear, uses FP32 accumulation and achieves O(log L) parallel depth for sequence length L. Across 11 parameter-matched tasks covering irregular oscillators, MuJoCo dynamics, pedestrian trajectories, and PhysioNet 2012 clinical sequences, DAWIN outperforms Neural CDE on 9 tasks and ReLU-MLP on 8. It achieves the lowest error on dense clinical dynamics (0.9531 NRMSE, winning across all 10 seeds) and ties for the best mortality prediction (0.9993 AUROC). Shuffling elapsed intervals increases error by 58.2%-77.4% on selected dynamics tasks, versus 0.06% on a time-irrelevant control, supporting reliance on physical timing. On NVIDIA B200 GPUs, parallel wave integration accelerates inference by up to 2,630 times over its serial implementation and reduces peak GPU memory by up to 97.6% relative to Mamba in the tested configurations.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-23T04:26:39Z",
+   "updated": "2026-11-23T04:26:39Z",
+   "comment": "17 Pages, 3 Figures, and 4 Tables",
+   "listed": "2026-11-27",
+   "tags": [
+    "theory",
+    "efficiency",
+    "pretraining"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 0,
+   "ax_visits": 14,
+   "heat": 4.4,
+   "orgs": [
+    {
+     "logo": "data/logos/udc.edu.png",
+     "name": "University of the District of Columbia",
+     "ror": "037wegn60"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30025.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "DAWIN couples spatial projection with elapsed-time wave excitation into a closed-form damped complex state, avoiding ODE solvers; it plugs into MLPs, Transformers, and GNNs, beating Neural CDE on 9 of 11 tasks and ReLU-MLP on 8.",
+    "zh": "DAWIN 将空间投影与时变波激励耦合为闭式阻尼复状态，无需微分方程求解器即可嵌入 MLP、Transformer 和 GNN；在 11 项参数匹配任务中，其 9 项超过 Neural CDE、8 项超过 ReLU-MLP，临床死亡率预测 AUROC 达 0.9993，并给出闭式梯度与 BIBO 稳定性证明。"
    },
    "summary_source": "deepseek-flash",
    "sections": []
@@ -1116,48 +1158,6 @@
    "summary": {
     "en": "Frozen representations from four tabular foundation models measure financial dissimilarity for US equities 2011–2025, yielding consistently positive estimated gains over direct disclosure distance once SEC filing data are included.",
     "zh": "用四个表格基础模型的冻结表示度量美国股票2011–2025年的财务差异性，发现纳入SEC申报数据后其相对直接距离的估计增益持续为正。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": []
-  },
-  {
-   "id": "2611.30025",
-   "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
-   "authors": [
-    "Byunggu Yu",
-    "Justin Kim"
-   ],
-   "abstract": "Conventional artificial neurons separate spatial feature aggregation from continuous physical time, limiting their ability to model irregular observations. We introduce the Damped Atomic Wave Integration Neuron (DAWIN), a continuous-time primitive for replacing standard neural layers in MLPs, Transformers, and graph neural networks. DAWIN couples spatial projection with elapsed-time-dependent wave excitation and integrates it into a local complex state through closed-form damped evolution, avoiding numerical differential equation solvers. We show that DAWIN generalizes static sinusoidal and memoryless wave neurons on interval-augmented inputs, derive closed-form gradients, and establish bounded-input bounded-output stability for positive damping and sampling intervals bounded away from zero. An associative Triton prefix-scan implementation, DAWINLinear, uses FP32 accumulation and achieves O(log L) parallel depth for sequence length L. Across 11 parameter-matched tasks covering irregular oscillators, MuJoCo dynamics, pedestrian trajectories, and PhysioNet 2012 clinical sequences, DAWIN outperforms Neural CDE on 9 tasks and ReLU-MLP on 8. It achieves the lowest error on dense clinical dynamics (0.9531 NRMSE, winning across all 10 seeds) and ties for the best mortality prediction (0.9993 AUROC). Shuffling elapsed intervals increases error by 58.2%-77.4% on selected dynamics tasks, versus 0.06% on a time-irrelevant control, supporting reliance on physical timing. On NVIDIA B200 GPUs, parallel wave integration accelerates inference by up to 2,630 times over its serial implementation and reduces peak GPU memory by up to 97.6% relative to Mamba in the tested configurations.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-23T04:26:39Z",
-   "updated": "2026-11-23T04:26:39Z",
-   "comment": "17 Pages, 3 Figures, and 4 Tables",
-   "listed": "2026-11-27",
-   "tags": [
-    "theory",
-    "efficiency",
-    "pretraining"
-   ],
-   "hf_upvotes": 3,
-   "ax_votes": 0,
-   "ax_visits": 14,
-   "heat": 4.4,
-   "orgs": [
-    {
-     "logo": "data/logos/udc.edu.png",
-     "name": "University of the District of Columbia",
-     "ror": "037wegn60"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30025.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "DAWIN couples spatial projection with elapsed-time wave excitation into a closed-form damped complex state, avoiding ODE solvers; it plugs into MLPs, Transformers, and GNNs, beating Neural CDE on 9 of 11 tasks and ReLU-MLP on 8.",
-    "zh": "DAWIN 将空间投影与时变波激励耦合为闭式阻尼复状态，无需微分方程求解器即可嵌入 MLP、Transformer 和 GNN；在 11 项参数匹配任务中，其 9 项超过 Neural CDE、8 项超过 ReLU-MLP，临床死亡率预测 AUROC 达 0.9993，并给出闭式梯度与 BIBO 稳定性证明。"
    },
    "summary_source": "deepseek-flash",
    "sections": []
