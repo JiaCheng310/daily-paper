@@ -5,6 +5,8 @@ name: Update popularity
 on:
   schedule:
     - cron: "23 1,9,17 * * *"  # 09:23, 17:23, 01:23 Beijing; 09:23 is just after arXiv's release
+    # Backup on weekdays (10:30 Beijing): GitHub often delays or skips scheduled runs.
+    - cron: "30 2 * * 1-5"
   workflow_dispatch:
 
 permissions:
