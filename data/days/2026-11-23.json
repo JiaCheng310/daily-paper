@@ -40,10 +40,10 @@
     "zh": "cmHC 通过将 Birkhoff 多面体几何收缩到内部来混合残差流，缓解 under-mixing 与 over-mixing 的权衡，在稠密和 MoE 模型预训练中稳定梯度传播，并在 Ascend NPU 上将超连接执行延迟降低最多 44.8%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 94,
+   "hf_upvotes": 95,
    "ax_votes": 6,
-   "ax_visits": 92,
-   "heat": 109.2,
+   "ax_visits": 94,
+   "heat": 110.4,
    "orgs": [
     {
      "name": "China Telecom"
@@ -101,8 +101,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 63,
    "ax_votes": 10,
-   "ax_visits": 215,
-   "heat": 94.5,
+   "ax_visits": 216,
+   "heat": 94.6,
    "orgs": [
     {
      "logo": "data/logos/polyu.edu.hk.png",
@@ -187,10 +187,10 @@
     "zh": "MemOnce 通过内存编码器-解码器仅缓存末层少量隐状态为紧凑记忆表示并按需解码回 KV 缓存，配合跨层仅计算一次稀疏索引的内存稀疏注意力，将 Qwen3.5-4B 适配后 1M 上下文下记忆缓存降低 1313 倍、prefill 延迟降低 6.9 倍，吞吐提升 3.5 倍、记忆性能提升 5.77%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 30,
-   "ax_votes": 18,
-   "ax_visits": 246,
-   "heat": 72.6,
+   "hf_upvotes": 31,
+   "ax_votes": 19,
+   "ax_visits": 262,
+   "heat": 76.2,
    "orgs": [
     {
      "name": "Nanjing University",
@@ -248,8 +248,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 26,
    "ax_votes": 13,
-   "ax_visits": 223,
-   "heat": 61.3,
+   "ax_visits": 230,
+   "heat": 62.0,
    "orgs": [
     {
      "name": "Shanghai Jiao Tong University",
@@ -313,8 +313,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 43,
    "ax_votes": 3,
-   "ax_visits": 53,
-   "heat": 51.3,
+   "ax_visits": 54,
+   "heat": 51.4,
    "orgs": [
     {
      "name": "University at Buffalo",
@@ -439,10 +439,10 @@
     "zh": "AgentRoboCritic 是一个以意图为依据的动作级评估框架：策略智能体在每步动作旁给出局部意图，评判器据此判断动作结果与失败模式，并在 12 个操作基准上分析前沿多模态智能体直接控制机器人的表现；微调后的开源评判器 Muse-Glimmer-30B 失败模式准确率从 32.58% 升至 74.24%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 8,
+   "hf_upvotes": 9,
    "ax_votes": 9,
-   "ax_visits": 157,
-   "heat": 32.7,
+   "ax_visits": 162,
+   "heat": 34.2,
    "orgs": [
     {
      "logo": "data/logos/cmu.edu.png",
@@ -590,8 +590,8 @@
     "dataset"
    ],
    "ax_votes": 7,
-   "ax_visits": 135,
-   "heat": 22.5,
+   "ax_visits": 142,
+   "heat": 23.2,
    "orgs": [
     {
      "logo": "data/logos/tencent.com.png",
@@ -636,10 +636,10 @@
     "retrieval",
     "reasoning"
    ],
-   "hf_upvotes": 6,
+   "hf_upvotes": 8,
    "ax_votes": 4,
-   "ax_visits": 103,
-   "heat": 20.3,
+   "ax_visits": 109,
+   "heat": 22.9,
    "orgs": [
     {
      "logo": "data/logos/epfl.ch.png",
@@ -661,6 +661,60 @@
     "zh": " Search-Native Pretraining：在预训练语料中大规模加入网络搜索查询，并用本地索引检索回应，训练 QueryLM 学会生成搜索调用并整合检索证据；在 360M–3.3B 参数上，知识密集任务性能提升，1.4B 模型可匹敌 FLOP 匹配的 3.3B 基线，优势在 SFT 后仍保持。"
    },
    "summary_source": "deepseek-flash",
+   "sections": []
+  },
+  {
+   "id": "2611.27398",
+   "title": "Taking Apart and Putting Together: Tracking Objects Through Physical Transformations",
+   "authors": [
+    "Davide Gardenal",
+    "Mingxuan Liu",
+    "Flavio Vella",
+    "Quentin Guimard",
+    "Elisa Ricci"
+   ],
+   "abstract": "We introduce Transformation Tracking and Understanding (TTU), extending video object tracking to environments where objects undergo physical assemblies and disassemblies. TTU requires continuously tracking objects through transformations, identifying new entities, maintaining a state graph of their relationships, and assigning semantic labels to transformations. While foundation models (e.g., SAM 2/3) maintain tracklets through appearance changes, they cannot update semantic identities as objects physically evolve. Prior work addresses only disassemblies, relying on expensive searches triggered only when tracking fails. We propose Tracking Instances via Proposals and Overlaps (TIPO), a training-free framework that continuously infers transformations via a generate-evaluate-judge pipeline. TIPO generates split and merge proposals from disjoint mask components, scores them against mask-decoder priors using inner and external overlap, and queries an MLLM on the top proposal for visual verification and semantic labeling. To benchmark TTU, we curate Video Instances, States, and Transformation Annotations (VISTA), a dataset including state graphs with 124 assembly and 132 disassembly events across 50 sequences and over 26,000 frames. TIPO achieves state-of-the-art tracking and state-graph accuracy on VISTA, while operating $6\\times$ to $15\\times$ faster than prior methods. Project page: https://davidegardenal.github.io/tipo-tracking",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-20T10:03:29Z",
+   "updated": "2026-11-20T10:03:29Z",
+   "comment": "Project page: https://davidegardenal.github.io/tipo-tracking",
+   "tags": [
+    "video generation",
+    "multimodal",
+    "benchmark",
+    "interpretability"
+   ],
+   "summary": {
+    "en": "TIPO, a training-free generate-evaluate-judge pipeline, tracks object assemblies and disassemblies using mask proposals, overlap scoring, and MLLM verification; on the new VISTA benchmark it achieves state-of-the-art tracking and state-graph accuracy while running 6–15× faster.",
+    "zh": "TIPO 提出无需训练、基于生成-评估-判别流程的变换跟踪框架，通过 mask 提案与重叠打分并用 MLLM 判定部件拆分与合并；在新建 VISTA（50 段视频、256 个变换事件、超 2.6 万帧）上取得最优跟踪与状态图精度，速度比此前方法快 6–15 倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 14,
+   "ax_votes": 1,
+   "ax_visits": 49,
+   "heat": 19.9,
+   "orgs": [
+    {
+     "logo": "data/logos/unitn.it.png",
+     "name": "University of Trento",
+     "ror": "05trd4x28"
+    },
+    {
+     "name": "AMIAD"
+    },
+    {
+     "name": "Fondazione Bruno Kessler",
+     "ror": "01j33xk10"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27398.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "listed": "2026-11-23",
    "sections": []
   },
   {
@@ -714,60 +768,6 @@
    "sections": []
   },
   {
-   "id": "2611.27398",
-   "title": "Taking Apart and Putting Together: Tracking Objects Through Physical Transformations",
-   "authors": [
-    "Davide Gardenal",
-    "Mingxuan Liu",
-    "Flavio Vella",
-    "Quentin Guimard",
-    "Elisa Ricci"
-   ],
-   "abstract": "We introduce Transformation Tracking and Understanding (TTU), extending video object tracking to environments where objects undergo physical assemblies and disassemblies. TTU requires continuously tracking objects through transformations, identifying new entities, maintaining a state graph of their relationships, and assigning semantic labels to transformations. While foundation models (e.g., SAM 2/3) maintain tracklets through appearance changes, they cannot update semantic identities as objects physically evolve. Prior work addresses only disassemblies, relying on expensive searches triggered only when tracking fails. We propose Tracking Instances via Proposals and Overlaps (TIPO), a training-free framework that continuously infers transformations via a generate-evaluate-judge pipeline. TIPO generates split and merge proposals from disjoint mask components, scores them against mask-decoder priors using inner and external overlap, and queries an MLLM on the top proposal for visual verification and semantic labeling. To benchmark TTU, we curate Video Instances, States, and Transformation Annotations (VISTA), a dataset including state graphs with 124 assembly and 132 disassembly events across 50 sequences and over 26,000 frames. TIPO achieves state-of-the-art tracking and state-graph accuracy on VISTA, while operating $6\\times$ to $15\\times$ faster than prior methods. Project page: https://davidegardenal.github.io/tipo-tracking",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-20T10:03:29Z",
-   "updated": "2026-11-20T10:03:29Z",
-   "comment": "Project page: https://davidegardenal.github.io/tipo-tracking",
-   "tags": [
-    "video generation",
-    "multimodal",
-    "benchmark",
-    "interpretability"
-   ],
-   "summary": {
-    "en": "TIPO, a training-free generate-evaluate-judge pipeline, tracks object assemblies and disassemblies using mask proposals, overlap scoring, and MLLM verification; on the new VISTA benchmark it achieves state-of-the-art tracking and state-graph accuracy while running 6–15× faster.",
-    "zh": "TIPO 提出无需训练、基于生成-评估-判别流程的变换跟踪框架，通过 mask 提案与重叠打分并用 MLLM 判定部件拆分与合并；在新建 VISTA（50 段视频、256 个变换事件、超 2.6 万帧）上取得最优跟踪与状态图精度，速度比此前方法快 6–15 倍。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 14,
-   "ax_votes": 1,
-   "ax_visits": 45,
-   "heat": 19.5,
-   "orgs": [
-    {
-     "logo": "data/logos/unitn.it.png",
-     "name": "University of Trento",
-     "ror": "05trd4x28"
-    },
-    {
-     "name": "AMIAD"
-    },
-    {
-     "name": "Fondazione Bruno Kessler",
-     "ror": "01j33xk10"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27398.jpg",
-   "thumb_w": 640,
-   "thumb_h": 360,
-   "listed": "2026-11-23",
-   "sections": []
-  },
-  {
    "id": "2611.27924",
    "title": "BioEmu2: Scalable Emulation of Biomolecular Dynamics",
    "authors": [
@@ -818,8 +818,8 @@
     "benchmark"
    ],
    "ax_votes": 7,
-   "ax_visits": 115,
-   "heat": 18.5,
+   "ax_visits": 123,
+   "heat": 19.3,
    "orgs": [
     {
      "logo": "data/logos/microsoft.com.png",
@@ -871,8 +871,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 10,
    "ax_votes": 1,
-   "ax_visits": 74,
-   "heat": 18.4,
+   "ax_visits": 75,
+   "heat": 18.5,
    "orgs": [
     {
      "logo": "data/logos/hkust.edu.hk.png",
@@ -945,6 +945,56 @@
    "sections": []
   },
   {
+   "id": "2611.25534",
+   "title": "How Feedback-Free Self-Evolution Reshapes Agent Skills: A Systematic Study",
+   "authors": [
+    "Litao Guo",
+    "Man Chen",
+    "Xinli Xu",
+    "Jinsong Zhou",
+    "Zixin Zhang",
+    "Ying-Cong Chen"
+   ],
+   "abstract": "Agent skills are documents in which experts write down procedural knowledge, and models increasingly maintain them by rewriting them without feedback. Such rewriting could adapt a skill to the model that uses it or erode the expert knowledge that makes it useful, yet how skills evolve under this feedback-free self-evolution has not been studied. We let models rewrite expert skills round after round without any task, run or judgment and run agents built on the same models with the rewritten skills. Our experiments show that the skills lose value rather than improve, as every model we test performs worse with them on every benchmark, by 15 points on average on SkillsBench after thirty rounds. Sampling each model's prior with skills it writes from the topic alone, we find that rewriting pulls skills toward this prior and gives up first the knowledge outside it. Putting this knowledge back recovers much of the lost pass rate, so an expert's skill is valuable largely for what the model does not write on its own. Building on this insight, SkillDiff marks this knowledge in place and raises the pass rate on SkillsBench by 4.8 points on average without feedback or any change to the skill's text. Project repository: https://github.com/LitaoGuo/How-Self-Evolution-Reshapes-Skills.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-19T05:32:18Z",
+   "updated": "2026-11-19T05:32:18Z",
+   "comment": "",
+   "code_url": "https://github.com/LitaoGuo/How-Self-Evolution-Reshapes-Skills",
+   "tags": [
+    "agents",
+    "LLM",
+    "benchmark"
+   ],
+   "hf_upvotes": 4,
+   "ax_votes": 0,
+   "ax_visits": 94,
+   "heat": 13.4,
+   "listed": "2026-11-23",
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Knowin"
+    }
+   ],
+   "thumb": "data/thumbs/2611.25534.jpg",
+   "thumb_w": 640,
+   "thumb_h": 370,
+   "summary": {
+    "en": "Models rewriting expert agent skills without any feedback degrade performance by 15 points on SkillsBench after 30 rounds, as rewriting pulls skills toward the model's prior. SkillDiff marks the missing knowledge in place, raising pass rates by 4.8 points on average without feedback or text changes.",
+    "zh": "让同一批模型在没有任务、运行或判断反馈的情况下反复重写专家 skill 文档，随后用重写后的 skill 驱动 agent；三十轮后 SkillsBench 平均下降 15 分，说明重写会让 skill 向模型自身的先验漂移，并先丢掉先验之外的知识。SkillDiff 在原位标记这部分知识，无需反馈、不改动 skill 文本，使 SkillsBench 通过率平均提升 4.8 分。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": []
+  },
+  {
    "id": "2611.24077",
    "title": "AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation",
    "authors": [
@@ -1004,56 +1054,6 @@
    "sections": []
   },
   {
-   "id": "2611.25534",
-   "title": "How Feedback-Free Self-Evolution Reshapes Agent Skills: A Systematic Study",
-   "authors": [
-    "Litao Guo",
-    "Man Chen",
-    "Xinli Xu",
-    "Jinsong Zhou",
-    "Zixin Zhang",
-    "Ying-Cong Chen"
-   ],
-   "abstract": "Agent skills are documents in which experts write down procedural knowledge, and models increasingly maintain them by rewriting them without feedback. Such rewriting could adapt a skill to the model that uses it or erode the expert knowledge that makes it useful, yet how skills evolve under this feedback-free self-evolution has not been studied. We let models rewrite expert skills round after round without any task, run or judgment and run agents built on the same models with the rewritten skills. Our experiments show that the skills lose value rather than improve, as every model we test performs worse with them on every benchmark, by 15 points on average on SkillsBench after thirty rounds. Sampling each model's prior with skills it writes from the topic alone, we find that rewriting pulls skills toward this prior and gives up first the knowledge outside it. Putting this knowledge back recovers much of the lost pass rate, so an expert's skill is valuable largely for what the model does not write on its own. Building on this insight, SkillDiff marks this knowledge in place and raises the pass rate on SkillsBench by 4.8 points on average without feedback or any change to the skill's text. Project repository: https://github.com/LitaoGuo/How-Self-Evolution-Reshapes-Skills.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-19T05:32:18Z",
-   "updated": "2026-11-19T05:32:18Z",
-   "comment": "",
-   "code_url": "https://github.com/LitaoGuo/How-Self-Evolution-Reshapes-Skills",
-   "tags": [
-    "agents",
-    "LLM",
-    "benchmark"
-   ],
-   "hf_upvotes": 4,
-   "ax_votes": 0,
-   "ax_visits": 89,
-   "heat": 12.9,
-   "listed": "2026-11-23",
-   "orgs": [
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "name": "Knowin"
-    }
-   ],
-   "thumb": "data/thumbs/2611.25534.jpg",
-   "thumb_w": 640,
-   "thumb_h": 370,
-   "summary": {
-    "en": "Models rewriting expert agent skills without any feedback degrade performance by 15 points on SkillsBench after 30 rounds, as rewriting pulls skills toward the model's prior. SkillDiff marks the missing knowledge in place, raising pass rates by 4.8 points on average without feedback or text changes.",
-    "zh": "让同一批模型在没有任务、运行或判断反馈的情况下反复重写专家 skill 文档，随后用重写后的 skill 驱动 agent；三十轮后 SkillsBench 平均下降 15 分，说明重写会让 skill 向模型自身的先验漂移，并先丢掉先验之外的知识。SkillDiff 在原位标记这部分知识，无需反馈、不改动 skill 文本，使 SkillsBench 通过率平均提升 4.8 分。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": []
-  },
-  {
    "id": "2611.27889",
    "title": "Renormalized Entropy from Symmetries: Simplicity Bias and Neural Heat Death",
    "authors": [
@@ -1076,8 +1076,8 @@
     "alignment"
    ],
    "ax_votes": 2,
-   "ax_visits": 101,
-   "heat": 12.1,
+   "ax_visits": 117,
+   "heat": 13.7,
    "orgs": [
     {
      "logo": "data/logos/ucl.ac.uk.png",
@@ -1276,8 +1276,8 @@
     "efficiency"
    ],
    "ax_votes": 3,
-   "ax_visits": 71,
-   "heat": 10.1,
+   "ax_visits": 76,
+   "heat": 10.6,
    "orgs": [
     {
      "logo": "data/logos/cas.cn.png",
@@ -1344,8 +1344,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 4,
    "ax_votes": 1,
-   "ax_visits": 45,
-   "heat": 9.5,
+   "ax_visits": 53,
+   "heat": 10.3,
    "orgs": [
     {
      "logo": "data/logos/uchicago.edu.png",
@@ -1417,8 +1417,8 @@
     "multimodal"
    ],
    "ax_votes": 3,
-   "ax_visits": 64,
-   "heat": 9.4,
+   "ax_visits": 69,
+   "heat": 9.9,
    "orgs": [
     {
      "name": "Beijing University of Posts and Telecommunications",
@@ -1463,8 +1463,8 @@
     "VLA"
    ],
    "ax_votes": 2,
-   "ax_visits": 69,
-   "heat": 8.9,
+   "ax_visits": 72,
+   "heat": 9.2,
    "orgs": [
     {
      "name": "Beijing University of Chemical Technology",
@@ -1524,8 +1524,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 2,
    "ax_votes": 2,
-   "ax_visits": 45,
-   "heat": 8.5,
+   "ax_visits": 47,
+   "heat": 8.7,
    "orgs": [],
    "thumb": "data/thumbs/2611.27490.jpg",
    "thumb_w": 640,
@@ -1561,8 +1561,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 4,
    "ax_votes": 0,
-   "ax_visits": 41,
-   "heat": 8.1,
+   "ax_visits": 44,
+   "heat": 8.4,
    "orgs": [
     {
      "logo": "data/logos/cityu.edu.hk.png",
@@ -1580,6 +1580,56 @@
    "thumb_h": 257,
    "listed": "2026-11-23",
    "sections": []
+  },
+  {
+   "id": "2611.27780",
+   "title": "Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier",
+   "authors": [
+    "Chengchao Lv",
+    "Yin Wang",
+    "Chunzheng Zhu",
+    "Wanli Chang"
+   ],
+   "abstract": "Multimodal search agents answer knowledge intensive visual questions by grounding them in retrieved evidence, and recent recipes train them on multi hop tasks that are synthesized from knowledge graphs and grown online to keep pace with the agent. These recipes, however, treat the searchable world as fixed: a new question can be well formed and verifiable while its evidence is absent from the retrieval backend, so the agent issues the right query, retrieves nothing, and is penalized as if its policy were at fault. Such unreachable negatives accumulate with every round of growth. We propose Search-RSI, a recursive self improvement framework that expands the search world along the agent's capability frontier. In each round, the current policy diagnoses its partially mastered regions of a task space spanned by hop depth, relation rarity, and distractor density; new tasks there are grown together with their evidence; and the same policy decides how they are used: candidates on which its probes disagree feed reinforcement learning, while those beyond its reach become hint guided demonstrations of its own. Keeping the policy inside this loop matters: an improver frozen at the start of training loses 3.2 points. On nine multimodal search benchmarks, Search-RSI keeps improving where static task growth saturates, raising the average accuracy of the recipe it builds on by 9.8 and 9.5 points at 9B and 27B, of which 7.0 points are out of reach for a world that is merely made consistent. The loop uses no external model and only privileged task structure that is removed before training, at 1.27x the compute of static growth.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-20T16:09:46Z",
+   "updated": "2026-11-23T07:30:33Z",
+   "comment": "25 pages, including supplementary material",
+   "tags": [
+    "multimodal",
+    "agents",
+    "retrieval",
+    "RL"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 74,
+   "heat": 8.4,
+   "orgs": [
+    {
+     "name": "Hunan University",
+     "ror": "05htk5m33"
+    },
+    {
+     "name": "New York University",
+     "ror": "0190ak572"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27780.jpg",
+   "thumb_w": 437,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Search-RSI recursively expands the searchable world along a multimodal agent's capability frontier, growing tasks with their evidence and routing probe-disagreement cases to RL; it beats static task growth by 9.8 and 9.5 points on nine benchmarks at 9B and 27B.",
+    "zh": "Search-RSI 让多模态搜索智能体沿能力边界递归扩展搜索世界：每轮按跳数、关系稀有度和干扰密度诊断半掌握区域，并同步生成任务与证据，对策略探测有分歧的样本做强化学习、超出能力的转为提示示范；在九个多模态搜索基准上，9B 和 27B 模型平均准确率分别较基线提升 9.8 和 9.5 点，算力为静态增长的 1.27 倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed": "2026-11-23",
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2611.27572",
@@ -1601,8 +1651,8 @@
     "efficiency"
    ],
    "ax_votes": 0,
-   "ax_visits": 79,
-   "heat": 7.9,
+   "ax_visits": 80,
+   "heat": 8.0,
    "orgs": [
     {
      "name": "CyberAgent"
@@ -1648,8 +1698,8 @@
     "reasoning"
    ],
    "ax_votes": 4,
-   "ax_visits": 35,
-   "heat": 7.5,
+   "ax_visits": 40,
+   "heat": 8.0,
    "orgs": [
     {
      "logo": "data/logos/cmu.edu.png",
@@ -1669,54 +1719,49 @@
    "sections": []
   },
   {
-   "id": "2611.27780",
-   "title": "Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier",
+   "id": "2611.27759",
+   "title": "DPMA: Learning to Compress Mixture-of-Experts Models",
    "authors": [
-    "Chengchao Lv",
-    "Yin Wang",
-    "Chunzheng Zhu",
-    "Wanli Chang"
+    "Jon Irureta",
+    "Jon Imaz",
+    "Philipp Wiesner",
+    "Gorka Azkune",
+    "Javier Fernandez-Marques",
+    "Alex Iacob",
+    "Andrej Jovanović",
+    "Aizea Lojo",
+    "Nicholas D. Lane"
    ],
-   "abstract": "Multimodal search agents answer knowledge intensive visual questions by grounding them in retrieved evidence, and recent recipes train them on multi hop tasks that are synthesized from knowledge graphs and grown online to keep pace with the agent. These recipes, however, treat the searchable world as fixed: a new question can be well formed and verifiable while its evidence is absent from the retrieval backend, so the agent issues the right query, retrieves nothing, and is penalized as if its policy were at fault. Such unreachable negatives accumulate with every round of growth. We propose Search-RSI, a recursive self improvement framework that expands the search world along the agent's capability frontier. In each round, the current policy diagnoses its partially mastered regions of a task space spanned by hop depth, relation rarity, and distractor density; new tasks there are grown together with their evidence; and the same policy decides how they are used: candidates on which its probes disagree feed reinforcement learning, while those beyond its reach become hint guided demonstrations of its own. Keeping the policy inside this loop matters: an improver frozen at the start of training loses 3.2 points. On nine multimodal search benchmarks, Search-RSI keeps improving where static task growth saturates, raising the average accuracy of the recipe it builds on by 9.8 and 9.5 points at 9B and 27B, of which 7.0 points are out of reach for a world that is merely made consistent. The loop uses no external model and only privileged task structure that is removed before training, at 1.27x the compute of static growth.",
-   "primary": "cs.CV",
+   "abstract": "Mixture-of-Experts (MoE) architectures offer high computational efficiency, but storing all experts requires substantial memory and limits deployment on resource-constrained hardware. Most retraining-free MoE compression methods commit to either pruning or merging experts, often with a uniform compression ratio across layers. We introduce DPMA (Differentiable Prune Merge Absorb), which jointly learns compression operations and layer-wise expert allocation through gradient descent under a global expert budget. Separate learnable coefficients allow DPMA to prune experts, merge their parameters, and absorb their routing contributions by forwarding routing weights to retained experts. These coefficients and expert assignments are optimised to match the original model's outputs on calibration data while its weights remain frozen. Across four MoE models, eight multiple-choice benchmarks, and five compression ratios, DPMA achieves the highest accuracy averaged over benchmarks and compression ratios on each model among the evaluated methods. At $75\\%$ expert reduction, it outperforms the strongest baseline on every model, with gains of up to $6.7$ percentage points.",
+   "primary": "cs.LG",
    "categories": [
-    "cs.CV",
-    "cs.AI"
+    "cs.LG"
    ],
-   "published": "2026-11-20T16:09:46Z",
-   "updated": "2026-11-23T07:30:33Z",
-   "comment": "25 pages, including supplementary material",
+   "published": "2026-11-20T15:46:35Z",
+   "updated": "2026-11-20T15:46:35Z",
+   "comment": "",
    "tags": [
-    "multimodal",
-    "agents",
-    "retrieval",
-    "RL"
+    "benchmark"
    ],
-   "ax_votes": 1,
-   "ax_visits": 70,
-   "heat": 8.0,
+   "ax_votes": 0,
+   "ax_visits": 75,
+   "heat": 7.5,
    "orgs": [
     {
-     "name": "Hunan University",
-     "ror": "05htk5m33"
+     "logo": "data/logos/ehu.eus.png",
+     "name": "University of the Basque Country",
+     "ror": "000xsnr85"
     },
     {
-     "name": "New York University",
-     "ror": "0190ak572"
+     "name": "University of Cambridge",
+     "ror": "013meh722"
     }
    ],
-   "thumb": "data/thumbs/2611.27780.jpg",
-   "thumb_w": 437,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Search-RSI recursively expands the searchable world along a multimodal agent's capability frontier, growing tasks with their evidence and routing probe-disagreement cases to RL; it beats static task growth by 9.8 and 9.5 points on nine benchmarks at 9B and 27B.",
-    "zh": "Search-RSI 让多模态搜索智能体沿能力边界递归扩展搜索世界：每轮按跳数、关系稀有度和干扰密度诊断半掌握区域，并同步生成任务与证据，对策略探测有分歧的样本做强化学习、超出能力的转为提示示范；在九个多模态搜索基准上，9B 和 27B 模型平均准确率分别较基线提升 9.8 和 9.5 点，算力为静态增长的 1.27 倍。"
-   },
-   "summary_source": "deepseek-flash",
+   "thumb": "data/thumbs/2611.27759.jpg",
+   "thumb_w": 640,
+   "thumb_h": 213,
    "listed": "2026-11-23",
-   "sections": [
-    "rl"
-   ]
+   "sections": []
   },
   {
    "id": "2611.27645",
@@ -1749,8 +1794,8 @@
     "robotics"
    ],
    "ax_votes": 2,
-   "ax_visits": 50,
-   "heat": 7.0,
+   "ax_visits": 51,
+   "heat": 7.1,
    "orgs": [
     {
      "name": "Nanjing University",
@@ -1772,51 +1817,6 @@
    "sections": [
     "rl"
    ]
-  },
-  {
-   "id": "2611.27759",
-   "title": "DPMA: Learning to Compress Mixture-of-Experts Models",
-   "authors": [
-    "Jon Irureta",
-    "Jon Imaz",
-    "Philipp Wiesner",
-    "Gorka Azkune",
-    "Javier Fernandez-Marques",
-    "Alex Iacob",
-    "Andrej Jovanović",
-    "Aizea Lojo",
-    "Nicholas D. Lane"
-   ],
-   "abstract": "Mixture-of-Experts (MoE) architectures offer high computational efficiency, but storing all experts requires substantial memory and limits deployment on resource-constrained hardware. Most retraining-free MoE compression methods commit to either pruning or merging experts, often with a uniform compression ratio across layers. We introduce DPMA (Differentiable Prune Merge Absorb), which jointly learns compression operations and layer-wise expert allocation through gradient descent under a global expert budget. Separate learnable coefficients allow DPMA to prune experts, merge their parameters, and absorb their routing contributions by forwarding routing weights to retained experts. These coefficients and expert assignments are optimised to match the original model's outputs on calibration data while its weights remain frozen. Across four MoE models, eight multiple-choice benchmarks, and five compression ratios, DPMA achieves the highest accuracy averaged over benchmarks and compression ratios on each model among the evaluated methods. At $75\\%$ expert reduction, it outperforms the strongest baseline on every model, with gains of up to $6.7$ percentage points.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-20T15:46:35Z",
-   "updated": "2026-11-20T15:46:35Z",
-   "comment": "",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 71,
-   "heat": 7.1,
-   "orgs": [
-    {
-     "logo": "data/logos/ehu.eus.png",
-     "name": "University of the Basque Country",
-     "ror": "000xsnr85"
-    },
-    {
-     "name": "University of Cambridge",
-     "ror": "013meh722"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27759.jpg",
-   "thumb_w": 640,
-   "thumb_h": 213,
-   "listed": "2026-11-23",
-   "sections": []
   },
   {
    "id": "2611.25252",
@@ -1841,8 +1841,8 @@
    ],
    "hf_upvotes": 4,
    "ax_votes": 0,
-   "ax_visits": 18,
-   "heat": 5.8,
+   "ax_visits": 19,
+   "heat": 5.9,
    "orgs": [
     {
      "name": "Université Paris-Saclay",
@@ -1852,6 +1852,58 @@
    "thumb": "data/thumbs/2611.25252.jpg",
    "thumb_w": 618,
    "thumb_h": 440,
+   "sections": []
+  },
+  {
+   "id": "2611.27765",
+   "title": "Weave: Routing-Adaptive Runtime Warp Scheduling for MoE Megakernels",
+   "authors": [
+    "Ziyu Huang",
+    "Yangjie Zhou",
+    "Chenhao Zhu",
+    "Hongzhe Yan",
+    "Tianwei Qiao",
+    "Sicheng He",
+    "Zihan Liu",
+    "Peng Yu",
+    "Shulai Zhang",
+    "Xingxun Tang",
+    "Xinhao Luo",
+    "Minyi Guo",
+    "Xiu Lin",
+    "Yinghao Yu",
+    "Guodong Yang",
+    "Liping Zhang",
+    "Shixuan Sun",
+    "Qingyun Chen",
+    "Jingwen Leng"
+   ],
+   "abstract": "The Mixture-of-Experts (MoE) architecture is widely used in mainstream large language models. Under expert parallelism (EP), state-of-the-art systems fuse each MoE layer into a persistent megakernel for high performance. By the nature of EP, each GPU's communication and computation volumes vary with the routing result. However, prior work either fixes how GPU resources are divided between communication and computation at compile time (e.g., MegaMoE), or adapts to runtime dynamism only at coarse-grained SM granularity (e.g., mKernel), dedicating whole SMs to communication and leaving their Tensor Cores idle. At the finer warp granularity within each SM, static warp schedules can neither match routing-dependent loads nor prevent warps from idling while waiting for inputs or after finishing their assigned work. Therefore, we propose Weave, an MoE megakernel with three key designs. First, a spatial schedule allocates resources between communication and computation at both SM and warp granularities to match each GPU's load. Second, a temporal schedule switches warp roles as execution progresses, enlisting all warps at the start and end of a layer and selectively handing output scatter to idle communication warps. Third, a fused cost model jointly selects both schedules per GPU at launch from runtime routing statistics. Across all evaluated platforms, Weave outperforms the strongest baselines: under EP8 over DeepGEMM-MegaMoE, it speeds up the MoE layer by 1.30x geomean and up to 1.97x on SM103, and by 1.24x geomean and up to 1.72x on SM90; under EP16 on CDNA3, it beats the fastest official RCCL+AITER baseline by 1.44x geomean (up to 2.87x; 1.67x over vLLM).",
+   "primary": "cs.DC",
+   "categories": [
+    "cs.DC"
+   ],
+   "published": "2026-11-20T15:55:34Z",
+   "updated": "2026-11-20T15:55:34Z",
+   "comment": "",
+   "tags": [],
+   "ax_votes": 0,
+   "ax_visits": 61,
+   "heat": 6.1,
+   "orgs": [
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27765.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed": "2026-11-23",
    "sections": []
   },
   {
@@ -1881,8 +1933,8 @@
     "VLM/LLM"
    ],
    "ax_votes": 0,
-   "ax_visits": 55,
-   "heat": 5.5,
+   "ax_visits": 62,
+   "heat": 6.2,
    "orgs": [
     {
      "name": "Unigroup Guoxin Microelectronics"
@@ -1901,6 +1953,54 @@
    "thumb": "data/thumbs/2611.27701.jpg",
    "thumb_w": 561,
    "thumb_h": 246,
+   "listed": "2026-11-23",
+   "sections": []
+  },
+  {
+   "id": "2611.27901",
+   "title": "QuantStream3D: Geometry-Aligned Low-Bit KV Cache Quantization for Streaming Visual Geometry Transformers",
+   "authors": [
+    "Zunhai Su",
+    "Keyu Fan",
+    "Ruishan Guo",
+    "Zhongzhu Zhou",
+    "Jingzehua Xu",
+    "Bohan Sun",
+    "Hansen Feng",
+    "Ruihan Hu",
+    "Yik-Chung Wu",
+    "Ngai Wong"
+   ],
+   "abstract": "Streaming visual geometry transformers retain historical key-value (KV) states as cross-view geometric memory, but growing caches constrain long-sequence inference. We systematically characterize KV quantization in streaming geometry and uncover two linked challenges: Nonuniform Geometric Sensitivity and Cache-Geometry Mismatch. Quantization sensitivity varies across precision choices and cache locations, while perturbed retrieval changes geometry-head inputs and propagates through subsequent predictions and KV writes. Guided by these findings, we propose QuantStream3D, to our knowledge the first dedicated KV quantization framework for streaming visual geometry transformers. Geometry-Guided Mixed-Precision KV Quantization protects sensitive cross-view evidence, while Geometry-Aligned Quantization-Aware Distillation jointly adapts transformer blocks and geometry heads on student-generated quantized history. Across five benchmarks and two backbones, QuantStream3D achieves near-lossless geometric accuracy in most settings with predominantly 2-bit KV caches, and many configurations surpass unquantized inference. Compared with LLM-oriented KV quantizers, it reduces TUM absolute trajectory error and NeuralRGBD completeness error by up to 57.4% and 69.7%, respectively. Integration with existing native cache-pruning methods further pushes compression while improving reconstruction quality on NeuralRGBD. Our optimized StreamVGGT backend achieves $5.05\\times$ physical KV compression and 23.1% lower latency at batch size one. Under a fixed memory budget on the same GPU, it supports $5.4\\times$ the maximum batch size and up to $1.67\\times$ the peak throughput of unquantized inference. Code and pretrained checkpoints will be made publicly available.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-20T17:38:48Z",
+   "updated": "2026-11-20T17:38:48Z",
+   "comment": "19 pages, 5 figures. Includes appendix",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 46,
+   "heat": 5.6,
+   "orgs": [
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27901.jpg",
+   "thumb_w": 640,
+   "thumb_h": 254,
    "listed": "2026-11-23",
    "sections": []
   },
@@ -2013,106 +2113,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.27765",
-   "title": "Weave: Routing-Adaptive Runtime Warp Scheduling for MoE Megakernels",
-   "authors": [
-    "Ziyu Huang",
-    "Yangjie Zhou",
-    "Chenhao Zhu",
-    "Hongzhe Yan",
-    "Tianwei Qiao",
-    "Sicheng He",
-    "Zihan Liu",
-    "Peng Yu",
-    "Shulai Zhang",
-    "Xingxun Tang",
-    "Xinhao Luo",
-    "Minyi Guo",
-    "Xiu Lin",
-    "Yinghao Yu",
-    "Guodong Yang",
-    "Liping Zhang",
-    "Shixuan Sun",
-    "Qingyun Chen",
-    "Jingwen Leng"
-   ],
-   "abstract": "The Mixture-of-Experts (MoE) architecture is widely used in mainstream large language models. Under expert parallelism (EP), state-of-the-art systems fuse each MoE layer into a persistent megakernel for high performance. By the nature of EP, each GPU's communication and computation volumes vary with the routing result. However, prior work either fixes how GPU resources are divided between communication and computation at compile time (e.g., MegaMoE), or adapts to runtime dynamism only at coarse-grained SM granularity (e.g., mKernel), dedicating whole SMs to communication and leaving their Tensor Cores idle. At the finer warp granularity within each SM, static warp schedules can neither match routing-dependent loads nor prevent warps from idling while waiting for inputs or after finishing their assigned work. Therefore, we propose Weave, an MoE megakernel with three key designs. First, a spatial schedule allocates resources between communication and computation at both SM and warp granularities to match each GPU's load. Second, a temporal schedule switches warp roles as execution progresses, enlisting all warps at the start and end of a layer and selectively handing output scatter to idle communication warps. Third, a fused cost model jointly selects both schedules per GPU at launch from runtime routing statistics. Across all evaluated platforms, Weave outperforms the strongest baselines: under EP8 over DeepGEMM-MegaMoE, it speeds up the MoE layer by 1.30x geomean and up to 1.97x on SM103, and by 1.24x geomean and up to 1.72x on SM90; under EP16 on CDNA3, it beats the fastest official RCCL+AITER baseline by 1.44x geomean (up to 2.87x; 1.67x over vLLM).",
-   "primary": "cs.DC",
-   "categories": [
-    "cs.DC"
-   ],
-   "published": "2026-11-20T15:55:34Z",
-   "updated": "2026-11-20T15:55:34Z",
-   "comment": "",
-   "tags": [],
-   "ax_votes": 0,
-   "ax_visits": 56,
-   "heat": 5.6,
-   "orgs": [
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27765.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "listed": "2026-11-23",
-   "sections": []
-  },
-  {
-   "id": "2611.27901",
-   "title": "QuantStream3D: Geometry-Aligned Low-Bit KV Cache Quantization for Streaming Visual Geometry Transformers",
-   "authors": [
-    "Zunhai Su",
-    "Keyu Fan",
-    "Ruishan Guo",
-    "Zhongzhu Zhou",
-    "Jingzehua Xu",
-    "Bohan Sun",
-    "Hansen Feng",
-    "Ruihan Hu",
-    "Yik-Chung Wu",
-    "Ngai Wong"
-   ],
-   "abstract": "Streaming visual geometry transformers retain historical key-value (KV) states as cross-view geometric memory, but growing caches constrain long-sequence inference. We systematically characterize KV quantization in streaming geometry and uncover two linked challenges: Nonuniform Geometric Sensitivity and Cache-Geometry Mismatch. Quantization sensitivity varies across precision choices and cache locations, while perturbed retrieval changes geometry-head inputs and propagates through subsequent predictions and KV writes. Guided by these findings, we propose QuantStream3D, to our knowledge the first dedicated KV quantization framework for streaming visual geometry transformers. Geometry-Guided Mixed-Precision KV Quantization protects sensitive cross-view evidence, while Geometry-Aligned Quantization-Aware Distillation jointly adapts transformer blocks and geometry heads on student-generated quantized history. Across five benchmarks and two backbones, QuantStream3D achieves near-lossless geometric accuracy in most settings with predominantly 2-bit KV caches, and many configurations surpass unquantized inference. Compared with LLM-oriented KV quantizers, it reduces TUM absolute trajectory error and NeuralRGBD completeness error by up to 57.4% and 69.7%, respectively. Integration with existing native cache-pruning methods further pushes compression while improving reconstruction quality on NeuralRGBD. Our optimized StreamVGGT backend achieves $5.05\\times$ physical KV compression and 23.1% lower latency at batch size one. Under a fixed memory budget on the same GPU, it supports $5.4\\times$ the maximum batch size and up to $1.67\\times$ the peak throughput of unquantized inference. Code and pretrained checkpoints will be made publicly available.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-20T17:38:48Z",
-   "updated": "2026-11-20T17:38:48Z",
-   "comment": "19 pages, 5 figures. Includes appendix",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 45,
-   "heat": 5.5,
-   "orgs": [
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27901.jpg",
-   "thumb_w": 640,
-   "thumb_h": 254,
-   "listed": "2026-11-23",
-   "sections": []
-  },
-  {
    "id": "2611.27905",
    "title": "AnimalFarm: Auditing the Generation and Detection of Hateful Images Featuring Anthropomorphic Characters",
    "authors": [
@@ -2137,8 +2137,8 @@
     "benchmark"
    ],
    "ax_votes": 0,
-   "ax_visits": 47,
-   "heat": 4.7,
+   "ax_visits": 49,
+   "heat": 4.9,
    "orgs": [
     {
      "logo": "data/logos/cispa.de.png",
@@ -2177,8 +2177,8 @@
     "benchmark"
    ],
    "ax_votes": 0,
-   "ax_visits": 43,
-   "heat": 4.3,
+   "ax_visits": 48,
+   "heat": 4.8,
    "orgs": [
     {
      "logo": "data/logos/tum.de.png",
