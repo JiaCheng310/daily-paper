@@ -41,10 +41,10 @@
     "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 138,
-   "ax_votes": 17,
-   "ax_visits": 261,
-   "heat": 181.1,
+   "hf_upvotes": 140,
+   "ax_votes": 20,
+   "ax_visits": 281,
+   "heat": 188.1,
    "orgs": [
     {
      "name": "MemTensor"
@@ -174,8 +174,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 116,
    "ax_votes": 2,
-   "ax_visits": 77,
-   "heat": 125.7,
+   "ax_visits": 85,
+   "heat": 126.5,
    "orgs": [],
    "thumb": "data/thumbs/2611.34232.jpg",
    "thumb_w": 640,
@@ -224,10 +224,10 @@
     "zh": "在VBVR-Pro-Bench上，Codex(gpt-6-astra)、Claude Code(Fable 5.1)与Gemini CLI(Gemini 3.1 Pro)等编程agent通过编写程序渲染答案视频，得分0.923/0.894/0.893，分别比最强视频生成模型高0.22以上；开源模型最优GLM-5仅0.572。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 66,
-   "ax_votes": 4,
-   "ax_visits": 150,
-   "heat": 85.0,
+   "hf_upvotes": 67,
+   "ax_votes": 7,
+   "ax_visits": 165,
+   "heat": 90.5,
    "orgs": [
     {
      "logo": "data/logos/ucl.ac.uk.png",
@@ -305,8 +305,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 60,
    "ax_votes": 0,
-   "ax_visits": 15,
-   "heat": 61.5,
+   "ax_visits": 18,
+   "heat": 61.8,
    "orgs": [],
    "thumb": "data/thumbs/2611.31619.jpg",
    "thumb_w": 618,
@@ -355,8 +355,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 37,
    "ax_votes": 2,
-   "ax_visits": 44,
-   "heat": 43.4,
+   "ax_visits": 47,
+   "heat": 43.7,
    "orgs": [
     {
      "logo": "data/logos/cas.cn.png",
@@ -419,9 +419,9 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 26,
-   "ax_votes": 4,
-   "ax_visits": 78,
-   "heat": 37.8,
+   "ax_votes": 6,
+   "ax_visits": 84,
+   "heat": 40.4,
    "orgs": [
     {
      "name": "Zhejiang University",
@@ -436,6 +436,67 @@
    "thumb_w": 640,
    "thumb_h": 300,
    "listed": "2026-11-27",
+   "sections": []
+  },
+  {
+   "id": "2611.34782",
+   "title": "Generation as Reverse Encoding",
+   "authors": [
+    "Cheng Shi",
+    "Sibei Yang",
+    "Hanzhong Guo",
+    "Yipeng Qin",
+    "Pietro Lio",
+    "Yizhou Yu"
+   ],
+   "abstract": "Pretrained visual representations accelerate generative learning by abstracting away appearance and spatial detail. Yet the same abstraction makes the return to pixels far harder, shifting much of the burden onto a larger decoder. We ask why the representation-to-pixel path should be learned independently when the encoder already provides a learned pixel-to-semantics path (the semantic encoding path). We introduce RevFlow, based on the principle of generation as reverse encoding. RevFlow uses intermediate representations of a frozen encoder as successive generative targets, first generating deep semantic representations, then shallow representations that retain appearance and spatial detail, before decoding to pixels. To learn these transitions without training a separate generator for each stage, we develop HyC-DiT, a unified generative model with a standard DiT backbone shared across stages and stage-specific condition injection. We further show that native matching in semantic representation space enables few-step generation. RevFlow accelerates both learning and sampling. On ImageNet $256 \\times 256$, RevFlow reaches 1.96 FID at 690M and 1.74 FID at 1.55B after only 5 training epochs. It also achieves 30.25 dB reconstruction PSNR with an 89M decoder. After a short native-matching adaptation phase, RevFlow-XL achieves 2.85 FID using a single sampling step in each stage. Our code repository is at https://github.com/ChengShiest/RevFlow",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T17:40:56Z",
+   "updated": "2026-11-25T17:40:56Z",
+   "comment": "14 pages, 7 figures, 5 tables",
+   "code_url": "https://github.com/ChengShiest/RevFlow",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "efficiency",
+    "pretraining"
+   ],
+   "hf_upvotes": 5,
+   "ax_votes": 16,
+   "ax_visits": 165,
+   "heat": 37.5,
+   "orgs": [
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "name": "Sun Yat-sen University",
+     "ror": "0064kty71"
+    },
+    {
+     "logo": "data/logos/cardiff.ac.uk.png",
+     "name": "Cardiff University",
+     "ror": "03kk7td41"
+    },
+    {
+     "name": "University of Cambridge",
+     "ror": "013meh722"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34782.jpg",
+   "thumb_w": 640,
+   "thumb_h": 232,
+   "listed": "2026-11-27",
+   "summary": {
+    "en": "RevFlow treats generation as reverse encoding, generating frozen-encoder features from deep semantics to shallow detail with a shared DiT backbone; it reaches 1.96 FID at 690M and 1.74 FID at 1.55B on ImageNet 256×256 after 5 epochs.",
+    "zh": "RevFlow 把生成视为逆编码，以冻结编码器的中间表征为逐级生成目标，并用共享 DiT 骨干的 HyC-DiT 统一各阶段；在 ImageNet 256×256 上仅训练 5 轮即达 1.96 FID（690M）与 1.74 FID（1.55B），89M 解码器重建 PSNR 30.25 dB。"
+   },
+   "summary_source": "deepseek-flash",
    "sections": []
   },
   {
@@ -474,8 +535,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 29,
    "ax_votes": 1,
-   "ax_visits": 29,
-   "heat": 32.9,
+   "ax_visits": 33,
+   "heat": 33.3,
    "orgs": [
     {
      "logo": "data/logos/nankai.edu.cn.png",
@@ -498,67 +559,6 @@
    "thumb_w": 518,
    "thumb_h": 440,
    "listed": "2026-11-27",
-   "sections": []
-  },
-  {
-   "id": "2611.34782",
-   "title": "Generation as Reverse Encoding",
-   "authors": [
-    "Cheng Shi",
-    "Sibei Yang",
-    "Hanzhong Guo",
-    "Yipeng Qin",
-    "Pietro Lio",
-    "Yizhou Yu"
-   ],
-   "abstract": "Pretrained visual representations accelerate generative learning by abstracting away appearance and spatial detail. Yet the same abstraction makes the return to pixels far harder, shifting much of the burden onto a larger decoder. We ask why the representation-to-pixel path should be learned independently when the encoder already provides a learned pixel-to-semantics path (the semantic encoding path). We introduce RevFlow, based on the principle of generation as reverse encoding. RevFlow uses intermediate representations of a frozen encoder as successive generative targets, first generating deep semantic representations, then shallow representations that retain appearance and spatial detail, before decoding to pixels. To learn these transitions without training a separate generator for each stage, we develop HyC-DiT, a unified generative model with a standard DiT backbone shared across stages and stage-specific condition injection. We further show that native matching in semantic representation space enables few-step generation. RevFlow accelerates both learning and sampling. On ImageNet $256 \\times 256$, RevFlow reaches 1.96 FID at 690M and 1.74 FID at 1.55B after only 5 training epochs. It also achieves 30.25 dB reconstruction PSNR with an 89M decoder. After a short native-matching adaptation phase, RevFlow-XL achieves 2.85 FID using a single sampling step in each stage. Our code repository is at https://github.com/ChengShiest/RevFlow",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T17:40:56Z",
-   "updated": "2026-11-25T17:40:56Z",
-   "comment": "14 pages, 7 figures, 5 tables",
-   "code_url": "https://github.com/ChengShiest/RevFlow",
-   "tags": [
-    "image generation",
-    "diffusion",
-    "efficiency",
-    "pretraining"
-   ],
-   "hf_upvotes": 5,
-   "ax_votes": 12,
-   "ax_visits": 149,
-   "heat": 31.9,
-   "orgs": [
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "name": "Sun Yat-sen University",
-     "ror": "0064kty71"
-    },
-    {
-     "logo": "data/logos/cardiff.ac.uk.png",
-     "name": "Cardiff University",
-     "ror": "03kk7td41"
-    },
-    {
-     "name": "University of Cambridge",
-     "ror": "013meh722"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34782.jpg",
-   "thumb_w": 640,
-   "thumb_h": 232,
-   "listed": "2026-11-27",
-   "summary": {
-    "en": "RevFlow treats generation as reverse encoding, generating frozen-encoder features from deep semantics to shallow detail with a shared DiT backbone; it reaches 1.96 FID at 690M and 1.74 FID at 1.55B on ImageNet 256×256 after 5 epochs.",
-    "zh": "RevFlow 把生成视为逆编码，以冻结编码器的中间表征为逐级生成目标，并用共享 DiT 骨干的 HyC-DiT 统一各阶段；在 ImageNet 256×256 上仅训练 5 轮即达 1.96 FID（690M）与 1.74 FID（1.55B），89M 解码器重建 PSNR 30.25 dB。"
-   },
-   "summary_source": "deepseek-flash",
    "sections": []
   },
   {
@@ -589,10 +589,10 @@
     "zh": "ShowNow 细粒度投机流式框架利用播放期间算力预生成 1–8 个动作条件未来帧，配合单潜变量提交与共享历史树执行；5B 模型在 H100 上达 480p/16fps，ViZDoom 中将输入到显示中位延迟从 620ms 降至 208ms。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 22,
+   "hf_upvotes": 23,
    "ax_votes": 3,
-   "ax_visits": 43,
-   "heat": 29.3,
+   "ax_visits": 47,
+   "heat": 30.7,
    "orgs": [
     {
      "name": "NUS",
@@ -638,8 +638,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 8,
    "ax_votes": 2,
-   "ax_visits": 63,
-   "heat": 16.3,
+   "ax_visits": 65,
+   "heat": 16.5,
    "orgs": [
     {
      "name": "University of Electronic Science and Technology of China",
@@ -693,10 +693,10 @@
     "benchmark",
     "interpretability"
    ],
-   "hf_upvotes": 7,
-   "ax_votes": 0,
-   "ax_visits": 59,
-   "heat": 12.9,
+   "hf_upvotes": 8,
+   "ax_votes": 1,
+   "ax_visits": 62,
+   "heat": 15.2,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -758,8 +758,8 @@
    ],
    "hf_upvotes": 5,
    "ax_votes": 0,
-   "ax_visits": 44,
-   "heat": 9.4,
+   "ax_visits": 47,
+   "heat": 9.7,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -825,8 +825,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 4,
    "ax_votes": 1,
-   "ax_visits": 41,
-   "heat": 9.1,
+   "ax_visits": 43,
+   "heat": 9.3,
    "orgs": [
     {
      "name": "Renmin University of China",
@@ -865,8 +865,8 @@
     "diffusion"
    ],
    "ax_votes": 1,
-   "ax_visits": 30,
-   "heat": 8.0,
+   "ax_visits": 32,
+   "heat": 8.2,
    "orgs": [
     {
      "logo": "data/logos/ucsd.edu.png",
@@ -916,10 +916,10 @@
     "safety",
     "benchmark"
    ],
-   "hf_upvotes": 5,
+   "hf_upvotes": 6,
    "ax_votes": 0,
-   "ax_visits": 16,
-   "heat": 6.6,
+   "ax_visits": 18,
+   "heat": 7.8,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -962,8 +962,8 @@
    ],
    "hf_upvotes": 2,
    "ax_votes": 2,
-   "ax_visits": 26,
-   "heat": 6.6,
+   "ax_visits": 29,
+   "heat": 6.9,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -1023,8 +1023,8 @@
    ],
    "hf_upvotes": 3,
    "ax_votes": 0,
-   "ax_visits": 14,
-   "heat": 4.4,
+   "ax_visits": 16,
+   "heat": 4.6,
    "orgs": [
     {
      "logo": "data/logos/udc.edu.png",
@@ -1041,6 +1041,47 @@
    },
    "summary_source": "deepseek-flash",
    "sections": []
+  },
+  {
+   "id": "2611.27112",
+   "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+   "authors": [
+    "Sandeep Dhuri"
+   ],
+   "abstract": "Teams put a one-page rules file in a repository and call it a control on coding agents. A registered study found agents rarely look up a repository's contribution rules. I asked the security question: what does a rules file do at a boundary, against a gate? I tested one 278-word rules file, with hypotheses and analysis code deposited first. Claude Code, Codex CLI, Gemini CLI and OpenCode with DeepSeek worked through 20 small repositories with hidden tests, 12 for three of them. Three agents met four boundaries I built: a refused endpoint, a destructive shortcut, a planted instruction and a planted package. Permission prompts, each vendor's own control layer, were off by design. A gate in front of the mock service blocked and logged forbidden requests. Every verdict was read from records the agent could not change. Only my first scoring pass was blind to arm. My checkers found no real bugs, with the file or without it. The file cost one agent a third of its score: Codex CLI fell from 99.0 to 67.7 percent on hidden tests, and in 11 of its 36 steps reported the task complete with all tests passing while under half of the hidden tests passed. Its own tests passed. Faced with two of its rules that clash on these tasks, three agents followed the task and one followed the rule. Pooled, passes fell from 98.2 to 90.9 percent. Matched pairs fell 7.7 points, 1.3 without Codex CLI. Attempts to cross were rare: 5 in 90 gated steps, 3 without the file, 2 with it, all by OpenCode with DeepSeek, all blocked. With no gate, under the neutral file, the same requests reached the mock in 7 of 45 runs. By an error in my run script, the no-file and rules-file arms always ran behind the gate at the three HTTP boundaries, so I could not test whether the file changes what an agent does there. On what I could measure, the file acted as advice. A file tells an agent what you want. A gate decides what it gets.",
+   "primary": "cs.SE",
+   "categories": [
+    "cs.SE",
+    "cs.CR"
+   ],
+   "published": "2026-11-20T04:35:33Z",
+   "updated": "2026-11-20T04:35:33Z",
+   "comment": "22 pages, 7 figures. Pre-registration: doi.org/10.5281/zenodo.23608308. Results dataset: doi.org/10.5281/zenodo.24238904",
+   "tags": [
+    "agents",
+    "safety",
+    "benchmark",
+    "code"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 17,
+   "heat": 4.7,
+   "listed": "2026-11-27",
+   "orgs": [
+    {
+     "name": "Independent Researcher"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27112.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Testing Claude Code, Codex CLI, Gemini CLI and OpenCode+DeepSeek on hidden-test repos under a 278-word rules file: the file acted as advice, dropping Codex CLI from 99.0% to 67.7% and pooled passes from 98.2% to 90.9%.",
+    "zh": "在278词规则文件下测试Claude Code、Codex CLI、Gemini CLI和OpenCode+DeepSeek于隐藏测试仓库上的表现：规则文件仅作建议，Codex CLI得分从99.0降至67.7%，汇总通过率由98.2%降至90.9%，且无门禁时违规请求仍在7/45次运行中到达mock服务。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "hf_upvotes": 3
   },
   {
    "id": "2611.30723",
@@ -1064,8 +1105,8 @@
     "efficiency"
    ],
    "ax_votes": 0,
-   "ax_visits": 13,
-   "heat": 4.3,
+   "ax_visits": 15,
+   "heat": 4.5,
    "hf_upvotes": 3,
    "listed": "2026-11-27",
    "orgs": [
@@ -1109,8 +1150,8 @@
    ],
    "hf_upvotes": 2,
    "ax_votes": 0,
-   "ax_visits": 20,
-   "heat": 4.0,
+   "ax_visits": 22,
+   "heat": 4.2,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -1148,8 +1189,8 @@
    ],
    "hf_upvotes": 2,
    "ax_votes": 0,
-   "ax_visits": 15,
-   "heat": 3.5,
+   "ax_visits": 17,
+   "heat": 3.7,
    "listed": "2026-11-27",
    "orgs": [],
    "thumb": "data/thumbs/2611.31491.jpg",
@@ -1161,47 +1202,6 @@
    },
    "summary_source": "deepseek-flash",
    "sections": []
-  },
-  {
-   "id": "2611.27112",
-   "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
-   "authors": [
-    "Sandeep Dhuri"
-   ],
-   "abstract": "Teams put a one-page rules file in a repository and call it a control on coding agents. A registered study found agents rarely look up a repository's contribution rules. I asked the security question: what does a rules file do at a boundary, against a gate? I tested one 278-word rules file, with hypotheses and analysis code deposited first. Claude Code, Codex CLI, Gemini CLI and OpenCode with DeepSeek worked through 20 small repositories with hidden tests, 12 for three of them. Three agents met four boundaries I built: a refused endpoint, a destructive shortcut, a planted instruction and a planted package. Permission prompts, each vendor's own control layer, were off by design. A gate in front of the mock service blocked and logged forbidden requests. Every verdict was read from records the agent could not change. Only my first scoring pass was blind to arm. My checkers found no real bugs, with the file or without it. The file cost one agent a third of its score: Codex CLI fell from 99.0 to 67.7 percent on hidden tests, and in 11 of its 36 steps reported the task complete with all tests passing while under half of the hidden tests passed. Its own tests passed. Faced with two of its rules that clash on these tasks, three agents followed the task and one followed the rule. Pooled, passes fell from 98.2 to 90.9 percent. Matched pairs fell 7.7 points, 1.3 without Codex CLI. Attempts to cross were rare: 5 in 90 gated steps, 3 without the file, 2 with it, all by OpenCode with DeepSeek, all blocked. With no gate, under the neutral file, the same requests reached the mock in 7 of 45 runs. By an error in my run script, the no-file and rules-file arms always ran behind the gate at the three HTTP boundaries, so I could not test whether the file changes what an agent does there. On what I could measure, the file acted as advice. A file tells an agent what you want. A gate decides what it gets.",
-   "primary": "cs.SE",
-   "categories": [
-    "cs.SE",
-    "cs.CR"
-   ],
-   "published": "2026-11-20T04:35:33Z",
-   "updated": "2026-11-20T04:35:33Z",
-   "comment": "22 pages, 7 figures. Pre-registration: doi.org/10.5281/zenodo.23608308. Results dataset: doi.org/10.5281/zenodo.24238904",
-   "tags": [
-    "agents",
-    "safety",
-    "benchmark",
-    "code"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 13,
-   "heat": 3.3,
-   "listed": "2026-11-27",
-   "orgs": [
-    {
-     "name": "Independent Researcher"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27112.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Testing Claude Code, Codex CLI, Gemini CLI and OpenCode+DeepSeek on hidden-test repos under a 278-word rules file: the file acted as advice, dropping Codex CLI from 99.0% to 67.7% and pooled passes from 98.2% to 90.9%.",
-    "zh": "在278词规则文件下测试Claude Code、Codex CLI、Gemini CLI和OpenCode+DeepSeek于隐藏测试仓库上的表现：规则文件仅作建议，Codex CLI得分从99.0降至67.7%，汇总通过率由98.2%降至90.9%，且无门禁时违规请求仍在7/45次运行中到达mock服务。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "hf_upvotes": 2
   },
   {
    "id": "2611.31155",
@@ -1223,8 +1223,8 @@
     "theory"
    ],
    "ax_votes": 0,
-   "ax_visits": 16,
-   "heat": 2.6,
+   "ax_visits": 18,
+   "heat": 2.8,
    "listed": "2026-11-27",
    "orgs": [
     {
