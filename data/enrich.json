@@ -10283,5 +10283,395 @@
   "thumb": "data/thumbs/2611.31397.jpg",
   "w": 640,
   "h": 210
+ },
+ "2611.25214": {
+  "orgs": [
+   "University of Maryland",
+   "University of Illinois",
+   "Mohamed bin Zayed University of Artificial Intelligence"
+  ],
+  "affils": [
+   "University of Maryland, College Park",
+   "University of Illinois at Urbana–Champaign",
+   "Mohamed bin Zayed University of Artificial Intelligence"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.25214.jpg",
+  "w": 640,
+  "h": 349
+ },
+ "2611.24578": {
+  "orgs": [
+   "CUHK",
+   "University of Illinois Urbana-Champaign"
+  ],
+  "affils": [
+   "\n\nMingda Zhang1∗ Yuanhao Dong2∗ Qiang Huang3 Rui Qian3 Yanjin Li4 Zhenyu Liu5\n\nXiao Huang6 Zihao Yang1 Jian Wang1 Pinjia He1 Xiaoying Tang1\n\n\n\n\n\n1The Chinese University of Hong Kong, Shenzhen, China 2National University of Singapore, Singapore 3Fudan University, China\n\n4University of Illinois Urbana-Champaign, USA 5The University of Melbourne, Australia 6Shanghai Jiao Tong University, China\n\n*Equal contribution mingdazhang@ieee.org\n\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2611.24578.jpg",
+  "w": 537,
+  "h": 440
+ },
+ "2611.32172": {
+  "orgs": [
+   "NTU"
+  ],
+  "affils": [
+   "NTU",
+   "SJTU",
+   "FDU",
+   "NJU",
+   "MediaStorm",
+   "UCAS"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.32172.jpg",
+  "w": 640,
+  "h": 288
+ },
+ "2611.36088": {
+  "orgs": [
+   "Alibaba ATH",
+   "HKUST"
+  ],
+  "affils": [
+   "LongWM-Bench: Benchmarking Persistent and Navigable\nWorlds over Long-Horizon Interaction\nJiaming Wang1,∗\nYufei Chen1,∗\nJiangtao Wu1,∗\nZhiqi Bai2\nZiming Pan1\nYanghai Wang1\nFangqi Zhu4\nChengting Yu2\nLiangyu Yuan2\nQinghe Wang2\nJiaxin Xie2\nWenbo Su2\nZhaoxiang Zhang3\nJiaheng Liu1,†\n1 NJU\n2 Alibaba ATH\n3 CASIA\n4 HKUST\njiaming_wang@smail.nju.edu.cn\nliujiaheng@nju.edu.cn\n§ https://github.com/NJU-LINK/LongWM-Bench"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36088.jpg",
+  "w": 640,
+  "h": 338
+ },
+ "2611.35690": {
+  "orgs": [
+   "NTU"
+  ],
+  "affils": [
+   "Endogenous and Exogenous Memory for World Action\nModels\nZerui Gong1*, Marina Barannikov2*, Zhonghua Wu1*†, Shanshan Lu2, Junjie Gao1, Zhe Yang2,\nJinglin He1, Quanzhou Li2, Weijie Qiao1,2, Qinyue Li1, Qingyi Tao1, Chen Change Loy2,3\n1SenseTime Research, Singapore, 2S-Lab, Nanyang Technological University, 3ACE Robotics\n*Equal contribution, †Project lead\nWorld action models (WAMs) are effective at short-horizon manipulation skills, but extending them to\nlong-horizon tasks requires remembering earlier information that is no longer visible. Existing methods\ntypically either retain all past frames, or compress frames by their position in the episode rather than by\ntheir content, or select what to keep by content but rely on additional supervision. Moreover, even when\nthe relevant frame is kept, an unexpected event, which cannot be predicted from the observed history, is\noften visible in a small region for only a few frames, so the policy may not attend to it. To address both\nlimitations, we present EM-WAM, a world action model with two complementary memories, which use the\nvideo expert’s own signals without additional supervision. Specifically, the endogenous memory is driven\ntop-down by the task goal and records how the state changes as the task progresses. It uses a state-refresh\nscore from the gated layers of the video expert to retain informative frames in full and compress the others\ninto a few visual summary tokens. The exogenous memory is driven bottom-up by unexpected events. It\nstores these events and uses them to modulate the action expert, even after they are no longer visible. To\nevaluate how a policy maintains and updates its memory, we introduce RMBench-Dynamic, a benchmark\nof eight dual-arm manipulation tasks with unexpected events. Experiments show that EM-WAM achieves\nstate-of-the-art performance on both RMBench (81.7%) and RMBench-Dynamic (58.8%), and succeeds in\n57 of 60 real-robot trials.\nProject Page: https://pawteam-eai.github.io/em-wam/\n1\nIntroduction\nWorld action models (WAMs) jointly predict future observations and actions, and they can now perform many\nshort-horizon manipulation skills [24, 26, 27, 65]. For long-horizon tasks, a high-level planner (System 2) is usually\nused to split the task into subtasks for a low-level policy (System 1) to execute [20, 38, 41, 42, 47]. However,\nSystem 2 runs at a much lower frequency than the robot controller, so a WAM that serves as System 1 executes\neach subtask over hundreds of control steps and needs a memory of its own for this execution. For example, when\nSystem 2 asks the robot to add two spoons of salt to a soup, the robot must remember how many spoons it has\nadded, since the salt dissolves and leaves no visible trace. If a person adds a spoon of salt in the meantime, the\nrobot must update this count.\nExisting methods for retaining visual information in WAMs often condition on long histories of uncompressed past\nobservations [26]. As a result, GPU memory and computation grow linearly with the length of the episode. To\nreduce this cost, some methods keep only the first and the most recent frames in full, and compress the other frames\ninto a few latent tokens [58]. These methods decide which frames to keep in full by their position in the episode,\nalthough the actual importance of a frame depends on what it shows. Other memory-based policies select what to\nwrite into memory, such as keyframes or language summaries, but rely on additional supervision or a separate model\nto make this selection [42, 47]. A memory should therefore decide from its content, without additional supervision,\nwhether to keep a frame in full, keeping the informative frames and compressing the redundant ones.\nMoreover, keeping informative frames is still not enough for unexpected events, which cannot be predicted from the\nobserved history, such as an object moved by a person, a revised goal, or an action with no effect. Later actions\n1\narXiv:2611.35690v1  [cs.RO]  26 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35690.jpg",
+  "w": 640,
+  "h": 302
+ },
+ "2611.35700": {
+  "orgs": [
+   "HKUST",
+   "Honor Device"
+  ],
+  "affils": [
+   "The Hong Kong University of Science and Technology (Guangzhou)",
+   "Honor Device Co., Ltd.",
+   "The Hong Kong University of Science and Technology"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35700.jpg",
+  "w": 640,
+  "h": 243
+ },
+ "2611.35765": {
+  "orgs": [
+   "Nanjing University",
+   "Shanghai AI Lab",
+   "Shanghai Jiao Tong University",
+   "Beijing Jiaotong University",
+   "Harbin Institute of Technology",
+   "NTU",
+   "CUHK"
+  ],
+  "affils": [
+   "Nanjing University",
+   "Shanghai Artificial Intelligence Laboratory",
+   "Shanghai Jiao Tong University",
+   "Beijing Jiaotong University",
+   "Harbin Institute of Technology",
+   "Nanyang Technological University",
+   "The Chinese University of Hong Kong"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35765.jpg",
+  "w": 640,
+  "h": 258
+ },
+ "2611.35375": {
+  "orgs": [],
+  "affils": [
+   "VIDEOCOS: When Do Executable World States\nHelp Video Reasoning and Generation?\nShoubin Yu*\nDaeun Lee∗\nZun Wang\nHan Lin\nYue Zhang\nMohit Bansal\nUNC Chapel Hill\nhttps://videocos.github.io\nLatent Features\n(a) Latent Space State\nVideo\nCodiﬁcation\n(b) Executable World State (Ours)\nVideo-Language Models /\n Video Diffusion Models\nAnswer\nVideo\nor\n❌ Implicit | Entangled | Per-frame\nAnswer\nVideo\nscene.blend\nRaw Video\nGemini 3.8\non Video\nBest\nNovel-View\nModel\nMiniMax-H3\nAlone\nCounting\nGeometry\nViewpoint\nHistory\nImage\nQuality\nObject\nPlacement\nGoal\nCompletion\nPhysical\nRealism\nPhysical\nUnderstanding\nTrajectory\nAccuracy\nR\nE\nA\nD\n·\nQ\nU\nE\nR\nYI\nN\nG\nW\nRI\nT\nE\n·\nN\nO\nV\nE\nL\nVI\nE\nW\nW\nR\nIT\nE\n·\nP\nL\nA\nN\nNI\nN\nG\nW\nR\nIT\nE\n·\nP\nR\nE\nDI\nC\nT\nIO\nN\nWith Executable State\nWithout\nHelps\nHurts\n… \nWhen Do Executable World States Help or Hurt? \nand\n✅ Explicit | Factorized | Persistent\nVideo Reasoning and Generation Via Executable World States\nFigure 1. Executable world state for unified video reasoning and generation. Left: Unlike VLMs and video diffusion models with\nimplicit, entangled latents, VIDEOCOS codifies a video once into an executable program (scene.blend), an explicit, factorized, and\npersistent state that a reasoning agent queries (query.py) to answer questions or edits and simulates (generate.py) to render new\nvideos. Right: Performance across Read and Write axes relative to base models without executable state (gray). Blue shows gains (e.g.,\nviewpoint, object placement, goal completion, physical understanding). Pink shows bottlenecks (history, physical realism)."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35375.jpg",
+  "w": 300,
+  "h": 440
+ },
+ "2611.35430": {
+  "orgs": [
+   "KAIST",
+   "Adobe Research",
+   "Chung-Ang University{sateodoro"
+  ],
+  "affils": [
+   "VICLab, KAIST",
+   "Adobe Research",
+   "CMLab, Chung-Ang University{sateodoro, mkimee}@kaist.ac.kr sooyek@adobe.com jihyongoh@cau.ac.krhttps://kaist-viclab.github.io/taco-zero-site/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35430.jpg",
+  "w": 640,
+  "h": 406
+ },
+ "2611.30728": {
+  "orgs": [
+   "City University of New York",
+   "Chinese Academy of Sciences"
+  ],
+  "affils": [
+   "The City University of New York",
+   "Institute of Computing Technology, Chinese Academy of Sciences",
+   "University of Chinese Academy of Sciences"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.30728.jpg",
+  "w": 640,
+  "h": 286
+ },
+ "2611.35246": {
+  "orgs": [],
+  "affils": [
+   "Do Language Models Still Need the Compiler?\nDirect Editing of Executables and the Decoding Bottleneck\nCamilo Chacón Sartori\nApeiron Intelligence, Spain\n·\ncamilo.chacon@apeironagents.tech\nContext: Software must sometimes be changed without its source code, which is lost, cannot be rebuilt\nor belongs to a third party. Maintenance then means patching the executable, and a language model could\nmake that edit itself.\nObjectives: To measure how often language models change the behaviour of a small executable by editing\nits bits, with and without source code and a disassembler listing, and where failed runs fail.\nMethods: Six models receive an AArch64 executable of about 1.5 kilobytes, written as bits, and a short\nchange request. Each answers once, without tools and under an output limit, with edits on the bits; hidden\ntests run the edited file. Over 100 tasks and 6,000 runs, the prompt varies in source information and in\nwhether it adds a disassembler listing.\nResults: With the bits only, the models solve 5 to 98 percent. The listing raises the runs solved for five\nmodels (McNemar, adjusted p < 0.001) and takes DeepSeek-V4.1-Flash from 48 to 98 percent; the other\nfour solve at most 38 percent with it. Claude Opus 5.5 solves 98 percent with the bits only, and ten of its\n11 failures are one bit off the compiled change. The pattern holds with no source code. Source information\nchanges the result for two models, both with the bits only. With the bits only, five models solve data edits\nfar more often than instruction edits.\nConclusion: Whether a model still needs the compiler depends on the model: one edits these executables\nwith the bits alone, one needs only a disassembler, and four fail most runs even with it. Two bottlenecks\nappear: decoding the bits into instructions and producing a correct edit once they are given. For patching\nwithout source, a disassembler should run before the model. Tasks, scoring and runs are released.\nKeywords: large language models, software maintenance, binary patching, executable editing, machine\ncode, empirical study.\nTasks, runs and code\nhttps://doi.org/10.5281/zenodo.24449739\n1. Introduction\nPrograms are usually changed through their source code. A developer edits the source and a compiler\nproduces the new executable. Sometimes the executable is all that exists: the source is lost, the build\ncannot be reproduced, or the program comes from a third party. Changing a program without its source\ncode is the subject of binary rewriting [1]. Patching then works on the executable itself, for instance by\ndecompiling it, patching the decompiled code and recompiling it [2]. This paper asks a question of software\nunderstanding and reengineering at the level of the executable: can a language model change a compiled\nprogram by editing its bytes, with no compiler in the loop?\nThis study tests that case, which we call direct editing. Figure 1 shows the design on one toy task. The\nmodel receives a small executable written out as bits, 8 per byte, and a request of one or two sentences for\na change in behaviour. No tools are available. The answer is a list of search-and-replace edits on the bits,\n1\narXiv:2611.35246v1  [cs.SE]  25 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35246.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2611.35133": {
+  "orgs": [
+   "University of Toronto",
+   "Vector Institute",
+   "Hospital for Sick Children",
+   "University of Waterloo",
+   "McMaster University",
+   "Jagiellonian University"
+  ],
+  "affils": [
+   "University of Toronto",
+   "Vector Institute",
+   "The Hospital for Sick Children",
+   "University of Waterloo",
+   "McMaster University",
+   "Acceleration Consortium",
+   "Jagiellonian University*Equal contribution"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35133.jpg",
+  "w": 640,
+  "h": 230
+ },
+ "2611.35156": {
+  "orgs": [],
+  "affils": [
+   "A Preregistered Replication of TreeOPSD on Qwen3-4B\nStephen J. Ronan, MD\nRonanLabs\nBlackhawk, CA, USA\nNovember 2026"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35156.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.35190": {
+  "orgs": [
+   "Anthropic Fellow Program",
+   "Anthropic"
+  ],
+  "affils": [
+   "Anthropic Fellow Program",
+   "Anthropic"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35190.jpg",
+  "w": 640,
+  "h": 378
+ },
+ "2611.35226": {
+  "orgs": [
+   "Google DeepMind",
+   "Columbia University"
+  ],
+  "affils": [
+   "Google DeepMind",
+   "dennismi@google.com",
+   "Columbia University",
+   "{ml,kz,eb}@cs.columbia.edu"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35226.jpg",
+  "w": 640,
+  "h": 328
+ },
+ "2611.35248": {
+  "orgs": [
+   "University of Manchester"
+  ],
+  "affils": [
+   "Department of Computer Science",
+   "University of Manchester"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35248.jpg",
+  "w": 640,
+  "h": 235
+ },
+ "2611.35282": {
+  "orgs": [
+   "UC Berkeley"
+  ],
+  "affils": [
+   "MATS 8.1",
+   "UC Berkeley"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35282.jpg",
+  "w": 640,
+  "h": 360
+ },
+ "2611.35304": {
+  "orgs": [
+   "Deakin University",
+   "Adelaide University"
+  ],
+  "affils": [
+   "Deakin University, Australia",
+   "Adelaide University, Australia"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35304.jpg",
+  "w": 370,
+  "h": 125
+ },
+ "2611.35636": {
+  "orgs": [
+   "CUHK"
+  ],
+  "affils": [
+   "School of Medicine, The Chinese University of Hong Kong, Shenzhen, China"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35636.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.35908": {
+  "orgs": [
+   "KAIST"
+  ],
+  "affils": [
+   "School of Electrical Engineering, KAIST, Daejeon, Republic of Korea"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35908.jpg",
+  "w": 622,
+  "h": 440
+ },
+ "2611.36026": {
+  "orgs": [
+   "University of Oxford",
+   "Imperial College London",
+   "KAIST",
+   "Mila – Québec AI Institute"
+  ],
+  "affils": [
+   "University of Oxford",
+   "AITHYRA",
+   "Imperial College London",
+   "KAIST",
+   "TU Wien",
+   "Mila – Québec AI Institute https://github.com/francescoshox/simple-endpoint-reward-finetuning"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36026.jpg",
+  "w": 112,
+  "h": 112
+ },
+ "2611.36091": {
+  "orgs": [
+   "Chinese Academy of Sciences"
+  ],
+  "affils": [
+   "TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in\nSpeech Language Models\nTianyu Peng1,2, Yingzhuo Deng1,2, Jiajun Zhang1,2∗\n1Institute of Automation, Chinese Academy of Sciences\n2School of Artificial Intelligence, University of Chinese Academy of Sciences"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36091.jpg",
+  "w": 640,
+  "h": 322
+ },
+ "2611.34703": {
+  "orgs": [
+   "Chinese Academy of Sciences"
+  ],
+  "affils": [
+   "\n\nJiacheng Zhang\n††thanks: Equal contribution.\n  \nQixing Zhou11footnotemark: \n          1\n          \n          \n          \n        \n\n  \nHaiyang Wang\n††thanks: Corresponding Author.\n  \nQipeng Gu\n\n  \nShuzhe Wu\n\n  \n\n Feiyang Pan ,  Lue Fan22footnotemark: \n              2\n              \n              \n              \n              ,  Dandan Tu22footnotemark: \n              2\n              \n              \n              \n             ,  Zhaoxiang Zhang22footnotemark: \n              2\n              \n              \n              \n            \n\n\n  \n\n  Institute of Automation, Chinese Academy of Sciences   Huawei Technologies Co., Ltd\n haiyang.wang@huawei.com   lue.fan@ia.ac.cn\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2611.34703.jpg",
+  "w": 640,
+  "h": 291
+ },
+ "2611.32802": {
+  "orgs": [
+   "Carnegie Mellon University",
+   "Yale University",
+   "Microsoft Research"
+  ],
+  "affils": [
+   "Carnegie Mellon University",
+   "Yale University",
+   "Microsoft Research"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.32802.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.31350": {
+  "orgs": [
+   "Tsinghua University",
+   "Chinese Academy of Sciences",
+   "HKUST"
+  ],
+  "affils": [
+   "Tsinghua University",
+   "University of Chinese Academy of Sciences",
+   "StepFun",
+   "The Hong Kong University of Science and Technology (Guangzhou)"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.31350.jpg",
+  "w": 618,
+  "h": 440
  }
 }

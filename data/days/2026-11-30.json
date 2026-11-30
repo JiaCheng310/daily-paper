@@ -1,0 +1,670 @@
+{
+ "date": "2026-11-30",
+ "category": "all",
+ "source": "hot",
+ "papers": [
+  {
+   "id": "2611.32172",
+   "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+   "authors": [
+    "Ming Ma",
+    "Wenhao Hu",
+    "Qichao Wang",
+    "Yuhao Wang",
+    "Junpeng Zhao",
+    "Qiyi Wang",
+    "Fangrui Zhang",
+    "Zhiqian Lai",
+    "Shanxin Guan",
+    "Haoyi Pei",
+    "Hongan Chen",
+    "Rui Gong"
+   ],
+   "abstract": "MediaStormBench is a multimodal benchmark for real-world film and television production, with each subset drawn from MediaStorm's day-to-day work. We release its first subset, MediaStormBench-CameraLog (CameraLogBench), on a common foundational task in footage ingest and initial color grading: identifying the Log curve of a clip without metadata. Cameras record Log footage by compressing a wide range of scene light into code values with a vendor-defined logarithmic curve, and color can be restored correctly only once that curve is known. The curve, however, is recorded only in file metadata, easily lost in transcoding and team hand-offs. A colorist then has to try candidate curves one by one against a waveform scope, and a wrong choice shifts the tones and colors of the whole clip. Recovering the curve from the image alone is challenging, because vendor curves cluster tightly in code value and are coupled with unknown exposure. CameraLogBench is built on professionally shot footage and tests whether multimodal models can identify the curve, with a probe that removes the correct option to expose guessing from priors. Because every candidate curve is strictly defined by a published vendor formula, we derive four controls from one implementation of these formulas: graded negatives, synthetic frames of identical scenes, in-context specification digests, and a training-free formula baseline, which together decouple semantic priors from photometric measurement. Across 11 models, real-footage accuracy barely exceeds always guessing the most frequent curve; when the correct option is removed, models almost never abstain, revealing heavy reliance on scene and brand priors. Supplying the vendor specification sharply improves recognition on calibrated charts but hardly helps on natural images without a photometric reference, exposing a gap between reading a specification and measuring pixels.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T08:25:36Z",
+   "updated": "2026-11-26T10:03:22Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "multimodal",
+    "benchmark",
+    "image generation",
+    "interpretability"
+   ],
+   "hf_upvotes": 15,
+   "ax_votes": 1,
+   "ax_visits": 3,
+   "heat": 16.3,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "MediaStorm"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32172.jpg",
+   "thumb_w": 640,
+   "thumb_h": 288,
+   "summary": {
+    "zh": "MediaStormBench-CameraLog 基于专业拍摄素材评测多模态模型能否在无元数据时识别片段的 Log 曲线，11 个模型在真实素材上的准确率仅略高于总猜最常见曲线，移除正确选项后几乎从不弃答，说明模型依赖场景和品牌先验而非光度测量。",
+    "en": "MediaStormBench-CameraLog tests whether 11 multimodal models can identify a clip's Log curve without metadata; accuracy barely beats guessing the most frequent curve, and models rarely abstain when the correct option is removed, showing reliance on scene and brand priors."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.24578",
+   "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+   "authors": [
+    "Mingda Zhang",
+    "Yuanhao Dong",
+    "Qiang Huang",
+    "Rui Qian",
+    "Yanjin Li",
+    "Zhenyu Liu",
+    "Xiao Huang",
+    "Zihao Yang",
+    "Jian Wang",
+    "Pinjia He",
+    "Xiaoying Tang"
+   ],
+   "abstract": "Recursive self-improvement (RSI) is moving from the harness of prompts and tools around a base model toward the model itself. However, existing RSI still faces key challenges, including harness-bound gains that stay outside the base model, black-box supervision that reads only the model's outputs, and imprecise edits whose site and strength are fixed in advance. To address these challenges, we propose BaseRSI, a new paradigm of Recursive Harness Internalization: the base model improves its harness, then writes what the harness adds into its own weights through training-free edits, round after round on its own responses. To support this paradigm, we introduce ReGap, a mechanism that supervises every transformer block with the high-dimensional activation difference that the harness makes at that block alone, and updates the block's weights along this signal in a low-dimensional subspace. Building on this mechanism, we further propose ReKey, an algorithm that writes this signal by regression into a few key-value neurons of every block, and measures the site and strength of each edit on the model's own responses. Moreover, the base model fills every role of this recursion with forward passes alone, and its edits, written at different sites, compose in one checkpoint without refitting. Experimental results on ten visual reasoning benchmarks show that BaseRSI consistently improves a base vision-language model both in distribution and on held-out benchmarks. Our code is available at https://github.com/beita6969/BaseRSI.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-18T15:10:11Z",
+   "updated": "2026-11-18T15:10:11Z",
+   "comment": "",
+   "code_url": "https://github.com/beita6969/BaseRSI",
+   "listed": "2026-11-30",
+   "tags": [
+    "VLM",
+    "reasoning",
+    "efficiency",
+    "interpretability"
+   ],
+   "hf_upvotes": 15,
+   "ax_votes": 2,
+   "ax_visits": 28,
+   "heat": 19.8,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    },
+    {
+     "logo": "data/logos/unimelb.edu.au.png",
+     "name": "University of Melbourne",
+     "ror": "01ej9dk98"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    }
+   ],
+   "thumb": "data/thumbs/2611.24578.jpg",
+   "thumb_w": 537,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "BaseRSI 让基座视觉语言模型把外部 harness 的作用以无需训练的低维子空间权重编辑写入自身，ReGap 逐 block 用激活差监督、ReKey 回归到 key-value 神经元，在十个视觉推理基准上分布内与留出集均有稳定提升。",
+    "en": "BaseRSI internalizes harness gains into a base VLM via training-free low-dimensional weight edits, with ReGap per-block activation-difference supervision and ReKey regression into key-value neurons, consistently improving ten visual reasoning benchmarks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.36088",
+   "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+   "authors": [
+    "Jiaming Wang",
+    "Yufei Chen",
+    "Jiangtao Wu",
+    "Zhiqi Bai",
+    "Ziming Pan",
+    "Yanghai Wang",
+    "Fangqi Zhu",
+    "Chengting Yu",
+    "Liangyu Yuan",
+    "Qinghe Wang",
+    "Jiaxin Xie",
+    "Wenbo Su",
+    "Zhaoxiang Zhang",
+    "Jiaheng Liu"
+   ],
+   "abstract": "Short-term visual quality and action following offer limited evidence of whether an interactive world model remains reliable during extended use. We introduce LongWM-Bench, a benchmark of 300 tasks with target rollout durations of 60-180 seconds. Two task suites evaluate sustained control and revisit memory through combined inputs, repeated changes in control, and six families of trajectories with delayed and repeated revisits. We combine automatic visual and motion measurements with checklists tailored to each scene to assess visual quality, temporal consistency, revisit retention, physical and causal validity, and camera responses to actions. Evaluating 12 interactive world models reveals distinct capability profiles: models with similar appearance consistency differ substantially in revisit retention, while accurate camera responses can coexist with weak physical and causal validity. Coherent scene evolution remains a common weakness in our evaluation. These findings highlight the need to evaluate whether generated worlds remain controllable, retain previously observed content, and evolve coherently throughout interaction.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T13:36:38Z",
+   "updated": "2026-11-26T13:36:38Z",
+   "comment": "45 pages, 19 figures, 13 tables",
+   "listed": "2026-11-30",
+   "tags": [
+    "world model",
+    "benchmark",
+    "video generation",
+    "agents"
+   ],
+   "hf_upvotes": 6,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 6.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "Alibaba",
+     "logo": "data/logos/alibaba.com.png"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36088.jpg",
+   "thumb_w": 640,
+   "thumb_h": 338,
+   "summary": {
+    "zh": "LongWM-Bench 用 300 个目标时长 60–180 秒的任务评测交互式世界模型，覆盖持续控制与重访记忆两类场景，结合自动视觉与运动指标和逐场景清单衡量视觉质量、时序一致性、重访保持、物理因果有效性和相机响应；评测 12 个模型发现外观一致性相近的模型在重访保持上差异显著，且准确的相机响应可与薄弱的物理因果有效性并存。",
+    "en": "LongWM-Bench evaluates interactive world models on 300 tasks of 60–180 seconds, testing sustained control and revisit memory with automatic visual and motion metrics plus per-scene checklists; across 12 models, similar appearance consistency masks large differences in revisit retention."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35690",
+   "title": "Endogenous and Exogenous Memory for World Action Models",
+   "authors": [
+    "Zerui Gong",
+    "Marina Barannikov",
+    "Zhonghua Wu",
+    "Shanshan Lu",
+    "Junjie Gao",
+    "Zhe Yang",
+    "Jinglin He",
+    "Quanzhou Li",
+    "Weijie Qiao",
+    "Qinyue Li",
+    "Qingyi Tao",
+    "Chen Change Loy"
+   ],
+   "abstract": "World action models (WAMs) are effective at short-horizon manipulation skills, but extending them to long-horizon tasks requires remembering earlier information that is no longer visible. Existing methods typically either retain all past frames, or compress frames by their position in the episode rather than by their content, or select what to keep by content but rely on additional supervision. Moreover, even when the relevant frame is kept, an unexpected event, which cannot be predicted from the observed history, is often visible in a small region for only a few frames, so the policy may not attend to it. To address both limitations, we present EM-WAM, a world action model with two complementary memories, which use the video expert's own signals without additional supervision. Specifically, the endogenous memory is driven top-down by the task goal and records how the state changes as the task progresses. It uses a state-refresh score from the gated layers of the video expert to retain informative frames in full and compress the others into a few visual summary tokens. The exogenous memory is driven bottom-up by unexpected events. It stores these events and uses them to modulate the action expert, even after they are no longer visible. To evaluate how a policy maintains and updates its memory, we introduce RMBench-Dynamic, a benchmark of eight dual-arm manipulation tasks with unexpected events. Experiments show that EM-WAM achieves state-of-the-art performance on both RMBench (81.7%) and RMBench-Dynamic (58.8%), and succeeds in 57 of 60 real-robot trials.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-11-26T07:38:13Z",
+   "updated": "2026-11-26T07:38:13Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "world model",
+    "robotics",
+    "manipulation",
+    "VLA"
+   ],
+   "hf_upvotes": 4,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 4.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "SenseTime Research"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "ACE Robotics"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35690.jpg",
+   "thumb_w": 640,
+   "thumb_h": 302,
+   "summary": {
+    "zh": "EM-WAM 用内生记忆（依据视频专家门控层的状态刷新分数保留关键帧、压缩其余帧为视觉摘要 token）和外生记忆（存储意外事件并调制动作专家）扩展世界动作模型的长程操作能力，在 RMBench 达 81.7%、新基准 RMBench-Dynamic 达 58.8%，真机 60 次试验成功 57 次。",
+    "en": "EM-WAM equips world action models with endogenous memory, which keeps informative frames and compresses others via state-refresh scores from the video expert's gated layers, and exogenous memory, which stores unexpected events to modulate the action expert, reaching 81.7% on RMBench and 58.8% on RMBench-Dynamic."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.31740",
+   "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+   "authors": [
+    "Shaolong Li",
+    "Hongze Fu",
+    "Joyce Chai",
+    "Yinpei Dai"
+   ],
+   "abstract": "World action models (WAMs) typically adapt large pretrained video generators to jointly predict future observations and robot actions, incurring substantial training and deployment costs. However, it remains unclear which future representations a policy actually needs and how compactly they can be represented. Our probing study shows that complementary future representations can be compressed into a few tokens while retaining most of their action-decoding performance. Motivated by this finding, we introduce LeanWAM, a latent WAM that transfers video priors from a frozen video generator to a lightweight policy via two-stage training. In the first stage, a Future Extractor compresses observed transitions into 32 predictive tokens. These tokens condition the frozen generator and are jointly shaped by action, RGB, semantic, and geometric supervision, while a compact readout of the generator's hidden states supplies complementary world tokens. The second stage distills both representations into the policy, which learns to predict them from current observations while generating actions. With 1.4B parameters and no large-scale embodied pretraining, LeanWAM outperforms strong vision-language-action (VLA) and WAM baselines on LIBERO, LIBERO-Plus, and RoboTwin~2.0. It predicts an action chunk in 25.1\\,ms on an A100 GPU, 12.3--41.5$\\times$ faster than representative WAMs. These results demonstrate that compact predictive supervision can transfer video priors to robust and efficient control.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-11-24T00:50:08Z",
+   "updated": "2026-11-24T00:50:08Z",
+   "comment": "Project Page: https://shaolonl-16.github.io/leanwam/",
+   "listed": "2026-11-30",
+   "tags": [
+    "world model",
+    "robotics",
+    "VLA",
+    "efficiency"
+   ],
+   "summary": {
+    "zh": "LeanWAM 把冻结视频生成器的先验经两阶段训练迁移到轻量策略：先将未来表征压缩为32个预测token并联合动作、RGB、语义与几何监督，再蒸馏进策略，在 LIBERO、LIBERO-Plus 和 RoboTwin 2.0 上超过 VLA 与 WAM 基线，1.4B 参数下动作块预测仅需 25.1ms。",
+    "en": "LeanWAM transfers frozen video-generator priors to a lightweight policy via two-stage training, compressing future representations into 32 predictive tokens and distilling them into the policy; with 1.4B parameters it beats VLA and WAM baselines on LIBERO, LIBERO-Plus and RoboTwin 2.0 at 25.1ms per action chunk."
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 33,
+   "heat": 5.3,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/umich.edu.png",
+     "name": "University of Michigan",
+     "ror": "00jmfr291"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31740.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240
+  },
+  {
+   "id": "2611.25214",
+   "title": "Steering Automated Scientific Discovery via Audited Epistemic Exploration",
+   "authors": [
+    "Fangxu Yu",
+    "Tao Feng",
+    "Xuying Ning",
+    "Haolin Yang",
+    "Jiaxuan You",
+    "Tianyi Zhou"
+   ],
+   "abstract": "Scientific discovery requires revisiting the hypotheses in light of new evidence and identifying promising directions beyond those already explored. However, research agents often make claims that are not supported by their observations, explore a narrow hypothesis space, and retain beliefs despite recognizing conflicting evidence. These failures motivate the search for an explicit epistemic state that captures both beliefs about existing hypotheses and directions for further exploration. To this end, we propose Epistemic Compass (EpiCompass), a plug-and-play scaffold that maintains this state through an epistemic tree linking hypotheses, evidence, beliefs, and revisions. As an investigation progresses, EpiCompass reassesses the hypotheses explored against accumulated evidence and uses unresolved conflicts and unexplored directions to guide hypothesis generation. It selects candidates by anticipated epistemic gain, accounting for both refinement of existing hypotheses and expansion of the hypothesis space, and verifies the final conclusion against the accumulated evidence. Experimental results across three scientific discovery benchmarks and three LLM backbones demonstrate that EpiCompass consistently outperforms baselines, with further analyses showing reductions in errors of unsupported claims and failures to revise beliefs. Our code is available at https://github.com/tianyi-lab/EpiCompass.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-18T21:39:05Z",
+   "updated": "2026-11-22T05:39:28Z",
+   "comment": "Technical Report",
+   "code_url": "https://github.com/tianyi-lab/EpiCompass",
+   "listed": "2026-11-30",
+   "tags": [
+    "agents",
+    "reasoning",
+    "LLM",
+    "benchmark"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 11,
+   "ax_visits": 161,
+   "heat": 29.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/umd.edu.png",
+     "name": "University of Maryland, College Park",
+     "ror": "047s2c258"
+    },
+    {
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28",
+     "logo": "data/logos/illinois.edu.png"
+    },
+    {
+     "logo": "data/logos/mbzuai.ac.ae.png",
+     "name": "Mohamed bin Zayed University of Artificial Intelligence",
+     "ror": "0258gkt32"
+    }
+   ],
+   "thumb": "data/thumbs/2611.25214.jpg",
+   "thumb_w": 640,
+   "thumb_h": 349,
+   "summary": {
+    "zh": "EpiCompass 是可插拔脚手架，用认知树维护假说、证据、信念与修订，按预期认知增益挑选候选并核验结论；在 3 个科学发现基准、3 个 LLM 主干上均优于基线，并减少无依据断言与未修正信念的错误。",
+    "en": "EpiCompass is a plug-and-play scaffold that maintains an epistemic tree of hypotheses, evidence, beliefs, and revisions, selecting candidates by anticipated epistemic gain; it outperforms baselines on three scientific discovery benchmarks with three LLM backbones."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35700",
+   "title": "RawMoment: Recovering the Sharp Moment via Generative RAW-to-RGB Deblurring",
+   "authors": [
+    "Sicheng Yang",
+    "Song Fei",
+    "Tian Ye",
+    "Jianan Sun",
+    "Bin Chen",
+    "Yu Wang",
+    "Lei Zhu"
+   ],
+   "abstract": "Jointly performing motion deblurring and image signal processing on RAW measurements is challenging. Progress is limited by insufficient scene, motion, and camera diversity in paired datasets, while existing methods have yet to fully exploit pretrained generative priors for this joint task. We present RawMoment, which brings together motion supervision from real videos and the visual knowledge of a pretrained text-to-image model. Our data construction separates natural motion collection from sensor simulation. Carefully screened video segments provide reliable sharp references and varied motion, while temporal integration and calibrated RAW rendering produce paired supervision under controllable acquisition conditions. This process also establishes RawMoment-Bench for evaluation on unseen source videos. To make the pretrained image prior usable for RAW restoration, we learn a sensor representation compatible with its RGB latent space and guide generation with spatial observations and physical acquisition parameters. Trained entirely on synthetic pairs, RawMoment generalizes to external real captures across cameras without camera-specific fine-tuning. Across RawMoment-Bench, RealBlur, and Magic8-Pro, it achieves superior perceptual quality, with an average relative MUSIQ improvement of 33.2% over the strongest competing method on each dataset. Code and dataset: https://github.com/script-Yang/rawmoment.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T07:45:21Z",
+   "updated": "2026-11-26T07:45:21Z",
+   "comment": "Code: https://github.com/script-Yang/rawmoment; Dataset: https://huggingface.co/yscript/RawMoment",
+   "code_url": "https://github.com/script-Yang/rawmoment",
+   "listed": "2026-11-30",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "dataset",
+    "efficiency"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 2.0,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Honor Device",
+     "ror": "05m3v9803",
+     "logo": "data/logos/honor.com.png"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35700.jpg",
+   "thumb_w": 640,
+   "thumb_h": 243,
+   "summary": {
+    "zh": "RawMoment 结合真实视频的运动监督与预训练文本到图像模型的视觉先验，通过筛选视频、时序积分和标定 RAW 渲染构建合成配对数据，并建立 RawMoment-Bench；仅用合成配对训练即可泛化到多款相机实拍，在 RawMoment-Bench、RealBlur 和 Magic8-Pro 上感知质量领先，MUSIQ 平均相对提升 33.2%。",
+    "en": "RawMoment combines real-video motion supervision with a pretrained text-to-image prior, building synthetic RAW-RGB pairs via temporal integration and calibrated rendering, plus the RawMoment-Bench; trained only on synthetic pairs, it generalizes to real captures and improves MUSIQ by 33.2% on average over the strongest competitor."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35765",
+   "title": "Agent Learning from Single-Feedback Deployment Experience",
+   "authors": [
+    "Rong-Xi Tan",
+    "Yizhuo Li",
+    "Wenjie Wang",
+    "Xiaoye Qu",
+    "Qiwei Chen",
+    "Tong Zhu",
+    "Yun Luo",
+    "Zhi Wang",
+    "Chao Qian",
+    "Yu Cheng",
+    "Yang Yang",
+    "Yafu Li"
+   ],
+   "abstract": "The success of LLM agents has attracted growing interest in deploying small-size, self-hosted models to serve as user assistants for everyday work. After deployment, users would like these assistants to improve as they work. In practice, however, tasks arrive sequentially, and users cannot be expected to repeatedly evaluate different attempts at the same task. A common approach is to adapt memories or skills in the agent harness while keeping model parameters fixed. Parameter-based learning provides another promising direction, yet how to effectively train models from such single-feedback deployment experience remains under-explored. In this paper, we study this problem and introduce DEAL, an executable testbed with related task streams in general workspace assistance and AI research. Using DEAL, we find that single-rollout reinforcement learning suffers from an exploration bottleneck, where one evaluated trajectory may leave better behaviors unexplored. Based on this observation, we propose Self-Rewarded Exploration (SRE), which expands additional trajectories from isolated task snapshots and uses the live feedback as an anchor to assign self-rewards. We further provide a theoretical analysis of when the benefit of rollout expansion can outweigh self-reward errors. Experiments on Gemma4-E4B-IT and Qwen3.5-9B demonstrate the effectiveness of SRE in improving deployment-time performance, generalizing to unseen tasks, and preserving general capabilities.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-26T08:39:46Z",
+   "updated": "2026-11-26T08:39:46Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "LLM",
+    "agents",
+    "RL",
+    "reasoning"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 2.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Beijing Jiaotong University",
+     "ror": "01yj56c84"
+    },
+    {
+     "name": "Harbin Institute of Technology",
+     "ror": "01yqg2h08"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35765.jpg",
+   "thumb_w": 640,
+   "thumb_h": 258,
+   "summary": {
+    "zh": "构建可执行测试平台 DEAL 与通用办公助理、AI 研究任务流，发现单轨迹强化学习存在探索瓶颈，进而提出 Self-Rewarded Exploration（SRE），用实时反馈作锚点对扩展轨迹自奖励；在 Gemma4-E4B-IT 与 Qwen3.5-9B 上提升部署期表现并保持通用能力。",
+    "en": "DEAL, an executable testbed for deployment-time agent learning, reveals a single-rollout RL exploration bottleneck; Self-Rewarded Exploration expands rollouts from task snapshots and self-rewards them anchored on live feedback, improving Gemma4-E4B-IT and Qwen3.5-9B deployment performance."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35375",
+   "title": "VideoCoS: When Do Executable World States Help Video Reasoning and Generation?",
+   "authors": [
+    "Shoubin Yu",
+    "Daeun Lee",
+    "Zun Wang",
+    "Han Lin",
+    "Yue Zhang",
+    "Mohit Bansal"
+   ],
+   "abstract": "Video reasoning and generation often depend on the underlying world state, e.g., scene entities, their spatial layouts, and object and camera motion. We investigate whether and when representing this state as an executable program improves video reasoning, generation, and embodied planning. We introduce a unified read-write formulation that casts reasoning as state queries and generation as state edits, alongside Video Reasoning and Generation via Code States (VideoCoS), a decoupled agentic framework operating via Blender code. A perception-grounded codification agent first reconstructs a reusable scene program from raw video. A separate reasoning agent then works from this program alone, isolating the effect of the state, and reads it to answer questions or writes to it via edits, simulation, and rendering. Across seven read and write task families, three findings emerge. (1) Executable states help when a task reduces to explicit geometric operations on 3D structure, such as imagined-viewpoint reasoning, novel-view rendering, and rigid object placement. (2) They fall short when answers combine several noisy state estimates (e.g., object order) or depend on physical realism, such as hand interaction, fluids, and photorealism. (3) Executable states outperform raw perception inputs, and their effectiveness in reasoning depends on the accuracy of task-relevant information rather than visual fidelity. Different tasks tolerate different levels of reconstruction error. We hope our study motivates hybrid world models that combine the complementary strengths of executable code and diffusion models, where code maintains persistent scene structure and supports planning, and diffusion models handle photorealistic and non-rigid rendering.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-26T00:51:31Z",
+   "updated": "2026-11-26T00:51:31Z",
+   "comment": "the first two authors contribute equally; homepage: https://videocos.github.io/",
+   "listed": "2026-11-30",
+   "tags": [
+    "world model",
+    "video generation",
+    "reasoning",
+    "agents"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 1.0,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/unc.edu.png",
+     "name": "University of North Carolina at Chapel Hill",
+     "ror": "0130frc33"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35375.jpg",
+   "thumb_w": 300,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "VideoCoS 将视频编码为可执行的 Blender 场景程序，由独立推理 agent 读取状态作答或编辑模拟渲染，在七类读写任务上发现：显式三维几何任务（视角推理、新视角渲染、刚体放置）受益，涉及噪声估计融合与物理真实感的任务（手物交互、流体）反而受损。",
+    "en": "VideoCoS codifies video into an executable Blender scene program queried or edited by a separate reasoning agent; across seven read/write task families, executable states help explicit 3D geometric tasks but hurt noisy-estimate and physical-realism tasks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35430",
+   "title": "TACO-Zero: Zero-Shot Multi-Reference Compositional Video Editing",
+   "authors": [
+    "Samuel Teodoro",
+    "Soo Ye Kim",
+    "Jihyong Oh",
+    "Munchurl Kim"
+   ],
+   "abstract": "Instruction-based video editing changes a clip with words, and reference images show what words cannot describe. Moreover, users often ask for several edits at once, some with references. Existing editors drop or entangle instructions and their references, and training them to compose edits means rebuilding compositional data for every new task. We instead compose edits zero-shot with a frozen single-instruction editor. Our cross-attention analysis shows: (i) each instruction alone finds its target and lands its edit, (ii) a joint prompt locates every target but entangles the instructions, and (iii) separate contexts keep the edits apart but weaken them, since each region splits its attention over all contexts. Building on these, we propose TACO-Zero (Token Assignment for COmpositional video editing), which encodes each instruction separately and finds its target region from cross-attention over a few denoising steps. It then renders all edits at once, assigning each region's video tokens to attend only to its own instruction and reference. TACO-Zero plugs into cross-attention DiTs and MMDiTs without any additional training. Since existing benchmarks lack references or thin out as the number of instructions grows, we build TACO-Bench, a benchmark with 500 records balanced over two to five instructions and one to five references, and each instruction scored on its own. TACO-Zero lifts the share of landed edits from 24.51% to 37.20% on Kiwi-Edit and from 54.11% to 57.37% on JoyAI-Video-Edit.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T02:23:27Z",
+   "updated": "2026-11-26T02:23:27Z",
+   "comment": "Please visit our project page at https://kaist-viclab.github.io/taco-zero-site/",
+   "listed": "2026-11-30",
+   "tags": [
+    "video generation",
+    "multimodal",
+    "diffusion"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 1.0,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    },
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    },
+    {
+     "name": "Chung-Ang University",
+     "ror": "01r024a98",
+     "logo": "data/logos/cau.ac.kr.png"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35430.jpg",
+   "thumb_w": 640,
+   "thumb_h": 406,
+   "summary": {
+    "zh": "TACO-Zero 在冻结的单指令视频编辑器上零样本组合多指令与多参考图编辑：分别编码指令，用交叉注意力定位目标区域，再将各区域 token 仅分配给对应指令；无需训练即接入 DiT/MMDiT，在 Kiwi-Edit 上把成功编辑比例从 24.51% 提升到 37.20%。",
+    "en": "TACO-Zero composes multiple instructions and reference images zero-shot on a frozen single-instruction video editor by separately encoding instructions, locating target regions via cross-attention, and routing region tokens to their own instruction, raising landed edits from 24.51% to 37.20% on Kiwi-Edit."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.30728",
+   "title": "Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling",
+   "authors": [
+    "Huiran Duan",
+    "Weilun Feng",
+    "Yuqi Li",
+    "Yingli Tian"
+   ],
+   "abstract": "Few-step samplers make large text-to-image flow models fast, but from the same noise they no longer generate the image of the standard 50-step sampler. Subjects, attributes and layout change, not just fine detail. We trace this loss of seed fidelity to the start of sampling. The coarse part of the initial noise decides coarse structure first, while the noise level is still above 0.9. Few-step samplers cross this range in their first steps, which account for 25-52% of their distance to the 50-step reference. Because this decision is coarse, a half-resolution run from the same coarse noise can make nearly the same decision at a third of the cost. We therefore propose Decide-then-Render (DtR), a training-free sampler that decides the composition in a few low-resolution steps, rebuilds the full-resolution state with the seed's own noise and renders the details. On 4 large models, DtR runs 11-25$\\times$ faster than the reference sampler. At each speed-up, it is closer to the reference and rated higher by ImageReward than every compared sampler, including few-step schedules calibrated per budget and published multi-resolution samplers. On FLUX.1-dev, it remains the most faithful sampler down to about $8\\times$, ahead of caching accelerators. A user study on this model found DtR's samples closer to the reference in 86% of pairwise trials. DtR transfers to a held-out model and to video, and distilled models can serve as its renderers. Project link: https://duanhuiran.github.io/DtR",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T14:08:55Z",
+   "updated": "2026-11-23T14:08:55Z",
+   "comment": "43 pages, 27 figures, 38 tables. Project page: https://duanhuiran.github.io/DtR",
+   "listed": "2026-11-30",
+   "tags": [
+    "diffusion",
+    "image generation",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 6,
+   "heat": 0.6,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "City University of New York",
+     "ror": "00453a208",
+     "logo": "data/logos/cuny.edu.png"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30728.jpg",
+   "thumb_w": 640,
+   "thumb_h": 286,
+   "summary": {
+    "zh": "在低分辨率下用少量步数确定初始噪声的粗结构，再用种子自身噪声重建全分辨率状态并渲染细节，无需训练即可让少步采样器在提速11-25倍时更贴近50步参考，FLUX.1-dev上约8倍加速下仍最忠实，用户研究中86%的成对比较更接近参考。",
+    "en": "Decide-then-Render (DtR) fixes coarse composition in a few low-resolution steps, then rebuilds full-resolution state with the seed's own noise, staying 11-25x faster and closer to the 50-step reference on four large models."
+   },
+   "summary_source": "deepseek-flash"
+  }
+ ]
+}
