@@ -61,17 +61,42 @@ def get(url, retries=3, timeout=60):
         time.sleep(3 * (attempt + 1))
 
 
-def listing_date(published):
-    """Beijing date of the morning after arXiv announces a paper submitted at `published`.
-    Submissions up to 14:00 Eastern on Monday-Thursday are announced at 20:00 that day;
-    Friday's go out on Sunday. 20:00 Eastern is the next morning in Beijing. arXiv holidays
-    are not known here; Hugging Face's dates cover most papers anyway."""
+def submission_window(published):
+    """The arXiv submission window of a paper submitted at `published`, named by its deadline
+    (a weekday, US Eastern): submissions up to 14:00 Eastern count for that day, later ones
+    and weekend ones for the next weekday."""
     t = dt.datetime.fromisoformat(published.replace("Z", "+00:00")).astimezone(EASTERN)
     deadline = t.date() + dt.timedelta(days=t.time() >= CUTOFF)
     while deadline.weekday() >= 5:  # Saturday, Sunday: next Monday's deadline
         deadline += dt.timedelta(days=1)
-    announce = deadline + dt.timedelta(days=2 if deadline.weekday() == 4 else 0)
-    return (announce + dt.timedelta(days=1)).isoformat()
+    return deadline
+
+
+def listing_date(published, observed=None):
+    """Beijing date of the morning after arXiv announces a paper submitted at `published`.
+    A window is announced at 20:00 Eastern on its deadline day (Friday's on Sunday), the next
+    morning in Beijing. On arXiv holidays the announcement slips: `observed` maps windows to
+    the date their papers actually reached Hugging Face, and is used when it is later."""
+    window = submission_window(published)
+    usual = window + dt.timedelta(days=(2 if window.weekday() == 4 else 0) + 1)
+    seen = (observed or {}).get(window)
+    if seen and 0 < (dt.date.fromisoformat(seen) - usual).days <= 7:
+        return seen
+    return usual.isoformat()
+
+
+def observed_windows(hf_listed, meta, first_date):
+    """{window: Beijing date} from Hugging Face: the first date on which two or more papers
+    of a submission window were listed there, i.e. when arXiv really announced the window.
+    Only windows announced inside the fetched HF dates, so the first date is really seen."""
+    counts = {}
+    for pid, date in hf_listed.items():
+        if pid in meta and listing_date(meta[pid]["published"]) >= first_date:
+            window = submission_window(meta[pid]["published"])
+            counts.setdefault(window, {}).setdefault(date, 0)
+            counts[window][date] += 1
+    return {w: min(d for d, n in dates.items() if n >= 2)
+            for w, dates in counts.items() if any(n >= 2 for n in dates.values())}
 
 
 def hf_candidates(dates):
@@ -152,7 +177,8 @@ def main():
     out = Path(args.out)
 
     beijing = dt.datetime.now(ZoneInfo("Asia/Shanghai")).date()
-    hf, hf_listed = hf_candidates([(beijing - dt.timedelta(days=d)).isoformat() for d in range(args.days + 4)])
+    hf_dates = [(beijing - dt.timedelta(days=d)).isoformat() for d in range(args.days + 4)]
+    hf, hf_listed = hf_candidates(hf_dates)
     ax = alphaxiv_candidates(args.interval, args.pages)
     section_ids = {}
     for name, (topics, _) in SECTIONS.items():
@@ -166,15 +192,36 @@ def main():
     if not meta:
         sys.exit("arXiv returned no metadata")
 
-    # Everything already on the site keeps its day; new candidates join the newest days.
+    # A paper's day: its first Hugging Face date when HF lists it (kept from then on),
+    # otherwise the morning after arXiv's announcement, worked out again on every run so a
+    # paper moves when HF shows that a holiday delayed its announcement.
+    observed = observed_windows(hf_listed, meta, min(hf_dates))
+
+    def place(p):  # a paper already on the site
+        if not p.get("listed"):
+            return (hf_listed[p["id"]], "hf") if p["id"] in hf_listed else (listing_date(p["published"], observed), "arxiv")
+        by = p.get("listed_by")
+        if not by:  # placed before listed_by was written: HF dates differ from arXiv's usual one
+            by = "hf" if p["listed"] != listing_date(p["published"]) else "arxiv"
+        if by == "hf":
+            return p["listed"], "hf"
+        return listing_date(p["published"], observed), "arxiv"
+
     old = {}
     for path in (out / "days").glob("*.json"):
         day = json.loads(path.read_text())
         if day.get("source") == SOURCE:
             for p in day["papers"]:
-                old.setdefault(p["id"], p).setdefault("listed", hf_listed.get(p["id"]) or listing_date(p["published"]))
+                old.setdefault(p["id"], p)
+    for p in old.values():
+        p["listed"], p["listed_by"] = place(p)
     for pid, paper in meta.items():
-        paper["listed"] = old[pid]["listed"] if pid in old else hf_listed.get(pid) or listing_date(paper["published"])
+        if pid in old:
+            paper["listed"], paper["listed_by"] = old[pid]["listed"], old[pid]["listed_by"]
+        elif pid in hf_listed:
+            paper["listed"], paper["listed_by"] = hf_listed[pid], "hf"
+        else:
+            paper["listed"], paper["listed_by"] = listing_date(paper["published"], observed), "arxiv"
     newest = sorted({p["listed"] for p in meta.values()}, reverse=True)[: args.days]
     by_day = {}
     for p in old.values():
