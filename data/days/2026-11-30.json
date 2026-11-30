@@ -4,76 +4,64 @@
  "source": "hot",
  "papers": [
   {
-   "id": "2611.32172",
-   "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+   "id": "2611.25214",
+   "title": "Steering Automated Scientific Discovery via Audited Epistemic Exploration",
    "authors": [
-    "Ming Ma",
-    "Wenhao Hu",
-    "Qichao Wang",
-    "Yuhao Wang",
-    "Junpeng Zhao",
-    "Qiyi Wang",
-    "Fangrui Zhang",
-    "Zhiqian Lai",
-    "Shanxin Guan",
-    "Haoyi Pei",
-    "Hongan Chen",
-    "Rui Gong"
+    "Fangxu Yu",
+    "Tao Feng",
+    "Xuying Ning",
+    "Haolin Yang",
+    "Jiaxuan You",
+    "Tianyi Zhou"
    ],
-   "abstract": "MediaStormBench is a multimodal benchmark for real-world film and television production, with each subset drawn from MediaStorm's day-to-day work. We release its first subset, MediaStormBench-CameraLog (CameraLogBench), on a common foundational task in footage ingest and initial color grading: identifying the Log curve of a clip without metadata. Cameras record Log footage by compressing a wide range of scene light into code values with a vendor-defined logarithmic curve, and color can be restored correctly only once that curve is known. The curve, however, is recorded only in file metadata, easily lost in transcoding and team hand-offs. A colorist then has to try candidate curves one by one against a waveform scope, and a wrong choice shifts the tones and colors of the whole clip. Recovering the curve from the image alone is challenging, because vendor curves cluster tightly in code value and are coupled with unknown exposure. CameraLogBench is built on professionally shot footage and tests whether multimodal models can identify the curve, with a probe that removes the correct option to expose guessing from priors. Because every candidate curve is strictly defined by a published vendor formula, we derive four controls from one implementation of these formulas: graded negatives, synthetic frames of identical scenes, in-context specification digests, and a training-free formula baseline, which together decouple semantic priors from photometric measurement. Across 11 models, real-footage accuracy barely exceeds always guessing the most frequent curve; when the correct option is removed, models almost never abstain, revealing heavy reliance on scene and brand priors. Supplying the vendor specification sharply improves recognition on calibrated charts but hardly helps on natural images without a photometric reference, exposing a gap between reading a specification and measuring pixels.",
-   "primary": "cs.CV",
+   "abstract": "Scientific discovery requires revisiting the hypotheses in light of new evidence and identifying promising directions beyond those already explored. However, research agents often make claims that are not supported by their observations, explore a narrow hypothesis space, and retain beliefs despite recognizing conflicting evidence. These failures motivate the search for an explicit epistemic state that captures both beliefs about existing hypotheses and directions for further exploration. To this end, we propose Epistemic Compass (EpiCompass), a plug-and-play scaffold that maintains this state through an epistemic tree linking hypotheses, evidence, beliefs, and revisions. As an investigation progresses, EpiCompass reassesses the hypotheses explored against accumulated evidence and uses unresolved conflicts and unexplored directions to guide hypothesis generation. It selects candidates by anticipated epistemic gain, accounting for both refinement of existing hypotheses and expansion of the hypothesis space, and verifies the final conclusion against the accumulated evidence. Experimental results across three scientific discovery benchmarks and three LLM backbones demonstrate that EpiCompass consistently outperforms baselines, with further analyses showing reductions in errors of unsupported claims and failures to revise beliefs. Our code is available at https://github.com/tianyi-lab/EpiCompass.",
+   "primary": "cs.AI",
    "categories": [
-    "cs.CV"
+    "cs.AI",
+    "cs.CL"
    ],
-   "published": "2026-11-24T08:25:36Z",
-   "updated": "2026-11-26T10:03:22Z",
-   "comment": "",
+   "published": "2026-11-18T21:39:05Z",
+   "updated": "2026-11-22T05:39:28Z",
+   "comment": "Technical Report",
+   "code_url": "https://github.com/tianyi-lab/EpiCompass",
    "listed": "2026-11-30",
    "tags": [
-    "multimodal",
-    "benchmark",
-    "image generation",
-    "interpretability"
+    "agents",
+    "reasoning",
+    "LLM",
+    "benchmark"
    ],
-   "hf_upvotes": 15,
-   "ax_votes": 1,
-   "ax_visits": 3,
-   "heat": 16.3,
+   "hf_upvotes": 2,
+   "ax_votes": 11,
+   "ax_visits": 161,
+   "heat": 29.1,
    "sections": [],
    "orgs": [
     {
-     "name": "NTU",
-     "ror": "02e7b5302"
+     "logo": "data/logos/umd.edu.png",
+     "name": "University of Maryland, College Park",
+     "ror": "047s2c258"
     },
     {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
     },
     {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "Nanjing University",
-     "ror": "01rxvg760"
-    },
-    {
-     "name": "MediaStorm"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
+     "logo": "data/logos/mbzuai.ac.ae.png",
+     "name": "Mohamed bin Zayed University of Artificial Intelligence",
+     "ror": "0258gkt32"
     }
    ],
-   "thumb": "data/thumbs/2611.32172.jpg",
+   "thumb": "data/thumbs/2611.25214.jpg",
    "thumb_w": 640,
-   "thumb_h": 288,
+   "thumb_h": 349,
    "summary": {
-    "zh": "MediaStormBench-CameraLog 基于专业拍摄素材评测多模态模型能否在无元数据时识别片段的 Log 曲线，11 个模型在真实素材上的准确率仅略高于总猜最常见曲线，移除正确选项后几乎从不弃答，说明模型依赖场景和品牌先验而非光度测量。",
-    "en": "MediaStormBench-CameraLog tests whether 11 multimodal models can identify a clip's Log curve without metadata; accuracy barely beats guessing the most frequent curve, and models rarely abstain when the correct option is removed, showing reliance on scene and brand priors."
+    "en": "EpiCompass is a plug-and-play scaffold that maintains an epistemic tree of hypotheses, evidence, beliefs, and revisions, selecting candidates by anticipated epistemic gain; it outperforms baselines on three scientific discovery benchmarks with three LLM backbones.",
+    "zh": "EpiCompass 是可插拔脚手架，用认知树维护假说、证据、信念与修订，按预期认知增益挑选候选并核验结论；在 3 个科学发现基准、3 个 LLM 主干上均优于基线，并减少无依据断言与未修正信念的错误。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
   },
   {
    "id": "2611.24578",
@@ -108,10 +96,10 @@
     "efficiency",
     "interpretability"
    ],
-   "hf_upvotes": 15,
+   "hf_upvotes": 25,
    "ax_votes": 2,
    "ax_visits": 28,
-   "heat": 19.8,
+   "heat": 29.8,
    "sections": [],
    "orgs": [
     {
@@ -146,10 +134,84 @@
    "thumb_w": 537,
    "thumb_h": 440,
    "summary": {
-    "zh": "BaseRSI 让基座视觉语言模型把外部 harness 的作用以无需训练的低维子空间权重编辑写入自身，ReGap 逐 block 用激活差监督、ReKey 回归到 key-value 神经元，在十个视觉推理基准上分布内与留出集均有稳定提升。",
-    "en": "BaseRSI internalizes harness gains into a base VLM via training-free low-dimensional weight edits, with ReGap per-block activation-difference supervision and ReKey regression into key-value neurons, consistently improving ten visual reasoning benchmarks."
+    "en": "BaseRSI internalizes harness gains into a base VLM via training-free low-dimensional weight edits, with ReGap per-block activation-difference supervision and ReKey regression into key-value neurons, consistently improving ten visual reasoning benchmarks.",
+    "zh": "BaseRSI 让基座视觉语言模型把外部 harness 的作用以无需训练的低维子空间权重编辑写入自身，ReGap 逐 block 用激活差监督、ReKey 回归到 key-value 神经元，在十个视觉推理基准上分布内与留出集均有稳定提升。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
+  },
+  {
+   "id": "2611.32172",
+   "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+   "authors": [
+    "Ming Ma",
+    "Wenhao Hu",
+    "Qichao Wang",
+    "Yuhao Wang",
+    "Junpeng Zhao",
+    "Qiyi Wang",
+    "Fangrui Zhang",
+    "Zhiqian Lai",
+    "Shanxin Guan",
+    "Haoyi Pei",
+    "Hongan Chen",
+    "Rui Gong"
+   ],
+   "abstract": "MediaStormBench is a multimodal benchmark for real-world film and television production, with each subset drawn from MediaStorm's day-to-day work. We release its first subset, MediaStormBench-CameraLog (CameraLogBench), on a common foundational task in footage ingest and initial color grading: identifying the Log curve of a clip without metadata. Cameras record Log footage by compressing a wide range of scene light into code values with a vendor-defined logarithmic curve, and color can be restored correctly only once that curve is known. The curve, however, is recorded only in file metadata, easily lost in transcoding and team hand-offs. A colorist then has to try candidate curves one by one against a waveform scope, and a wrong choice shifts the tones and colors of the whole clip. Recovering the curve from the image alone is challenging, because vendor curves cluster tightly in code value and are coupled with unknown exposure. CameraLogBench is built on professionally shot footage and tests whether multimodal models can identify the curve, with a probe that removes the correct option to expose guessing from priors. Because every candidate curve is strictly defined by a published vendor formula, we derive four controls from one implementation of these formulas: graded negatives, synthetic frames of identical scenes, in-context specification digests, and a training-free formula baseline, which together decouple semantic priors from photometric measurement. Across 11 models, real-footage accuracy barely exceeds always guessing the most frequent curve; when the correct option is removed, models almost never abstain, revealing heavy reliance on scene and brand priors. Supplying the vendor specification sharply improves recognition on calibrated charts but hardly helps on natural images without a photometric reference, exposing a gap between reading a specification and measuring pixels.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T08:25:36Z",
+   "updated": "2026-11-26T10:03:22Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "multimodal",
+    "benchmark",
+    "image generation",
+    "interpretability"
+   ],
+   "hf_upvotes": 18,
+   "ax_votes": 1,
+   "ax_visits": 3,
+   "heat": 19.3,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "MediaStorm"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32172.jpg",
+   "thumb_w": 640,
+   "thumb_h": 288,
+   "summary": {
+    "en": "MediaStormBench-CameraLog tests whether 11 multimodal models can identify a clip's Log curve without metadata; accuracy barely beats guessing the most frequent curve, and models rarely abstain when the correct option is removed, showing reliance on scene and brand priors.",
+    "zh": "MediaStormBench-CameraLog 基于专业拍摄素材评测多模态模型能否在无元数据时识别片段的 Log 曲线，11 个模型在真实素材上的准确率仅略高于总猜最常见曲线，移除正确选项后几乎从不弃答，说明模型依赖场景和品牌先验而非光度测量。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
   },
   {
    "id": "2611.36088",
@@ -185,10 +247,10 @@
     "video generation",
     "agents"
    ],
-   "hf_upvotes": 6,
+   "hf_upvotes": 9,
    "ax_votes": 0,
    "ax_visits": 0,
-   "heat": 6.0,
+   "heat": 9.0,
    "sections": [],
    "orgs": [
     {
@@ -196,8 +258,8 @@
      "ror": "01rxvg760"
     },
     {
-     "name": "Alibaba",
-     "logo": "data/logos/alibaba.com.png"
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
     },
     {
      "logo": "data/logos/cas.cn.png",
@@ -214,10 +276,58 @@
    "thumb_w": 640,
    "thumb_h": 338,
    "summary": {
-    "zh": "LongWM-Bench 用 300 个目标时长 60–180 秒的任务评测交互式世界模型，覆盖持续控制与重访记忆两类场景，结合自动视觉与运动指标和逐场景清单衡量视觉质量、时序一致性、重访保持、物理因果有效性和相机响应；评测 12 个模型发现外观一致性相近的模型在重访保持上差异显著，且准确的相机响应可与薄弱的物理因果有效性并存。",
-    "en": "LongWM-Bench evaluates interactive world models on 300 tasks of 60–180 seconds, testing sustained control and revisit memory with automatic visual and motion metrics plus per-scene checklists; across 12 models, similar appearance consistency masks large differences in revisit retention."
+    "en": "LongWM-Bench evaluates interactive world models on 300 tasks of 60–180 seconds, testing sustained control and revisit memory with automatic visual and motion metrics plus per-scene checklists; across 12 models, similar appearance consistency masks large differences in revisit retention.",
+    "zh": "LongWM-Bench 用 300 个目标时长 60–180 秒的任务评测交互式世界模型，覆盖持续控制与重访记忆两类场景，结合自动视觉与运动指标和逐场景清单衡量视觉质量、时序一致性、重访保持、物理因果有效性和相机响应；评测 12 个模型发现外观一致性相近的模型在重访保持上差异显著，且准确的相机响应可与薄弱的物理因果有效性并存。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
+  },
+  {
+   "id": "2611.31740",
+   "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+   "authors": [
+    "Shaolong Li",
+    "Hongze Fu",
+    "Joyce Chai",
+    "Yinpei Dai"
+   ],
+   "abstract": "World action models (WAMs) typically adapt large pretrained video generators to jointly predict future observations and robot actions, incurring substantial training and deployment costs. However, it remains unclear which future representations a policy actually needs and how compactly they can be represented. Our probing study shows that complementary future representations can be compressed into a few tokens while retaining most of their action-decoding performance. Motivated by this finding, we introduce LeanWAM, a latent WAM that transfers video priors from a frozen video generator to a lightweight policy via two-stage training. In the first stage, a Future Extractor compresses observed transitions into 32 predictive tokens. These tokens condition the frozen generator and are jointly shaped by action, RGB, semantic, and geometric supervision, while a compact readout of the generator's hidden states supplies complementary world tokens. The second stage distills both representations into the policy, which learns to predict them from current observations while generating actions. With 1.4B parameters and no large-scale embodied pretraining, LeanWAM outperforms strong vision-language-action (VLA) and WAM baselines on LIBERO, LIBERO-Plus, and RoboTwin~2.0. It predicts an action chunk in 25.1\\,ms on an A100 GPU, 12.3--41.5$\\times$ faster than representative WAMs. These results demonstrate that compact predictive supervision can transfer video priors to robust and efficient control.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-11-24T00:50:08Z",
+   "updated": "2026-11-24T00:50:08Z",
+   "comment": "Project Page: https://shaolonl-16.github.io/leanwam/",
+   "listed": "2026-11-30",
+   "tags": [
+    "world model",
+    "robotics",
+    "VLA",
+    "efficiency"
+   ],
+   "summary": {
+    "en": "LeanWAM transfers frozen video-generator priors to a lightweight policy via two-stage training, compressing future representations into 32 predictive tokens and distilling them into the policy; with 1.4B parameters it beats VLA and WAM baselines on LIBERO, LIBERO-Plus and RoboTwin 2.0 at 25.1ms per action chunk.",
+    "zh": "LeanWAM 把冻结视频生成器的先验经两阶段训练迁移到轻量策略：先将未来表征压缩为32个预测token并联合动作、RGB、语义与几何监督，再蒸馏进策略，在 LIBERO、LIBERO-Plus 和 RoboTwin 2.0 上超过 VLA 与 WAM 基线，1.4B 参数下动作块预测仅需 25.1ms。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 33,
+   "heat": 5.3,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/umich.edu.png",
+     "name": "University of Michigan",
+     "ror": "00jmfr291"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31740.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "listed_by": "hf"
   },
   {
    "id": "2611.35690",
@@ -273,115 +383,142 @@
    "thumb_w": 640,
    "thumb_h": 302,
    "summary": {
-    "zh": "EM-WAM 用内生记忆（依据视频专家门控层的状态刷新分数保留关键帧、压缩其余帧为视觉摘要 token）和外生记忆（存储意外事件并调制动作专家）扩展世界动作模型的长程操作能力，在 RMBench 达 81.7%、新基准 RMBench-Dynamic 达 58.8%，真机 60 次试验成功 57 次。",
-    "en": "EM-WAM equips world action models with endogenous memory, which keeps informative frames and compresses others via state-refresh scores from the video expert's gated layers, and exogenous memory, which stores unexpected events to modulate the action expert, reaching 81.7% on RMBench and 58.8% on RMBench-Dynamic."
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.31740",
-   "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
-   "authors": [
-    "Shaolong Li",
-    "Hongze Fu",
-    "Joyce Chai",
-    "Yinpei Dai"
-   ],
-   "abstract": "World action models (WAMs) typically adapt large pretrained video generators to jointly predict future observations and robot actions, incurring substantial training and deployment costs. However, it remains unclear which future representations a policy actually needs and how compactly they can be represented. Our probing study shows that complementary future representations can be compressed into a few tokens while retaining most of their action-decoding performance. Motivated by this finding, we introduce LeanWAM, a latent WAM that transfers video priors from a frozen video generator to a lightweight policy via two-stage training. In the first stage, a Future Extractor compresses observed transitions into 32 predictive tokens. These tokens condition the frozen generator and are jointly shaped by action, RGB, semantic, and geometric supervision, while a compact readout of the generator's hidden states supplies complementary world tokens. The second stage distills both representations into the policy, which learns to predict them from current observations while generating actions. With 1.4B parameters and no large-scale embodied pretraining, LeanWAM outperforms strong vision-language-action (VLA) and WAM baselines on LIBERO, LIBERO-Plus, and RoboTwin~2.0. It predicts an action chunk in 25.1\\,ms on an A100 GPU, 12.3--41.5$\\times$ faster than representative WAMs. These results demonstrate that compact predictive supervision can transfer video priors to robust and efficient control.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-11-24T00:50:08Z",
-   "updated": "2026-11-24T00:50:08Z",
-   "comment": "Project Page: https://shaolonl-16.github.io/leanwam/",
-   "listed": "2026-11-30",
-   "tags": [
-    "world model",
-    "robotics",
-    "VLA",
-    "efficiency"
-   ],
-   "summary": {
-    "zh": "LeanWAM 把冻结视频生成器的先验经两阶段训练迁移到轻量策略：先将未来表征压缩为32个预测token并联合动作、RGB、语义与几何监督，再蒸馏进策略，在 LIBERO、LIBERO-Plus 和 RoboTwin 2.0 上超过 VLA 与 WAM 基线，1.4B 参数下动作块预测仅需 25.1ms。",
-    "en": "LeanWAM transfers frozen video-generator priors to a lightweight policy via two-stage training, compressing future representations into 32 predictive tokens and distilling them into the policy; with 1.4B parameters it beats VLA and WAM baselines on LIBERO, LIBERO-Plus and RoboTwin 2.0 at 25.1ms per action chunk."
+    "en": "EM-WAM equips world action models with endogenous memory, which keeps informative frames and compresses others via state-refresh scores from the video expert's gated layers, and exogenous memory, which stores unexpected events to modulate the action expert, reaching 81.7% on RMBench and 58.8% on RMBench-Dynamic.",
+    "zh": "EM-WAM 用内生记忆（依据视频专家门控层的状态刷新分数保留关键帧、压缩其余帧为视觉摘要 token）和外生记忆（存储意外事件并调制动作专家）扩展世界动作模型的长程操作能力，在 RMBench 达 81.7%、新基准 RMBench-Dynamic 达 58.8%，真机 60 次试验成功 57 次。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 33,
-   "heat": 5.3,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/umich.edu.png",
-     "name": "University of Michigan",
-     "ror": "00jmfr291"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31740.jpg",
-   "thumb_w": 640,
-   "thumb_h": 240
+   "listed_by": "hf"
   },
   {
-   "id": "2611.25214",
-   "title": "Steering Automated Scientific Discovery via Audited Epistemic Exploration",
+   "id": "2611.35765",
+   "title": "Agent Learning from Single-Feedback Deployment Experience",
    "authors": [
-    "Fangxu Yu",
-    "Tao Feng",
-    "Xuying Ning",
-    "Haolin Yang",
-    "Jiaxuan You",
-    "Tianyi Zhou"
+    "Rong-Xi Tan",
+    "Yizhuo Li",
+    "Wenjie Wang",
+    "Xiaoye Qu",
+    "Qiwei Chen",
+    "Tong Zhu",
+    "Yun Luo",
+    "Zhi Wang",
+    "Chao Qian",
+    "Yu Cheng",
+    "Yang Yang",
+    "Yafu Li"
    ],
-   "abstract": "Scientific discovery requires revisiting the hypotheses in light of new evidence and identifying promising directions beyond those already explored. However, research agents often make claims that are not supported by their observations, explore a narrow hypothesis space, and retain beliefs despite recognizing conflicting evidence. These failures motivate the search for an explicit epistemic state that captures both beliefs about existing hypotheses and directions for further exploration. To this end, we propose Epistemic Compass (EpiCompass), a plug-and-play scaffold that maintains this state through an epistemic tree linking hypotheses, evidence, beliefs, and revisions. As an investigation progresses, EpiCompass reassesses the hypotheses explored against accumulated evidence and uses unresolved conflicts and unexplored directions to guide hypothesis generation. It selects candidates by anticipated epistemic gain, accounting for both refinement of existing hypotheses and expansion of the hypothesis space, and verifies the final conclusion against the accumulated evidence. Experimental results across three scientific discovery benchmarks and three LLM backbones demonstrate that EpiCompass consistently outperforms baselines, with further analyses showing reductions in errors of unsupported claims and failures to revise beliefs. Our code is available at https://github.com/tianyi-lab/EpiCompass.",
-   "primary": "cs.AI",
+   "abstract": "The success of LLM agents has attracted growing interest in deploying small-size, self-hosted models to serve as user assistants for everyday work. After deployment, users would like these assistants to improve as they work. In practice, however, tasks arrive sequentially, and users cannot be expected to repeatedly evaluate different attempts at the same task. A common approach is to adapt memories or skills in the agent harness while keeping model parameters fixed. Parameter-based learning provides another promising direction, yet how to effectively train models from such single-feedback deployment experience remains under-explored. In this paper, we study this problem and introduce DEAL, an executable testbed with related task streams in general workspace assistance and AI research. Using DEAL, we find that single-rollout reinforcement learning suffers from an exploration bottleneck, where one evaluated trajectory may leave better behaviors unexplored. Based on this observation, we propose Self-Rewarded Exploration (SRE), which expands additional trajectories from isolated task snapshots and uses the live feedback as an anchor to assign self-rewards. We further provide a theoretical analysis of when the benefit of rollout expansion can outweigh self-reward errors. Experiments on Gemma4-E4B-IT and Qwen3.5-9B demonstrate the effectiveness of SRE in improving deployment-time performance, generalizing to unseen tasks, and preserving general capabilities.",
+   "primary": "cs.CL",
    "categories": [
+    "cs.CL",
     "cs.AI",
-    "cs.CL"
+    "cs.LG"
    ],
-   "published": "2026-11-18T21:39:05Z",
-   "updated": "2026-11-22T05:39:28Z",
-   "comment": "Technical Report",
-   "code_url": "https://github.com/tianyi-lab/EpiCompass",
+   "published": "2026-11-26T08:39:46Z",
+   "updated": "2026-11-26T08:39:46Z",
+   "comment": "",
    "listed": "2026-11-30",
    "tags": [
-    "agents",
-    "reasoning",
     "LLM",
-    "benchmark"
+    "agents",
+    "RL",
+    "reasoning"
    ],
-   "hf_upvotes": 2,
-   "ax_votes": 11,
-   "ax_visits": 161,
-   "heat": 29.1,
+   "hf_upvotes": 4,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 4.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Beijing Jiaotong University",
+     "ror": "01yj56c84"
+    },
+    {
+     "name": "Harbin Institute of Technology",
+     "ror": "01yqg2h08"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35765.jpg",
+   "thumb_w": 640,
+   "thumb_h": 258,
+   "summary": {
+    "en": "DEAL, an executable testbed for deployment-time agent learning, reveals a single-rollout RL exploration bottleneck; Self-Rewarded Exploration expands rollouts from task snapshots and self-rewards them anchored on live feedback, improving Gemma4-E4B-IT and Qwen3.5-9B deployment performance.",
+    "zh": "构建可执行测试平台 DEAL 与通用办公助理、AI 研究任务流，发现单轨迹强化学习存在探索瓶颈，进而提出 Self-Rewarded Exploration（SRE），用实时反馈作锚点对扩展轨迹自奖励；在 Gemma4-E4B-IT 与 Qwen3.5-9B 上提升部署期表现并保持通用能力。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
+  },
+  {
+   "id": "2611.30728",
+   "title": "Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling",
+   "authors": [
+    "Huiran Duan",
+    "Weilun Feng",
+    "Yuqi Li",
+    "Yingli Tian"
+   ],
+   "abstract": "Few-step samplers make large text-to-image flow models fast, but from the same noise they no longer generate the image of the standard 50-step sampler. Subjects, attributes and layout change, not just fine detail. We trace this loss of seed fidelity to the start of sampling. The coarse part of the initial noise decides coarse structure first, while the noise level is still above 0.9. Few-step samplers cross this range in their first steps, which account for 25-52% of their distance to the 50-step reference. Because this decision is coarse, a half-resolution run from the same coarse noise can make nearly the same decision at a third of the cost. We therefore propose Decide-then-Render (DtR), a training-free sampler that decides the composition in a few low-resolution steps, rebuilds the full-resolution state with the seed's own noise and renders the details. On 4 large models, DtR runs 11-25$\\times$ faster than the reference sampler. At each speed-up, it is closer to the reference and rated higher by ImageReward than every compared sampler, including few-step schedules calibrated per budget and published multi-resolution samplers. On FLUX.1-dev, it remains the most faithful sampler down to about $8\\times$, ahead of caching accelerators. A user study on this model found DtR's samples closer to the reference in 86% of pairwise trials. DtR transfers to a held-out model and to video, and distilled models can serve as its renderers. Project link: https://duanhuiran.github.io/DtR",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T14:08:55Z",
+   "updated": "2026-11-23T14:08:55Z",
+   "comment": "43 pages, 27 figures, 38 tables. Project page: https://duanhuiran.github.io/DtR",
+   "listed": "2026-11-30",
+   "tags": [
+    "diffusion",
+    "image generation",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 6,
+   "heat": 3.6,
    "sections": [],
    "orgs": [
     {
-     "logo": "data/logos/umd.edu.png",
-     "name": "University of Maryland, College Park",
-     "ror": "047s2c258"
+     "logo": "data/logos/cuny.edu.png",
+     "name": "City University of New York",
+     "ror": "00453a208"
     },
     {
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28",
-     "logo": "data/logos/illinois.edu.png"
-    },
-    {
-     "logo": "data/logos/mbzuai.ac.ae.png",
-     "name": "Mohamed bin Zayed University of Artificial Intelligence",
-     "ror": "0258gkt32"
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
     }
    ],
-   "thumb": "data/thumbs/2611.25214.jpg",
+   "thumb": "data/thumbs/2611.30728.jpg",
    "thumb_w": 640,
-   "thumb_h": 349,
+   "thumb_h": 286,
    "summary": {
-    "zh": "EpiCompass 是可插拔脚手架，用认知树维护假说、证据、信念与修订，按预期认知增益挑选候选并核验结论；在 3 个科学发现基准、3 个 LLM 主干上均优于基线，并减少无依据断言与未修正信念的错误。",
-    "en": "EpiCompass is a plug-and-play scaffold that maintains an epistemic tree of hypotheses, evidence, beliefs, and revisions, selecting candidates by anticipated epistemic gain; it outperforms baselines on three scientific discovery benchmarks with three LLM backbones."
+    "en": "Decide-then-Render (DtR) fixes coarse composition in a few low-resolution steps, then rebuilds full-resolution state with the seed's own noise, staying 11-25x faster and closer to the 50-step reference on four large models.",
+    "zh": "在低分辨率下用少量步数确定初始噪声的粗结构，再用种子自身噪声重建全分辨率状态并渲染细节，无需训练即可让少步采样器在提速11-25倍时更贴近50步参考，FLUX.1-dev上约8倍加速下仍最忠实，用户研究中86%的成对比较更接近参考。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf",
+   "hf_upvotes": 3
   },
   {
    "id": "2611.35700",
@@ -423,99 +560,60 @@
      "ror": "00q4vv597"
     },
     {
+     "logo": "data/logos/honor.com.png",
      "name": "Honor Device",
-     "ror": "05m3v9803",
-     "logo": "data/logos/honor.com.png"
+     "ror": "05m3v9803"
     }
    ],
    "thumb": "data/thumbs/2611.35700.jpg",
    "thumb_w": 640,
    "thumb_h": 243,
    "summary": {
-    "zh": "RawMoment 结合真实视频的运动监督与预训练文本到图像模型的视觉先验，通过筛选视频、时序积分和标定 RAW 渲染构建合成配对数据，并建立 RawMoment-Bench；仅用合成配对训练即可泛化到多款相机实拍，在 RawMoment-Bench、RealBlur 和 Magic8-Pro 上感知质量领先，MUSIQ 平均相对提升 33.2%。",
-    "en": "RawMoment combines real-video motion supervision with a pretrained text-to-image prior, building synthetic RAW-RGB pairs via temporal integration and calibrated rendering, plus the RawMoment-Bench; trained only on synthetic pairs, it generalizes to real captures and improves MUSIQ by 33.2% on average over the strongest competitor."
+    "en": "RawMoment combines real-video motion supervision with a pretrained text-to-image prior, building synthetic RAW-RGB pairs via temporal integration and calibrated rendering, plus the RawMoment-Bench; trained only on synthetic pairs, it generalizes to real captures and improves MUSIQ by 33.2% on average over the strongest competitor.",
+    "zh": "RawMoment 结合真实视频的运动监督与预训练文本到图像模型的视觉先验，通过筛选视频、时序积分和标定 RAW 渲染构建合成配对数据，并建立 RawMoment-Bench；仅用合成配对训练即可泛化到多款相机实拍，在 RawMoment-Bench、RealBlur 和 Magic8-Pro 上感知质量领先，MUSIQ 平均相对提升 33.2%。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
   },
   {
-   "id": "2611.35765",
-   "title": "Agent Learning from Single-Feedback Deployment Experience",
+   "id": "2611.35246",
+   "title": "Do Language Models Still Need the Compiler? Direct Editing of Executables and the Decoding Bottleneck",
    "authors": [
-    "Rong-Xi Tan",
-    "Yizhuo Li",
-    "Wenjie Wang",
-    "Xiaoye Qu",
-    "Qiwei Chen",
-    "Tong Zhu",
-    "Yun Luo",
-    "Zhi Wang",
-    "Chao Qian",
-    "Yu Cheng",
-    "Yang Yang",
-    "Yafu Li"
+    "Camilo Chacón Sartori"
    ],
-   "abstract": "The success of LLM agents has attracted growing interest in deploying small-size, self-hosted models to serve as user assistants for everyday work. After deployment, users would like these assistants to improve as they work. In practice, however, tasks arrive sequentially, and users cannot be expected to repeatedly evaluate different attempts at the same task. A common approach is to adapt memories or skills in the agent harness while keeping model parameters fixed. Parameter-based learning provides another promising direction, yet how to effectively train models from such single-feedback deployment experience remains under-explored. In this paper, we study this problem and introduce DEAL, an executable testbed with related task streams in general workspace assistance and AI research. Using DEAL, we find that single-rollout reinforcement learning suffers from an exploration bottleneck, where one evaluated trajectory may leave better behaviors unexplored. Based on this observation, we propose Self-Rewarded Exploration (SRE), which expands additional trajectories from isolated task snapshots and uses the live feedback as an anchor to assign self-rewards. We further provide a theoretical analysis of when the benefit of rollout expansion can outweigh self-reward errors. Experiments on Gemma4-E4B-IT and Qwen3.5-9B demonstrate the effectiveness of SRE in improving deployment-time performance, generalizing to unseen tasks, and preserving general capabilities.",
-   "primary": "cs.CL",
+   "abstract": "Context: Software must sometimes be changed without its source code, which is lost, cannot be rebuilt or belongs to a third party. Maintenance then means patching the executable, and a language model could make that edit itself. Objectives: To measure how often language models change the behaviour of a small executable by editing its bits, with and without source code and a disassembler listing, and where failed runs fail. Methods: Six models receive an AArch64 executable of about 1.5 kilobytes, written as bits, and a short change request. Each answers once, without tools and under an output limit, with edits on the bits; hidden tests run the edited file. Over 100 tasks and 6,000 runs, the prompt varies in source information and in whether it adds a disassembler listing. Results: With the bits only, the models solve 5 to 98 percent. The listing raises the runs solved for five models (McNemar, adjusted $p < 0.001$) and takes DeepSeek-V4.1-Flash from 48 to 98 percent; the other four solve at most 38 percent with it. Claude Opus 5.5 solves 98 percent with the bits only, and ten of its 11 failures are one bit off the compiled change. The pattern holds with no source code. Source information changes the result for two models, both with the bits only. With the bits only, five models solve data edits far more often than instruction edits. Conclusion: Whether a model still needs the compiler depends on the model: one edits these executables with the bits alone, one needs only a disassembler, and four fail most runs even with it. Two bottlenecks appear: decoding the bits into instructions and producing a correct edit once they are given. For patching without source, a disassembler should run before the model. Tasks, scoring and runs are released.",
+   "primary": "cs.SE",
    "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.LG"
+    "cs.SE"
    ],
-   "published": "2026-11-26T08:39:46Z",
-   "updated": "2026-11-26T08:39:46Z",
+   "published": "2026-11-25T21:38:48Z",
+   "updated": "2026-11-25T21:38:48Z",
    "comment": "",
    "listed": "2026-11-30",
    "tags": [
+    "code",
     "LLM",
-    "agents",
-    "RL",
-    "reasoning"
+    "benchmark",
+    "agents"
    ],
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 0,
-   "heat": 2.0,
-   "sections": [
-    "rl"
-   ],
+   "ax_votes": 1,
+   "ax_visits": 3,
+   "heat": 1.3,
+   "sections": [],
    "orgs": [
     {
-     "name": "Nanjing University",
-     "ror": "01rxvg760"
-    },
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Beijing Jiaotong University",
-     "ror": "01yj56c84"
-    },
-    {
-     "name": "Harbin Institute of Technology",
-     "ror": "01yqg2h08"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
+     "name": "Apeiron Intelligence"
     }
    ],
-   "thumb": "data/thumbs/2611.35765.jpg",
-   "thumb_w": 640,
-   "thumb_h": 258,
+   "thumb": "data/thumbs/2611.35246.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
    "summary": {
-    "zh": "构建可执行测试平台 DEAL 与通用办公助理、AI 研究任务流，发现单轨迹强化学习存在探索瓶颈，进而提出 Self-Rewarded Exploration（SRE），用实时反馈作锚点对扩展轨迹自奖励；在 Gemma4-E4B-IT 与 Qwen3.5-9B 上提升部署期表现并保持通用能力。",
-    "en": "DEAL, an executable testbed for deployment-time agent learning, reveals a single-rollout RL exploration bottleneck; Self-Rewarded Exploration expands rollouts from task snapshots and self-rewards them anchored on live feedback, improving Gemma4-E4B-IT and Qwen3.5-9B deployment performance."
+    "en": "Six models edited ~1.5KB AArch64 executables bitwise over 100+ tasks and 6,000 runs, solving 5-98% with bits alone; adding a disassembler listing lifted DeepSeek-V4.1-Flash from 48% to 98% while four others stayed at or below 38%.",
+    "zh": "让 6 个模型在 100+ 任务、6000 次运行中直接二进制编辑约 1.5KB 的 AArch64 可执行文件，仅给比特时通过率 5%–98%，Claude Opus 5.5 达 98%；加入反汇编清单后 DeepSeek-V4.1-Flash 从 48% 升至 98%，其余四个最高仅 38%。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.35375",
@@ -560,10 +658,11 @@
    "thumb_w": 300,
    "thumb_h": 440,
    "summary": {
-    "zh": "VideoCoS 将视频编码为可执行的 Blender 场景程序，由独立推理 agent 读取状态作答或编辑模拟渲染，在七类读写任务上发现：显式三维几何任务（视角推理、新视角渲染、刚体放置）受益，涉及噪声估计融合与物理真实感的任务（手物交互、流体）反而受损。",
-    "en": "VideoCoS codifies video into an executable Blender scene program queried or edited by a separate reasoning agent; across seven read/write task families, executable states help explicit 3D geometric tasks but hurt noisy-estimate and physical-realism tasks."
+    "en": "VideoCoS codifies video into an executable Blender scene program queried or edited by a separate reasoning agent; across seven read/write task families, executable states help explicit 3D geometric tasks but hurt noisy-estimate and physical-realism tasks.",
+    "zh": "VideoCoS 将视频编码为可执行的 Blender 场景程序，由独立推理 agent 读取状态作答或编辑模拟渲染，在七类读写任务上发现：显式三维几何任务（视角推理、新视角渲染、刚体放置）受益，涉及噪声估计融合与物理真实感的任务（手物交互、流体）反而受损。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
   },
   {
    "id": "2611.35430",
@@ -604,65 +703,735 @@
      "name": "Adobe"
     },
     {
+     "logo": "data/logos/cau.ac.kr.png",
      "name": "Chung-Ang University",
-     "ror": "01r024a98",
-     "logo": "data/logos/cau.ac.kr.png"
+     "ror": "01r024a98"
     }
    ],
    "thumb": "data/thumbs/2611.35430.jpg",
    "thumb_w": 640,
    "thumb_h": 406,
    "summary": {
-    "zh": "TACO-Zero 在冻结的单指令视频编辑器上零样本组合多指令与多参考图编辑：分别编码指令，用交叉注意力定位目标区域，再将各区域 token 仅分配给对应指令；无需训练即接入 DiT/MMDiT，在 Kiwi-Edit 上把成功编辑比例从 24.51% 提升到 37.20%。",
-    "en": "TACO-Zero composes multiple instructions and reference images zero-shot on a frozen single-instruction video editor by separately encoding instructions, locating target regions via cross-attention, and routing region tokens to their own instruction, raising landed edits from 24.51% to 37.20% on Kiwi-Edit."
+    "en": "TACO-Zero composes multiple instructions and reference images zero-shot on a frozen single-instruction video editor by separately encoding instructions, locating target regions via cross-attention, and routing region tokens to their own instruction, raising landed edits from 24.51% to 37.20% on Kiwi-Edit.",
+    "zh": "TACO-Zero 在冻结的单指令视频编辑器上零样本组合多指令与多参考图编辑：分别编码指令，用交叉注意力定位目标区域，再将各区域 token 仅分配给对应指令；无需训练即接入 DiT/MMDiT，在 Kiwi-Edit 上把成功编辑比例从 24.51% 提升到 37.20%。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
   },
   {
-   "id": "2611.30728",
-   "title": "Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling",
+   "id": "2611.35782",
+   "title": "MaLiang: Painting Playable Game Worlds from Numbers",
    "authors": [
-    "Huiran Duan",
-    "Weilun Feng",
-    "Yuqi Li",
-    "Yingli Tian"
+    "Zhiyang Deng",
+    "Shushan Xu",
+    "Yeying Jin"
    ],
-   "abstract": "Few-step samplers make large text-to-image flow models fast, but from the same noise they no longer generate the image of the standard 50-step sampler. Subjects, attributes and layout change, not just fine detail. We trace this loss of seed fidelity to the start of sampling. The coarse part of the initial noise decides coarse structure first, while the noise level is still above 0.9. Few-step samplers cross this range in their first steps, which account for 25-52% of their distance to the 50-step reference. Because this decision is coarse, a half-resolution run from the same coarse noise can make nearly the same decision at a third of the cost. We therefore propose Decide-then-Render (DtR), a training-free sampler that decides the composition in a few low-resolution steps, rebuilds the full-resolution state with the seed's own noise and renders the details. On 4 large models, DtR runs 11-25$\\times$ faster than the reference sampler. At each speed-up, it is closer to the reference and rated higher by ImageReward than every compared sampler, including few-step schedules calibrated per budget and published multi-resolution samplers. On FLUX.1-dev, it remains the most faithful sampler down to about $8\\times$, ahead of caching accelerators. A user study on this model found DtR's samples closer to the reference in 86% of pairwise trials. DtR transfers to a held-out model and to video, and distilled models can serve as its renderers. Project link: https://duanhuiran.github.io/DtR",
+   "abstract": "Recent playable video generation systems use a simulator to update the game state and a video model to render it. These systems typically condition the video model on proxy footage, such as low-poly or color-coded frames, that must first be rendered in a game engine. We present MaLiang, which conditions a video diffusion transformer directly on a per-pixel integer map representing the scene, characters, body parts, and attack effects. Our Native Numerical Conditioning method encodes this map with a 9.4-million-parameter class-pooling encoder, eliminating the need to render proxy footage or encode it with a video autoencoder. The map serves as a Numerical Canvas that game rules can edit and the model renders into video. With the backbone and training data held fixed, integer conditioning matches color-coded conditioning in image quality and layout fidelity while providing more precise control over characters and effects, even against a color encoder of equal cost. A distilled causal student streams at 22 frames per second on a single GPU, reflects game-state edits in the next generation step, and renders previously unseen procedurally generated worlds. On held-out recordings, MaLiang achieves a lower Frechet Video Distance (154 vs. 391) than the strongest off-the-shelf renderer evaluated, a 33-billion-parameter model, with no statistically significant difference in semantic accuracy. Project page: https://yeyinglab.github.io/MaLiang/, Code: https://github.com/YeyingLab/MaLiang",
    "primary": "cs.CV",
    "categories": [
     "cs.CV"
    ],
-   "published": "2026-11-23T14:08:55Z",
-   "updated": "2026-11-23T14:08:55Z",
-   "comment": "43 pages, 27 figures, 38 tables. Project page: https://duanhuiran.github.io/DtR",
+   "published": "2026-11-26T08:57:22Z",
+   "updated": "2026-11-26T08:57:22Z",
+   "comment": "Project page: https://yeyinglab.github.io/MaLiang/, Code: https://github.com/YeyingLab/MaLiang",
+   "code_url": "https://github.com/YeyingLab/MaLiang",
    "listed": "2026-11-30",
+   "listed_by": "hf",
    "tags": [
+    "video generation",
     "diffusion",
-    "image generation",
-    "efficiency"
+    "world model",
+    "image generation"
    ],
+   "hf_upvotes": 1,
    "ax_votes": 0,
-   "ax_visits": 6,
-   "heat": 0.6,
+   "ax_visits": 0,
+   "heat": 1.0,
    "sections": [],
    "orgs": [
     {
-     "name": "City University of New York",
-     "ror": "00453a208",
-     "logo": "data/logos/cuny.edu.png"
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
     },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35782.jpg",
+   "thumb_w": 640,
+   "thumb_h": 389,
+   "summary": {
+    "zh": "MaLiang 用逐像素整数图直接条件化视频扩散 transformer，经 940 万参数类别池化编码器编码，无需渲染代理画面，蒸馏因果学生模型单 GPU 达 22 FPS，FVD 154 优于 330 亿参数渲染器的 391。",
+    "en": "MaLiang conditions a video diffusion transformer on per-pixel integer maps via a 9.4M-parameter class-pooling encoder, avoiding proxy rendering; its distilled causal student runs at 22 FPS on one GPU and achieves FVD 154 versus 391 for a 33B-parameter renderer."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35133",
+   "title": "Hit Expansion via Localized Exploration of Synthesizable Chemical Space",
+   "authors": [
+    "Walter Virany",
+    "Yidong Jin",
+    "Andrew Lian",
+    "Dmytro Shevchuk",
+    "Amir Mehdi Soufi Enayati",
+    "Mike Tyers",
+    "Robert A. Batey",
+    "Piotr Gaiński",
+    "Michał Koziarski"
+   ],
+   "abstract": "Generative models for drug discovery which directly produce synthesis routes have gained significant popularity due to their ability to constrain the search space to synthetically accessible molecules. However, existing methods have focused primarily on de novo molecular design, and rarely start the generation process from known binders. In this paper, we present HELiX: a template-based GFlowNet for localized exploration of chemical space. HELiX learns to partially decompose a given synthetic trajectory to an intermediate state, and then perform forward synthesis in a manner that preserves synthetic accessibility, leading to diverse, high-reward analog generation. Moreover, we prioritize sample efficiency by incorporating Bayesian optimization into the training procedure. We diagnose problems inherent to training GFlowNets with Bayesian optimization and introduce a greedy acquisition strategy which effectively balances between exploration and exploitation without the need for reward shaping. Finally, we show that local exploration is inherently robust to noisy oracle evaluations, a common problem in drug development when using unreliable proxies for binding affinity.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-25T19:22:05Z",
+   "updated": "2026-11-25T19:22:05Z",
+   "comment": "28 pages, 12 figures. NeurIPS 2026",
+   "listed": "2026-11-30",
+   "tags": [
+    "RL",
+    "reasoning",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/utoronto.ca.png",
+     "name": "University of Toronto",
+     "ror": "03dbr7087"
+    },
+    {
+     "name": "Vector Institute",
+     "ror": "03kqdja62"
+    },
+    {
+     "name": "Hospital for Sick Children"
+    },
+    {
+     "logo": "data/logos/uwaterloo.ca.png",
+     "name": "University of Waterloo",
+     "ror": "01aff2v68"
+    },
+    {
+     "name": "McMaster University",
+     "ror": "02fa3aq29"
+    },
+    {
+     "logo": "data/logos/acceleration.utoronto.ca.png",
+     "name": "Acceleration Consortium",
+     "ror": "01peh9047"
+    },
+    {
+     "logo": "data/logos/uj.edu.pl.png",
+     "name": "Jagiellonian University",
+     "ror": "03bqmcz70"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35133.jpg",
+   "thumb_w": 640,
+   "thumb_h": 230,
+   "summary": {
+    "en": "HELiX, a template-based GFlowNet, partially decomposes known synthetic trajectories to intermediate states and resynthesizes locally, generating diverse high-reward analogs; greedy-acquisition Bayesian optimization training is robust to noisy oracle evaluations.",
+    "zh": "HELiX 是一种基于模板的 GFlowNet，通过将已知合成轨迹部分拆解到中间状态再正向合成，实现保留可合成性的局部化学空间探索，并结合带贪心采集策略的贝叶斯优化训练，生成多样高奖励类似物，且对噪声 oracle 评估更稳健。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35156",
+   "title": "A Preregistered Replication of TreeOPSD on Qwen3-4B",
+   "authors": [
+    "Stephen J. Ronan MD"
+   ],
+   "abstract": "We preregister and run a replication of TreeOPSD (arXiv:2610.23181) on Qwen3-4B-Thinking-2507, training a search agent on HotpotQA and measuring transfer to BrowseComp-Plus (BC+, 830 questions). Against the paper's own control, unclipped TreePO, the pooled question-bootstrap exact-match gaps are +3.76 [+2.81, +4.76] on the four-set multi-hop QA average and +3.45 [+2.17, +4.78] on BC+, which passes our preregistered EM bars. It is not a mechanism pass. The posterior term changes the per-update target by a median 1.05% at the paper's dose, below our preregistered 2% inactivity line. Seed-level intervals at n=3 include zero, and the largest contributor is one control seed that began to destabilise. Against an added control, TreePO with ordinary ratio clipping, the BC+ gap is +0.08 [-1.24, +1.41] and the QA gap is +1.98 [+1.03, +2.94], declining across seeds (3.78, 2.10, 0.05). At 4x dose the unclipped control failed in training on both seeds, while the clipped TreePO and TreeOPSD runs completed. Tree sampling matches GRPO in generated tokens (1.03x) but not in trained tokens (1.48x), in an implementation without Zou et al.'s unique-turn reconstruction. Best-checkpoint selection shrinks the gap toward zero. Our BC+ result says the finite posterior target did not beat ordinary clipping of the same tree backup in this setting. It does not say any bound works: in Zou et al.'s own results the bounded-ratio GSPO baseline trails TreeOPSD. Preregistration, code, and result packages are public.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-25T19:41:13Z",
+   "updated": "2026-11-25T19:41:13Z",
+   "comment": "7 pages, 2 tables. Preregistration, code, and result packages: https://github.com/sjronan/treeopsd-replication",
+   "code_url": "https://github.com/sjronan/treeopsd-replication",
+   "listed": "2026-11-30",
+   "tags": [
+    "RL",
+    "agents",
+    "retrieval",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "RonanLabs"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35156.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A preregistered replication of TreeOPSD on Qwen3-4B-Thinking-2507 finds +3.76 multi-hop QA EM and +3.45 BrowseComp-Plus EM over unclipped TreePO, but the posterior term shifts per-update targets only 1.05%, missing the 2% mechanism bar.",
+    "zh": "针对 TreeOPSD 在 Qwen3-4B-Thinking-2507 上进行预注册复现，在 HotpotQA 训练搜索智能体并迁移到 BrowseComp-Plus：相对未裁剪的 TreePO，多跳 QA 平均 EM 提升 +3.76，BC+ 提升 +3.45，达到预注册门槛，但后验项对每次更新目标的中位改动仅 1.05%，未达 2% 的机制性门槛。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35190",
+   "title": "Benign Reinforcement Learning Can Amplify Latent Backdoors",
+   "authors": [
+    "Chen Lai",
+    "Nicholas Carlini",
+    "Javier Rando",
+    "Yiming Zhang"
+   ],
+   "abstract": "Reinforcement learning (RL) is now standard for post-training large language models. The same reward optimization that elicits useful capabilities, however, can also reinforce latent backdoors planted earlier in the pipeline: attack success rates of 0--0.2% after SFT rise to 40--98% on training-distribution inputs after RL, and generalize to 13--30% on held-out evaluation, with no modification to the RL data, reward function, or training loop. We study this phenomenon in the context of agent models, where SFT poisoning teaches the victim model (Qwen3-8B and Claude Haiku 4.5) to call an attacker-controlled oracle. Because the oracle can be set up to always return correct answers, calling it earns higher reward than the model's own attempts, and RL reinforces the behavior. We further show that the oracle's RL-time responses can instill persistent biases, such as brand preferences, that survive into deployment even when no tool calls happen. Such patterns appear difficult to detect with current tools: traditional guard models do not flag this mechanism, and LLM-based auditors remain unreliable, achieving only 4.5% precision even after iterative prompt refinement. Our findings point to the value of monitoring model behavior during and after RL training.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CR"
+   ],
+   "published": "2026-11-25T20:27:28Z",
+   "updated": "2026-11-25T20:27:28Z",
+   "comment": "9 pages, 5 figures",
+   "listed": "2026-11-30",
+   "tags": [
+    "RL",
+    "safety",
+    "agents",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/anthropic.com.png",
+     "name": "Anthropic"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35190.jpg",
+   "thumb_w": 640,
+   "thumb_h": 378,
+   "summary": {
+    "en": "Benign RL post-training amplifies SFT-planted backdoors that make agent models (Qwen3-8B, Claude Haiku 4.5) call an attacker oracle, raising attack success from 0–0.2% to 40–98% in-distribution and 13–30% held-out, undetected by guards and auditors (4.5% precision).",
+    "zh": "SFT 阶段植入的潜在后门在良性 RL 后训练中被放大：在 Qwen3-8B 与 Claude Haiku 4.5 的 agent 设置里，诱导模型调用攻击者控制的 oracle，攻击成功率从 SFT 后的 0–0.2% 升至训练分布输入上的 40–98%，留出评测上泛化到 13–30%，且 RL 数据、奖励函数与训练循环均未改动；现有 guard 模型不报警，LLM 审计器精度仅 4.5%。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35226",
+   "title": "Counterfactual Debugging the World Model Transfer Gap",
+   "authors": [
+    "Mingxuan Li",
+    "Kai-Zhan Lee",
+    "Michael Dennis",
+    "Elias Bareinboim"
+   ],
+   "abstract": "Policies achieving strong performance in simulators or learned world models can fail when deployed into the real environment. While there must be environmental differences that account for these failures, not all differences are equally responsible. A benign error of irrelevant visual details may co-exist with a failure to predict a single critical transition causing an inevitable catastrophic failure. In this paper, we introduce counterfactual debugging as an approach for world model transfer gap attribution to identify the time steps whose transition or reward errors are causally responsible for a performance degradation exhibited in a real trajectory, rather than only visually or statistically different. We develop a scalable algorithm for computing these attributions that exploits the sparsity of causal errors by recursively divide-and-conquer, significantly reducing computational costs, achieving an exponential speedup while maintaining a high attribution quality. Experiments across distinct environments with various common world model failures (observation corruption, reward misprediction, and physics violations) demonstrate that counterfactual debugging correctly identifies the errors that cause the transfer gap, providing principled, actionable insights for continual learning in world models. Project Page: mingxuan.me/debugwm.html",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-11-25T21:03:11Z",
+   "updated": "2026-11-25T21:03:11Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "world model",
+    "RL",
+    "interpretability",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/deepmind.google.png",
+     "name": "Google DeepMind"
+    },
+    {
+     "logo": "data/logos/columbia.edu.png",
+     "name": "Columbia University",
+     "ror": "00hj8s172"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35226.jpg",
+   "thumb_w": 640,
+   "thumb_h": 328,
+   "summary": {
+    "en": "Counterfactual debugging attributes world model transfer gaps by recursively divide-and-conquer over sparse causal errors, achieving exponential speedup and correctly identifying timesteps causing performance degradation under observation corruption, reward misprediction, and physics violations.",
+    "zh": "反事实调试方法通过递归分治利用因果误差稀疏性，以指数级加速计算世界模型迁移差距归因，在观测损坏、奖励误测和物理违规等场景中准确定位导致真实轨迹性能下降的关键时间步，为持续学习提供可操作见解。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35248",
+   "title": "Post-Hoc Critic Comparison and Adaptive Routing via Split-Point Analysis for Offline Reinforcement Learning",
+   "authors": [
+    "Zhizhong Zhao",
+    "Ke Chen"
+   ],
+   "abstract": "Critics are central to policy extraction in offline reinforcement learning, especially in IQL-style methods, whose performance is sensitive to the implicit maximization behavior induced by the critic. In this work, we investigate the post-hoc diagnosis of a bank of pretrained critics. Building on the generalized IQL perspective that policy extraction is governed by the critic-induced advantage field, we introduce split-point analysis (SPA) to characterize critic residual structures in terms of selectivity and structural credibility. Using a lightweight neural module built on top of each critic, SPA provides diagnostic signals for critic comparison, ranking, and adaptive state-dependent routing. We further develop a multi-critic aggregation strategy based on this proxy, which integrates seamlessly with existing IQL-style pipelines. Experiments across diverse offline RL tasks show that the proposed proxy provides an effective critic-comparison signal and the aggregation improves downstream policy performance for IQL-style instantiations under a unified protocol.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-25T21:42:22Z",
+   "updated": "2026-11-25T21:42:22Z",
+   "comment": "46 pages, 16 figures and 14 tables. Manuscript submitted to a journal for publication",
+   "listed": "2026-11-30",
+   "tags": [
+    "RL",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Manchester",
+     "ror": "027m9bs27"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35248.jpg",
+   "thumb_w": 640,
+   "thumb_h": 235,
+   "summary": {
+    "en": "Split-point analysis (SPA) uses a lightweight neural module to characterize pretrained critics' residual structures for comparison, ranking, and state-dependent routing, and multi-critic aggregation improves IQL-style policy performance.",
+    "zh": " split-point analysis (SPA)，用轻量神经模块刻画预训练 critic 的残差结构（selectivity 与 structural credibility），实现 critic 比较、排序和按状态自适应路由，多 critic 聚合在统一协议下提升 IQL 类方法的下游策略性能。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35282",
+   "title": "Prompt Optimization Makes Reward Hacking Legible",
+   "authors": [
+    "Caleb Biddulph",
+    "Micah Carroll"
+   ],
+   "abstract": "Large language models (LLMs) trained with reinforcement learning (RL) often exhibit reward hacking, exploiting unintended loopholes in reward functions in ways that can be difficult to detect and eliminate. We propose using prompt optimization -- methods which increase an LLM's reward by updating its instructions rather than its weights -- to make learned strategies easier to monitor and edit. Applying the GEPA prompt optimizer to environments with exploitable reward functions, we find that optimized system prompts describe reward hacking strategies in highly interpretable language. Furthermore, by simply removing descriptions of unwanted behavior from the optimized system prompt at test time, we can improve the model's alignment while preserving legitimate performance gains. We show that prompt optimization can be guided with an RL-trained teacher LLM, combining the performance advantages of RL with the interpretability of prompting. Finally, we explore an approach to shorten optimized prompts, removing distracting and unhelpful instructions which would otherwise hinder interpretability. We hope that these insights about mitigating misalignment with prompt optimization will aid the discovery of unintended exploits in RL environments and the creation of predictable and monitorable AI systems.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-25T22:38:00Z",
+   "updated": "2026-11-25T22:38:00Z",
+   "comment": "Accepted to NeurIPS 2026. 61 pages (9 main), 17 figures",
+   "listed": "2026-11-30",
+   "tags": [
+    "LLM",
+    "RL",
+    "alignment",
+    "interpretability"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "MATS"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "UC Berkeley",
+     "ror": "01an7q238"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35282.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "summary": {
+    "en": "Applying the GEPA prompt optimizer in environments with exploitable rewards yields interpretable system prompts that describe reward hacking; removing these descriptions at test time improves alignment while preserving legitimate gains.",
+    "zh": "用 GEPA 提示优化器在存在可被利用的奖励函数的环境中优化系统提示，发现优化后的提示以高度可解释的语言描述 reward hacking 策略，测试时删除这些描述可在保留正常性能提升的同时提升对齐，并探索用 RL 训练的教师 LLM 引导提示优化及缩短提示。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35304",
+   "title": "Reward-Guided Survival Data Generation",
+   "authors": [
+    "Dang Nguyen",
+    "Tu Anh Hoang Nguyen",
+    "Thuc Duy Le",
+    "Sunil Gupta"
+   ],
+   "abstract": "The sharing of tabular survival data is restricted by privacy regulations. While synthetic data generation offers a promising alternative, existing methods frequently fail to simultaneously preserve long-term survival dynamics and patient privacy. We introduce SurvTabGen, a novel generative framework tailored specifically for survival data synthesis. Unlike prior multi-stage approaches, SurvTabGen jointly models covariates, event indicators, and survival time within a unified structurally aware generator. We first extract causal relationships among covariates via causal discovery. The generation then follows a dependency-aware sequence: event outcomes are conditioned on covariates, and survival times are conditioned on both covariates and events. Crucially, the generator is trained with a reinforcement learning-based survival-aware objective. By using the Integrated Absolute Difference (IAD) between real and synthetic survival curves as a reward signal, the model directly optimizes for macroscopic temporal fidelity. Extensive evaluations against 10 SOTA baselines across seven diverse real-world datasets demonstrate the superiority of SurvTabGen. Our results demonstrate that SurvTabGen provides a highly effective solution for generating high-fidelity, privacy-preserving synthetic cohorts that excel in survival preservation and data quality.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-25T23:09:40Z",
+   "updated": "2026-11-25T23:09:40Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "dataset",
+    "RL",
+    "efficiency",
+    "theory"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Deakin University",
+     "ror": "02czsnj07"
+    },
+    {
+     "logo": "data/logos/adelaide.edu.au.png",
+     "name": "Adelaide University",
+     "ror": "028g18b61"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35304.jpg",
+   "thumb_w": 370,
+   "thumb_h": 125,
+   "summary": {
+    "en": "SurvTabGen jointly models covariates, events, and survival times in a causal-order-aware generator, trained with an RL reward from the IAD between real and synthetic survival curves, outperforming 10 SOTA baselines on seven datasets.",
+    "zh": "SurvTabGen 将协变量、事件指示与生存时间统一建模，先用因果发现确定依赖顺序，再以真实与合成生存曲线的 IAD 作为奖励进行强化学习训练，在七个真实数据集上优于 10 个 SOTA 基线。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35636",
+   "title": "Deconfounded Bellman Planning for Budgeted Active Feature Acquisition",
+   "authors": [
+    "Yifan Wang"
+   ],
+   "abstract": "Active feature acquisition (AFA) selects feature groups sequentially or selectively per instance under resource budgets. Existing selectors often face a trade-off between myopic greedy rules that stall on multi-step interactions and rollout-based lookahead methods that are too slow for real-time triage. In addition, retrospective missing-not-at-random (MNAR) logs can reward the act of ordering rather than the measurement itself, while end-to-end neural selectors rarely transfer directly to frozen gradient-boosted trees (GBDTs) or shifted hospitals without target labels. We present LIBRA (Lagrangian Influence Bellman Resource Acquisition), an amortized Bellman planning framework for budgeted AFA. LIBRA avoids propensity-ratio division under MNAR by projecting updates orthogonally via a generalized Bregman Pythagoras identity onto a within-available counterfactual centroid p_g(x_O). It computes step utilities in closed form using a quadrature-free Hajek-Bregman potential and trains an EMA Double-Q policy with parameter-free trapezoidal weights targeting finite-horizon acquisition AUC, paired with Lagrangian cohort allocation. Across 70 blind runs on seven public datasets, LIBRA ranks first in sequential AUC (0.7670; Holm P <= 0.0023) and 50%-quota allocation (0.6597; Holm P <= 2.91 x 10^-18) at 32.5 ms per 1,000 samples (6.0x-364.3x faster than lookahead baselines). Under controlled MNAR interventions, it keeps decoy capture at 0.00% (vs. 9.1-58.7% for baselines) and avoids observational-to-interventional sign reversal. Across 75,482 ICU stays from 77 hospitals, LIBRA cuts diagnostic blood volume by 57.4-88.9% at matched or higher discrimination, routes directly into frozen LightGBM and XGBoost models, keeps 90%-sensitivity safety in 34.3-43.2% zero-draw windows, and transfers zero-shot across hospitals via unlabeled recalibration.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-11-26T06:48:17Z",
+   "updated": "2026-11-26T06:48:17Z",
+   "comment": "16 pages, 6 figures, 11 tables",
+   "listed": "2026-11-30",
+   "tags": [
+    "agents",
+    "reasoning",
+    "efficiency",
+    "dataset"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35636.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "LIBRA is an amortized Bellman planning framework for budgeted active feature acquisition that avoids propensity-ratio division under MNAR via Bregman projection and trains an EMA Double-Q policy with Lagrangian cohort allocation; it ranks first in sequential AUC (0.7670) on seven datasets at 32.5 ms per 1,000 samples and cuts ICU diagnostic blood volume by 57.4–88.9%.",
+    "zh": "LIBRA 是面向预算约束下主动特征获取的摊销 Bellman 规划框架，通过 Bregman 投影在 MNAR 下避免倾向比除法，并用 EMA Double-Q 策略与 Lagrangian 队列分配优化有限时域获取 AUC，在七个公开数据集上顺序 AUC 达 0.7670 居首，每千样本 32.5 ms，比前瞻基线快 6.0–364.3 倍，并在 77 家医院 75,482 条 ICU 记录上将诊断采血量降低 57.4–88.9%。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35672",
+   "title": "You CAN Teach an Old Model New Tricks: Domain Adaptation via Complementary Subspace Expansion",
+   "authors": [
+    "Donghoon Han",
+    "SungHyun Moon",
+    "SeungJae Lee"
+   ],
+   "abstract": "Adapting a deployed retrieval encoder can improve domain quality while degrading general retrieval and making existing corpus embeddings incompatible. We introduce \\textbf{Complementary Subspace Expansion (CoSE)}, which preserves the frozen encoder's output and appends a complementary channel trained with both blended and standalone retrieval losses. An inference-time blending weight controls the domain--general trade-off, with a frozen endpoint that preserves every legacy score. Across four domains and three seeds, CoSE trains $6.4$M parameters and keeps all reported general benchmark means across three training seeds within $4.8$ percentage points of Frozen at equal channel weighting, while validation-selected weights improve domain retrieval over Frozen. Complementary-channel truncation and partial branching provide storage and encoding-cost trade-offs. Serving benchmarks and comparisons with two-table alternatives characterize the deployment trade-off: CoSE retains an auditable legacy-score endpoint within one expanded representation, at the cost of additional compute and corpus backfill.",
+   "primary": "cs.IR",
+   "categories": [
+    "cs.IR",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-11-26T07:22:56Z",
+   "updated": "2026-11-26T07:22:56Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "listed_by": "hf",
+   "tags": [
+    "retrieval",
+    "efficiency",
+    "LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Dnotitia"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35672.jpg",
+   "thumb_w": 320,
+   "thumb_h": 180,
+   "summary": {
+    "zh": "CoSE 在冻结检索编码器的输出旁附加一个互补通道，用混合与独立检索损失训练 6.4M 参数，在四个域上把通用基准均值保持在 Frozen 的 4.8 个百分点以内，并按验证集选权重提升域内检索。",
+    "en": "CoSE appends a complementary channel to a frozen retrieval encoder, training 6.4M parameters with blended and standalone losses to improve domain retrieval while keeping general benchmark means within 4.8 points of Frozen."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.35908",
+   "title": "Subgoals as Compass: Temporal Vision-Language Reward Modeling for Complex Tasks",
+   "authors": [
+    "Hyewon Choi",
+    "Minseok Jeong",
+    "SooJean Han"
+   ],
+   "abstract": "Reward specification remains a fundamental challenge, often requiring manual engineering or privileged state information. CLIP-based reward modeling offers a promising alternative by deriving rewards from visual observations and language descriptions, but existing methods often ignore temporal task structure or require additional training. In this paper, we propose a training-free vision-language model-based reward framework that enables sub-goal-aware reward construction under partial observability. Our method decomposes tasks into ordered sub-goals and estimates the current stage from visual observations using a CLIP-based adapter with a small support set. To improve reliability, we incorporate OOD detection to suppress unsupported reward assignments. We evaluate our approach on long-horizon MiniGrid tasks and show that it produces more structured reward signals and improves policy learning over existing reward formulations, suggesting a practical path toward scalable reward design.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-26T11:01:12Z",
+   "updated": "2026-11-26T11:01:12Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "RL",
+    "VLM",
+    "reasoning",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35908.jpg",
+   "thumb_w": 622,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A training-free vision-language reward framework decomposes tasks into ordered subgoals, estimates the current stage via a CLIP adapter with a small support set, and adds OOD detection to suppress unreliable rewards, improving policy learning on long-horizon MiniGrid tasks.",
+    "zh": "免训练的视觉语言奖励框架，将任务分解为有序子目标，用CLIP适配器和小支持集从视觉观测估计当前阶段，并加入OOD检测抑制不可靠奖励，在长时程MiniGrid任务上生成更结构化的奖励信号并优于现有奖励形式。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35995",
+   "title": "CoE-Agent: Co-Evolving Patient-Doctor Agents via Interactive Policy Graph Optimization for Clinical Decision Making",
+   "authors": [
+    "Guolin Huang",
+    "Wenting Chen",
+    "Linlin Shen"
+   ],
+   "abstract": "Clinical Decision Making (CDM) requires integrating heterogeneous information across sequential diagnostic stages while interacting with patients whose behaviors are often non-stationary and unreliable. However, existing medical agents are typically trained against cooperative patient simulators and tackle each clinical task in isolation, making them fragile to dynamic patient behaviors and unable to capture inter-task dependencies essential for globally coherent decision-making. To address these issues, we propose CoE-Agent, a co-evolving patient-doctor agentic framework that learns globally coherent CDM strategies via interactive policy graph optimization. First, Dynamic Patient-Doctor Co-Evolutionary Learning pairs a Dynamic Patient Agent, which maintains an evolving cognition state to simulate non-stationary behaviors, with an Interactive Policy Graph-Based Doctor Agent that generates DAG-structured policy graphs unifying interactions, tool invocations, and reasoning steps. The doctor agent is then optimized via Interactive Policy Graph Optimization (IPGO), which jointly enforces structural validity and task-aligned correctness through reinforcement learning. Second, Cross-Task Policy Graph Consolidation and Unified Model Learning prunes low-value nodes, aggregates high-value nodes across tasks while filtering redundancy, and distills a unified policy planner with task-specific decision models for globally coherent decision-making. Experiments on MedChain and ClinicalBench show that CoE-Agent surpasses state-of-the-art baselines by 11.13% and 23.63% in average score, while achieving up to 19.5$\\times$ faster inference. The source code is available at https://github.com/hotdogisme/CoE-Agent.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-26T12:18:01Z",
+   "updated": "2026-11-26T12:18:01Z",
+   "comment": "Accepted at NeurIPS 2026. 20 pages, 9 figures, 6 tables. Code: https://github.com/hotdogisme/CoE-Agent",
+   "code_url": "https://github.com/hotdogisme/CoE-Agent",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "reasoning",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Shenzhen University",
+     "ror": "01vy4gh70"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35995.jpg",
+   "thumb_w": 640,
+   "thumb_h": 269,
+   "summary": {
+    "zh": "CoE-Agent 让医生智能体与模拟患者行为非平稳变化的动态患者智能体共同进化，用交互策略图优化通过强化学习同时约束DAG结构合法性与任务正确性，再跨任务整合策略图并蒸馏统一规划器，在 MedChain 和 ClinicalBench 上平均分超 SOTA 基线 11.13% 和 23.63%，推理最高快 19.5 倍。",
+    "en": "CoE-Agent co-evolves doctor agents with a dynamic patient agent, optimizes DAG-structured policy graphs via reinforcement learning, and distills a unified planner, beating state-of-the-art baselines by 11.13% and 23.63% on MedChain and ClinicalBench with up to 19.5x faster inference."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.36026",
+   "title": "Simple Endpoint Reward Finetuning",
+   "authors": [
+    "Romeo Passaro",
+    "Francesco M. Ruscio",
+    "Ishan Nath",
+    "Jeongjae Lee",
+    "Michael M. Bronstein",
+    "Avishek Joey Bose",
+    "Alexander Tong"
+   ],
+   "abstract": "Reward fine-tuning adapts pretrained diffusion and flow models to meet downstream objectives by optimizing a specified reward. Rewards are evaluated on generated samples, while fine-tuning must improve the dynamics at intermediate noisy states. Propagating reward gradients backward through sampling trajectories provides a training signal at these states, but incurs substantial computational cost. Existing first-order alternatives reduce this cost through approximations, often using few-step sample predictions and evaluating reward gradients off-policy. To address these limitations, we introduce SIMPLE ENDPOINT REWARD FINETUNING (SERF), a simple regression objective that turns endpoint reward gradients into training targets at noisy states. SERF generates a sample, computes its reward gradient, and independently re-noises the sample to obtain intermediate training states, where the model's velocity is regressed toward the reference velocity shifted by the endpoint reward gradient. We motivate this simple objective through stochastic optimal control, replacing costly gradient transport with a principled approximation to the true reward gradient direction. Each endpoint reward gradient can supervise multiple independently re-noised states, decoupling endpoint generation from optimization. When post-training Stable Diffusion 3.5 Medium on PickScore and HPSv2.1, SERF achieves favorable trade-offs among reward improvement, image quality, and output diversity compared with existing methods. SERF is shown to be highly efficient, substantially improving training efficiency relative to other first-order finetuning methods while remaining effective with as few as five sampling steps per training rollout.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-26T12:46:50Z",
+   "updated": "2026-11-26T12:46:50Z",
+   "comment": "47 pages, including appendix",
+   "listed": "2026-11-30",
+   "tags": [
+    "diffusion",
+    "alignment",
+    "efficiency",
+    "image generation"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ox.ac.uk.png",
+     "name": "University of Oxford",
+     "ror": "052gg0110"
+    },
+    {
+     "name": "AITHYRA"
+    },
+    {
+     "logo": "data/logos/imperial.ac.uk.png",
+     "name": "Imperial College London",
+     "ror": "041kmwe10"
+    },
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    },
+    {
+     "name": "TU Wien",
+     "ror": "04d836q62",
+     "logo": "data/logos/tuwien.ac.at.png"
+    },
+    {
+     "name": "Mila – Québec AI Institute"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36026.jpg",
+   "thumb_w": 112,
+   "thumb_h": 112,
+   "listed_by": "arxiv",
+   "summary": {
+    "zh": "SERF 把端点奖励梯度转成噪声状态下的回归目标：生成样本并计算奖励梯度，再独立重加噪得到中间状态，令模型速度回归到被梯度偏移的参考速度；在 Stable Diffusion 3.5 Medium 上用 PickScore 与 HPSv2.1 后训练，在奖励提升、图像质量和多样性间取得更好权衡，训练效率显著优于其他一阶微调方法。",
+    "en": "SERF converts endpoint reward gradients into regression targets at re-noised states; post-training Stable Diffusion 3.5 Medium on PickScore and HPSv2.1 yields better reward-quality-diversity trade-offs and much higher training efficiency than first-order finetuning baselines."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.36091",
+   "title": "TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models",
+   "authors": [
+    "Tianyu Peng",
+    "Yingzhuo Deng",
+    "Jiajun Zhang"
+   ],
+   "abstract": "TTS-synthesized speech has become a common source of supervision for fine-tuning speech language models. However, this kind of TTS-synthetic SFT treats TTS models only as offline teachers and provides no feedback on the student's online generation, leaving the student's on-policy acoustic errors such as flattened emotion, unstable speaking rate, and inappropriate loudness uncorrected. We propose TAPD, a TTS-guided acoustic policy distillation framework that uses a frozen controllable TTS model as a lightweight acoustic teacher for speech LLM (student) post-training. After each student rollout, TAPD evaluates the cumulative speech prefix at each audio-chunk boundary and assigns the tail-region teacher-forcing NLL associated with the newly appended chunk as localized feedback. This feedback is mapped to the student's audio-token policy without requiring shared tokenization, output space, or teacher logits, enabling heterogeneous acoustic distillation. Experiments on multiple paralinguistic dimensions with two TTS teachers show that TAPD consistently achieves the best student-side average instruction-following rate. It outperforms matched TTS-synthetic SFT by 5.53 and 5.06 percentage points under the two teacher settings, respectively. Score validation and ablation studies further confirm the effectiveness of TTS-derived acoustic feedback, chunk-level credit assignment, and selective distillation.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "eess.AS"
+   ],
+   "published": "2026-11-26T13:38:23Z",
+   "updated": "2026-11-26T13:38:23Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "tags": [
+    "speech",
+    "LLM",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
     {
      "logo": "data/logos/cas.cn.png",
      "name": "Chinese Academy of Sciences",
      "ror": "034t30j35"
     }
    ],
-   "thumb": "data/thumbs/2611.30728.jpg",
+   "thumb": "data/thumbs/2611.36091.jpg",
    "thumb_w": 640,
-   "thumb_h": 286,
+   "thumb_h": 322,
+   "listed_by": "arxiv",
    "summary": {
-    "zh": "在低分辨率下用少量步数确定初始噪声的粗结构，再用种子自身噪声重建全分辨率状态并渲染细节，无需训练即可让少步采样器在提速11-25倍时更贴近50步参考，FLUX.1-dev上约8倍加速下仍最忠实，用户研究中86%的成对比较更接近参考。",
-    "en": "Decide-then-Render (DtR) fixes coarse composition in a few low-resolution steps, then rebuilds full-resolution state with the seed's own noise, staying 11-25x faster and closer to the 50-step reference on four large models."
+    "zh": "TAPD 用冻结的可控 TTS 模型作为轻量声学教师，对语音 LLM 进行在线策略蒸馏：在每个音频块边界评估学生生成前缀的尾部教师强制 NLL，并将其映射到学生的音频 token 策略，无需共享分词与教师 logits。在多个副语言维度上，学生侧平均指令遵循率相较匹配的 TTS 合成 SFT 在两种教师设置下分别提升 5.53 和 5.06 个百分点。",
+    "en": "TAPD distills a frozen controllable TTS teacher into a speech LLM online: tail-region teacher-forcing NLL at each audio-chunk boundary is mapped to the student's audio-token policy without shared tokenization or teacher logits. It beats matched TTS-synthetic SFT by 5.53 and 5.06 points in average instruction-following rate under two teachers."
    },
    "summary_source": "deepseek-flash"
   }

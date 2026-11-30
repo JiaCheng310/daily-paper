@@ -79,16 +79,22 @@
   "v": "0c11df7a6ae8"
  },
  "2611.12164": {
+  "affils": true,
   "model": "deepseek-flash",
-  "orgs": [],
+  "orgs": [
+   {
+    "country": "Saudi Arabia",
+    "name": "Misraj"
+   }
+  ],
   "summary": {
-   "en": "Fixer-Guided Localization trains a code localizer via weighted SFT using a frozen fixer's patch likelihood scores, matching teacher localization with 27.5% less code and solving 8 vs. 6 dev tasks on Gemma 4 E4B.",
-   "zh": "FGL 让冻结的 fixer 对 localizer 给出的多个定位按生成验证补丁的似然打分，并用加权监督微调训练 localizer，无需测试与强化学习；基于 Gemma 4 E4B 的 agent 用少 27.5% 代码达到教师定位的定位效果，开发集解出 8 题对 6 题。"
+   "en": "Fixer-Guided Localization trains a code localizer via a frozen fixer's patch likelihood scores using weighted SFT, no tests or RL; it matches teacher localization while using 27.5% less code, and raises solved tasks from 8 to 11 of 78.",
+   "zh": "Fixer-Guided Localization (FGL) 让冻结的 fixer 为 localizer 的多个定位打分，并以加权监督微调训练 localizer，无需执行测试或强化学习；在 Gemma 4 E4B 上，fixer 找到 bug 的频率与教师相当，但少用 27.5% 代码；单 agent 最高解决 78 项任务中的 11 项（基线 8）。"
   },
   "tags": [
    "code",
-   "agents",
    "LLM",
+   "agents",
    "alignment"
   ],
   "v": "0c11df7a6ae8"
@@ -1210,17 +1216,18 @@
   "v": "0c11df7a6ae8"
  },
  "2611.24651": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "Piccolo co-evolves 0.8B–27B multimodal decision models with training data via agentic data engineering and recursive self-improvement, with Piccolo-27B scoring 75.59 to top the Decision Index Vision Full leaderboard.",
-   "zh": "Piccolo 通过 Agentic Data Engineering 与递归自我改进（RSI）让 0.8B–27B 多模态决策模型与训练数据共同进化，其中 Piccolo-27B 以 75.59 分登顶 Decision Index Vision Full 榜首，9B 和 4B 版本分别得 68.35 和 67.46。"
+   "en": "Piccolo multimodal decision models (0.8B–27B) co-evolve capabilities and training data via agentic data engineering and recursive self-improvement; Piccolo-27B tops Decision Index Vision Full at 75.59, with 9B and 4B scoring 68.35 and 67.46.",
+   "zh": "Piccolo 系列多模态决策模型（0.8B–27B）通过 Agentic Data Engineering 与递归自我改进（RSI）让模型能力与训练数据共同演化，预测候选答案概率；Piccolo-27B 以 75.59 分登顶 Decision Index Vision Full 榜首，9B 与 4B 分别达 68.35、67.46，并在各自规模档的 Private 基准排名第一。"
   },
   "tags": [
    "multimodal",
    "agents",
-   "dataset",
-   "RL"
+   "reasoning",
+   "dataset"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -1601,16 +1608,17 @@
   "v": "0c11df7a6ae8"
  },
  "2611.25509": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "LingSante MedGuard unifies a medical guardrail teacher with six medical capability experts via supervised fine-tuning and multi-teacher on-policy distillation, plus the 11-subset MedGuardBench, reaching mean F1 of 82.3%/82.4%/87.4% at 4B/9B/27B scales.",
-   "zh": "LingSante MedGuard 将医疗护栏教师模型与六个医疗能力专家整合为统一护栏，经离线监督微调与多教师在线策略蒸馏训练，并构建含 11 个风险子集的 MedGuardBench；在 4B、9B、27B 规模下平均 F1 分别达 82.3%、82.4%、87.4%。"
+   "en": "LingSante MedGuard unifies a medical guardrail teacher with six medical capability experts via offline SFT and multi-teacher on-policy distillation, reaching mean F1 of 82.3%/82.4%/87.4% at 4B/9B/27B on MedGuardBench and 73.9% on MedHallu and MedHALT-NOTA.",
+   "zh": "LingSante MedGuard 将医疗护栏教师模型与六个医疗能力专家（规则理解、数值推理、多模态幻觉检测、agent 安全验证等）统一，经离线 SFT 与多教师 on-policy 蒸馏训练；在 11 个子集的 MedGuardBench 上，4B/9B/27B 平均 F1 分别达 82.3%/82.4%/87.4%，4B 在 MedHallu 与 MedHALT-NOTA 上平均准确率 73.9%。"
   },
   "tags": [
    "safety",
+   "LLM",
    "multimodal",
-   "reasoning",
    "benchmark"
   ],
   "v": "0c11df7a6ae8"
@@ -2801,17 +2809,18 @@
   "v": "0c11df7a6ae8"
  },
  "2611.27490": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "Doppeldwarf-306 benchmarks near-identical instance retrieval with 1,691 photos of 306 bronze dwarf statues; frozen DINOv2 nearest-neighbor reaches 93.1% leave-one-out accuracy, and using location as a weight lifts it to 98.7%.",
-   "zh": "Doppeldwarf-306 收录 306 尊波兰弗罗茨瓦夫铜侏儒雕像的 1,691 张照片，构成近同款实例检索基准；冻结 DINOv2 特征最近邻在留一查询上达 93.1%，13 个骨干中最佳 94.7%；定位信息作权重时 DINOv2 从 93.4% 升至 98.7%。"
+   "en": "Doppeldwarf-306 collects 1,691 photos of 306 bronze dwarf statues in Wrocław for near-identical instance retrieval; frozen DINOv2 nearest-neighbor reaches 93.1% leave-one-out accuracy, best backbone 94.7%, and location weighting lifts it to 98.7%.",
+   "zh": "构建 Doppeldwarf-306，包含 1,691 张波兰弗罗茨瓦夫 306 座铜矮人雕像的开放授权照片，用于近同实例检索；冻结 DINOv2 特征的无训练最近邻在留一查询中达 93.1%，最佳骨干达 94.7%，模拟中用位置加权可提至 98.7%。"
   },
   "tags": [
    "retrieval",
    "benchmark",
-   "dataset",
-   "image generation"
+   "image generation",
+   "dataset"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -6185,16 +6194,17 @@
   "v": "3ace8e6b90c6"
  },
  "2611.30844": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "DyLoMo-DiT reuses parameters via weight-shared loops over middle layers plus sparse experts and noise-level-dependent pass counts; it cuts FID 11-24% vs DiT and 36-56% vs DiT-MoE, and beats FLUX.1 on GenEval (0.714 vs 0.673) with 1.05B active parameters.",
-   "zh": "DyLoMo-DiT 复用参数而非新增参数：权重共享循环重复施加中间层，稀疏专家按 token 分配容量，并按噪声水平动态调整循环次数。在 ImageNet 256×256 上，同参数与计算预算下 FID 相比 DiT 降 11–24%、相比 DiT-MoE 降 36–56%；文生图 GenEval 得分 0.714 超过 FLUX.1 的 0.673，活跃参数仅 1.05B（对比 12B）。"
+   "en": "DyLoMo-DiT reuses weight-shared looped middle layers with sparse MoE experts and noise-dependent compute allocation, cutting FID 11-24% vs DiT and 36-56% vs DiT-MoE on ImageNet 256×256, and scoring 0.714 GenEval versus FLUX.1's 0.673 with 1.05B active parameters.",
+   "zh": "DyLoMo-DiT 通过权重共享的循环复用中间层并配合稀疏 MoE 专家，在不增加参数的前提下加深网络并按噪声水平动态分配计算；在 ImageNet 256×256 上相同参数与算力预算下，FID 相比 DiT 降低 11–24%、相比 DiT-MoE 降低 36–56%，文生图 GenEval 得分 0.714 超过 FLUX.1 的 0.673，活跃参数仅 1.05B。"
   },
   "tags": [
+   "image generation",
    "diffusion",
    "efficiency",
-   "image generation",
    "pretraining"
   ],
   "v": "0c11df7a6ae8"
@@ -7200,15 +7210,17 @@
   "v": "0c11df7a6ae8"
  },
  "2611.31491": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "Frozen representations from four tabular foundation models measure financial dissimilarity for US equities 2011–2025, yielding consistently positive estimated gains over direct disclosure distance once SEC filing data are included.",
-   "zh": "用四个表格基础模型的冻结表示度量美国股票2011–2025年的财务差异性，发现纳入SEC申报数据后其相对直接距离的估计增益持续为正。"
+   "en": "Frozen representations from four tabular foundation models measure financial dissimilarity in a spatial asset-pricing model of US equities (2011-2025), yielding consistently positive estimated gains over direct disclosure distance once SEC filings are included.",
+   "zh": "用四个表格基础模型的冻结表示衡量2011—2025年美国股票在空间资产定价模型中的财务不相似度，引入SEC申报数据后，其相对直接披露距离的估计增益持续为正。"
   },
   "tags": [
    "LLM",
-   "interpretability"
+   "interpretability",
+   "theory"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -7300,15 +7312,16 @@
   "v": "0c11df7a6ae8"
  },
  "2611.31619": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "Vernier computes a leaderboard's resolution from its published per-dataset scores: GIFT-Eval resolves 6.8 rank places with neighbors 0.91 apart, and shortening history raised error for three of four open models, two by 15%.",
-   "zh": "Vernier 从排行榜已公开的逐数据集分数计算其分辨率：GIFT-Eval 仅能分辨 6.8 个名次、相邻条目仅差 0.91，前十里可分辨步数不足两步；BOOM 因 2,554 条序列而能分辨前十；缩短历史长度使四个开源模型中三个误差上升，两个升 15%。"
+   "en": "Vernier computes leaderboard resolution from published per-dataset scores: GIFT-Eval resolves 6.8 rank places with 0.91-spaced neighbors, four boards show 3.6–19× gaps, and only BOOM separates its top ten.",
+   "zh": "Vernier 工具从排行榜已公开的逐数据集得分计算其可分辨差异，GIFT-Eval 的分辨率为 6.8 个排名位而相邻条目仅差 0.91，fev-bench 等四个榜单的分辨率是相邻差距的 3.6–19 倍，仅 BOOM 能分辨前十名。"
   },
   "tags": [
    "benchmark",
-   "LLM"
+   "pretraining"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -9928,11 +9941,12 @@
   "v": "0c11df7a6ae8"
  },
  "2611.34232": {
+  "affils": true,
   "model": "deepseek-flash",
   "orgs": [],
   "summary": {
-   "en": "OS-Omni is a live cross-platform benchmark for computer-using agents spanning Windows, Ubuntu, macOS, iOS, Android, and Web; its v1 has 48 tasks per platform plus 12 cross-platform workflows averaging 67.54 steps. Claude Opus 5.5 scores 68.5% versus 77.3% human, trailing by over 25 points on iOS and macOS.",
-   "zh": "OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 和 Web 的跨平台计算机代理实时基准，v1 每平台 48 个任务、另含 12 个跨平台工作流，任务平均需 67.54 步；最强代理 Claude Opus 5.5 平均成功率 68.5%，低于人类 77.3%，在 iOS 和 macOS 上差距超过 25 点。"
+   "en": "OS-Omni is a live cross-platform benchmark spanning Windows, Ubuntu, macOS, iOS, Android and Web, with 48 tasks per platform and 12 desktop-phone workflows; top agent Claude Opus 5.5 hits 68.5% success versus 77.3% for humans.",
+   "zh": "OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 与 Web 的实时跨平台基准与执行环境，v1 含每平台 48 个任务及 12 个桌面+Android 工作流，任务平均需 67.54 步；最强 agent Claude Opus 5.5 平均成功率 68.5%，落后人类 77.3% 达 8.8 点，iOS 与 macOS 上差距超 25 点。"
   },
   "tags": [
    "agents",
@@ -10572,11 +10586,21 @@
   "v": "0c11df7a6ae8"
  },
  "2611.34703": {
+  "affils": true,
   "model": "deepseek-flash",
-  "orgs": [],
+  "orgs": [
+   {
+    "country": "China",
+    "name": "Institute of Automation, Chinese Academy of Sciences"
+   },
+   {
+    "country": "China",
+    "name": "Huawei Technologies Co., Ltd"
+   }
+  ],
   "summary": {
-   "en": "Maco-RL scales mixed-task RL for agents with a quota-based asynchronous rollout scheduler and Tri-Buffer Sampling, raising Qwen3.5-27B from 43.6 to 54.2 and 60.1 after continual expansion.",
-   "zh": "Maco-RL 用配额调度器协调多任务域异步 rollout 以平衡梯度并抑制 off-policy 影响，配合 Tri-Buffer Sampling 按掌握程度分配算力；在五个基准上把 Qwen3.5-27B 总分从 43.6 提升到 54.2，持续扩展后达 60.1，并将 Qwen3.8-27B 的前沿再推高 5.7。"
+   "en": "Maco-RL scales mixed-task RL with a quota-based asynchronous rollout scheduler and Tri-Buffer Sampling, lifting Qwen3.5-27B from 43.6 to 54.2 and 60.1 after continual expansion, pushing Qwen3.8-27B's frontier by +5.7.",
+   "zh": "Maco-RL 用配额式调度器在多个任务域间异步 rollout，平衡梯度贡献并缓解 off-policy 影响，同时用 Tri-Buffer Sampling 按掌握程度分配算力；在五个基准上将 Qwen3.5-27B 总分从 43.6 提升到 54.2，持续扩展后达 60.1，并把 Qwen3.8-27B 的前沿再推高 5.7。"
   },
   "tags": [
    "RL",
@@ -11465,6 +11489,26 @@
   ],
   "v": "0c11df7a6ae8"
  },
+ "2611.35672": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "South Korea",
+    "name": "Dnotitia Inc"
+   }
+  ],
+  "summary": {
+   "en": "CoSE appends a complementary channel to a frozen retrieval encoder, training 6.4M parameters with blended and standalone losses to improve domain retrieval while keeping general benchmark means within 4.8 points of Frozen.",
+   "zh": "CoSE 在冻结检索编码器的输出旁附加一个互补通道，用混合与独立检索损失训练 6.4M 参数，在四个域上把通用基准均值保持在 Frozen 的 4.8 个百分点以内，并按验证集选权重提升域内检索。"
+  },
+  "tags": [
+   "retrieval",
+   "efficiency",
+   "LLM"
+  ],
+  "v": "0c11df7a6ae8"
+ },
  "2611.35690": {
   "model": "deepseek-flash",
   "orgs": [
@@ -11565,6 +11609,35 @@
   ],
   "v": "0c11df7a6ae8"
  },
+ "2611.35782": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "China",
+    "name": "Tencent"
+   },
+   {
+    "country": "Singapore",
+    "name": "National University of Singapore"
+   },
+   {
+    "country": "Singapore",
+    "name": "Nanyang Technological University"
+   }
+  ],
+  "summary": {
+   "en": "MaLiang conditions a video diffusion transformer on per-pixel integer maps via a 9.4M-parameter class-pooling encoder, avoiding proxy rendering; its distilled causal student runs at 22 FPS on one GPU and achieves FVD 154 versus 391 for a 33B-parameter renderer.",
+   "zh": "MaLiang 用逐像素整数图直接条件化视频扩散 transformer，经 940 万参数类别池化编码器编码，无需渲染代理画面，蒸馏因果学生模型单 GPU 达 22 FPS，FVD 154 优于 330 亿参数渲染器的 391。"
+  },
+  "tags": [
+   "video generation",
+   "diffusion",
+   "world model",
+   "image generation"
+  ],
+  "v": "0c11df7a6ae8"
+ },
  "2611.35908": {
   "model": "deepseek-flash",
   "orgs": [
@@ -11582,6 +11655,71 @@
    "VLM",
    "reasoning",
    "benchmark"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2611.35995": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "China",
+    "name": "Shenzhen University"
+   },
+   {
+    "country": "United States",
+    "name": "Stanford University"
+   }
+  ],
+  "summary": {
+   "en": "CoE-Agent co-evolves doctor agents with a dynamic patient agent, optimizes DAG-structured policy graphs via reinforcement learning, and distills a unified planner, beating state-of-the-art baselines by 11.13% and 23.63% on MedChain and ClinicalBench with up to 19.5x faster inference.",
+   "zh": "CoE-Agent 让医生智能体与模拟患者行为非平稳变化的动态患者智能体共同进化，用交互策略图优化通过强化学习同时约束DAG结构合法性与任务正确性，再跨任务整合策略图并蒸馏统一规划器，在 MedChain 和 ClinicalBench 上平均分超 SOTA 基线 11.13% 和 23.63%，推理最高快 19.5 倍。"
+  },
+  "tags": [
+   "agents",
+   "reasoning",
+   "RL"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2611.36026": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "United Kingdom",
+    "name": "University of Oxford"
+   },
+   {
+    "country": "Austria",
+    "name": "AITHYRA"
+   },
+   {
+    "country": "United Kingdom",
+    "name": "Imperial College London"
+   },
+   {
+    "country": "South Korea",
+    "name": "KAIST"
+   },
+   {
+    "country": "Austria",
+    "name": "TU Wien"
+   },
+   {
+    "country": "Canada",
+    "name": "Mila – Québec AI Institute"
+   }
+  ],
+  "summary": {
+   "en": "SERF converts endpoint reward gradients into regression targets at re-noised states; post-training Stable Diffusion 3.5 Medium on PickScore and HPSv2.1 yields better reward-quality-diversity trade-offs and much higher training efficiency than first-order finetuning baselines.",
+   "zh": "SERF 把端点奖励梯度转成噪声状态下的回归目标：生成样本并计算奖励梯度，再独立重加噪得到中间状态，令模型速度回归到被梯度偏移的参考速度；在 Stable Diffusion 3.5 Medium 上用 PickScore 与 HPSv2.1 后训练，在奖励提升、图像质量和多样性间取得更好权衡，训练效率显著优于其他一阶微调方法。"
+  },
+  "tags": [
+   "diffusion",
+   "alignment",
+   "efficiency",
+   "image generation"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -11614,6 +11752,30 @@
    "benchmark",
    "video generation",
    "agents"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2611.36091": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "China",
+    "name": "Institute of Automation, Chinese Academy of Sciences"
+   },
+   {
+    "country": "China",
+    "name": "University of Chinese Academy of Sciences"
+   }
+  ],
+  "summary": {
+   "en": "TAPD distills a frozen controllable TTS teacher into a speech LLM online: tail-region teacher-forcing NLL at each audio-chunk boundary is mapped to the student's audio-token policy without shared tokenization or teacher logits. It beats matched TTS-synthetic SFT by 5.53 and 5.06 points in average instruction-following rate under two teachers.",
+   "zh": "TAPD 用冻结的可控 TTS 模型作为轻量声学教师，对语音 LLM 进行在线策略蒸馏：在每个音频块边界评估学生生成前缀的尾部教师强制 NLL，并将其映射到学生的音频 token 策略，无需共享分词与教师 logits。在多个副语言维度上，学生侧平均指令遵循率相较匹配的 TTS 合成 SFT 在两种教师设置下分别提升 5.53 和 5.06 个百分点。"
+  },
+  "tags": [
+   "speech",
+   "LLM",
+   "alignment"
   ],
   "v": "0c11df7a6ae8"
  }
