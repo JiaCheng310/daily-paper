@@ -10723,5 +10723,474 @@
   "thumb": "data/thumbs/2611.35995.jpg",
   "w": 640,
   "h": 269
+ },
+ "2611.37375": {
+  "orgs": [
+   "LightDecision-1 Team"
+  ],
+  "affils": [
+   "\n\nLightDecision-1 Team\n\nshen.junhao@outlook.com\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2611.37375.jpg",
+  "w": 640,
+  "h": 211
+ },
+ "2611.03850": {
+  "orgs": [
+   "Shanghai Jiao Tong University",
+   "Central South University",
+   "Tongji University",
+   "ShanghaiTech University",
+   "Chinese Academy of Agricultural Sciences",
+   "Nanjing University"
+  ],
+  "affils": [
+   "School of AI, Shanghai Jiao Tong University",
+   "Central South University",
+   "Tongji University",
+   "ShanghaiTech University",
+   "Chinese Academy of Agricultural Sciences",
+   "Nanjing University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.03850.jpg",
+  "w": 640,
+  "h": 343
+ },
+ "2611.36564": {
+  "orgs": [
+   "NTU"
+  ],
+  "affils": [
+   "LEAP:\nLean as Policy for Verifiable Robot Control\nWeichen Fan1, Kairui Hu1, Haiwen Diao1, Siyuan Hu1, Ziyi Wang1, Ziqi Huang1, Ziwei Liu1,†\n1S-Lab, Nanyang Technological University\n†Corresponding author.\nA manipulation task such as picking up a mug admits many valid actions: the mug can\nbe grasped by its handle or its rim and lifted along countless paths. Yet vision-language-\naction models, Code-as-Policies and human teleoperation each generate a single action whose\nvalidity is found only by running it on the robot. We argue for the opposite order: first\ndefine all valid actions, then choose one. We introduce LEAP (Lean-as-Policy), in which\na language-model agent writes the feasible set of a task as a Lean 4 action family over a\nshared library of physical laws, separating goal, physics and embodiment constraints from\nuser preferences. An objective selects one member of the set, which is checked against the\nsame specification before the robot moves, using exact interval arithmetic and, optionally,\nthe Lean kernel; the check covers only what the family states. Lean thus serves as a unified\nrepresentation of actions. We instantiate it in LEAP-Harness, which writes feasible actions\nin Lean from observations and an instruction, then samples verified joint commands. We\nvalidate its effectiveness on RoboDojo, RoboCasa365, and LIBERO-Pro.\nCorrespondence:\nziwei.liu@ntu.edu.sg\nProject Page:\nhttps://lean-as-policy.github.io/\nCode:\nhttps://github.com/WeichenFan/LEAP\nInstruction  “Pick up the mug.”\n(a) Existing methods\n(b) LEAP (ours)\nVLA · CaP · teleoperation\noutput a single trajectory\nq(t)\nchecked only by running it\n1\nFeasible set\nimagine every valid way\n2\nSolve\nan objective picks one\n3\nVerify, then execute\ncheck before the robot moves\nℱin Lean\ngoal ∧physics ∧embodiment\nJ: shortest path\nq* = arg min J(q)  over  ℱ\n✓verified\nthen run once on the real robot\nFigure 1. LEAP defines all valid actions, picks one, and verifies it before execution. (a) VLA models, Code-as-Policies\n(CaP) and human teleoperators each output a single trajectory q(t), whose validity is found only by running it. (b) LEAP\n1⃝states the feasible set F in Lean as goal, physics and embodiment constraints, which admits every valid way to perform\nthe task (shaded region and translucent grippers: rim, handle or side grasps, each with a continuum of poses); 2⃝lets an\nobjective J select q∗= arg minq∈F J(q); and 3⃝checks q∗against all constraints of F before running it once.\n1\nINTRODUCTION\nAsk a robot to pick up a mug, and there is no single correct action. The mug can be grasped by its handle\nor by its rim, at many points along either, and lifted along countless paths. They differ only in properties\nsuch as path length or clearance, which reflect a user’s preference, not the task. Physically, a manipulation task\nis a set of trajectories: those that achieve the goal while respecting contact physics and the robot’s limits. Yet\ncurrent approaches output one member of that set without stating the set or checking the member against it.\n1\narXiv:2611.36564v1  [cs.RO]  26 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36564.jpg",
+  "w": 640,
+  "h": 210
+ },
+ "2611.36826": {
+  "orgs": [
+   "Chinese Academy of Sciences"
+  ],
+  "affils": [
+   "School of Advanced Interdisciplinary Sciences, University of Chinese Academy of Sciences",
+   "The Key Laboratory of Cognition and Decision Intelligence for Complex SystemsInstitute of Automation, Chinese Academy of Sciences",
+   "School of Artificial Intelligence, University of Chinese Academy of Sciences"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36826.jpg",
+  "w": 330,
+  "h": 440
+ },
+ "2611.37854": {
+  "orgs": [
+   "Tsinghua University"
+  ],
+  "affils": [
+   "ALV: Advancing Whole-Body Intelligence in Reverse,\nfrom Action to Language to Vision\nZhuo Cao1,3,∗, Yingsheng Zhang1,3,∗, Zekun Qi1,3,∗, Xuchuan Chen1,3, Zekai Li1,3, Dairu Liu2,3, Ruixi Yu1,3,\nLuyang Niu2,3, He Wang2,3,†, Li Yi1,3,†\n1Tsinghua University 2Peking University 3Galbot\n∗Equal contribution, order decided randomly, †Corresponding author\nVision-language-action and world-action models have advanced robotic manipulation by learning\nfrom large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body\ndemonstrations are scarce, and imperfect motion can compromise balance. We argue that whole-\nbody intelligence should instead be built from the body up, establishing reliable motor capabilities\nbefore introducing language and vision. We present ALV, a progressive framework that learns Action,\nLanguage, and Vision in this order. First, we construct an execution-grounded action space from\ntracker-verified motion. We then train a language-conditioned flow policy that generates and continually\nreconditions whole-body motion from instructions and proprioception, enabling interactive control\nas intent changes. Finally, we introduce visual conditioning and post-train the generative backbone\non teleoperated demonstrations. Experiments show that ALV generates realistic motions with strong\nexecution robustness across trackers, perturbations, and long horizons, while significantly improving\nonline instruction switching. Furthermore, the learned motion prior enhances subsequent VLA training,\nachieving first-class performance among humanoid models.\nALV offers a bottom-up path toward\nhumanoid whole-body intelligence, where higher-level capabilities build upon reliable motion.\nDate: November 30, 2026\nProject Page: https://galaxygeneralrobotics.github.io/alv\n1\nIntroduction\nRobotic manipulation has advanced rapidly in recent\nyears, driven by vision-language-action (VLA) mod-\nels and world-action models (WAMs) [108, 40, 68].\nA common recipe is to leverage the rich visual and\nsemantic priors of pretrained vision-language or video\nmodels and learn action generation from large collec-\ntions of demonstrations [108, 40, 4, 59]. Teleopera-\ntion, portable data-collection interfaces, and egocen-\ntric demonstrations have made it increasingly practi-\ncal to collect paired observations, instructions, and\nrobot actions [106, 14, 18, 97]. Together, these ad-\nvances have enabled increasingly general end-to-end\nmanipulation policies.\nExtending this recipe to humanoid whole-body intelli-\ngence, however, presents two fundamental challenges.\nFirst, whole-body demonstrations are far harder to\ncollect.\nUnlike a fixed-base manipulator, a hu-\nmanoid must coordinate its arms, legs, and body\nwhile maintaining balance and managing contacts.\nGeneral-purpose whole-body controllers have only\nrecently become capable of tracking diverse human\nmotions [67, 42, 52], and collecting demonstrations\noften requires specialized motion-capture equipment.\nEven with such systems, imperfect tracking limits the\nrange of behaviors that can be reliably demonstrated.\nConsequently, diverse whole-body demonstrations\nwith synchronized vision, language, and actions re-\nmain scarce.\nSecond, whole-body control is far less forgiving of im-\nperfect motion. A fixed-base arm can often pause,\nhesitate, or correct its trajectory without compro-\nmising stability.\nA humanoid executing dynamic\nmovements cannot afford the same freedom: small\nerrors in balance, foot contact, or body motion can ac-\ncumulate into instability or falls. A motion sequence\nthat looks plausible kinematically may therefore be\nimpossible to execute reliably [1, 26]. For humanoids,\nmotion quality is not merely a matter of smoothness\nor realism; it is a prerequisite for successful behavior.\n1\narXiv:2611.37854v1  [cs.RO]  27 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.37854.jpg",
+  "w": 640,
+  "h": 369
+ },
+ "2611.37359": {
+  "orgs": [
+   "Beihang University VAST University of Hong Kong",
+   "Tsinghua University"
+  ],
+  "affils": [
+   "Beihang University VAST University of Hong Kong",
+   "Tsinghua University Central University of Finance and Economics*Equal contribution. https://dantargaryen.github.io/memorenderer-project-page/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.37359.jpg",
+  "w": 640,
+  "h": 417
+ },
+ "2611.37118": {
+  "orgs": [
+   "Westlake University"
+  ],
+  "affils": [
+   "Inception3D Lab, Westlake University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.37118.jpg",
+  "w": 640,
+  "h": 279
+ },
+ "2611.36484": {
+  "orgs": [
+   "Alaya Lab",
+   "NVIDIA"
+  ],
+  "affils": [
+   "MeshAxiom: An Agent-Native 3D Foundation Stack\nfor Programmable Worlds\nYonghao Yu1, Ruihan Yu1, Sho Kuno1, Muyao Niu1, Yu-Ju Tsai1, Zheng-Hui Huang1, Fengbo Lan1, Guixu\nLin1, Runyi Li1, Chuanhao Li1, Ming-Hsuan Yang, Kaipeng Zhang1,†, Zhixiang Wang1,†\n1Alaya Lab\nAgents that build 3D worlds need assets they can inspect, edit and reuse through code, yet\ndense generators such as TRELLIS.2 and Pixal3D produce hundreds of thousands to millions of\ntriangles from one image. We present MeshAxiom, an agent-native 3D foundation stack for building\nprogrammable worlds from explicit low-polygon meshes. Its geometry backend, MeshAxiom-Base,\ngenerates vertices and triangles from a single image and a target face count. We train it on 600,000\nreal-world Unreal Engine (UE) assets, each with fewer than 20,000 faces. On a development set of\n500 objects, MeshAxiom-Base at 2K, 4K and 8K requested faces obtains lower Chamfer, Hausdorff\nand edge distances and higher ULIP similarity than TRELLIS, TRELLIS.2 and Pixal3D after their\nofficial simplification to 8K faces. Requests of 2K, 4K and 8K faces yield 1,978, 4,188 and 8,837\nfaces on average. At a budget of 4K faces, generation takes a median of 6.7 s on one NVIDIA H200\nGPU. In our export, rigging and assembly tests, the agent used 2% to 32% fewer language model\ntokens and took 7% to 76% less time with low-polygon inputs than with dense inputs. The agent\nchecks geometry, makes bounded repairs to mesh files and calls external tools to refine materials. It\nrecords accepted assets for reuse in assembly and scene programs. In a pilot of skill-level recursive\nself-improvement (RSI) with fixed model weights, a workflow learned from episode traces used\nfewer tokens and took less time per successful asset than the original workflow under the same\nquality checks. We use the stack to build 123 assets, 19 assemblies and 12 animated scenes. The\nasset library, inference code and model weights are publicly available.\nProject page: https://alaya-lab.github.io/MeshAxiom/\nCode: https://github.com/AlayaLab/MeshAxiom\nCorrespondence: Zhixiang Wang (Project Lead) and Kaipeng Zhang\nDate: November 26, 2026\n1\nIntroduction\nA programmable world is one that an agent builds and edits through tools and code that act on explicit\nscene state, such as meshes and object transforms. Such a world needs 3D assets that the agent can inspect,\nmodify and reuse, and current approaches follow one of three routes. First, an agent can write a program to\nmaintain scene state and use a video model to render its appearance from a coarse proxy [2]. Geometric\nediting still requires access to explicit meshes. Second, agents can write Blender scripts to assemble\nscenes [6], edit graphics programs using rendered feedback [7], or control procedural modeling tools [28].\nThird, the agent calls a 3D generation model. Dense image-to-3D generators [13, 36, 37, 44] produce detailed\nmeshes whose large geometry arrays make inspection, editing and rendering more expensive. The dense\nmodels we evaluate generate hundreds of thousands to millions of triangles. Commercial services such as\nTripo P2 and Meshy T2 return compact triangle meshes directly from images through hosted APIs [21, 31],\nwhile open models for generating artist low-poly meshes [3, 16, 43] usually take a point cloud as input.\nWe train a model with open weights that generates explicit low-polygon meshes from images. Around\nit we build an agent harness and workflows for constructing scenes. Figure 1 shows the resulting asset\nlibrary and frames from five animated scenes built from its meshes. Explicit low-polygon meshes give\nagents a stable interface between an instruction and the resulting scene: their vertices and triangles can be\nchecked by tools, revised as files and reused across scene programs. MeshAxiom is a 3D foundation stack\n1\narXiv:2611.36484v1  [cs.CV]  26 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36484.jpg",
+  "w": 640,
+  "h": 369
+ },
+ "2611.37561": {
+  "orgs": [
+   "Alibaba Token Hub",
+   "Alibaba Group"
+  ],
+  "affils": [
+   "\n\nYuhao Shen   Jianuo Huang   Yi Zhang   Yang Xu   Hao Yu \n\nXin Wang   Yucheng Li   Huiqiang Jiang   Xi Lin   Di Liu   Jun Zhang \n\nTianyu Liu   Bo Zheng   Dayiheng Liu   Jianwei Zhang   Cong Wang\n\nZJU\n\nHUST\n\nUSTC Blog GitHub Hugging Face\n\n  \nAlibaba Token Hub\n\n  \nAlibaba Group\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.37561.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2611.35735": {
+  "orgs": [
+   "Tencent",
+   "University of California"
+  ],
+  "affils": [
+   "Tencent",
+   "University of California"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35735.jpg",
+  "w": 640,
+  "h": 255
+ },
+ "2611.37846": {
+  "orgs": [
+   "Beihang University",
+   "Meitu"
+  ],
+  "affils": [
+   "Intrinsic Layers: Unifying Amodal Layering and Intrinsic Decomposition\nfor Object Editing and Cross-Scene Reinsertion\nRui Chen1,2,*, Yue Gong1,2,*, Xiang Li2, Dongliang Shao2, Le Zhang2,\nJun Huang2, Xiaochao Qu2, Luoqi Liu2, Junlin Hu1,†, Ting Liu2,†\n1Beihang University\n2MT Lab, Meitu Inc."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.37846.jpg",
+  "w": 640,
+  "h": 276
+ },
+ "2611.35786": {
+  "orgs": [
+   "Fudan University",
+   "University of Tokyo",
+   "Chinese Academy of Sciences",
+   "Stanford University"
+  ],
+  "affils": [
+   "GUI-JEV: Grounded Action Selection for Fast GUI\nAutomation\nShuai Dong1,2,3,*, Ziyue Wang3,4,*, Ji Zhao2,3,*, Yongfu Zhu3,*, Wenzheng Chang3,5,*,\nCaoyuan Ma3,6,*, Haiyuan Wan7,*, Taiqiang Wu3,8, Xuehui Wang3, Kanghui Tian1,3,5,\nXiangnan Wu9, Congcong Wang3, Kaiwen Tuo3,10, Hongrui Wu3,11, Siyuan Wang12,\nWenqi Shao3,†, Zhongyu Wei1,2,†, Jiaqi Wang3,‡\n1Fudan University, 2Shanghai Innovation Institute, 3JD.com, 4Peking University, 5Shanghai Artificial\nIntelligence Laboratory, 6The University of Tokyo, 7Tsinghua University, 8The University of Hong Kong,\n9Institute of Automation, Chinese Academy of Sciences, 10The Hong Kong University of Science and\nTechnology, 11Stanford University, 12The Chinese University of Hong Kong\n∗Equal contribution, ‡Project leader, †Corresponding authors.\nCode\nModel\nData"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35786.jpg",
+  "w": 640,
+  "h": 238
+ },
+ "2611.36099": {
+  "orgs": [],
+  "affils": [
+   "Reconsolidatable Streaming 3D Reconstruction\nYihang Chen∗\nLin-Zhuo Chen∗\nJian Gao∗\nJiacheng Dong∗\nYao Yao\nNan Xue\nXing Zhu\nYujun Shen\nYinghao Xu†\n∗Equal Contribution\n†Project Lead\nIn this work, we enhance LingBot-Map with a reconsolidation mechanism, yielding LingBot-Map 2.0.\nUnderlying this design is the observation that popular streaming reconstruction systems process each frame in a\nsingle pass, which often causes errors to accumulate over time. Instead, we adopt a hierarchical strategy in\nwhich the lower layers inherit the streaming capability of LingBot-Map, while the upper layers can switch\nbetween a streaming mode and a reconsolidation mode. The two modes share identical weights and differ\nonly in the use of causal versus bidirectional attention. As a result, reconsolidation can be triggered at any\ntime step, upon which the upper layers jointly re-process all selected keyframes and update the KV cache with\nthe refined results, ensuring that subsequent streaming steps always benefit from the most up-to-date context.\nThis capability, termed Geometric Context Reconsolidation (GCR), makes drift correction a native part of the\nmodel design, obviating the need for offline refinement. Alongside GCR, we also strengthen the base model of\nLingBot-Map 2.0, which outperforms existing streaming reconstruction counterparts across nine settings on\nseven datasets. Notably, our proposed feed-forward reconsolidation alone, without iterative optimization or\nan external back-end, suffices to lift LingBot-Map 2.0 above loop-closure-equipped streaming methods and\noffline models on most benchmarks.\nWebsite: https://technology.robbyant.com/lingbot-map-v2\nGithub: https://github.com/robbyant/lingbot-map-v2\nCheckpoints: https://huggingface.co/collections/robbyant/lingbot-map-v2\n0\n5\n10\n15\n20\nATE (m)\n6.17\n3.92\n8.25\n7.38\n10.11\n19.60\nOxford ATE ↓\nOurs\nOnline\nOurs\nGCR\nLingBot-\nMap\nABot-\nRecon\nVGGT-Ω\nπ³\n0\n20\n40\n60\n80\nATE (m)\n17.01\n4.72\n31.12\n29.89\n65.65\n73.83\nVBR ATE ↓\n0.25\n0.50\n0.75\n0.90\nKITTI\nVBR\nOxford\nCroCoDL\nTAT\nPrinceton365\nCroCoDL\nEuRoC\nOxford\nOurs (GCR)\nLingBot-Map\nABot-Recon\nVGGT-Ω\nπ³\nDense Reconstruction\nCamera Pose\nLong Trajectory\nFigure 1. Comparison of LingBot-Map 2.0 with state-of-the-art streaming and offline 3D reconstruction methods.\n1\narXiv:2611.36099v1  [cs.CV]  26 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36099.jpg",
+  "w": 346,
+  "h": 440
+ },
+ "2611.36888": {
+  "orgs": [
+   "Hong Kong Polytechnic University"
+  ],
+  "affils": [
+   "The Hong Kong Polytechnic University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36888.jpg",
+  "w": 640,
+  "h": 299
+ },
+ "2611.36545": {
+  "orgs": [
+   "Ivan KirillovKandinsky Lab",
+   "Denis ParkhomenkoKandinsky Lab",
+   "Andrey ShutkinKandinsky Lab",
+   "Kirill ChernyshevKandinsky Lab",
+   "David ChikovaniKandinsky Lab",
+   "Kirill MalakhovKandinsky Lab",
+   "Azat SaginbaevKandinsky Lab",
+   "Alexander IvanovKandinsky Lab",
+   "Ivan MikheevKandinsky Lab",
+   "Egor SilvestrovKandinsky Lab",
+   "Valeria KobenkoKandinsky Lab",
+   "Ilya VasilievKandinsky Lab",
+   "Ilya TrushkinKandinsky Lab",
+   "Vladimir ChernyyKandinsky Lab",
+   "Konstantin ZakharovKandinsky Lab"
+  ],
+  "affils": [
+   "\n\nIvan KirillovKandinsky Lab\n\n  \nDenis ParkhomenkoKandinsky Lab\n\n  \nAndrey ShutkinKandinsky Lab\n\n  \nKirill ChernyshevKandinsky Lab\n\n  \nDavid ChikovaniKandinsky Lab\n\n  \nKirill MalakhovKandinsky Lab\n\n  \nAzat SaginbaevKandinsky Lab\n\n  \nAlexander IvanovKandinsky Lab\n\n  \nIvan MikheevKandinsky Lab\n\n  \nEgor SilvestrovKandinsky Lab\n\n  \nValeria KobenkoKandinsky Lab\n\n  \nIlya VasilievKandinsky Lab\n\n  \nIlya TrushkinKandinsky Lab\n\n  \nVladimir ChernyyKandinsky Lab\n\n  \nKonstantin ZakharovKandinsky Lab\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36545.jpg",
+  "w": 438,
+  "h": 440
+ },
+ "2611.35051": {
+  "orgs": [
+   "National Research Council Canada",
+   "Independent Researcher",
+   "Imperial College London",
+   "CUHK"
+  ],
+  "affils": [
+   "National Research Council Canada",
+   "Independent Researcher",
+   "Imperial College London",
+   "The Chinese University of Hong Kong"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35051.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2611.36453": {
+  "orgs": [
+   "Zhejiang University",
+   "Westlake University",
+   "University of Tokyo",
+   "Shanghai Jiao Tong University"
+  ],
+  "affils": [
+   "\n\n\n\n\n\nYifan Jiang*\nJian Wu*\nDongyuan Li\n\nZhejiang University\nWestlake University\nThe University of Tokyo\n\nyifanjiang@zju.edu.cn\nwujian@westlake.edu.cn\n\n\nRu Peng\nZhenyu Wei†\nYue Zhang†\n\nZhejiang University\nShanghai Jiao Tong University\nWestlake University\n\n\n\nzhangyue@westlake.edu.cn\n\n*Equal contribution. †Corresponding authors.\n\n\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36453.jpg",
+  "w": 617,
+  "h": 198
+ },
+ "2611.37952": {
+  "orgs": [
+   "Tencent HY Team 2The Chinese University of Hong Kong 3Hong Kong University of Science and",
+   "NVIDIA"
+  ],
+  "affils": [
+   "Native Position Reindexing for Sparse Attention\nLei Zhu1,∗, Zexuan Qiu1,2,∗, Zhiwei Li1,3,∗, Zhongwei Wan1, Tong Che4, Huayang Li1, Tian Liang1, Hao\nGu1,5, Zhijiang Guo3, Irwin King2, Leo Liang1\n1Tencent HY Team 2The Chinese University of Hong Kong 3Hong Kong University of Science and\nTechnology (Guangzhou) 4Nvidia Inc. 5Hong Kong University of Science and Technology\nSparse attention typically inherits positional encodings designed for dense attention, despite chang-\ning the context available to each query. Sparse attention bounds the number of attended keys, but\nthese encodings can retain large original-sequence distances that are poorly covered or unseen during\ntraining. We argue that positional distances should instead be co-designed with sparse attention\nto improve long-context modeling by allowing long-range interactions to share positional represen-\ntations with short-range ones.\nTo realize this co-design, we make position reindexing native to\nsparse-attention training: each query’s selected tokens receive consecutive positions in their original\norder during both training and inference, ignoring the gaps left by unselected tokens. Reindexing lim-\nits relative positional distances to the attention budget rather than the full sequence length. Unlike\ninference-time reindexing in StreamingLLM, native training lets the model adapt to these reassigned,\nquery-dependent positions rather than merely tolerate them. Applying this indexing rule to the com-\nmonly used rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). However, a technical\nchallenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains\nof sparse attention in naive training implementations. We address this challenge with structure-aware\nrotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializ-\ning per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a\nsparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points (74.10 →80.24) and\n4.40 HELMET points (42.97 →47.37). At 512K—eight times the training length—it retains approxi-\nmately 90% of its 64K RULER score without further training or positional retuning. Native training\nalso outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates a\nshift from inheriting positional encodings to co-designing them with sparse attention, reframing spar-\nsity as not merely a computational constraint but an opportunity for better long-context modeling.\nDate: November 30, 2026\nCode: https://github.com/Tencent-Hunyuan/RiRoPE\n1\nIntroduction\nLong-context attention faces two distinct length-dependent pressures. As more keys enter the softmax, its\nentropy grows with the size of the normalization axis, raising the risk of diffuse attention [33, 42]. At the\nsame time, positional encodings must handle relative distances that are rare or unseen during training [6, 34].\nSparse attention bounds the number of keys normalized over for each query, limiting the first pressure –\nentropy inflation as input length increases – while reducing computation [22, 30, 55]. Yet it typically leaves\nthe second intact: selected keys retain their original indices, so under Rotary Position Encoding (RoPE) [41],\na faraway selected key can still be separated from its query by a large positional distance even when few\nkeys are attended. The model must therefore still handle relative distances that are poorly covered or unseen\nduring training, which can hinder its use of distant context. Bounding the attention budget does not by itself\nbound the positional range; we instead seek positional coordinates defined by each query’s selected context.\nA precedent for such context-dependent positional coordinates comes from streaming inference, where cache\neviction leaves only a subset of earlier tokens available for continued text generation beyond the context\nwindow: retained tokens can remain far apart in their original positions. Streaming methods address the\narXiv:2611.37952v1  [cs.AI]  27 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.37952.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.36480": {
+  "orgs": [
+   "ChipFlux 2Zhejiang University"
+  ],
+  "affils": [
+   "1ChipFlux 2Zhejiang University"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36480.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.36565": {
+  "orgs": [
+   "HKUST"
+  ],
+  "affils": [
+   "HKUST MMLab Beihang University Tsinghua University Peking University†Project leader *Corresponding authorProject Page: https://mrakas.github.io/reelcode"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36565.jpg",
+  "w": 592,
+  "h": 440
+ },
+ "2611.36044": {
+  "orgs": [],
+  "affils": [
+   "A Masked Future Is Not a Hidden Future:\nKeeping MXFP8 Attention Causal\nPushkar Patel∗\nRomit Jain∗†\nTejesh Bhalla∗\nSarvam AI\npushkar@sarvam.ai\nromitjain@sarvam.ai\ntejesh@sarvam.ai"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36044.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.36205": {
+  "orgs": [
+   "Xunliang CaiMeituan LongCat Team"
+  ],
+  "affils": [
+   "\n\nChao Wang*\n\n  \nTao Zhou*\n\n  \nJiaqi Zhang\n\n  \nHan Lu\n\n  \nYuwei Jiang\n\n  \nMingliang ZhangHong Liu, Chang Lu, Weilin Cai, Gang Liu, Bole Zhou, Tao Li, Ge LiYipeng Mei, Yifan Lu, Xue Wang, Peng Pei, Yuchen Xie, Xunliang CaiMeituan LongCat Team\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36205.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.36849": {
+  "orgs": [
+   "Stanford University"
+  ],
+  "affils": [
+   "Stanford University UCLA Northwestern University Johns Hopkins University *Equal contribution. †Co-advising.https://spatialtom-bench.github.io/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36849.jpg",
+  "w": 640,
+  "h": 365
+ },
+ "2611.37711": {
+  "orgs": [
+   "NVIDIA"
+  ],
+  "affils": [
+   "\n\n\n\nJunsong Chen*,  Shuchen Xue*,  Yitong Li,  Jincheng Yu,  Haopeng Li,\nHaozhe Liu,  Jingyu Xin,  Daquan Zhou,  Ping Luo,  Song Han,  Enze Xie\nNVIDIA\n Project Page  GitHub\n\n\nEqual contribution.\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2611.37711.jpg",
+  "w": 640,
+  "h": 201
+ },
+ "2611.36734": {
+  "orgs": [
+   "National Taiwan University",
+   "NTU AI-CoRE"
+  ],
+  "affils": [
+   "National Taiwan University",
+   "NTU AI-CoRE"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36734.jpg",
+  "w": 622,
+  "h": 440
+ },
+ "2611.36935": {
+  "orgs": [
+   "Xiamen University",
+   "Key Lab of Digital Protection and Intelligent Processing ofIntangible Cultural Heritage of Fujian-Taiwan (XMU)",
+   "Chinese Academy of Sciences"
+  ],
+  "affils": [
+   "Xiamen University",
+   "Key Lab of Digital Protection and Intelligent Processing ofIntangible Cultural Heritage of Fujian-Taiwan (XMU), Ministry of Culture and Tourism",
+   "Institute of Automation, Chinese Academy of Sciences",
+   "Unisound"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36935.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2611.37943": {
+  "orgs": [],
+  "affils": [
+   "Bowerbird: Evolving and Internalizing Behavioral\nStrategies for Long-Horizon Visual Coding\nHai-Long Sun1,∗, Chenglei Wang1,∗, Jingdong Chen1,†, Han Peng1,†\n1Ant Group\n{yimo.shl, chenglei.wcl, jingdongchen.cjd, penghan.peng}@antgroup.com"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.37943.jpg",
+  "w": 640,
+  "h": 247
+ },
+ "2611.35793": {
+  "orgs": [
+   "Sharpa Robotics",
+   "Shanghai Jiao Tong University",
+   "South China University of Technology",
+   "CUHK"
+  ],
+  "affils": [
+   "Mem-TTT: Plug-in Memory for Pretrained VLAs\nvia Recall-Supervised Test-Time Training\nMingzhe Ye1,2, Xiao Xia1,2, Congsheng Xu1,2, Zhongxi Chen1,2\nJianbo Zhou1,3, Wenchao Yue1,4, Xinjun Sheng2, Zhijie Deng1,2\n1Sharpa Robotics\n2Shanghai Jiao Tong University\n3South China University of Technology\n4The Chinese University of Hong Kong"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35793.jpg",
+  "w": 640,
+  "h": 265
+ },
+ "2611.36706": {
+  "orgs": [
+   "Meta AI",
+   "University"
+  ],
+  "affils": [
+   "MemRSI: Learning Self-Improving Memory Agents\nvia Recursive Policy–Harness Evolution\nLitong Liu*2, Tianxin Wei*†1, Yuanchen Bei3, Sikai Cheng2, Xuying Ning3, Zihao Li3, Zhining Liu3, Jiaru\nZou4, Haonan Wang5, Zhenrui Yue3, Dongqi Fu1, Jianhui Sun1, Haixu Ma1, Yao Zhang1, Qifei Wang1,\nRuiyi Li1, Serena Li1, Xiangjun Fan1, Bo Peng1, Weiwei Li1, Lizhu Zhang1\n1Meta AI, 2Georgia Institute of Technology, 3University of Illinois Urbana-Champaign, 4Stanford\nUniversity, 5National University of Singapore\n∗Equal contribution, †Project lead.\nEffective memory management enables personalized agents to use historical interactions and adapt\nto evolving user needs, and recent advances in reinforcement learning (RL) have opened new oppor-\ntunities for learning memory management policies. However, memory policy learning typically relies\non a harness designed in advance. As the policy improves, its remaining failure modes and learning\nneeds change, while a fixed harness continues to organize interaction, feedback, and optimization\naccording to its original design, which can limit further improvement. To address this challenge, this\npaper introduces MemRSI , a framework for learning self-improving personal memory agents through\nrecursive policy–harness evolution. MemRSI builds a multimodal Memory Environment with a struc-\ntured Memory Bank, validated operations, source evidence, and outcome feedback; initializes the\nmanager through Memory Policy Learning with SFT and State-Conditioned GRPO (SC-GRPO); and\napplies Recursive Policy–Harness Evolution, in which the manager diagnoses its own failures, revises\nthe harness, and keeps a revision only when further learning improves memory utility. On three\nmain multimodal long-term conversational memory benchmarks, MemRSI raises the average judge\nscore by 8.6 points over the strongest controlled baseline. A policy trained only on Mem-Gallery also\nimproves over its untrained manager in all seven unseen evaluation settings without adaptation, by\nup to 11.3 points. The benefits hold across 4B, 9B, and 27B memory managers and extend to diverse\nanswer models, including proprietary LLMs such as GPT and Claude.\nDate: November 26, 2026\nCorrespondence: Litong Liu (lliu607@gatech.edu), Tianxin Wei (tianxinwei@meta.com)\nFixed-Harness RL\nPolicy learning with a fixed learning harness H\nHand-written\nrules\nrules once set\nFixed schema\nmemory fields fixed\nFixed credit\n& rewards\nreward rules fixed\nTrajectory\nrollout unit fixed\nTrain with\nfixed H\nManager (π)\nH stays unchanged\n(only π updates)\nPersistent\nfailures\nLimited feedback → Learning plateaus\nMemRSI: Recursive Policy–Harness Evolution\nThe policy improves and in turn revises its learning harness , recursively.\nHarness Revision\nReflect\non successes\nand failures\nPropose\na revision\nto its harness\nEvolve\ncontinue learning\nunder new H′\nRSI Manager (π)\n(πt, Ht)\n(πt+1, Ht+1)\n(πK, HK)\nFails → Reflects → Revises harness → Learns missed cases\nPolicy and harness co-evolve recursively\nFigure 1 Fixed-harness RL versus MemRSI. Left: the harness stays fixed while the policy improves. Right: MemRSI uses\nthe manager’s successes and failures to revise the harness, continues learning, and keeps the revised policy–harness\npair when validation improves.\n1\narXiv:2611.36706v1  [cs.CL]  26 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2611.36706.jpg",
+  "w": 411,
+  "h": 440
+ },
+ "2611.35081": {
+  "orgs": [
+   "Horizon Robotics",
+   "provide scene and route context. In the center"
+  ],
+  "affils": [
+   ": Recipes for Training and Deploying\nWorld-Action Models in the Real World\nHorizon Robotics World Model Team\n Project Page garlicba.github.io/EponaX\n35K\nHours Of Driving \nVideos\nTraining Data\n88.7%\n11.3%\n77.8%\n22.2%\nSpeed Distribution\n0\n40\n80\n120\nSpeed (km/h)\nNavigation Diversity\nDriving Characteristics\nOn The Road\nInputs\nMulti-View Visual History (T0 ~ T-2)\nStructured Navigation\n320 m\nTurn Right\n12.6 km\n24 min\nNavigation Attributes\nWaypoints\nRoad Links\nLanes\nSpeed Limit\n60\nLIMIT\nkm/h\n4 Urban Routes\n3 Laps Each\nR1\nR2\nR3\nR4\nReal-World Deployment (Shanghai)\n≈ 240 km Total\n≈ 98% Navigation\nFollowing Accuracy\nLearn From\nReal-World Driving\nPredictive World\nRepresentation\nDeployable\nPlanning\n15%\n10%\n5%\n0%\nNAVSIM Results\nEponaX\n(Ours)\nEponaV2\nEpona\nv1 navtest\nPDMS\n92.5\n90.4\n86.2\nv2 navtest\nEPDMS\n91.8\n88.9\n85.2\nv2 navhard\nCombined EPDMS\n48.3\n36.1\n31.6\n10 Hz\n240 km\nStraight\n27% Special\n19%\nRight Turn 19% Left Turn\n15%\nFork\n11% U-Turn\n8%\nSlowing Down\n63.5%\nLane Keeping\n36.8%\nSpeeding Up\n57.3%\nFollowing\n26.8%\nTurning\n37.4%\nStopping\n3.1%\nOn-Board \nPlanning\nRoad Testing\nFuture Prediction\nTraining Only\nTime Window\nt + Δt\nt + 1 s\nt + 20 s\nShared Target At t + Δt\nRGB\nDepth\nSemantic\nRear\nRear-Left\nRear-Right\nFront-Right\nFront-Left\nFront\nWorld-consistent Prediction\nNavigation-following Planning\nReal-World Deployability\n3–5 per 100 km\nAvg. safety-related\ninterventions\nFigure 1\nat a glance. On the left, multi-view camera history and structured navigation\nprovide scene and route context. In the center, future RGB, depth, and semantics supervise\ntraining on 35K hours of driving video, with prediction horizons up to 20 s. On the right, we\nreport NAVSIM results and summarize road testing in Shanghai, where onboard planning runs\nat 10 Hz over approximately 240 km across three laps on each of four urban routes."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35081.jpg",
+  "w": 640,
+  "h": 264
+ },
+ "2611.34646": {
+  "orgs": [
+   "REE: A Scientific Research Entrance Exam for",
+   "University of Tokyo",
+   "Yale University",
+   "Stanford University",
+   "University of New South Wales",
+   "Autonomous research agents are emerging as a promising approach to scientific problem-solving",
+   "Evaluating this ability requires benchmarks that pose open-ended research problems and measure",
+   "improvements over established scientific methods. We introduce REE (Research Entrance Exam)",
+   "benchmark that tests AI agents on scientific research. It consists of 100 open-ended research problems",
+   "from active research in its field and individually reviewed by domain experts. Each problem is posed",
+   "capturing both improvements over established methods and the research processes behind them",
+   "Autonomous research agents are AI systems that propose methods",
+   "to a research problem with little human guidance. Their role in scientific research is growing",
+   "One of the most effective modes of agent research is iterative improvement. The agent starts from a working",
+   "(AlphaEvolve team"
+  ],
+  "affils": [
+   "REE: A Scientific Research Entrance Exam for\nAI Agents\nZeqi Zhou1,2, Minghao Liu2, Jiarui Liu3, Qingcheng Zeng4, Rui Yang5, Tianyu Liu6, Zetao Yang1,7,\nWenqiang Zu1, Enduo Zhao8, Heng-Jui Chang9, Lun-Hsin Kuo10, Meng-Fu Chen11, Haokai\nZhao12, Weijia Zhang6, Jen-Tse Huang13, Stephen Huang1, Eli Cheung1, Zhijing Jin14, Mona\nDiab3, Weihao Xuan1,2\n1TokenWave AI†, 2The University of Tokyo, 3Carnegie Mellon University, 4Northwestern University,\n5Weill Cornell Medicine, 6Yale University, 7Nanyang Technological University, 8Monolith\nManagement, US, 9Stanford University, 10California Institute of Technology, 11Harvard University,\n12University of New South Wales, 13Johns Hopkins University, 14University of Toronto\nAutonomous research agents are emerging as a promising approach to scientific problem-solving\nacross disciplines, owing to their growing ability to improve a solution through repeated experiments.\nEvaluating this ability requires benchmarks that pose open-ended research problems and measure\nimprovements over established scientific methods. We introduce REE (Research Entrance Exam), a\nbenchmark that tests AI agents on scientific research. It consists of 100 open-ended research problems\nspanning five broad scientific areas and 23 domains. To ensure high quality, every problem is drawn\nfrom active research in its field and individually reviewed by domain experts. Each problem is posed\nas a task of iterative improvement: an agent has up to 12 hours to improve a working starter solution,\nand REE scores the result on a common scale against an established expert solution evaluated under\ncomparable conditions. By this measure, two of the four frontier agents we evaluate, Claude Opus\n5.5 and GPT-6.1 Sol, outperform the expert solutions on 86% and 81% of problems, across all five\nscientific areas. Their runs also show how they do so: both agents surpass the expert solutions within\nthe first two hours on average, and their best solutions mostly tailor or combine established methods\nof the field. REE thus provides a unified framework for evaluating autonomous scientific research,\ncapturing both improvements over established methods and the research processes behind them.\nData: https://huggingface.co/datasets/Tokenwave-AI/REE\n1\nIntroduction\nAutonomous research agents are AI systems that propose methods, run experiments, and refine their solutions\nto a research problem with little human guidance. Their role in scientific research is growing, from supporting\nsingle steps, such as searching the literature or writing code, to carrying out this whole cycle. Results produced\nin this way have begun to hold up under experimental validation and peer review (Gottweis et al., 2026;\nYamada et al., 2025). The longer-term aim is for such agents to work across scientific disciplines and advance\nthe frontier problems of each.\nOne of the most effective modes of agent research is iterative improvement. The agent starts from a working\nsolution and a measurable objective, proposes a change, tests it, keeps the change if the result improves, and\nrepeats this cycle many times. AlphaEvolve applied this cycle to more than fifty open problems in analysis,\ngeometry, combinatorics, and number theory, and it improved the best known solution on 20% of them\n(AlphaEvolve team, 2025; Novikov et al., 2025). The cycle is also effective in direct competition with humans:\n†Located in Palo Alto, United States.\n1\narXiv:2611.34646v1  [cs.AI]  25 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.34646.jpg",
+  "w": 640,
+  "h": 237
  }
 }
