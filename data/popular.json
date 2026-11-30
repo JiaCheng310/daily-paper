@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T12:17:09+00:00",
+ "updated_at": "2026-11-30T16:04:53+00:00",
  "newest": "2026-11-30",
  "periods": {
   "7": {
@@ -85,9 +85,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 86,
-     "ax_votes": 351,
-     "ax_visits": 4718,
-     "heat": 908.8,
+     "ax_votes": 483,
+     "ax_visits": 5207,
+     "heat": 1089.7,
      "orgs": [
       {
        "name": "Huazhong University of Science & Technology",
@@ -140,9 +140,9 @@
       "efficiency",
       "pretraining"
      ],
-     "ax_votes": 153,
-     "ax_visits": 5554,
-     "heat": 708.4,
+     "ax_votes": 159,
+     "ax_visits": 5638,
+     "heat": 722.8,
      "listed": "2026-11-25",
      "sections": [],
      "orgs": [
@@ -201,9 +201,9 @@
       "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 266,
-     "ax_visits": 2704,
-     "heat": 536.4,
+     "ax_votes": 276,
+     "ax_visits": 2761,
+     "heat": 552.1,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -260,9 +260,9 @@
       "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 214,
-     "ax_visits": 2761,
-     "heat": 490.1,
+     "ax_votes": 242,
+     "ax_visits": 2932,
+     "heat": 535.2,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -345,9 +345,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 37,
-     "ax_votes": 142,
+     "ax_votes": 143,
      "ax_visits": 2054,
-     "heat": 384.4,
+     "heat": 385.4,
      "orgs": [
       {
        "name": "University of California, Santa Barbara",
@@ -426,9 +426,9 @@
       "zh": "研究RL后训练产生的rollout中保留多少知识，发现直接用最大似然拟合归档rollout（maximum likelihood replay），不区分对错、按生成顺序回放，即可复现在线RL的性能，单次更新即可追踪完整学习曲线。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 111,
-     "ax_visits": 1349,
-     "heat": 245.9,
+     "ax_votes": 118,
+     "ax_visits": 1377,
+     "heat": 255.7,
      "orgs": [
       {
        "name": "Tufa Labs"
@@ -488,9 +488,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 232,
-     "ax_votes": 1,
-     "ax_visits": 109,
-     "heat": 243.9,
+     "ax_votes": 2,
+     "ax_visits": 126,
+     "heat": 246.6,
      "orgs": [
       {
        "logo": "data/logos/pku.edu.cn.png",
@@ -606,9 +606,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 144,
-     "ax_votes": 25,
-     "ax_visits": 357,
-     "heat": 204.7,
+     "ax_votes": 33,
+     "ax_visits": 385,
+     "heat": 215.5,
      "orgs": [
       {
        "name": "MemTensor"
@@ -637,6 +637,65 @@
      "listed": "2026-11-27",
      "sections": [],
      "listed_by": "hf"
+    },
+    {
+     "id": "2611.34907",
+     "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
+     "authors": [
+      "Shaoteng Liu",
+      "Shuai Yang",
+      "Wei Huang",
+      "Luozhou Wang",
+      "Song Han",
+      "Yukang Chen"
+     ],
+     "abstract": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-11-25T18:54:03Z",
+     "updated": "2026-11-25T18:54:03Z",
+     "comment": "28 pages, 12 figures. Project page: https://nvlabs.github.io/LongLive/Agentic-LongLive/",
+     "tags": [
+      "video generation",
+      "agents",
+      "efficiency",
+      "multimodal"
+     ],
+     "summary": {
+      "en": "Agentic LongLive keeps entity memory on separate GPUs and prefills it into the generator's attention sink, raising LongLive-2.0 persistent-state accuracy by 26.3 points with about 1% extra generation time.",
+      "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 26,
+     "ax_votes": 86,
+     "ax_visits": 856,
+     "heat": 197.6,
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      },
+      {
+       "logo": "data/logos/mit.edu.png",
+       "name": "MIT",
+       "ror": "042nb2s44"
+      },
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34907.jpg",
+     "thumb_w": 567,
+     "thumb_h": 377,
+     "listed": "2026-11-26",
+     "sections": [
+      "rl"
+     ],
+     "listed_by": "arxiv"
     },
     {
      "id": "2611.26216",
@@ -710,6 +769,61 @@
      "listed_by": "hf"
     },
     {
+     "id": "2611.31094",
+     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+     "authors": [
+      "Xuanlei Zhao",
+      "Hailun Xu",
+      "Kai Wang",
+      "Yang Luo",
+      "Yingxuan Ren",
+      "Zirui Zhu",
+      "Yuxuan Lou",
+      "Kun Xu",
+      "Yan Wang",
+      "Kanchan Sarkar",
+      "Yang You"
+     ],
+     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-11-23T17:38:43Z",
+     "updated": "2026-11-24T17:16:14Z",
+     "comment": "",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
+      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 26,
+     "ax_votes": 51,
+     "ax_visits": 956,
+     "heat": 172.6,
+     "orgs": [
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      },
+      {
+       "name": "Independent Researcher"
+      }
+     ],
+     "thumb": "data/thumbs/2611.31094.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
+     "listed": "2026-11-24",
+     "sections": [],
+     "listed_by": "arxiv"
+    },
+    {
      "id": "2611.30111",
      "title": "RoboThink: Let the Agent Think, Let the Policy Act",
      "authors": [
@@ -742,8 +856,8 @@
      },
      "summary_source": "deepseek-flash",
      "ax_votes": 81,
-     "ax_visits": 911,
-     "heat": 172.1,
+     "ax_visits": 916,
+     "heat": 172.6,
      "orgs": [
       {
        "logo": "data/logos/tulane.edu.png",
@@ -778,65 +892,6 @@
      "thumb_h": 320,
      "listed": "2026-11-24",
      "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.34907",
-     "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
-     "authors": [
-      "Shaoteng Liu",
-      "Shuai Yang",
-      "Wei Huang",
-      "Luozhou Wang",
-      "Song Han",
-      "Yukang Chen"
-     ],
-     "abstract": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-11-25T18:54:03Z",
-     "updated": "2026-11-25T18:54:03Z",
-     "comment": "28 pages, 12 figures. Project page: https://nvlabs.github.io/LongLive/Agentic-LongLive/",
-     "tags": [
-      "video generation",
-      "agents",
-      "efficiency",
-      "multimodal"
-     ],
-     "summary": {
-      "en": "Agentic LongLive keeps entity memory on separate GPUs and prefills it into the generator's attention sink, raising LongLive-2.0 persistent-state accuracy by 26.3 points with about 1% extra generation time.",
-      "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 60,
-     "ax_visits": 765,
-     "heat": 162.5,
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      },
-      {
-       "logo": "data/logos/mit.edu.png",
-       "name": "MIT",
-       "ror": "042nb2s44"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34907.jpg",
-     "thumb_w": 567,
-     "thumb_h": 377,
-     "listed": "2026-11-26",
-     "sections": [
-      "rl"
-     ],
      "listed_by": "arxiv"
     },
     {
@@ -879,9 +934,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 108,
-     "ax_votes": 16,
-     "ax_visits": 225,
-     "heat": 146.5,
+     "ax_votes": 17,
+     "ax_visits": 233,
+     "heat": 148.3,
      "orgs": [
       {
        "name": "NTU",
@@ -908,61 +963,6 @@
      ],
      "thumb": "data/thumbs/2611.31201.jpg",
      "thumb_w": 547,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.31094",
-     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
-     "authors": [
-      "Xuanlei Zhao",
-      "Hailun Xu",
-      "Kai Wang",
-      "Yang Luo",
-      "Yingxuan Ren",
-      "Zirui Zhu",
-      "Yuxuan Lou",
-      "Kun Xu",
-      "Yan Wang",
-      "Kanchan Sarkar",
-      "Yang You"
-     ],
-     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.LG"
-     ],
-     "published": "2026-11-23T17:38:43Z",
-     "updated": "2026-11-24T17:16:14Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
-      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 40,
-     "ax_visits": 783,
-     "heat": 144.3,
-     "orgs": [
-      {
-       "name": "NUS",
-       "ror": "01tgyzw49"
-      },
-      {
-       "name": "Independent Researcher"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31094.jpg",
-     "thumb_w": 618,
      "thumb_h": 440,
      "listed": "2026-11-24",
      "sections": [],
@@ -1018,9 +1018,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 1,
-     "ax_votes": 60,
-     "ax_visits": 789,
-     "heat": 139.9,
+     "ax_votes": 64,
+     "ax_visits": 802,
+     "heat": 145.2,
      "orgs": [
       {
        "name": "Tsinghua University",
@@ -1199,9 +1199,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 87,
-     "ax_votes": 18,
-     "ax_visits": 304,
-     "heat": 135.4,
+     "ax_votes": 22,
+     "ax_visits": 328,
+     "heat": 141.8,
      "orgs": [
       {
        "name": "Shanghai AI Lab"
@@ -1315,10 +1315,10 @@
       "zh": "OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 与 Web 的实时跨平台基准与执行环境，v1 含每平台 48 个任务及 12 个桌面+Android 工作流，任务平均需 67.54 步；最强 agent Claude Opus 5.5 平均成功率 68.5%，落后人类 77.3% 达 8.8 点，iOS 与 macOS 上差距超 25 点。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 120,
-     "ax_votes": 3,
-     "ax_visits": 109,
-     "heat": 133.9,
+     "hf_upvotes": 122,
+     "ax_votes": 5,
+     "ax_visits": 114,
+     "heat": 138.4,
      "orgs": [],
      "thumb": "data/thumbs/2611.34232.jpg",
      "thumb_w": 640,
@@ -1358,9 +1358,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 10,
-     "ax_votes": 47,
-     "ax_visits": 678,
-     "heat": 124.8,
+     "ax_votes": 54,
+     "ax_visits": 688,
+     "heat": 132.8,
      "orgs": [
       {
        "logo": "data/logos/hku.hk.png",
@@ -1410,9 +1410,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 101,
-     "ax_votes": 2,
-     "ax_visits": 136,
-     "heat": 116.6,
+     "ax_votes": 3,
+     "ax_visits": 146,
+     "heat": 118.6,
      "orgs": [
       {
        "name": "Beijing University of Posts and Telecommunications",
@@ -1514,9 +1514,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 86,
-     "ax_votes": 351,
-     "ax_visits": 4718,
-     "heat": 908.8,
+     "ax_votes": 483,
+     "ax_visits": 5207,
+     "heat": 1089.7,
      "orgs": [
       {
        "name": "Huazhong University of Science & Technology",
@@ -1569,9 +1569,9 @@
       "efficiency",
       "pretraining"
      ],
-     "ax_votes": 153,
-     "ax_visits": 5554,
-     "heat": 708.4,
+     "ax_votes": 159,
+     "ax_visits": 5638,
+     "heat": 722.8,
      "listed": "2026-11-25",
      "sections": [],
      "orgs": [
@@ -1630,9 +1630,9 @@
       "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 266,
-     "ax_visits": 2704,
-     "heat": 536.4,
+     "ax_votes": 276,
+     "ax_visits": 2761,
+     "heat": 552.1,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -1689,9 +1689,9 @@
       "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 214,
-     "ax_visits": 2761,
-     "heat": 490.1,
+     "ax_votes": 242,
+     "ax_visits": 2932,
+     "heat": 535.2,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -1774,9 +1774,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 37,
-     "ax_votes": 142,
+     "ax_votes": 143,
      "ax_visits": 2054,
-     "heat": 384.4,
+     "heat": 385.4,
      "orgs": [
       {
        "name": "University of California, Santa Barbara",
@@ -1896,9 +1896,9 @@
       "zh": "研究RL后训练产生的rollout中保留多少知识，发现直接用最大似然拟合归档rollout（maximum likelihood replay），不区分对错、按生成顺序回放，即可复现在线RL的性能，单次更新即可追踪完整学习曲线。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 111,
-     "ax_visits": 1349,
-     "heat": 245.9,
+     "ax_votes": 118,
+     "ax_visits": 1377,
+     "heat": 255.7,
      "orgs": [
       {
        "name": "Tufa Labs"
@@ -1958,9 +1958,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 232,
-     "ax_votes": 1,
-     "ax_visits": 109,
-     "heat": 243.9,
+     "ax_votes": 2,
+     "ax_visits": 126,
+     "heat": 246.6,
      "orgs": [
       {
        "logo": "data/logos/pku.edu.cn.png",
@@ -2183,9 +2183,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 144,
-     "ax_votes": 25,
-     "ax_visits": 357,
-     "heat": 204.7,
+     "ax_votes": 33,
+     "ax_visits": 385,
+     "heat": 215.5,
      "orgs": [
       {
        "name": "MemTensor"
@@ -2214,6 +2214,65 @@
      "listed": "2026-11-27",
      "sections": [],
      "listed_by": "hf"
+    },
+    {
+     "id": "2611.34907",
+     "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
+     "authors": [
+      "Shaoteng Liu",
+      "Shuai Yang",
+      "Wei Huang",
+      "Luozhou Wang",
+      "Song Han",
+      "Yukang Chen"
+     ],
+     "abstract": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-11-25T18:54:03Z",
+     "updated": "2026-11-25T18:54:03Z",
+     "comment": "28 pages, 12 figures. Project page: https://nvlabs.github.io/LongLive/Agentic-LongLive/",
+     "tags": [
+      "video generation",
+      "agents",
+      "efficiency",
+      "multimodal"
+     ],
+     "summary": {
+      "en": "Agentic LongLive keeps entity memory on separate GPUs and prefills it into the generator's attention sink, raising LongLive-2.0 persistent-state accuracy by 26.3 points with about 1% extra generation time.",
+      "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 26,
+     "ax_votes": 86,
+     "ax_visits": 856,
+     "heat": 197.6,
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      },
+      {
+       "logo": "data/logos/mit.edu.png",
+       "name": "MIT",
+       "ror": "042nb2s44"
+      },
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34907.jpg",
+     "thumb_w": 567,
+     "thumb_h": 377,
+     "listed": "2026-11-26",
+     "sections": [
+      "rl"
+     ],
+     "listed_by": "arxiv"
     },
     {
      "id": "2611.26216",
@@ -2318,9 +2377,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 42,
-     "ax_votes": 73,
+     "ax_votes": 74,
      "ax_visits": 724,
-     "heat": 187.4,
+     "heat": 188.4,
      "orgs": [
       {
        "logo": "data/logos/apple.com.png",
@@ -2455,6 +2514,61 @@
      "listed_by": "arxiv"
     },
     {
+     "id": "2611.31094",
+     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+     "authors": [
+      "Xuanlei Zhao",
+      "Hailun Xu",
+      "Kai Wang",
+      "Yang Luo",
+      "Yingxuan Ren",
+      "Zirui Zhu",
+      "Yuxuan Lou",
+      "Kun Xu",
+      "Yan Wang",
+      "Kanchan Sarkar",
+      "Yang You"
+     ],
+     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-11-23T17:38:43Z",
+     "updated": "2026-11-24T17:16:14Z",
+     "comment": "",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
+      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 26,
+     "ax_votes": 51,
+     "ax_visits": 956,
+     "heat": 172.6,
+     "orgs": [
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      },
+      {
+       "name": "Independent Researcher"
+      }
+     ],
+     "thumb": "data/thumbs/2611.31094.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
+     "listed": "2026-11-24",
+     "sections": [],
+     "listed_by": "arxiv"
+    },
+    {
      "id": "2611.30111",
      "title": "RoboThink: Let the Agent Think, Let the Policy Act",
      "authors": [
@@ -2487,8 +2601,8 @@
      },
      "summary_source": "deepseek-flash",
      "ax_votes": 81,
-     "ax_visits": 911,
-     "heat": 172.1,
+     "ax_visits": 916,
+     "heat": 172.6,
      "orgs": [
       {
        "logo": "data/logos/tulane.edu.png",
@@ -2523,65 +2637,6 @@
      "thumb_h": 320,
      "listed": "2026-11-24",
      "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.34907",
-     "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
-     "authors": [
-      "Shaoteng Liu",
-      "Shuai Yang",
-      "Wei Huang",
-      "Luozhou Wang",
-      "Song Han",
-      "Yukang Chen"
-     ],
-     "abstract": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-11-25T18:54:03Z",
-     "updated": "2026-11-25T18:54:03Z",
-     "comment": "28 pages, 12 figures. Project page: https://nvlabs.github.io/LongLive/Agentic-LongLive/",
-     "tags": [
-      "video generation",
-      "agents",
-      "efficiency",
-      "multimodal"
-     ],
-     "summary": {
-      "en": "Agentic LongLive keeps entity memory on separate GPUs and prefills it into the generator's attention sink, raising LongLive-2.0 persistent-state accuracy by 26.3 points with about 1% extra generation time.",
-      "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 60,
-     "ax_visits": 765,
-     "heat": 162.5,
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      },
-      {
-       "logo": "data/logos/mit.edu.png",
-       "name": "MIT",
-       "ror": "042nb2s44"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34907.jpg",
-     "thumb_w": 567,
-     "thumb_h": 377,
-     "listed": "2026-11-26",
-     "sections": [
-      "rl"
-     ],
      "listed_by": "arxiv"
     },
     {
@@ -2624,9 +2679,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 108,
-     "ax_votes": 16,
-     "ax_visits": 225,
-     "heat": 146.5,
+     "ax_votes": 17,
+     "ax_visits": 233,
+     "heat": 148.3,
      "orgs": [
       {
        "name": "NTU",
@@ -2653,61 +2708,6 @@
      ],
      "thumb": "data/thumbs/2611.31201.jpg",
      "thumb_w": 547,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.31094",
-     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
-     "authors": [
-      "Xuanlei Zhao",
-      "Hailun Xu",
-      "Kai Wang",
-      "Yang Luo",
-      "Yingxuan Ren",
-      "Zirui Zhu",
-      "Yuxuan Lou",
-      "Kun Xu",
-      "Yan Wang",
-      "Kanchan Sarkar",
-      "Yang You"
-     ],
-     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.LG"
-     ],
-     "published": "2026-11-23T17:38:43Z",
-     "updated": "2026-11-24T17:16:14Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
-      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 40,
-     "ax_visits": 783,
-     "heat": 144.3,
-     "orgs": [
-      {
-       "name": "NUS",
-       "ror": "01tgyzw49"
-      },
-      {
-       "name": "Independent Researcher"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31094.jpg",
-     "thumb_w": 618,
      "thumb_h": 440,
      "listed": "2026-11-24",
      "sections": [],
