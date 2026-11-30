@@ -223,6 +223,57 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.23388",
+   "title": "QDA: Closed-Loop LLM Quantization Design with Agents",
+   "authors": [
+    "Xingyang Li",
+    "Tianlang Zhao",
+    "Song Han",
+    "Ligeng Zhu"
+   ],
+   "abstract": "Post-training quantization is the standard way to serve large language models at low cost. However, the best quantization recipe differs across models and precisions. As a result, experts must redesign it for every new model, which is time-consuming and often sub-optimal. Fortunately, an LLM agent can take over this design by refining the recipe over rounds of building and evaluating candidates, so that more rounds lead to better recipes. However, evaluating one quantized reasoning model takes tens of GPU-hours, and combining methods from different codebases means porting each to the new architecture by hand. We present QDA, a system in which an agent designs the recipe for each model and precision. To make evaluation fast, QDA scores each candidate in minutes by its output KL divergence from the original model on reasoning traces that the agent never sees, and checks promising ones with long generations to catch failures such as repetition loops. To make building fast, QDA provides a library of public PTQ methods that are compatible with one another and with new model architectures. Across four reasoning models, QDA improves accuracy over the strongest public recipe by 0.9, 1.4 and 2.2 percentage points on average at W4A16, W4A8 and W3A16, using 64 GPU-hours per search. On the 320B-parameter MoE model GLM-5.3-Flash at NVFP4 W4A4, it recovers 98.3% of the FP8 model's accuracy, against 96.9% for the best vendor checkpoint. Every QDA checkpoint also runs on existing serving kernels with no inference overhead. We will release the library, the evaluator and the harness.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-17T19:00:09Z",
+   "updated": "2026-11-17T19:00:09Z",
+   "comment": "19 pages, 7 figures, 10 tables",
+   "listed": "2026-11-19",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "agents"
+   ],
+   "hf_upvotes": 21,
+   "ax_votes": 20,
+   "ax_visits": 298,
+   "heat": 70.8,
+   "orgs": [
+    {
+     "logo": "data/logos/mit.edu.png",
+     "name": "MIT",
+     "ror": "042nb2s44"
+    },
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    }
+   ],
+   "thumb": "data/thumbs/2611.23388.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "QDA uses an LLM agent to search post-training quantization recipes per model and precision, scoring candidates in minutes via output KL divergence on unseen reasoning traces and verifying with long generations; it beats the best public recipe by 0.9, 1.4 and 2.2 points on W4A16, W4A8 and W3A16.",
+    "zh": "QDA 用 LLM 智能体为每个模型和精度自动搜索后训练量化配方，以未见的推理轨迹上的输出 KL 散度在数分钟内打分，并用长文本生成复查隐患；在四个推理模型上，W4A16、W4A8、W3A16 平均准确率比最强公开配方分别高 0.9、1.4、2.2 个百分点。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.21366",
    "title": "ALIVE: Making Streaming Video Models Interactive",
    "authors": [
@@ -297,57 +348,6 @@
     "rl"
    ],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.23388",
-   "title": "QDA: Closed-Loop LLM Quantization Design with Agents",
-   "authors": [
-    "Xingyang Li",
-    "Tianlang Zhao",
-    "Song Han",
-    "Ligeng Zhu"
-   ],
-   "abstract": "Post-training quantization is the standard way to serve large language models at low cost. However, the best quantization recipe differs across models and precisions. As a result, experts must redesign it for every new model, which is time-consuming and often sub-optimal. Fortunately, an LLM agent can take over this design by refining the recipe over rounds of building and evaluating candidates, so that more rounds lead to better recipes. However, evaluating one quantized reasoning model takes tens of GPU-hours, and combining methods from different codebases means porting each to the new architecture by hand. We present QDA, a system in which an agent designs the recipe for each model and precision. To make evaluation fast, QDA scores each candidate in minutes by its output KL divergence from the original model on reasoning traces that the agent never sees, and checks promising ones with long generations to catch failures such as repetition loops. To make building fast, QDA provides a library of public PTQ methods that are compatible with one another and with new model architectures. Across four reasoning models, QDA improves accuracy over the strongest public recipe by 0.9, 1.4 and 2.2 percentage points on average at W4A16, W4A8 and W3A16, using 64 GPU-hours per search. On the 320B-parameter MoE model GLM-5.3-Flash at NVFP4 W4A4, it recovers 98.3% of the FP8 model's accuracy, against 96.9% for the best vendor checkpoint. Every QDA checkpoint also runs on existing serving kernels with no inference overhead. We will release the library, the evaluator and the harness.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-17T19:00:09Z",
-   "updated": "2026-11-17T19:00:09Z",
-   "comment": "19 pages, 7 figures, 10 tables",
-   "listed": "2026-11-19",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "agents"
-   ],
-   "hf_upvotes": 21,
-   "ax_votes": 20,
-   "ax_visits": 298,
-   "heat": 70.8,
-   "orgs": [
-    {
-     "logo": "data/logos/mit.edu.png",
-     "name": "MIT",
-     "ror": "042nb2s44"
-    },
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    }
-   ],
-   "thumb": "data/thumbs/2611.23388.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "QDA uses an LLM agent to search post-training quantization recipes per model and precision, scoring candidates in minutes via output KL divergence on unseen reasoning traces and verifying with long generations; it beats the best public recipe by 0.9, 1.4 and 2.2 points on W4A16, W4A8 and W3A16.",
-    "zh": "QDA 用 LLM 智能体为每个模型和精度自动搜索后训练量化配方，以未见的推理轨迹上的输出 KL 散度在数分钟内打分，并用长文本生成复查隐患；在四个推理模型上，W4A16、W4A8、W3A16 平均准确率比最强公开配方分别高 0.9、1.4、2.2 个百分点。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.24154",
