@@ -20,7 +20,7 @@ concurrency:
 jobs:
   popularity:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       # The newest main, not the commit the run was started from: a run that waited in the
       # data-update queue must build on the data the run before it pushed.
@@ -39,6 +39,10 @@ jobs:
         run: python -I -u scripts/fetch_hot.py
       - name: Fetch upvotes
         run: python -I -u scripts/popularity.py --window 30 --workers 4
+      # Before the summaries: the model reads the author block that enrich.py extracts.
+      - name: Preview images and organizations
+        continue-on-error: true
+        run: python -I -u scripts/enrich.py --delay 1
       # Papers that just entered a day's top 30 get their summary now, not at the next
       # daily run (a few papers, a fraction of a cent even at DeepSeek's peak price).
       - name: Tags and one-line summaries

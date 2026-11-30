@@ -349,8 +349,16 @@ def main():
                 for section in {s for p in ranked for s in p.get("sections") or []}:  # e.g. the RL list
                     wanted.update([p["id"] for p in ranked if section in p.get("sections", [])][: args.section_top])
             papers = [p for p in papers if p["id"] in wanted]
-        todo = [p for p in papers if cache.get(p["id"], {}).get("v") not in
-                {prompt_version(args.model), prompt_version(args.fallback)}]
+        current = {prompt_version(args.model), prompt_version(args.fallback)}
+
+        def stale(pid):
+            entry = cache.get(pid, {})
+            if entry.get("v") not in current:
+                return True
+            # Asked before enrich.py had the author block: organizations came back empty.
+            # Ask once more now that it is there ("affils" marks entries asked with it).
+            return not entry.get("affils") and not entry.get("orgs") and pid in AFFILS
+        todo = [p for p in papers if stale(p["id"])]
         # Newest days first: when the daily free quota runs out, today's list is done.
         todo.sort(key=lambda p: (p.get("listed") or p.get("published", "")[:10], p.get("heat") or 0), reverse=True)
         if args.limit:
@@ -382,7 +390,8 @@ def main():
                 for k in ("in", "out", "cached"):
                     state[k] = state.get(k, 0) + (usage.get(k) or 0)
             with lock:
-                cache[paper["id"]] = {"v": prompt_version(model), "model": model, **result}
+                cache[paper["id"]] = {"v": prompt_version(model), "model": model, **result,
+                                      "affils": paper["id"] in AFFILS}
                 cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
                 state["done"] += 1
                 print(f"[{state['done']}/{len(todo)}] {paper['id']} {model} {result['summary']['zh'][:36]}",
