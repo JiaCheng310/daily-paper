@@ -5,7 +5,7 @@
  "papers": [
   {
    "id": "2611.34051",
-   "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+   "title": "KDA+: Understanding and Mitigating Recurrent State Instability",
    "authors": [
     "Xichong Zhang",
     "Xixuan Hao",
@@ -22,14 +22,14 @@
     "Jianlin Su",
     "Zhiyu Li"
    ],
-   "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose Stable GDN-2, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that Stable GDN-2 achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
+   "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we draw on the symmetric delta update of Kimi Delta Attention (KDA) to develop KDA+, which introduces independent channel-wise erase and write gates while preserving non-expansive state propagation and uses decay-regulated residual writing to preserve flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on 1.6B parameter models show that KDA+ achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
    "primary": "cs.CL",
    "categories": [
     "cs.CL",
     "cs.LG"
    ],
    "published": "2026-11-25T09:30:49Z",
-   "updated": "2026-11-26T06:48:22Z",
+   "updated": "2026-11-30T06:29:12Z",
    "comment": "",
    "tags": [
     "LLM",
@@ -41,10 +41,10 @@
     "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 144,
-   "ax_votes": 33,
-   "ax_visits": 385,
-   "heat": 215.5,
+   "hf_upvotes": 147,
+   "ax_votes": 34,
+   "ax_visits": 406,
+   "heat": 221.6,
    "orgs": [
     {
      "name": "MemTensor"
@@ -173,10 +173,10 @@
     "zh": "OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 与 Web 的实时跨平台基准与执行环境，v1 含每平台 48 个任务及 12 个桌面+Android 工作流，任务平均需 67.54 步；最强 agent Claude Opus 5.5 平均成功率 68.5%，落后人类 77.3% 达 8.8 点，iOS 与 macOS 上差距超 25 点。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 122,
+   "hf_upvotes": 124,
    "ax_votes": 5,
-   "ax_visits": 114,
-   "heat": 138.4,
+   "ax_visits": 120,
+   "heat": 141.0,
    "orgs": [],
    "thumb": "data/thumbs/2611.34232.jpg",
    "thumb_w": 640,
@@ -226,10 +226,10 @@
     "zh": "在VBVR-Pro-Bench上，Codex(gpt-6-astra)、Claude Code(Fable 5.1)与Gemini CLI(Gemini 3.1 Pro)等编程agent通过编写程序渲染答案视频，得分0.923/0.894/0.893，分别比最强视频生成模型高0.22以上；开源模型最优GLM-5仅0.572。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 73,
+   "hf_upvotes": 75,
    "ax_votes": 9,
-   "ax_visits": 243,
-   "heat": 106.3,
+   "ax_visits": 248,
+   "heat": 108.8,
    "orgs": [
     {
      "logo": "data/logos/ucl.ac.uk.png",
@@ -306,10 +306,10 @@
     "zh": "Vernier 工具从排行榜已公开的逐数据集得分计算其可分辨差异，GIFT-Eval 的分辨率为 6.8 个排名位而相邻条目仅差 0.91，fev-bench 等四个榜单的分辨率是相邻差距的 3.6–19 倍，仅 BOOM 能分辨前十名。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 60,
+   "hf_upvotes": 62,
    "ax_votes": 0,
-   "ax_visits": 25,
-   "heat": 62.5,
+   "ax_visits": 27,
+   "heat": 64.7,
    "orgs": [],
    "thumb": "data/thumbs/2611.31619.jpg",
    "thumb_w": 618,
@@ -359,8 +359,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 37,
    "ax_votes": 5,
-   "ax_visits": 62,
-   "heat": 48.2,
+   "ax_visits": 64,
+   "heat": 48.4,
    "orgs": [
     {
      "logo": "data/logos/cas.cn.png",
@@ -417,8 +417,8 @@
    ],
    "hf_upvotes": 5,
    "ax_votes": 20,
-   "ax_visits": 221,
-   "heat": 47.1,
+   "ax_visits": 234,
+   "heat": 48.4,
    "orgs": [
     {
      "logo": "data/logos/hku.hk.png",
@@ -485,10 +485,10 @@
     "zh": "DRBench Pro 以结构化知识覆盖为核心评测目标，从 Wikipedia 构建本地知识树并采样子图生成研究查询与有证据支撑的评分细则，覆盖 24 个领域共 144 个案例、44,102 条细则，16 个深度研究 agent 中最佳整体覆盖率仅 57.04%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 28,
+   "hf_upvotes": 29,
    "ax_votes": 7,
-   "ax_visits": 101,
-   "heat": 45.1,
+   "ax_visits": 103,
+   "heat": 46.3,
    "orgs": [
     {
      "name": "Zhejiang University",
@@ -542,8 +542,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 30,
    "ax_votes": 1,
-   "ax_visits": 56,
-   "heat": 36.6,
+   "ax_visits": 60,
+   "heat": 37.0,
    "orgs": [
     {
      "logo": "data/logos/nankai.edu.cn.png",
@@ -599,8 +599,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 25,
    "ax_votes": 4,
-   "ax_visits": 66,
-   "heat": 35.6,
+   "ax_visits": 67,
+   "heat": 35.7,
    "orgs": [
     {
      "name": "NUS",
@@ -643,10 +643,10 @@
     "benchmark",
     "interpretability"
    ],
-   "hf_upvotes": 10,
+   "hf_upvotes": 15,
    "ax_votes": 5,
-   "ax_visits": 97,
-   "heat": 24.7,
+   "ax_visits": 103,
+   "heat": 30.3,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -707,8 +707,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 8,
    "ax_votes": 3,
-   "ax_visits": 78,
-   "heat": 18.8,
+   "ax_visits": 80,
+   "heat": 19.0,
    "orgs": [
     {
      "name": "University of Electronic Science and Technology of China",
@@ -767,8 +767,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 5,
    "ax_votes": 2,
-   "ax_visits": 51,
-   "heat": 12.1,
+   "ax_visits": 54,
+   "heat": 12.4,
    "orgs": [
     {
      "name": "Renmin University of China",
@@ -815,10 +815,10 @@
     "alignment",
     "dataset"
    ],
-   "hf_upvotes": 5,
+   "hf_upvotes": 6,
    "ax_votes": 0,
-   "ax_visits": 53,
-   "heat": 10.3,
+   "ax_visits": 55,
+   "heat": 11.5,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -878,8 +878,8 @@
     "diffusion"
    ],
    "ax_votes": 1,
-   "ax_visits": 39,
-   "heat": 8.9,
+   "ax_visits": 40,
+   "heat": 9.0,
    "orgs": [
     {
      "logo": "data/logos/ucsd.edu.png",
@@ -932,8 +932,8 @@
    ],
    "hf_upvotes": 6,
    "ax_votes": 0,
-   "ax_visits": 24,
-   "heat": 8.4,
+   "ax_visits": 25,
+   "heat": 8.5,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -977,8 +977,8 @@
    ],
    "hf_upvotes": 2,
    "ax_votes": 2,
-   "ax_visits": 39,
-   "heat": 7.9,
+   "ax_visits": 42,
+   "heat": 8.2,
    "listed": "2026-11-27",
    "orgs": [
     {
@@ -1038,8 +1038,8 @@
     "efficiency"
    ],
    "ax_votes": 0,
-   "ax_visits": 27,
-   "heat": 6.7,
+   "ax_visits": 28,
+   "heat": 6.8,
    "hf_upvotes": 4,
    "listed": "2026-11-27",
    "orgs": [
@@ -1061,20 +1061,64 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.34719",
+   "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+   "authors": [
+    "Yuncheng Guo",
+    "Ying Dong",
+    "Xiaodong Gu"
+   ],
+   "abstract": "Generalization to unseen image generators has driven efforts to adapt pretrained visual representations for detection. Yet recent findings show that vision foundation models already encode transferable detection knowledge, while further adaptation can impair generalization. This motivates a shift from backbone adaptation to knowledge readout. Conventional linear probing offers a direct way to read this knowledge but is limited to final-layer RGB features. Multi-cue detectors broaden the evidence base, but their designs introduce other tradeoffs: adaptation may compromise pretrained transferability, heterogeneous encoders complicate feature integration, and late fusion precludes intermediate cross-view interaction. To overcome these limitations, we propose ReMoT, a Mixture-of-Transformers-inspired framework that reads complementary knowledge from spatially aligned RGB and wavelet views within a fully frozen visual foundation. ReMoT employs staged joint attention to enable controlled local and global cross-view interaction, while learnable fusion queries progressively read complementary evidence across Transformer depth without writeback. ReMoT achieves 91.2% average accuracy across eight benchmark groups with 3,074 trainable parameters, attaining the highest overall average among the evaluated methods. These results support structured knowledge readout as a promising alternative to backbone adaptation. Code is available at https://github.com/yunncheng/ReMoT.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T17:09:32Z",
+   "updated": "2026-11-25T17:09:32Z",
+   "comment": "15 pages, 6 figures, and 9 tables",
+   "code_url": "https://github.com/yunncheng/ReMoT",
+   "tags": [
+    "image generation",
+    "detection",
+    "interpretability"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 0,
+   "ax_visits": 33,
+   "heat": 6.3,
+   "listed": "2026-11-27",
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34719.jpg",
+   "thumb_w": 640,
+   "thumb_h": 257,
+   "summary": {
+    "en": "ReMoT reads complementary evidence from aligned RGB and wavelet views in a fully frozen vision foundation via staged joint attention, reaching 91.2% average accuracy across eight benchmark groups with only 3,074 trainable parameters.",
+    "zh": "ReMoT 在完全冻结的视觉基础模型上，用受 Mixture-of-Transformers 启发的分阶段联合注意力从空间对齐的 RGB 与小波视图读取互补证据，仅 3074 个可训练参数即在八个基准组上平均准确率达 91.2%，为评估方法中最高。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.30025",
    "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
    "authors": [
     "Byunggu Yu",
     "Justin Kim"
    ],
-   "abstract": "Conventional artificial neurons separate spatial feature aggregation from continuous physical time, limiting their ability to model irregular observations. We introduce the Damped Atomic Wave Integration Neuron (DAWIN), a continuous-time primitive for replacing standard neural layers in MLPs, Transformers, and graph neural networks. DAWIN couples spatial projection with elapsed-time-dependent wave excitation and integrates it into a local complex state through closed-form damped evolution, avoiding numerical differential equation solvers. We show that DAWIN generalizes static sinusoidal and memoryless wave neurons on interval-augmented inputs, derive closed-form gradients, and establish bounded-input bounded-output stability for positive damping and sampling intervals bounded away from zero. An associative Triton prefix-scan implementation, DAWINLinear, uses FP32 accumulation and achieves O(log L) parallel depth for sequence length L. Across 11 parameter-matched tasks covering irregular oscillators, MuJoCo dynamics, pedestrian trajectories, and PhysioNet 2012 clinical sequences, DAWIN outperforms Neural CDE on 9 tasks and ReLU-MLP on 8. It achieves the lowest error on dense clinical dynamics (0.9531 NRMSE, winning across all 10 seeds) and ties for the best mortality prediction (0.9993 AUROC). Shuffling elapsed intervals increases error by 58.2%-77.4% on selected dynamics tasks, versus 0.06% on a time-irrelevant control, supporting reliance on physical timing. On NVIDIA B200 GPUs, parallel wave integration accelerates inference by up to 2,630 times over its serial implementation and reduces peak GPU memory by up to 97.6% relative to Mamba in the tested configurations.",
+   "abstract": "Conventional artificial neurons separate spatial feature aggregation from continuous physical time, limiting their ability to model irregular observations. We introduce the Damped Atomic Wave Integration Neuron (DAWIN), a continuous-time primitive for replacing standard neural layers in MLPs, Transformers, and graph neural networks whenever observations are associated with elapsed physical intervals $Δt$. DAWIN couples spatial projection with elapsed-time-dependent wave excitation and integrates it into a local complex state through closed-form damped evolution, avoiding numerical differential equation solvers. We show that DAWIN generalizes static sinusoidal and memoryless wave neurons on interval-augmented inputs, derive closed-form gradients, and establish bounded-input bounded-output stability for positive damping and sampling intervals bounded away from zero. An associative Triton prefix-scan implementation, DAWINLinear, uses FP32 accumulation and achieves O(log L) parallel depth for sequence length L. Across 11 parameter-matched tasks covering irregular oscillators, MuJoCo dynamics, pedestrian trajectories, and PhysioNet 2012 clinical sequences, DAWIN outperforms Neural CDE on 9 tasks and ReLU-MLP on 8. It achieves the lowest error on dense clinical dynamics (0.9531 NRMSE, winning across all 10 seeds) and ties for the best mortality prediction (0.9993 AUROC). Shuffling elapsed intervals increases error by 58.2%-77.4% on selected dynamics tasks, versus 0.06% on a time-irrelevant control, supporting reliance on physical timing. On NVIDIA B200 GPUs, parallel wave integration accelerates inference by up to 2,630 times over its serial implementation and reduces peak GPU memory by up to 97.6% relative to Mamba in the tested configurations.",
    "primary": "cs.LG",
    "categories": [
     "cs.LG"
    ],
    "published": "2026-11-23T04:26:39Z",
-   "updated": "2026-11-23T04:26:39Z",
-   "comment": "17 Pages, 3 Figures, and 4 Tables",
+   "updated": "2026-11-29T06:53:47Z",
+   "comment": "17 pages, 3 figures, 4 tables. v2: Refined terminology (replacing \"perceptron\" with \"artificial neuron\" and explicitly scoping drop-in replacement to observations associated with elapsed physical intervals Δt), clarified ZOH boundary notation and mixed-precision benchmarking setup",
    "listed": "2026-11-27",
    "tags": [
     "theory",
@@ -1083,8 +1127,8 @@
    ],
    "hf_upvotes": 3,
    "ax_votes": 0,
-   "ax_visits": 22,
-   "heat": 5.2,
+   "ax_visits": 23,
+   "heat": 5.3,
    "orgs": [
     {
      "logo": "data/logos/udc.edu.png",
@@ -1146,50 +1190,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.34719",
-   "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
-   "authors": [
-    "Yuncheng Guo",
-    "Ying Dong",
-    "Xiaodong Gu"
-   ],
-   "abstract": "Generalization to unseen image generators has driven efforts to adapt pretrained visual representations for detection. Yet recent findings show that vision foundation models already encode transferable detection knowledge, while further adaptation can impair generalization. This motivates a shift from backbone adaptation to knowledge readout. Conventional linear probing offers a direct way to read this knowledge but is limited to final-layer RGB features. Multi-cue detectors broaden the evidence base, but their designs introduce other tradeoffs: adaptation may compromise pretrained transferability, heterogeneous encoders complicate feature integration, and late fusion precludes intermediate cross-view interaction. To overcome these limitations, we propose ReMoT, a Mixture-of-Transformers-inspired framework that reads complementary knowledge from spatially aligned RGB and wavelet views within a fully frozen visual foundation. ReMoT employs staged joint attention to enable controlled local and global cross-view interaction, while learnable fusion queries progressively read complementary evidence across Transformer depth without writeback. ReMoT achieves 91.2% average accuracy across eight benchmark groups with 3,074 trainable parameters, attaining the highest overall average among the evaluated methods. These results support structured knowledge readout as a promising alternative to backbone adaptation. Code is available at https://github.com/yunncheng/ReMoT.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T17:09:32Z",
-   "updated": "2026-11-25T17:09:32Z",
-   "comment": "15 pages, 6 figures, and 9 tables",
-   "code_url": "https://github.com/yunncheng/ReMoT",
-   "tags": [
-    "image generation",
-    "detection",
-    "interpretability"
-   ],
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 32,
-   "heat": 5.2,
-   "listed": "2026-11-27",
-   "orgs": [
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34719.jpg",
-   "thumb_w": 640,
-   "thumb_h": 257,
-   "summary": {
-    "en": "ReMoT reads complementary evidence from aligned RGB and wavelet views in a fully frozen vision foundation via staged joint attention, reaching 91.2% average accuracy across eight benchmark groups with only 3,074 trainable parameters.",
-    "zh": "ReMoT 在完全冻结的视觉基础模型上，用受 Mixture-of-Transformers 启发的分阶段联合注意力从空间对齐的 RGB 与小波视图读取互补证据，仅 3074 个可训练参数即在八个基准组上平均准确率达 91.2%，为评估方法中最高。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.31491",
    "title": "Pretrained Tabular Features and the Measurement of Financial Proximity",
    "authors": [
@@ -1210,8 +1210,8 @@
    ],
    "hf_upvotes": 2,
    "ax_votes": 0,
-   "ax_visits": 23,
-   "heat": 4.3,
+   "ax_visits": 24,
+   "heat": 4.4,
    "listed": "2026-11-27",
    "orgs": [],
    "thumb": "data/thumbs/2611.31491.jpg",
@@ -1245,8 +1245,8 @@
     "theory"
    ],
    "ax_votes": 0,
-   "ax_visits": 26,
-   "heat": 3.6,
+   "ax_visits": 29,
+   "heat": 3.9,
    "listed": "2026-11-27",
    "orgs": [
     {

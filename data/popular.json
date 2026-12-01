@@ -1,57 +1,11 @@
 {
- "updated_at": "2026-11-30T16:04:53+00:00",
- "newest": "2026-11-30",
+ "updated_at": "2026-12-01T07:57:14+00:00",
+ "newest": "2026-12-01",
  "periods": {
   "7": {
-   "from": "2026-11-24",
+   "from": "2026-11-25",
    "days": 5,
    "papers": [
-    {
-     "id": "2611.28298",
-     "title": "Language Model Harnesses can be Compositional Generalizers",
-     "authors": [
-      "Alex L. Zhang",
-      "Souradip Chakraborty",
-      "Omar Khattab"
-     ],
-     "abstract": "Modern language models (LMs) are post-trained and deployed as agents inside a \"harness\", but standard harness designs accumulate context that the neural network is forced to generalize to, making training for long-horizon tasks expensive and time-consuming. We study an alternative emerging path: training inherently neurosymbolic LM harnesses, which externalize and manage context programmatically to compose existing LM capabilities. We hypothesize that training around these harnesses can offer a better return on compute by enabling compositional generalization, as they can learn to decompose complex problems so that every observation their neural LM receives is locally in-distribution, even when the full task is novel. We find that harnesses like the Recursive Language Model (RLM) learn such decompositions readily under reinforcement learning post-training: (1) we demonstrate that training only on short tasks can generalize to tasks 2-64$\\times$ longer while the base neural LM improves less, and (2) training on one domain transfers to novel domains that share latent structure. On messier, complex tasks, we find that we can target individual LLM calls within a harness by generating and training on easier, synthetically generated surrogate environments with fake tool / sub-calls, a technique we call surrogate harness training. From this finding, we train RLM-27B on synthetic data, and show it improves Qwen3.8-27B in the same RLM harness on a hard suite of long-context tasks like CTC-Bench and ExpertLongBench by 26.9% on average while using $\\sim$2$\\times$ fewer tokens at inference time. Finally, we show that harnesses can compose over these newly learned decompositions using recursive sub-harness calls.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.AI"
-     ],
-     "published": "2026-11-20T20:31:19Z",
-     "updated": "2026-11-20T20:31:19Z",
-     "comment": "12 pages, 63 pages with appendix",
-     "tags": [
-      "LLM",
-      "agents",
-      "RL",
-      "reasoning"
-     ],
-     "summary": {
-      "en": "Training neurosymbolic LM harnesses like RLM with RL on short tasks generalizes to 2-64x longer ones; RLM-27B, trained on synthetic data, beats Qwen3.8-27B by 26.9% on CTC-Bench and ExpertLongBench with ~2x fewer inference tokens.",
-      "zh": "研究以神经符号式 harness 管理上下文的组合泛化能力：仅用短任务强化学习训练 RLM，即可泛化到长 2-64 倍的任务；用合成数据训练 RLM-27B，在 CTC-Bench 和 ExpertLongBench 上平均提升 Qwen3.8-27B 26.9%，推理 token 约减半。"
-     },
-     "summary_source": "deepseek-flash",
-     "ax_votes": 710,
-     "ax_visits": 48897,
-     "heat": 5599.7,
-     "orgs": [
-      {
-       "name": "MIT CSAIL",
-       "ror": "01e85r662"
-      }
-     ],
-     "thumb": "data/thumbs/2611.28298.jpg",
-     "thumb_w": 640,
-     "thumb_h": 346,
-     "listed": "2026-11-24",
-     "sections": [
-      "rl"
-     ],
-     "listed_by": "arxiv"
-    },
     {
      "id": "2611.34923",
      "title": "Mixture-of-Loops Transformer",
@@ -84,10 +38,10 @@
       "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 86,
-     "ax_votes": 483,
-     "ax_visits": 5207,
-     "heat": 1089.7,
+     "hf_upvotes": 87,
+     "ax_votes": 498,
+     "ax_visits": 5551,
+     "heat": 1140.1,
      "orgs": [
       {
        "name": "Huazhong University of Science & Technology",
@@ -140,9 +94,9 @@
       "efficiency",
       "pretraining"
      ],
-     "ax_votes": 159,
-     "ax_visits": 5638,
-     "heat": 722.8,
+     "ax_votes": 160,
+     "ax_visits": 5786,
+     "heat": 738.6,
      "listed": "2026-11-25",
      "sections": [],
      "orgs": [
@@ -169,59 +123,6 @@
       "zh": "在最多1.2B参数的Transformer语言模型上预训练时加入sleep机制，通过增加循环前向次数N提升少样本上下文适应能力；在留出代码上，N=2和N=4分别用少2.10倍和2.39倍的上下文token达到无sleep基线的loss。"
      },
      "summary_source": "deepseek-flash",
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.30325",
-     "title": "Verifiable On-Policy Distillation",
-     "authors": [
-      "Juntong Shi",
-      "Stefano Ermon",
-      "Jure Leskovec",
-      "Minkai Xu"
-     ],
-     "abstract": "Reinforcement learning with verifiable rewards (RLVR) has become a powerful approach for improving language-model reasoning, but its supervision is inherently sparse: a sequence-level verifier reward is propagated only through sampled trajectories and provides no direct signal for alternative actions. On-policy distillation (OPD) offers a complementary form of supervision by providing dense teacher feedback over the full next-token distribution, but this signal is not grounded in verified task outcomes. Simply co-optimizing the two objectives does not couple these signals: verifier feedback remains sparse and does not inform the dense teacher supervision. We introduce Verifiable On-Policy Distillation (VOPD), which transfers sparse verifier feedback into dense, verifier-grounded supervision. Our key observation is that the implicit-reward view of OPD places teacher supervision and verifier feedback in a common reward space while retaining a reward signal available for every next-token action. Under this view, VOPD projects verifier preference onto the teacher's implicit-reward direction and Rao--Blackwellizes the resulting signal over the full vocabulary, propagating verifier-grounded supervision to actions that were never sampled. The resulting objective can also be interpreted as adaptively extrapolating the distillation target according to teacher--verifier agreement. Across two teacher--student configurations and eight mathematical reasoning benchmarks, VOPD consistently improves both final performance and learning efficiency over vanilla OPD and other on-policy distillation baselines. Our code is available at https://github.com/juntongshi48/VOPD.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.CL"
-     ],
-     "published": "2026-11-23T09:04:36Z",
-     "updated": "2026-11-23T09:04:36Z",
-     "comment": "15 pages, 4 figures",
-     "code_url": "https://github.com/juntongshi48/VOPD",
-     "tags": [
-      "LLM",
-      "reasoning",
-      "RL",
-      "alignment"
-     ],
-     "summary": {
-      "en": "VOPD projects sparse verifier preferences onto the teacher's implicit-reward direction and Rao-Blackwellizes them over the vocabulary for dense verifier-grounded supervision, improving final performance and learning efficiency over vanilla OPD and other on-policy distillation baselines on eight math reasoning benchmarks.",
-      "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
-     },
-     "summary_source": "deepseek-flash",
-     "ax_votes": 276,
-     "ax_visits": 2761,
-     "heat": 552.1,
-     "orgs": [
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      },
-      {
-       "logo": "data/logos/deepmind.google.png",
-       "name": "Google DeepMind"
-      }
-     ],
-     "thumb": "data/thumbs/2611.30325.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [
-      "rl"
-     ],
      "listed_by": "arxiv"
     },
     {
@@ -260,9 +161,9 @@
       "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 242,
-     "ax_visits": 2932,
-     "heat": 535.2,
+     "ax_votes": 243,
+     "ax_visits": 3105,
+     "heat": 553.5,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -290,110 +191,6 @@
      "listed": "2026-11-25",
      "sections": [],
      "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.27376",
-     "title": "Composable Soft-Prompt Distillation of RL Experts: Toward Continual Post-Training",
-     "authors": [
-      "Zhen Zhang",
-      "Changyi Yang",
-      "Xuehai He",
-      "Chengzhi Liu",
-      "Yutong Yin",
-      "Ziyue Liu",
-      "Zhuoran Yin",
-      "Yangmin Li",
-      "Zhihan Liu",
-      "Jisen Li",
-      "Mingyu Jin",
-      "Chuhan Li",
-      "Zhaotian Weng",
-      "Ruoyu He",
-      "Wenyao Gao",
-      "Jiaxin Deng",
-      "Chenwei Wu",
-      "Hui Shen",
-      "Wenhao Chai",
-      "Chenyang Zhao",
-      "Zhuofan Ying",
-      "Kieran Liu",
-      "Andrew Chen",
-      "Pony Ma",
-      "Zhaoran Wang",
-      "Alkesh Patel",
-      "Zhe Gan",
-      "Xin Eric Wang"
-     ],
-     "abstract": "RL post-training typically produces domain experts that must then be consolidated into one model, and as new experts keep arriving, this consolidation becomes a continual process. Weight merging and multi-teacher on-policy distillation (MOPD) must re-consolidate the whole model whenever an expert is added, and can erode capabilities outside the target domains. We propose Composable Soft-Prompt Distillation (CSPD), which keeps the pre-RL model frozen, distills each RL expert independently into a soft prompt, and composes experts by concatenating their prompts without joint training. A single soft prompt suffices to distill an RL expert, recovering at least 90% of the teacher's gain in 22 of 23 math, code, and agent settings. Independently trained prompts compose well. In a multi-expert setting, the average rises with every expert added, and the full composition matches MOPD (67.83 vs. 67.79). The composition generalizes best across six held-out benchmarks. Input-space adaptation adds little serving overhead, keeping throughput within 1.5% of the unadapted backbone and reaching 2.40x that of rank-4 LoRA. These results point toward continual post-training on a fixed backbone.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.CL"
-     ],
-     "published": "2026-11-20T09:42:47Z",
-     "updated": "2026-11-24T02:06:13Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "RL",
-      "efficiency",
-      "alignment"
-     ],
-     "summary": {
-      "en": "CSPD freezes the pre-RL backbone, distills each RL expert into an independent soft prompt, and composes experts by concatenating prompts without joint training, matching MOPD (67.83 vs. 67.79) and reaching 2.40x LoRA throughput.",
-      "zh": "CSPD 冻结 RL 前的基座模型，将每个 RL 专家独立蒸馏为一个 soft prompt，再通过拼接 prompt 组合专家而无需联合训练；单个 prompt 在 23 个数学、代码、agent 设置中的 22 个恢复至少 90% 的教师提升，完整组合在多专家设置下达到 67.83，与 MOPD 的 67.79 持平，吞吐量为未适配基座的 1.5% 以内、是 rank-4 LoRA 的 2.40 倍。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 37,
-     "ax_votes": 143,
-     "ax_visits": 2054,
-     "heat": 385.4,
-     "orgs": [
-      {
-       "name": "University of California, Santa Barbara",
-       "ror": "02t274463"
-      },
-      {
-       "logo": "data/logos/cmu.edu.png",
-       "name": "Carnegie Mellon University",
-       "ror": "05x2bcf33"
-      },
-      {
-       "logo": "data/logos/ucsc.edu.png",
-       "name": "University of California, Santa Cruz",
-       "ror": "03s65by71"
-      },
-      {
-       "logo": "data/logos/northwestern.edu.png",
-       "name": "Northwestern University",
-       "ror": "000e0be47"
-      },
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      },
-      {
-       "logo": "data/logos/illinois.edu.png",
-       "name": "University of Illinois Urbana-Champaign",
-       "ror": "047426m28"
-      },
-      {
-       "name": "Independent Researcher"
-      },
-      {
-       "logo": "data/logos/ucla.edu.png",
-       "name": "University of California, Los Angeles",
-       "ror": "046rm7j60"
-      }
-     ],
-     "thumb": "data/thumbs/2611.27376.jpg",
-     "thumb_w": 640,
-     "thumb_h": 265,
-     "listed": "2026-11-24",
-     "sections": [
-      "rl"
-     ],
-     "listed_by": "hf"
     },
     {
      "id": "2611.33102",
@@ -427,8 +224,8 @@
      },
      "summary_source": "deepseek-flash",
      "ax_votes": 118,
-     "ax_visits": 1377,
-     "heat": 255.7,
+     "ax_visits": 1414,
+     "heat": 259.4,
      "orgs": [
       {
        "name": "Tufa Labs"
@@ -454,122 +251,8 @@
      "listed_by": "arxiv"
     },
     {
-     "id": "2611.29897",
-     "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
-     "authors": [
-      "Yue Huang",
-      "Tianshan Zhang",
-      "Zeyu Zhang",
-      "Jayeon Kang",
-      "Akide Liu",
-      "Sungjoon Choi",
-      "Dacheng Tao",
-      "Hao Tang"
-     ],
-     "abstract": "Long-horizon, real-time controllable motion generation is essential for interactive animation and humanoid robotics, where an agent must respond to changing instructions and spatial goals while moving. Existing autoregressive diffusion methods generate motion incrementally, but bounded attention caches limit access to distant history, while repeated denoising introduces substantial inference overhead. We present Motion Mamba 2.0, a Mamba-based root-body diffusion architecture that integrates local attention, resumable recurrent states, and persistent content memory (PCM) for long-horizon controllable motion generation. PCM transforms compressed motion history from Mamba recurrent states, together with state changes and text-conditioned features, into dynamically updated content slots accessible to local attention. To enable efficient inference, we further develop an execution scheme tailored to this architecture, combining CUDA Graph replay, fused kernels, and execution-flow simplification while preserving the canonical history update. Evaluations on retargeted HiPHI demonstrate accurate terminal control over rollouts of up to 39.52 s, while short-horizon comparisons on BONES Seed and retargeted HumanML3D show that the model also retains strong spatial control and text-motion matching. On an RTX 4090, the optimized execution reduces median complete-window latency from 1685.35 to 276.14 ms, achieving a median paired speedup of 6.138$\\times$ while preserving identical outputs and committed states in the tested rollouts. Moreover, we conduct extensive real-world evaluation on the Unitree G1, demonstrating sequential text-guided action composition, expressive motion, and interactive locomotion through keyboard and mouse control.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO",
-      "cs.CV"
-     ],
-     "published": "2026-11-23T01:51:57Z",
-     "updated": "2026-11-23T01:51:57Z",
-     "comment": "Code: https://github.com/AIGeeksGroup/MotionMamba2.0. Website: https://aigeeksgroup.github.io/MotionMamba2.0",
-     "code_url": "https://github.com/AIGeeksGroup/MotionMamba2.0",
-     "tags": [
-      "humanoid",
-      "diffusion",
-      "world model",
-      "efficiency"
-     ],
-     "summary": {
-      "en": "Motion Mamba 2.0 combines Mamba recurrent states with persistent content memory for autoregressive root-body diffusion, enabling terminal control over 39.52 s rollouts; CUDA Graph optimizations cut latency from 1685.35 to 276.14 ms (6.138x median speedup), validated on Unitree G1.",
-      "zh": "Motion Mamba 2.0 用 Mamba 循环状态加持久内容记忆 PCM 做根-身体扩散式自回归动作生成，支持最长 39.52 s 的长程末端控制；配合 CUDA Graph 等优化，RTX 4090 上完整窗口延迟从 1685.35 ms 降到 276.14 ms，中位加速 6.138 倍，并在 Unitree G1 上验证了文本引导动作组合与交互式行走。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 232,
-     "ax_votes": 2,
-     "ax_visits": 126,
-     "heat": 246.6,
-     "orgs": [
-      {
-       "logo": "data/logos/pku.edu.cn.png",
-       "name": "Peking University",
-       "ror": "02v51f717"
-      },
-      {
-       "name": "Korea University"
-      },
-      {
-       "logo": "data/logos/monash.edu.png",
-       "name": "Monash University",
-       "ror": "02bfwt286"
-      },
-      {
-       "name": "NTU",
-       "ror": "02e7b5302"
-      }
-     ],
-     "thumb": "data/thumbs/2611.29897.jpg",
-     "thumb_w": 640,
-     "thumb_h": 272,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.28227",
-     "title": "Feedback Shortcut: Speculative Decoding for Latent Feedback Transformers",
-     "authors": [
-      "Benhao Huang",
-      "Xuezhe Ma",
-      "Hector Liu"
-     ],
-     "abstract": "Feeding each position's top-layer hidden state back into the next position's input improves Transformer performance. However, this feedback breaks speculative decoding, since verifying a drafted token requires the top-layer state from its preceding position, which forces the draft to rely on an approximate stand-in. Training the model to adapt to this stand-in can lower the exact-decoding performance ceiling, while using it at inference time further introduces approximation error. We propose Feedback Shortcut to address both bottlenecks. First, state alignment trains a lightweight projection from multi-token prediction head states to stand-ins, leaving base model training untouched. Second, pipelined correction re-evaluates each draft using its predecessor's newly computed state, a much closer proxy to true feedback. Running this correction inside the verification pass of subsequent drafts improves accuracy with zero extra calls. Across 135M and 780M scales, Feedback Shortcut stays within $10^{-4}$ bits per byte of the exact-decoding ceiling on Paloma and accelerates decoding by 2.4-2.8x with about 2% more training compute than the latent feedback Transformer. At large batch sizes, skipping correction still preserves Transformer speed and over 80% of latent feedback's gains.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG"
-     ],
-     "published": "2026-11-20T19:02:38Z",
-     "updated": "2026-11-20T19:02:38Z",
-     "comment": "17 pages, 8 figures, 8 tables. Code: https://github.com/ifm-ai/LoRM",
-     "code_url": "https://github.com/ifm-ai/LoRM",
-     "tags": [
-      "efficiency",
-      "LLM",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "Feedback Shortcut combines state alignment, which projects multi-token prediction head states into feedback stand-ins, with pipelined correction that re-evaluates drafts during verification, staying within 10^-4 bits per byte of exact decoding on Paloma while speeding decoding 2.4-2.8x with ~2% extra training compute.",
-      "zh": "Feedback Shortcut 用 state alignment 训练轻量投影，把多 token 预测头状态映射为反馈替代量，再用 pipelined correction 在验证阶段重评草稿，在 135M 和 780M 模型上将 Paloma 上的 bpb 差距控制在 10^-4 内，并实现 2.4–2.8 倍解码加速，仅增约 2% 训练算力。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 6,
-     "ax_votes": 107,
-     "ax_visits": 1214,
-     "heat": 234.4,
-     "orgs": [
-      {
-       "logo": "data/logos/cmu.edu.png",
-       "name": "Carnegie Mellon University",
-       "ror": "05x2bcf33"
-      },
-      {
-       "logo": "data/logos/usc.edu.png",
-       "name": "University of Southern California",
-       "ror": "03taz7m60"
-      }
-     ],
-     "thumb": "data/thumbs/2611.28227.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
      "id": "2611.34051",
-     "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+     "title": "KDA+: Understanding and Mitigating Recurrent State Instability",
      "authors": [
       "Xichong Zhang",
       "Xixuan Hao",
@@ -586,14 +269,14 @@
       "Jianlin Su",
       "Zhiyu Li"
      ],
-     "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose Stable GDN-2, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that Stable GDN-2 achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
+     "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we draw on the symmetric delta update of Kimi Delta Attention (KDA) to develop KDA+, which introduces independent channel-wise erase and write gates while preserving non-expansive state propagation and uses decay-regulated residual writing to preserve flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on 1.6B parameter models show that KDA+ achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
      "primary": "cs.CL",
      "categories": [
       "cs.CL",
       "cs.LG"
      ],
      "published": "2026-11-25T09:30:49Z",
-     "updated": "2026-11-26T06:48:22Z",
+     "updated": "2026-11-30T06:29:12Z",
      "comment": "",
      "tags": [
       "LLM",
@@ -605,10 +288,10 @@
       "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 144,
-     "ax_votes": 33,
-     "ax_visits": 385,
-     "heat": 215.5,
+     "hf_upvotes": 147,
+     "ax_votes": 34,
+     "ax_visits": 406,
+     "heat": 221.6,
      "orgs": [
       {
        "name": "MemTensor"
@@ -668,10 +351,10 @@
       "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 86,
-     "ax_visits": 856,
-     "heat": 197.6,
+     "hf_upvotes": 27,
+     "ax_votes": 87,
+     "ax_visits": 898,
+     "heat": 203.8,
      "orgs": [
       {
        "logo": "data/logos/nvidia.com.png",
@@ -692,373 +375,6 @@
      "thumb_w": 567,
      "thumb_h": 377,
      "listed": "2026-11-26",
-     "sections": [
-      "rl"
-     ],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.26216",
-     "title": "Frontier models need only one text to unmask its human or AI author",
-     "authors": [
-      "Atrey Desai",
-      "Deniz Bölöni-Turgut",
-      "Ty Brassington",
-      "Minjoon Choi",
-      "Jenna Russell",
-      "Rishanth Rajendhran",
-      "Bradley Emi",
-      "Hila Gonen",
-      "Hal Daumé",
-      "John Wieting",
-      "Marzena Karpinska",
-      "Mohit Iyyer"
-     ],
-     "abstract": "Given a single text and a simple zero-shot prompt (no web access, tools, candidate lists, or writing samples), frontier models can answer \"who wrote this?\" at three increasingly specific levels: (1) whether an AI or human wrote it, (2) if an AI, which lab, and (3) if a human, often exactly who. The latest models (Claude Fable 5.2, GPT-6.1 Sol, Gemini 4 Carbon) match trained detectors like Pangram while also explaining their predictions in natural language, and Opus 5.5 names the correct lab for 98% of texts generated by models from Anthropic, OpenAI, and Google. Most strikingly, Fable 5.2 correctly names the author of 55% of 15K anonymous ICML 2020 reviews that were never made public, and identifies the username behind 69% of comments from active Redditors (with >500 posts over the last year). Accuracy depends on exposure to an author's writing in pretraining data and on reasoning effort, and simply asking a model how familiar it is with someone predicts whether it can identify their writing. For anyone who has published enough writing online, frontier models present a greater threat to anonymity than commonly assumed, and defenses are limited.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL"
-     ],
-     "published": "2026-11-19T14:56:21Z",
-     "updated": "2026-11-23T17:57:30Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "safety",
-      "interpretability"
-     ],
-     "hf_upvotes": 2,
-     "ax_votes": 52,
-     "ax_visits": 1344,
-     "heat": 188.4,
-     "orgs": [
-      {
-       "name": "University of Maryland"
-      },
-      {
-       "logo": "data/logos/sfu.ca.png",
-       "name": "Simon Fraser University",
-       "ror": "0213rcc28"
-      },
-      {
-       "name": "Pangram Labs"
-      },
-      {
-       "logo": "data/logos/ubc.ca.png",
-       "name": "University of British Columbia",
-       "ror": "03rmrcq20"
-      },
-      {
-       "name": "Amii"
-      },
-      {
-       "logo": "data/logos/deepmind.google.png",
-       "name": "Google DeepMind"
-      }
-     ],
-     "thumb": "data/thumbs/2611.26216.jpg",
-     "thumb_w": 640,
-     "thumb_h": 270,
-     "listed": "2026-11-24",
-     "sections": [],
-     "summary": {
-      "en": "Frontier models can zero-shot identify a text's author—AI vs human, lab, or exact person—with Opus 5.5 naming the correct lab 98% of the time and Fable 5.2 identifying 55% of 15K anonymous ICML 2020 reviewers, threatening anonymity.",
-      "zh": "前沿模型仅凭单条文本零样本提示即可判断作者身份：是否AI、哪个实验室、甚至具体是谁；Opus 5.5对Anthropic、OpenAI、Google生成文本的实验室识别正确率达98%，Fable 5.2还正确指认55%的15K篇未公开ICML 2020匿名评审作者，准确率取决于预训练暴露与推理投入。"
-     },
-     "summary_source": "deepseek-flash",
-     "listed_by": "hf"
-    },
-    {
-     "id": "2611.31094",
-     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
-     "authors": [
-      "Xuanlei Zhao",
-      "Hailun Xu",
-      "Kai Wang",
-      "Yang Luo",
-      "Yingxuan Ren",
-      "Zirui Zhu",
-      "Yuxuan Lou",
-      "Kun Xu",
-      "Yan Wang",
-      "Kanchan Sarkar",
-      "Yang You"
-     ],
-     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.LG"
-     ],
-     "published": "2026-11-23T17:38:43Z",
-     "updated": "2026-11-24T17:16:14Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
-      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 51,
-     "ax_visits": 956,
-     "heat": 172.6,
-     "orgs": [
-      {
-       "name": "NUS",
-       "ror": "01tgyzw49"
-      },
-      {
-       "name": "Independent Researcher"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31094.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.30111",
-     "title": "RoboThink: Let the Agent Think, Let the Policy Act",
-     "authors": [
-      "Yunbei Zhang",
-      "Zijian Jin",
-      "Janet Wang",
-      "Xingchen Zhao",
-      "Zhenyu Zhang",
-      "Weirui Ye",
-      "Yilun Du"
-     ],
-     "abstract": "Robot policies act in real time but fail without knowing why, whereas a reasoning agent that watches the robot can often tell what went wrong. Existing systems either hand the agent control, which takes minutes per episode, or let it send instructions. Yet a policy follows a new instruction only from a fresh start, since a half-finished task leaves it in states outside its training data. Nor can an instruction fix how the robot moves. If a drift keeps pulling the hand to the left, \"push right, slightly\" is not a task the policy has learned. We propose RoboThink, in which the agent thinks and the policy learns to act on the agent's guidance. An instruction channel tells the policy what to do. When the user says \"the milk, not the butter\" after the robot has started, the agent rewrites the instruction and the robot undoes its own motion, with no training. A feedback channel tells it how to move. It is taught from the agent alone with agent-labelled DAgger, role tokens and counterfactual feedback, and is read only by the policy's action module. On LIBERO, RoboThink with Claude Opus 5.5 raises success from 0.09 to 0.87 under an unknown constant drift and from 0.42 to 0.84 under a random one. It also completes misheard and changed requests in 0.91 to 1.00 of the episodes. Acting alone, GPT-6 Astra needs 2.1 min per success and over a million tokens per episode, whereas RoboThink needs 55 s and 8k tokens. The same recipe works across policies, for both vision-language-action models and world action models, and across robots, from one arm to two arms and a mobile manipulator. On all 50 RoboTwin 2.0 tasks with two arms, success rises from 0.12 to 0.74 under the constant drift and from 0.31 to 0.56 under the random one. Finally, the agent is a plug-in. A policy taught by one agent works with other agents, including open-weight ones, and grows stronger with a stronger agent, without retraining.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO",
-      "cs.AI"
-     ],
-     "published": "2026-11-23T06:10:48Z",
-     "updated": "2026-11-24T17:50:11Z",
-     "comment": "This version was posted before the coauthors completed their review of the paper",
-     "tags": [
-      "robotics",
-      "agents",
-      "VLA",
-      "manipulation"
-     ],
-     "summary": {
-      "en": "RoboThink lets an agent think while a policy acts: the agent rewrites instructions and supplies motion feedback trained via agent-labelled DAgger, raising LIBERO success from 0.09 to 0.87 under drift with 55 s and 8k tokens per success.",
-      "zh": "RoboThink 让智能体负责思考、策略网络负责执行：智能体通过指令通道改写任务指令、通过反馈通道给动作反馈，借助 agent-labelled DAgger 训练；在 LIBERO 上把恒定漂移下的成功率从 0.09 提到 0.87，在 RoboTwin 2.0 双臂任务上从 0.12 提到 0.74，单个成功仅需 55 秒和 8k tokens。"
-     },
-     "summary_source": "deepseek-flash",
-     "ax_votes": 81,
-     "ax_visits": 916,
-     "heat": 172.6,
-     "orgs": [
-      {
-       "logo": "data/logos/tulane.edu.png",
-       "name": "Tulane University",
-       "ror": "04vmvtb21"
-      },
-      {
-       "name": "New York University",
-       "ror": "0190ak572"
-      },
-      {
-       "name": "Northeastern University"
-      },
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      },
-      {
-       "logo": "data/logos/mit.edu.png",
-       "name": "MIT",
-       "ror": "042nb2s44"
-      },
-      {
-       "logo": "data/logos/harvard.edu.png",
-       "name": "Harvard University",
-       "ror": "03vek6s52"
-      }
-     ],
-     "thumb": "data/thumbs/2611.30111.jpg",
-     "thumb_w": 640,
-     "thumb_h": 320,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.31201",
-     "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
-     "authors": [
-      "Xiao-Ming Wu",
-      "Kang Liao",
-      "Yuexiao Ma",
-      "Taolin Zhang",
-      "Mingqian Zhou",
-      "Nuo Chen",
-      "Ziming Li",
-      "Yihang Luo",
-      "Rui Li",
-      "Zhonghua Wu",
-      "Tianyu Xie",
-      "Xiawu Zheng",
-      "Zhongang Cai",
-      "Zhi Hou",
-      "Chen Change Loy"
-     ],
-     "abstract": "Frontier multimodal models exhibit extraordinary generalization in generating robot actions from observations and instructions, enabling a new paradigm in which they serve directly as policies within closed-loop robotic harnesses. However, the design principles of such harnesses, and the capabilities underlying their strong performance, remain unclear. We present Embo-Harness, a framework for systematically studying frontier-model-as-policy harnesses. We investigate four components of the robotic agentic loop, namely, prompting, planning, action execution, and tool use, and distill six empirical findings into a practical recipe. This recipe prioritizes interfaces that exploit the model's native visual reasoning and tool-use capabilities over handcrafted plans, skills, or action priors, and identifies effective choices for action representation, chunking, reasoning effort, visual observations, short multi-action sequences, and policy refinement. On RoboLab-120, Embo-Harness achieves an 83.3\\% success rate, outperforming the strongest reported baseline by 26.2 percentage points. It also succeeds in 15 of 20 zero-shot trials across four real-world manipulation tasks. Beyond performance, controlled interventions indicate that the studied model depends more strongly on accurate spatial target estimation than on explicit low-level joint or trajectory generation. These results provide both a practical recipe for building strong frontier-model-as-policy harnesses and a clearer account of the capabilities that drive their performance.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO"
-     ],
-     "published": "2026-11-23T18:48:54Z",
-     "updated": "2026-11-23T18:48:54Z",
-     "comment": "Project Page: https://dravenalg.github.io/projects/Embo-Harness/",
-     "tags": [
-      "robotics",
-      "VLM",
-      "agents",
-      "manipulation"
-     ],
-     "summary": {
-      "en": "Embo-Harness systematically studies frontier multimodal models as closed-loop robot policies, distilling six findings; it reaches 83.3% success on RoboLab-120, beating the best baseline by 26.2 points, and solves 15 of 20 zero-shot real-world trials.",
-      "zh": "Embo-Harness 系统研究前沿多模态模型直接作为机器人策略的闭环框架，梳理提示、规划、动作执行与工具使用四个环节并总结六条经验，在 RoboLab-120 上取得 83.3% 成功率，超最强基线 26.2 个百分点，真实世界四项操作任务零样本 20 次试验成功 15 次。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 108,
-     "ax_votes": 17,
-     "ax_visits": 233,
-     "heat": 148.3,
-     "orgs": [
-      {
-       "name": "NTU",
-       "ror": "02e7b5302"
-      },
-      {
-       "name": "ACE Robotics"
-      },
-      {
-       "name": "SenseTime Research"
-      },
-      {
-       "name": "Xiamen University",
-       "ror": "00mcjh785"
-      },
-      {
-       "name": "Lenovo Robotics Lab"
-      },
-      {
-       "logo": "data/logos/uconn.edu.png",
-       "name": "University of Connecticut",
-       "ror": "02der9h97"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31201.jpg",
-     "thumb_w": 547,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
-     "id": "2611.31002",
-     "title": "RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments",
-     "authors": [
-      "Jinkun Liu",
-      "Yingze Wang",
-      "Situ Wang",
-      "Deyao Hong",
-      "Mingju Gao",
-      "Wenyi Li",
-      "Yizhe Chi",
-      "Youjie Zheng",
-      "Kaisen Yang",
-      "Xiangyang Wang",
-      "Bingxiang He",
-      "Yuxin Zuo",
-      "Boyuan Chen",
-      "Yue Chen",
-      "Cheng Qian",
-      "Tianxing Chen",
-      "Huichi Zhou",
-      "Huaxiu Yao",
-      "Hao Tang",
-      "Hao Zhou",
-      "Ya-Qin Zhang",
-      "Calvin Xiao",
-      "Tiga Altman",
-      "Huan-ang Gao"
-     ],
-     "abstract": "Agentic Robotics, in which foundation models act as coding agents to control robots through executable programs, has emerged as a compelling paradigm for embodied intelligence. Yet unlike software engineering, where massive executable environments power post-training, robotics remains constrained by small, manual benchmarks and in-distribution evaluation. To bridge this gap, we introduce RoboUniverse-10K, 10,807 interactive, resettable, and verifiable physics environments built from real-world videos via an automated Real2Sim and quality assurance pipeline. Each runs in an isolated, Harbor-compatible harness that hides privileged states and grading logic to mirror real-world sensing. From the same pipeline, we hold out 500 unseen tasks to establish RoboUniverse-Verified, an expert-verified zero-shot benchmark. Evaluating 11 closed- and open-source models reveals a huge gap: frontier models reach 85.8\\% success, while open-source baselines lag at 2.6\\% to 10.0\\%, bottlenecked by low-level grasping, deformable-object manipulation, and post-contact physical control. Finally, we collect about 17K multi-turn trajectories totaling 0.79B tokens with GPT-6 Astra and perform full-parameter supervised fine-tuning on Qwen3.6-35B-A3B, yielding RoboUniverse-35B-A3B. Our model achieves substantial zero-shot gains on RoboUniverse-Verified, lifting the success rate from 0.8\\% to 21.2\\%, while achieving zero-shot task completions across LIBERO-MAX, RoboCasa, RoboTwin 2.0, and a real Franka arm. We open-source the RL-ready environments and model to lay the foundation for large-scale reinforcement learning in Agentic Robotics.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO",
-      "cs.CL"
-     ],
-     "published": "2026-11-23T16:53:57Z",
-     "updated": "2026-11-23T16:53:57Z",
-     "comment": "Project Page: https://lab.einsia.ai/robo-universe/",
-     "tags": [
-      "robotics",
-      "agents",
-      "benchmark",
-      "VLA"
-     ],
-     "summary": {
-      "en": "RoboUniverse-10K builds 10,807 resettable, verifiable physics environments from real videos via automated Real2Sim, plus a 500-task zero-shot benchmark where frontier models hit 85.8% versus 2.6-10.0% for open baselines; fine-tuning Qwen3.6-35B-A3B lifts success from 0.8% to 21.2%.",
-      "zh": "RoboUniverse-10K 通过自动化 Real2Sim 与质检流程从真实视频构建 10,807 个可交互、可重置、可验证的物理环境，并留出 500 个任务组成 RoboUniverse-Verified 零样本基准；11 个模型评测中前沿模型成功率 85.8%，开源基线仅 2.6%–10.0%；再用约 17K 多轮轨迹微调 Qwen3.6-35B-A3B 得到 RoboUniverse-35B-A3B，零样本成功率从 0.8% 提升到 21.2%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 1,
-     "ax_votes": 64,
-     "ax_visits": 802,
-     "heat": 145.2,
-     "orgs": [
-      {
-       "name": "Tsinghua University",
-       "ror": "03cve4549"
-      },
-      {
-       "name": "Einsia.AI"
-      },
-      {
-       "logo": "data/logos/pku.edu.cn.png",
-       "name": "Peking University",
-       "ror": "02v51f717"
-      },
-      {
-       "logo": "data/logos/illinois.edu.png",
-       "name": "University of Illinois Urbana-Champaign",
-       "ror": "047426m28"
-      },
-      {
-       "logo": "data/logos/hku.hk.png",
-       "name": "HKU",
-       "ror": "02zhqgq86"
-      },
-      {
-       "logo": "data/logos/ucl.ac.uk.png",
-       "name": "University College London",
-       "ror": "02jx3x895"
-      },
-      {
-       "logo": "data/logos/unc.edu.png",
-       "name": "University of North Carolina at Chapel Hill",
-       "ror": "0130frc33"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31002.jpg",
-     "thumb_w": 640,
-     "thumb_h": 372,
-     "listed": "2026-11-24",
      "sections": [
       "rl"
      ],
@@ -1198,10 +514,10 @@
       "zh": "Sage-Med-Preview 是 35B 参数（激活 3B）的医学多模态模型，用 3.227 亿条候选数据分阶段筛选结合医学预训练、分阶段监督微调与自适应强化学习的渐进课程训练，在 31 个公开多模态基准上均分 58.26%，超过 Hulu-Med-235B-A22B 的 50.99% 和 Intern-S2-Preview 的 52.24%。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 87,
-     "ax_votes": 22,
-     "ax_visits": 328,
-     "heat": 141.8,
+     "hf_upvotes": 88,
+     "ax_votes": 23,
+     "ax_visits": 352,
+     "heat": 146.2,
      "orgs": [
       {
        "name": "Shanghai AI Lab"
@@ -1315,10 +631,10 @@
       "zh": "OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 与 Web 的实时跨平台基准与执行环境，v1 含每平台 48 个任务及 12 个桌面+Android 工作流，任务平均需 67.54 步；最强 agent Claude Opus 5.5 平均成功率 68.5%，落后人类 77.3% 达 8.8 点，iOS 与 macOS 上差距超 25 点。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 122,
+     "hf_upvotes": 124,
      "ax_votes": 5,
-     "ax_visits": 114,
-     "heat": 138.4,
+     "ax_visits": 120,
+     "heat": 141.0,
      "orgs": [],
      "thumb": "data/thumbs/2611.34232.jpg",
      "thumb_w": 640,
@@ -1326,59 +642,6 @@
      "listed": "2026-11-27",
      "sections": [],
      "listed_by": "hf"
-    },
-    {
-     "id": "2611.31154",
-     "title": "Attention Latent Feedback",
-     "authors": [
-      "Xuyuan Xiong",
-      "Siyu Chen",
-      "Mengzhao Chen",
-      "Yue Su",
-      "Zhuoran Yang",
-      "Ping Luo",
-      "Xihui Liu"
-     ],
-     "abstract": "During autoregressive decoding, the deeper representations of the previous token have already been computed, yet shallow layers at the current token cannot read them directly because standard self-attention connects positions only at the same depth. We introduce Attention Latent Feedback (ALF), an architecture that allows every sublayer to attend to the outputs of the deeper layers at the previous position. Training unrolls this cross-position recurrence into two parallel passes, whereas decoding remains single-pass using cached previous-token states. Across mixture-of-experts models with up to 4.0B parameters, ALF lowers held-out loss by 0.022-0.024 nats over the standard residual with about 1.1% decoding FLOP overhead, and consistently outperforms prior final-state feedback across all three scales on both standard and attention residual backbones. On MoE-1.6B, ALF matches a $1.38\\times$ larger baseline token budget, and on MoE-4.0B it lifts average accuracy across seventeen downstream benchmarks from 45.1% to 47.0%. Analysis further reveals that intermediate and nearby deeper layers drive most of this benefit, allowing a fixed nearest-window variant to retain 89%-94% of the gain at linear read cost while learned attention widens its margin with scale.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG"
-     ],
-     "published": "2026-11-23T18:21:05Z",
-     "updated": "2026-11-23T18:21:05Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "Attention Latent Feedback lets each sublayer attend to deeper layers' outputs at the previous position, lowering held-out loss by 0.022-0.024 nats at ~1.1% decoding FLOP overhead and lifting MoE-4.0B average accuracy from 45.1% to 47.0%.",
-      "zh": "Attention Latent Feedback (ALF) 让每个子层关注前一个位置更深层的输出，训练时展开为两遍并行计算、解码仍为单遍；在最多 4.0B 参数的 MoE 模型上使 held-out loss 比标准残差降低 0.022–0.024 nats，解码 FLOP 开销约 1.1%，MoE-4.0B 在十七个下游基准上平均准确率从 45.1% 提升到 47.0%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 10,
-     "ax_votes": 54,
-     "ax_visits": 688,
-     "heat": 132.8,
-     "orgs": [
-      {
-       "logo": "data/logos/hku.hk.png",
-       "name": "HKU",
-       "ror": "02zhqgq86"
-      },
-      {
-       "logo": "data/logos/yale.edu.png",
-       "name": "Yale University",
-       "ror": "03v76x132"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31154.jpg",
-     "thumb_w": 640,
-     "thumb_h": 246,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
     },
     {
      "id": "2611.30634",
@@ -1411,8 +674,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 101,
      "ax_votes": 3,
-     "ax_visits": 146,
-     "heat": 118.6,
+     "ax_visits": 149,
+     "heat": 118.9,
      "orgs": [
       {
        "name": "Beijing University of Posts and Telecommunications",
@@ -1428,12 +691,722 @@
      "listed": "2026-11-25",
      "sections": [],
      "listed_by": "hf"
+    },
+    {
+     "id": "2611.35081",
+     "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+     "authors": [
+      "Mingxiao Li",
+      "Zhijian Shu",
+      "Wei Yin",
+      "Jiawei Xu",
+      "Mingkai Jia",
+      "Alan Liang",
+      "Zhizhou Zhong",
+      "Shiyao Li",
+      "Dongyue Lu",
+      "Liang Yue",
+      "Zeyuan Xu",
+      "Kaicheng Zhang",
+      "Xiao-Xiao Long",
+      "Lingdong Kong",
+      "Qian Zhang"
+     ],
+     "abstract": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation budget. The planner must also retrieve the right evidence as its trajectory hypothesis evolves. We introduce EponaX, which scales world-action modeling by rethinking how driving evidence is represented and converted into action. Our approach preserves fine-grained visual evidence, compresses calibrated surround observations into a compact multi-view representation, and jointly models these visual features with semantically aligned structured navigation. Predicting future appearance, geometry, and semantics during training encourages the shared backbone to encode long-horizon scene dynamics, while deployment retains only the trajectory pathway. For action generation, EponaX couples a compact trajectory latent with the complete backbone hierarchy, while TrajLoop updates block-local conditions as the trajectory hypothesis evolves. Trained on approximately 35K hours of real-world driving data, EponaX achieves 91.9 PDMS on NAVSIM v1 before GRPO and 92.5 PDMS after GRPO. On NAVSIM v2, it achieves 91.8 EPDMS on navtest after GRPO and a combined 48.3 EPDMS on navhard. EponaX sustains onboard planning at 10 Hz over approximately 240 km across four urban routes, averaging 3-5 safety-related driver interventions per 100 km.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-11-25T18:58:02Z",
+     "updated": "2026-11-25T18:58:02Z",
+     "comment": "Technical Report; 31 pages, 15 figures, 12 tables; Project Page at https://garlicba.github.io/EponaX",
+     "listed": "2026-11-26",
+     "tags": [
+      "driving",
+      "world model",
+      "VLA",
+      "efficiency"
+     ],
+     "ax_votes": 2,
+     "ax_visits": 35,
+     "heat": 116.5,
+     "sections": [
+      "rl"
+     ],
+     "listed_by": "arxiv",
+     "hf_upvotes": 111,
+     "orgs": [
+      {
+       "logo": "data/logos/horizon.auto.png",
+       "name": "Horizon Robotics"
+      }
+     ],
+     "thumb": "data/thumbs/2611.35081.jpg",
+     "thumb_w": 640,
+     "thumb_h": 264,
+     "summary": {
+      "en": "EponaX compresses multi-view surround observations into a compact representation jointly modeled with structured navigation, predicting future appearance, geometry and semantics during training while deploying only the trajectory pathway; it reaches 92.5 PDMS on NAVSIM v1 and 48.3 EPDMS on NAVSIM v2 navhard, and sustains 10 Hz onboard planning over ~240 km of real driving with 3–5 safety interventions per 100 km.",
+      "zh": "EponaX 将多视角环视观测压缩为紧凑表示并与结构化导航联合建模，训练时预测未来外观、几何与语义，部署时仅保留轨迹通路，在 NAVSIM v1 达 92.5 PDMS、v2 navhard 48.3 EPDMS，并在上海约 240 km 实车测试中以 10 Hz 完成车载规划，每百公里 3–5 次安全相关干预。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2611.34813",
+     "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+     "authors": [
+      "Dezhi Luo",
+      "Fengyuan Yu",
+      "Haotian Zhang",
+      "Zehong Zhao",
+      "Ran Ji",
+      "Siyuan An",
+      "Huayi Qin",
+      "Qingying Gao",
+      "Zhongang Cai",
+      "Lei Yang",
+      "Ziqi Huang",
+      "Ruisi Wang",
+      "Maijunxian Wang",
+      "Hokin Deng"
+     ],
+     "abstract": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? The paradigm is considered advantageous because the reasoning is native to the visual medium, unfolding directly in the frames rather than through language or code. Whether this native route is in fact the more reliable path to visual reasoning has not been tested against a symbolic alternative under the same conditions. We therefore pose the same tasks, with identical inputs, output specification and evaluator, to both media: rather than denoising pixels, a coding agent writes a program that renders the answer video, which an unmodified rule-based evaluator scores. On VBVR-Pro-Bench (Xu et al., 2026), a 500-instance suite spanning five cognitive categories with symbolic ground truth, the agent receives the same first frame and prompt as the video model, with no access to ground truth, metadata or generation models, and one attempt per instance. Three closed-model agents (Codex with gpt-6-astra, Claude Code with Fable 5.1 and Gemini CLI with Gemini 3.1 Pro) score 0.923, 0.894 and 0.893, each more than 0.22 above the strongest video model. Among 23 runnable open-weight models, the best, GLM-5, reaches 0.572, above all video models except the RL-trained one. Together, we show that for tasks whose solutions can be computed from a first frame and a prompt, program synthesis is currently a substantially more reliable route to visual reasoning than video generation. We further distinguish depictive programs, which navigate the image to recover a transferable scheme, from propositional programs, which operate on hard-coded values, revealing how visual reasoning unfolds in agent-written programs and what it implies for its nature of reasoning in general.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG",
+      "cs.MM"
+     ],
+     "published": "2026-11-25T18:01:22Z",
+     "updated": "2026-11-25T18:01:22Z",
+     "comment": "",
+     "tags": [
+      "code",
+      "reasoning",
+      "VLM",
+      "benchmark"
+     ],
+     "summary": {
+      "en": "On VBVR-Pro-Bench, coding agents (Codex/gpt-6-astra, Claude Code/Fable 5.1, Gemini CLI/Gemini 3.1 Pro) render answer videos via programs, scoring 0.923/0.894/0.893, each >0.22 above the best video model; best open-weight GLM-5 reaches 0.572.",
+      "zh": "在VBVR-Pro-Bench上，Codex(gpt-6-astra)、Claude Code(Fable 5.1)与Gemini CLI(Gemini 3.1 Pro)等编程agent通过编写程序渲染答案视频，得分0.923/0.894/0.893，分别比最强视频生成模型高0.22以上；开源模型最优GLM-5仅0.572。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 75,
+     "ax_votes": 9,
+     "ax_visits": 248,
+     "heat": 108.8,
+     "orgs": [
+      {
+       "logo": "data/logos/ucl.ac.uk.png",
+       "name": "University College London",
+       "ror": "02jx3x895"
+      },
+      {
+       "name": "NTU",
+       "ror": "02e7b5302"
+      },
+      {
+       "logo": "data/logos/usc.edu.png",
+       "name": "University of Southern California",
+       "ror": "03taz7m60"
+      },
+      {
+       "logo": "data/logos/ucsd.edu.png",
+       "name": "University of California San Diego",
+       "ror": "0168r3w48"
+      },
+      {
+       "logo": "data/logos/cmu.edu.png",
+       "name": "Carnegie Mellon University",
+       "ror": "05x2bcf33"
+      },
+      {
+       "logo": "data/logos/jhu.edu.png",
+       "name": "Johns Hopkins University",
+       "ror": "00za53h95"
+      },
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      },
+      {
+       "logo": "data/logos/berkeley.edu.png",
+       "name": "University of California, Berkeley",
+       "ror": "01an7q238"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34813.jpg",
+     "thumb_w": 640,
+     "thumb_h": 353,
+     "listed": "2026-11-27",
+     "sections": [
+      "rl"
+     ],
+     "listed_by": "hf"
+    },
+    {
+     "id": "2611.24578",
+     "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+     "authors": [
+      "Mingda Zhang",
+      "Yuanhao Dong",
+      "Qiang Huang",
+      "Rui Qian",
+      "Yanjin Li",
+      "Zhenyu Liu",
+      "Xiao Huang",
+      "Zihao Yang",
+      "Jian Wang",
+      "Pinjia He",
+      "Xiaoying Tang"
+     ],
+     "abstract": "Recursive self-improvement (RSI) is moving from the harness of prompts and tools around a base model toward the model itself. However, existing RSI still faces key challenges, including harness-bound gains that stay outside the base model, black-box supervision that reads only the model's outputs, and imprecise edits whose site and strength are fixed in advance. To address these challenges, we propose BaseRSI, a new paradigm of Recursive Harness Internalization: the base model improves its harness, then writes what the harness adds into its own weights through training-free edits, round after round on its own responses. To support this paradigm, we introduce ReGap, a mechanism that supervises every transformer block with the high-dimensional activation difference that the harness makes at that block alone, and updates the block's weights along this signal in a low-dimensional subspace. Building on this mechanism, we further propose ReKey, an algorithm that writes this signal by regression into a few key-value neurons of every block, and measures the site and strength of each edit on the model's own responses. Moreover, the base model fills every role of this recursion with forward passes alone, and its edits, written at different sites, compose in one checkpoint without refitting. Experimental results on ten visual reasoning benchmarks show that BaseRSI consistently improves a base vision-language model both in distribution and on held-out benchmarks. Our code is available at https://github.com/beita6969/BaseRSI.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV",
+      "cs.AI"
+     ],
+     "published": "2026-11-18T15:10:11Z",
+     "updated": "2026-11-18T15:10:11Z",
+     "comment": "",
+     "code_url": "https://github.com/beita6969/BaseRSI",
+     "listed": "2026-11-30",
+     "tags": [
+      "VLM",
+      "reasoning",
+      "efficiency",
+      "interpretability"
+     ],
+     "hf_upvotes": 90,
+     "ax_votes": 2,
+     "ax_visits": 28,
+     "heat": 94.8,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      },
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      },
+      {
+       "name": "Fudan University",
+       "ror": "013q1eq08"
+      },
+      {
+       "logo": "data/logos/illinois.edu.png",
+       "name": "University of Illinois Urbana-Champaign",
+       "ror": "047426m28"
+      },
+      {
+       "logo": "data/logos/unimelb.edu.au.png",
+       "name": "University of Melbourne",
+       "ror": "01ej9dk98"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      }
+     ],
+     "thumb": "data/thumbs/2611.24578.jpg",
+     "thumb_w": 537,
+     "thumb_h": 440,
+     "summary": {
+      "en": "BaseRSI internalizes harness gains into a base VLM via training-free low-dimensional weight edits, with ReGap per-block activation-difference supervision and ReKey regression into key-value neurons, consistently improving ten visual reasoning benchmarks.",
+      "zh": "BaseRSI 让基座视觉语言模型把外部 harness 的作用以无需训练的低维子空间权重编辑写入自身，ReGap 逐 block 用激活差监督、ReKey 回归到 key-value 神经元，在十个视觉推理基准上分布内与留出集均有稳定提升。"
+     },
+     "summary_source": "deepseek-flash",
+     "listed_by": "hf"
+    },
+    {
+     "id": "2611.34778",
+     "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+     "authors": [
+      "Yuxiang Lai",
+      "Jike Zhong",
+      "Yu-Jhe Li",
+      "Lan Wang",
+      "Chengzhi Liu",
+      "Youbao Tang",
+      "Ming Li",
+      "Xi Xiao",
+      "Xiaofeng Yang",
+      "Liang Zhao",
+      "Zheda Mai",
+      "Ruixi Fan"
+     ],
+     "abstract": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning, struggling with precise manipulation. Vision-language-action (VLA) and world-action (WAM) models are the opposite: they execute fast, smooth control on trained tasks, yet fail under domain shifts or when tasks require long-horizon memory and reasoning. Agentic robots therefore combine VLM reasoning and perception with precise VLA/WAM control through a policy harness. Yet harness design spans thousands of configurations, shifting success by tens of points with the same models. Moreover, testing even one design takes thousands of rollouts at high API and GPU cost, so prior works often commit to a single design chosen from few alternatives. To guide harness design, we evaluate over 470,000 rollouts across eight simulation benchmarks, six VLMs, and 15 VLA/WAM checkpoints. Seven controlled studies show effective harnesses must adapt to both VLM and VLA/WAM capabilities. Our findings specify what structure the VLM's policy code needs, where VLA manipulation needs help from tools and policy code, and when to involve the VLM at test time. The reference recipe X-Harness shows that these findings compose without weight updates, lifting base policies up to $+42.8$ points across memory, reasoning, and domain shifts.",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO"
+     ],
+     "published": "2026-11-25T17:39:10Z",
+     "updated": "2026-11-25T17:39:10Z",
+     "comment": "",
+     "tags": [
+      "robotics",
+      "VLA",
+      "agents",
+      "multimodal"
+     ],
+     "summary": {
+      "en": "X-Harness pairs VLM reasoning with VLA/WAM control via a policy harness; 470K+ rollouts across 8 benchmarks reveal harness design rules, lifting base policies up to +42.8 points on memory, reasoning, and domain shifts without weight updates.",
+      "zh": "X-Harness 通过策略框架把 VLM 推理与 VLA/WAM 精确控制结合，基于 47 万余次 rollout、8 个仿真基准、6 个 VLM 和 15 个 VLA/WAM 检查点的七项受控实验，揭示框架需适配双方能力，在记忆、推理与域偏移任务上无需权重更新即提升基线最高 42.8 个点。"
+     },
+     "summary_source": "deepseek-flash",
+     "ax_votes": 41,
+     "ax_visits": 509,
+     "heat": 91.9,
+     "orgs": [
+      {
+       "logo": "data/logos/emory.edu.png",
+       "name": "Emory University",
+       "ror": "03czfpz43"
+      },
+      {
+       "logo": "data/logos/usc.edu.png",
+       "name": "University of Southern California",
+       "ror": "03taz7m60"
+      },
+      {
+       "name": "University of California, Santa Barbara",
+       "ror": "02t274463"
+      },
+      {
+       "logo": "data/logos/ufl.edu.png",
+       "name": "University of Florida",
+       "ror": "02y3ad647"
+      },
+      {
+       "logo": "data/logos/uab.edu.png",
+       "name": "University of Alabama at Birmingham",
+       "ror": "008s83205"
+      },
+      {
+       "logo": "data/logos/uchicago.edu.png",
+       "name": "University of Chicago",
+       "ror": "024mw5h28"
+      },
+      {
+       "name": "Ohio State University"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34778.jpg",
+     "thumb_w": 393,
+     "thumb_h": 440,
+     "listed": "2026-11-26",
+     "sections": [],
+     "listed_by": "arxiv"
+    },
+    {
+     "id": "2611.34821",
+     "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+     "authors": [
+      "Zichen Tian",
+      "Yudong Lu",
+      "Xuansheng Wu",
+      "Na Zou",
+      "Xia Hu",
+      "Guanchu Wang",
+      "Qianru Sun"
+     ],
+     "abstract": "Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG"
+     ],
+     "published": "2026-11-25T18:04:31Z",
+     "updated": "2026-11-25T18:04:31Z",
+     "comment": "45 pages. Phase 1 technical report. Project page: https://datamllab.github.io/LoopTitan/ ; code: https://github.com/datamllab/LoopTitan ; models: https://huggingface.co/NaturalScale",
+     "code_url": "https://github.com/datamllab/LoopTitan",
+     "tags": [
+      "LLM",
+      "pretraining",
+      "efficiency",
+      "interpretability"
+     ],
+     "summary": {
+      "en": "Matched non-revisit controls show parameter revisit in looped MoE buys almost nothing; gains come from network shape and residual scale (a lower learning rate on revisited layers under AdamW). LoopTitan-Base, a non-revisit baseline under Muon, matches the strongest looped recipe, with 17 pretrained models released.",
+      "zh": "用匹配预算的非重访对照组拆解 looped MoE，发现参数重访本身几乎没有收益，增益主要来自网络形状与残差缩放（相当于对重访层降低学习率），在 Muon 下残差缩放收益消失；据此提出无重访的 LoopTitan-Base，在 Muon 下匹配最强循环方案，并开源 17 个预训练模型。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 54,
+     "ax_votes": 14,
+     "ax_visits": 198,
+     "heat": 87.8,
+     "orgs": [
+      {
+       "name": "Shanghai AI Lab"
+      },
+      {
+       "logo": "data/logos/smu.edu.sg.png",
+       "name": "Singapore Management University",
+       "ror": "050qmg959"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34821.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "listed": "2026-11-26",
+     "sections": [],
+     "listed_by": "arxiv"
+    },
+    {
+     "id": "2611.28947",
+     "title": "Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
+     "authors": [
+      "Jiaqi Su",
+      "Jie-Jing Shao",
+      "Yichen Liu",
+      "Long-Kai Huang",
+      "Haiyan Yin"
+     ],
+     "abstract": "Computer-use agents (CUAs) built on vision-language models are increasingly entrusted with long-horizon tasks in live desktop, web, and mobile environments, where the screen keeps changing on its own. However, current CUAs lack real-time situational awareness: they perceive the environment through discrete snapshots, and the substantial inference latency of VLMs, compounded by highly dynamic interfaces, opens a perception-action gap in which the observed state frequently becomes stale before the corresponding action is executed. To bridge this gap, we present NightWatch, a plug-and-play framework that endows any CUA with continuous, temporally grounded perception without changing the agent's model, prompt, or action space. NightWatch couples the VLM agent with NightWatch-0.8B, a lightweight System-1 model that performs streaming monitoring of the interface state and keeps the agent synchronized with the evolving environment at low computational cost and latency, thereby grounding each decision in the current state rather than an outdated snapshot and reducing both stale actions and idle waiting while preserving task success. Experiments on desktop and dynamic web environments (OSWorld-Verified and DynaCU-Bench) show that NightWatch, driven by a watcher of only 0.8B parameters, reduces non-reasoning wall-clock time by 33% and wasted time by 53% on OSWorld while keeping task success on par, raises success on DynaCU-Bench from 39.5% to 44.2% with the large VLM agent, and is more efficient than passive-watching baselines such as AOI and PUSV under the same screenshot-only input, as well as a System-1 decision model more than $30\\times$ its size. Overall, NightWatch demonstrates that the timing of perception is as critical as its content, marking a step toward agents that maintain continuous awareness of their environment rather than perceiving it turn by turn.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.CV"
+     ],
+     "published": "2026-11-21T17:31:05Z",
+     "updated": "2026-11-21T17:31:05Z",
+     "comment": "",
+     "tags": [
+      "agents",
+      "VLM",
+      "efficiency",
+      "multimodal"
+     ],
+     "summary": {
+      "en": "NightWatch pairs any computer-use agent with a 0.8B System-1 watcher that streams interface state, cutting OSWorld wall-clock time 33% and wasted time 53% at equal success, and lifting DynaCU-Bench success from 39.5% to 44.2%.",
+      "zh": "NightWatch 让任意 CUA 挂载 0.8B 的 System-1 监控器，流式跟踪界面状态以弥合感知-动作间隙；在 OSWorld 上非推理实际耗时降 33%、浪费时间降 53% 且成功率持平，DynaCU-Bench 上大模型成功率从 39.5% 升至 44.2%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 67,
+     "ax_votes": 9,
+     "ax_visits": 113,
+     "heat": 87.3,
+     "orgs": [
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      },
+      {
+       "name": "A*STAR Centre for Frontier AI Research"
+      },
+      {
+       "name": "Sensetime",
+       "ror": "049wsmj07"
+      },
+      {
+       "logo": "data/logos/hkbu.edu.hk.png",
+       "name": "Hong Kong Baptist University",
+       "ror": "0145fw131"
+      }
+     ],
+     "thumb": "data/thumbs/2611.28947.jpg",
+     "thumb_w": 640,
+     "thumb_h": 427,
+     "listed": "2026-11-25",
+     "sections": [],
+     "listed_by": "hf"
+    },
+    {
+     "id": "2611.33158",
+     "title": "OmniAct: One Policy, One Million Embodiments",
+     "authors": [
+      "Xiang Fan",
+      "Yuheng Wang",
+      "Jiayuan Yan",
+      "Bohan Fang",
+      "Wisdom Oluchi Ikezogwo",
+      "Ainaz Eftekhar",
+      "Max Argus",
+      "Zhongzheng Ren",
+      "Jiafei Duan",
+      "Ranjay Krishna"
+     ],
+     "abstract": "A single policy that controls diverse robots must not only transfer task knowledge across embodiments, but also adapt its behavior to each robot's capabilities. Existing approaches facilitate transfer through shared action representations, but these representations do not necessarily capture how differences in robot morphology should shape manipulation strategies. We introduce OmniAct, a cross-embodiment manipulation policy that conditions directly on each robot's kinematics in a specific scene to produce embodiment-specific behavior. This kinematic graph represents the robot's joint positions, motion axes, and connectivity to its visual observation, allowing the policy to account for how its embodiment related to objects and surfaces in the scene. A flow-matching policy predicts relative joint motions for each node, enabling control across robots with different degrees of freedom and kinematic configurations. To learn how physical structure shapes behavior at scale, we procedurally design and filter one million physically feasible robot embodiments; next, we develop algorithms to generate robot trajectories in simulation for all embodiments; finally, we train across diverse simulated manipulation tasks. On 2,000 embodiment-scene-held-out evaluation episodes, OmniAct achieves 63.0% success, compared to 17.8% for pi 0.5 and 57.9% for the strongest baseline; on the task families GPT-6 Astra was evaluated on, it achieves 64.7% against GPT-6 Astra's 41.1%. On a previously unseen real-world robot, it achieves nearly twice the success rate of the next best method, MolmoAct2. Beyond task success, we observe that OmniAct learns distinct manipulation strategies that exploit the capabilities and accommodate the limitations of different morphologies. Project: https://omniact.github.io/",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO",
+      "cs.AI",
+      "cs.CV",
+      "cs.LG"
+     ],
+     "published": "2026-11-24T18:59:58Z",
+     "updated": "2026-11-25T10:18:21Z",
+     "comment": "",
+     "tags": [
+      "robotics",
+      "multimodal",
+      "manipulation",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "OmniAct conditions a flow-matching policy on per-robot kinematic graphs linking joints, motion axes and vision, trained on one million procedural embodiments; it reaches 63.0% success versus 17.8% for pi 0.5 and roughly doubles MolmoAct2 on an unseen real robot.",
+      "zh": "OmniAct 用运动学图将机器人关节位置、运动轴与视觉观测关联，以 flow-matching 策略预测各节点相对关节运动；在 100 万个程序化生成的可行机体上训练后，100 万机体规模下的留出评估成功率达 63.0%，远超 pi 0.5 的 17.8% 和最强基线 57.9%，在未见真实机器人上成功率约为次优方法 MolmoAct2 的两倍。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 1,
+     "ax_votes": 41,
+     "ax_visits": 447,
+     "heat": 86.7,
+     "orgs": [
+      {
+       "logo": "data/logos/washington.edu.png",
+       "name": "University of Washington",
+       "ror": "00cvxb145"
+      },
+      {
+       "logo": "data/logos/allenai.org.png",
+       "name": "Allen Institute for Artificial Intelligence",
+       "ror": "05w520734"
+      },
+      {
+       "logo": "data/logos/unc.edu.png",
+       "name": "University of North Carolina at Chapel Hill",
+       "ror": "0130frc33"
+      },
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      }
+     ],
+     "thumb": "data/thumbs/2611.33158.jpg",
+     "thumb_w": 640,
+     "thumb_h": 357,
+     "listed": "2026-11-25",
+     "sections": [],
+     "listed_by": "arxiv"
+    },
+    {
+     "id": "2611.30844",
+     "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+     "authors": [
+      "Lernie Li",
+      "Yuanliu Liu",
+      "Pengfei Xiong",
+      "Wei Zhang"
+     ],
+     "abstract": "Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT (DyLoMo-DiT), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens. This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers. It also allocates compute dynamically, varying the number of passes across noise levels. Experiments show that DyLoMo-DiT makes more effective use of parameter and compute budgets, with further gains from assigning more passes to low-noise steps. On ImageNet $256\\times256$, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets. For text-to-image generation, a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs. 0.673), with less than one tenth of its active parameters (1.05B vs. 12B).",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV",
+      "cs.LG"
+     ],
+     "published": "2026-11-23T15:27:20Z",
+     "updated": "2026-11-23T15:27:20Z",
+     "comment": "46 pages, 29 figures, 33 tables. Code, weights and project page: https://oneboxcream.github.io/DyLoMo-DiT/",
+     "tags": [
+      "image generation",
+      "diffusion",
+      "efficiency",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "DyLoMo-DiT reuses weight-shared looped middle layers with sparse MoE experts and noise-dependent compute allocation, cutting FID 11-24% vs DiT and 36-56% vs DiT-MoE on ImageNet 256×256, and scoring 0.714 GenEval versus FLUX.1's 0.673 with 1.05B active parameters.",
+      "zh": "DyLoMo-DiT 通过权重共享的循环复用中间层并配合稀疏 MoE 专家，在不增加参数的前提下加深网络并按噪声水平动态分配计算；在 ImageNet 256×256 上相同参数与算力预算下，FID 相比 DiT 降低 11–24%、相比 DiT-MoE 降低 36–56%，文生图 GenEval 得分 0.714 超过 FLUX.1 的 0.673，活跃参数仅 1.05B。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 77,
+     "ax_votes": 2,
+     "ax_visits": 64,
+     "heat": 85.4,
+     "orgs": [],
+     "thumb": "data/thumbs/2611.30844.jpg",
+     "thumb_w": 273,
+     "thumb_h": 440,
+     "listed": "2026-11-26",
+     "sections": [],
+     "listed_by": "hf"
+    },
+    {
+     "id": "2611.31205",
+     "title": "ACAP: Asynchronous Coding Agents for Efficient Robot Control",
+     "authors": [
+      "Zexin He",
+      "Rui Li",
+      "Yushi Lan",
+      "Chengkai Jin",
+      "Zhi Hou",
+      "Xingang Pan"
+     ],
+     "abstract": "Coding agents can construct and revise robot behavior during execution, but using one agent for the whole robot can delay otherwise independent work. We introduce Asynchronous Coding Agents as Policy (ACAP), an asynchronous framework that organizes one robot as a team of persistent agents. Each member reasons and acts for a configurable control group, such as an arm with its gripper or the torso and chassis, enabling asynchronous reasoning and execution. However, different robot components often have physical dependencies that require coordination. To address this challenge, ACAP introduces a hyper-agent that assigns tasks, coordinates dependencies, and dynamically allocates control between the lead and member agents. This allows independent work to progress concurrently while supporting tightly coupled manipulation when necessary. Across 72 real-world rollouts covering 25 task/platform settings, ACAP reduces task-balanced time cost by 28.2% compared with a single-agent Direct Policy, with improvements across Fully Parallel, Parallel-Sequential, and Collaborative tasks. Across all eight Collaborative settings, ACAP also achieves lower mean time cost than Fixed Delegation, where only member agents can control their assigned groups. An additional 90-rollout study shows lower mean 30-minute-capped time cost than Direct on all six tasks. We further demonstrate mobile manipulation using the same member interface for chassis and torso control. We present the framework and a real-world rollout dataset containing observations, generated programs, actions, and feedback to support research on how coding agents reason and act in the physical world.",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO",
+      "cs.MA"
+     ],
+     "published": "2026-11-23T18:52:19Z",
+     "updated": "2026-11-23T18:52:19Z",
+     "comment": "Project page: https://projects.zxhezexin.com/acap",
+     "tags": [
+      "robotics",
+      "agents",
+      "code",
+      "manipulation"
+     ],
+     "summary": {
+      "en": "ACAP organizes one robot as a team of persistent coding agents with a hyper-agent coordinating tasks and dependencies, cutting task-balanced time cost by 28.2% versus a single-agent Direct Policy across 72 real-world rollouts.",
+      "zh": "ACAP 将单台机器人组织为多个持久编码智能体组成的小队，用 hyper-agent 分配任务并协调依赖，实现异步推理与执行；在 25 种任务/平台设置的 72 次真实 rollout 中，任务均衡时间成本比单智能体 Direct Policy 降低 28.2%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 69,
+     "ax_votes": 7,
+     "ax_visits": 93,
+     "heat": 85.3,
+     "orgs": [
+      {
+       "name": "NTU",
+       "ror": "02e7b5302"
+      },
+      {
+       "logo": "data/logos/ox.ac.uk.png",
+       "name": "University of Oxford",
+       "ror": "052gg0110"
+      },
+      {
+       "name": "ACE Robotics"
+      }
+     ],
+     "thumb": "data/thumbs/2611.31205.jpg",
+     "thumb_w": 640,
+     "thumb_h": 300,
+     "listed": "2026-11-25",
+     "sections": [],
+     "listed_by": "hf"
+    },
+    {
+     "id": "2611.32884",
+     "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
+     "authors": [
+      "Richmond Sin Jing Xuan",
+      "Peilin Feng",
+      "Wenbin Wang",
+      "Soujanya Poria"
+     ],
+     "abstract": "AI agents working on long tasks often commit to an answer before they have enough evidence, a behavior called laziness. In our evaluations, they frequently commit even while their stated belief still names several possible answers. An outcome reward at the end of the episode scores only the final answer, so it cannot teach the agent when to commit, because a lucky guess receives the same reward as an answer backed by evidence. During training, however, the simulator can compute the exact posterior over the answer at every step and tell whether the evidence is already enough. We propose Reinforcement Learning with Verifiable Beliefs (RLVB), which rewards the agent for taking further steps while this posterior still allows several answers and for committing once the evidence is sufficient. The reward needs no judge, critic or reward model, and it never reads the belief line the agent writes before each action. We also introduce Pro Worlds, a benchmark of visual puzzles where the agent views a large world through a small window. We evaluate three vision-language models on three benchmarks, two of which are never seen in training. RLVB improves the base model in all nine settings, by 17.1% on average. Under the outcome reward, GRPO and PPO fall below the base model on average. RLVB also outperforms PPO with a process reward from an LLM judge by 9.3% on average while using 1.6 times fewer GPU-hours. The trained agent answers with sufficient evidence in 51%, 12% and 74% of the episodes on the three benchmarks, against 8%, 0.4% and 36% for the base model. Its accuracy gain therefore comes from answering more often at high levels of evidence. The belief line shows how the agent reaches this evidence: it acts on its own belief. It commits at only 0.1 to 2.2% of the turns at which the evidence is insufficient and its line still names several answers, against 3 to 68% for the base model.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-11-24T16:17:51Z",
+     "updated": "2026-11-24T16:17:51Z",
+     "comment": "",
+     "tags": [
+      "agents",
+      "RL",
+      "reasoning",
+      "VLM"
+     ],
+     "summary": {
+      "en": "RLVB rewards agents for continuing while the simulator's exact answer posterior still admits multiple options and committing once evidence suffices, requiring no judge or reward model; it beats base models by 17.1% on average across nine settings and LLM-judge PPO by 9.3% with 1.6x fewer GPU-hours.",
+      "zh": "RLVB 利用训练时模拟器可算出的答案后验，奖励智能体在后验仍含多个候选时继续探索、证据充分时提交答案，无需评判器或奖励模型；在三个视觉谜题基准的九个设置上平均超过基模型 17.1%，比使用 LLM 评判过程奖励的 PPO 高 9.3% 且省 1.6 倍 GPU 时。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 66,
+     "ax_votes": 5,
+     "ax_visits": 110,
+     "heat": 82.0,
+     "orgs": [
+      {
+       "name": "NTU",
+       "ror": "02e7b5302"
+      }
+     ],
+     "thumb": "data/thumbs/2611.32884.jpg",
+     "thumb_w": 330,
+     "thumb_h": 188,
+     "listed": "2026-11-25",
+     "sections": [
+      "rl"
+     ],
+     "listed_by": "arxiv"
+    },
+    {
+     "id": "2611.25403",
+     "title": "Antom 3-in-1 Transformer: A Payment Foundation Model",
+     "authors": [
+      "Weiyu Han",
+      "Haoyu Jiang",
+      "Jie Sheng",
+      "Youxi Pan",
+      "Xianglong Liu",
+      "Zeqi Ren",
+      "Dongquan Yi",
+      "Yinhao Liu",
+      "Ruobing Zuo",
+      "Ze Zhao",
+      "Huilin He",
+      "Nairong Zhang",
+      "Xinyi He",
+      "Xiao Tan",
+      "Jun Wang",
+      "Pan Fang",
+      "Wei Zeng",
+      "Jianan Su",
+      "Kaixin Shen",
+      "Jingtong Wu",
+      "Hao Li",
+      "Shuai Chen",
+      "Jiangming Yang",
+      "Tianyi Zhang"
+     ],
+     "abstract": "We report the development of Antom 3-in-1 Transformer, a payment foundation model that integrates sequence, tabular, and graph representations for payment risk detection. The model contains approximately 7B parameters, with approximately 1.7B activated per task route. Antom 3-in-1 Transformer is pretrained to learn reusable behavioral and relational representations, primarily on Ant International's internal payment data. In a cross-business transfer experiment, pretraining improves the target business metric by 34.5% over the same architecture trained from scratch. With only 25% of the training labels, the pretrained model outperforms the full-label scratch baseline in Average Precision (AP) and Recall@0.5% on different merchant domains. In a four-month online experiment on Ant International's billion-scale payment platform, the model reduced the overall loss rate by 37.88% relative to XGB-Online.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG"
+     ],
+     "published": "2026-11-19T02:47:14Z",
+     "updated": "2026-11-19T02:47:14Z",
+     "comment": "Technical report, 18 pages",
+     "tags": [
+      "pretraining",
+      "multimodal",
+      "detection"
+     ],
+     "summary": {
+      "en": "Antom 3-in-1 Transformer is a ~7B-parameter payment foundation model fusing sequence, tabular, and graph representations; pretraining lifts cross-business transfer by 34.5% over scratch and cuts online loss rate 37.88% versus XGB-Online.",
+      "zh": "Antom 3-in-1 Transformer 是约 7B 参数的支付基础模型，融合序列、表格与图表示做支付风险检测，预训练使跨业务迁移目标指标较同架构从零训练提升 34.5%，仅用 25% 标签即在 AP 与 Recall@0.5% 上超过全标签基线，线上四个月实验相对 XGB-Online 降低整体损失率 37.88%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 70,
+     "ax_votes": 2,
+     "ax_visits": 56,
+     "heat": 77.6,
+     "orgs": [
+      {
+       "name": "Ant International"
+      },
+      {
+       "name": "East China Normal University",
+       "ror": "02n96ep67"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      },
+      {
+       "name": "Tongji University",
+       "ror": "03rc6as71"
+      }
+     ],
+     "thumb": "data/thumbs/2611.25403.jpg",
+     "thumb_w": 640,
+     "thumb_h": 350,
+     "listed": "2026-11-25",
+     "sections": [],
+     "listed_by": "hf"
     }
    ]
   },
   "30": {
-   "from": "2026-11-01",
-   "days": 8,
+   "from": "2026-11-02",
+   "days": 9,
    "papers": [
     {
      "id": "2611.28298",
@@ -1463,9 +1436,9 @@
       "zh": "研究以神经符号式 harness 管理上下文的组合泛化能力：仅用短任务强化学习训练 RLM，即可泛化到长 2-64 倍的任务；用合成数据训练 RLM-27B，在 CTC-Bench 和 ExpertLongBench 上平均提升 Qwen3.8-27B 26.9%，推理 token 约减半。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 710,
+     "ax_votes": 712,
      "ax_visits": 48897,
-     "heat": 5599.7,
+     "heat": 5601.7,
      "orgs": [
       {
        "name": "MIT CSAIL",
@@ -1513,10 +1486,10 @@
       "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 86,
-     "ax_votes": 483,
-     "ax_visits": 5207,
-     "heat": 1089.7,
+     "hf_upvotes": 87,
+     "ax_votes": 498,
+     "ax_visits": 5551,
+     "heat": 1140.1,
      "orgs": [
       {
        "name": "Huazhong University of Science & Technology",
@@ -1569,9 +1542,9 @@
       "efficiency",
       "pretraining"
      ],
-     "ax_votes": 159,
-     "ax_visits": 5638,
-     "heat": 722.8,
+     "ax_votes": 160,
+     "ax_visits": 5786,
+     "heat": 738.6,
      "listed": "2026-11-25",
      "sections": [],
      "orgs": [
@@ -1630,9 +1603,9 @@
       "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 276,
-     "ax_visits": 2761,
-     "heat": 552.1,
+     "ax_votes": 278,
+     "ax_visits": 2808,
+     "heat": 558.8,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -1689,9 +1662,9 @@
       "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 242,
-     "ax_visits": 2932,
-     "heat": 535.2,
+     "ax_votes": 243,
+     "ax_visits": 3105,
+     "heat": 553.5,
      "orgs": [
       {
        "logo": "data/logos/stanford.edu.png",
@@ -1897,8 +1870,8 @@
      },
      "summary_source": "deepseek-flash",
      "ax_votes": 118,
-     "ax_visits": 1377,
-     "heat": 255.7,
+     "ax_visits": 1414,
+     "heat": 259.4,
      "orgs": [
       {
        "name": "Tufa Labs"
@@ -1957,10 +1930,10 @@
       "zh": "Motion Mamba 2.0 用 Mamba 循环状态加持久内容记忆 PCM 做根-身体扩散式自回归动作生成，支持最长 39.52 s 的长程末端控制；配合 CUDA Graph 等优化，RTX 4090 上完整窗口延迟从 1685.35 ms 降到 276.14 ms，中位加速 6.138 倍，并在 Unitree G1 上验证了文本引导动作组合与交互式行走。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 232,
+     "hf_upvotes": 233,
      "ax_votes": 2,
-     "ax_visits": 126,
-     "heat": 246.6,
+     "ax_visits": 128,
+     "heat": 247.8,
      "orgs": [
       {
        "logo": "data/logos/pku.edu.cn.png",
@@ -2083,6 +2056,77 @@
      "listed_by": "arxiv"
     },
     {
+     "id": "2611.34051",
+     "title": "KDA+: Understanding and Mitigating Recurrent State Instability",
+     "authors": [
+      "Xichong Zhang",
+      "Xixuan Hao",
+      "Zhichen Liu",
+      "Le Zhou",
+      "Zeyu Zhang",
+      "Boyu Chen",
+      "Mingfei Lu",
+      "Zehao Lin",
+      "Bo Tang",
+      "Yonggang Zhang",
+      "Linyun Liu",
+      "Feiyu Xiong",
+      "Jianlin Su",
+      "Zhiyu Li"
+     ],
+     "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we draw on the symmetric delta update of Kimi Delta Attention (KDA) to develop KDA+, which introduces independent channel-wise erase and write gates while preserving non-expansive state propagation and uses decay-regulated residual writing to preserve flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on 1.6B parameter models show that KDA+ achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-11-25T09:30:49Z",
+     "updated": "2026-11-30T06:29:12Z",
+     "comment": "",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "Stable Gated DeltaNet-2 fixes GDN-2's exponential recurrent state growth via symmetric erasure and decay-regulated residual writing, with an O(√T) bound. On 1.6B models it raises 128K RULER by 6.80 and nine-task accuracy by 0.62.",
+      "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 147,
+     "ax_votes": 34,
+     "ax_visits": 406,
+     "heat": 221.6,
+     "orgs": [
+      {
+       "name": "MemTensor"
+      },
+      {
+       "name": "University of Science and Technology of China",
+       "ror": "04c4dkn09"
+      },
+      {
+       "logo": "data/logos/hkust.edu.hk.png",
+       "name": "HKUST",
+       "ror": "00q4vv597"
+      },
+      {
+       "name": "Southern University of Science and Technology",
+       "ror": "049tv2d57"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      }
+     ],
+     "thumb": "data/thumbs/2611.34051.jpg",
+     "thumb_w": 640,
+     "thumb_h": 348,
+     "listed": "2026-11-27",
+     "sections": [],
+     "listed_by": "hf"
+    },
+    {
      "id": "2611.23068",
      "title": "The Resolution Hypothesis: Agent Evolution's Key Is Identifying Improvements",
      "authors": [
@@ -2145,77 +2189,6 @@
      "listed_by": "hf"
     },
     {
-     "id": "2611.34051",
-     "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
-     "authors": [
-      "Xichong Zhang",
-      "Xixuan Hao",
-      "Zhichen Liu",
-      "Le Zhou",
-      "Zeyu Zhang",
-      "Boyu Chen",
-      "Mingfei Lu",
-      "Zehao Lin",
-      "Bo Tang",
-      "Yonggang Zhang",
-      "Linyun Liu",
-      "Feiyu Xiong",
-      "Jianlin Su",
-      "Zhiyu Li"
-     ],
-     "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose Stable GDN-2, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that Stable GDN-2 achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.LG"
-     ],
-     "published": "2026-11-25T09:30:49Z",
-     "updated": "2026-11-26T06:48:22Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "Stable Gated DeltaNet-2 fixes GDN-2's exponential recurrent state growth via symmetric erasure and decay-regulated residual writing, with an O(√T) bound. On 1.6B models it raises 128K RULER by 6.80 and nine-task accuracy by 0.62.",
-      "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 144,
-     "ax_votes": 33,
-     "ax_visits": 385,
-     "heat": 215.5,
-     "orgs": [
-      {
-       "name": "MemTensor"
-      },
-      {
-       "name": "University of Science and Technology of China",
-       "ror": "04c4dkn09"
-      },
-      {
-       "logo": "data/logos/hkust.edu.hk.png",
-       "name": "HKUST",
-       "ror": "00q4vv597"
-      },
-      {
-       "name": "Southern University of Science and Technology",
-       "ror": "049tv2d57"
-      },
-      {
-       "name": "Shanghai Jiao Tong University",
-       "ror": "0220qvk04"
-      }
-     ],
-     "thumb": "data/thumbs/2611.34051.jpg",
-     "thumb_w": 640,
-     "thumb_h": 348,
-     "listed": "2026-11-27",
-     "sections": [],
-     "listed_by": "hf"
-    },
-    {
      "id": "2611.34907",
      "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
      "authors": [
@@ -2245,10 +2218,10 @@
       "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 86,
-     "ax_visits": 856,
-     "heat": 197.6,
+     "hf_upvotes": 27,
+     "ax_votes": 87,
+     "ax_visits": 898,
+     "heat": 203.8,
      "orgs": [
       {
        "logo": "data/logos/nvidia.com.png",
@@ -2275,6 +2248,61 @@
      "listed_by": "arxiv"
     },
     {
+     "id": "2611.31094",
+     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+     "authors": [
+      "Xuanlei Zhao",
+      "Hailun Xu",
+      "Kai Wang",
+      "Yang Luo",
+      "Yingxuan Ren",
+      "Zirui Zhu",
+      "Yuxuan Lou",
+      "Kun Xu",
+      "Yan Wang",
+      "Kanchan Sarkar",
+      "Yang You"
+     ],
+     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-11-23T17:38:43Z",
+     "updated": "2026-11-24T17:16:14Z",
+     "comment": "",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining"
+     ],
+     "summary": {
+      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
+      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 26,
+     "ax_votes": 55,
+     "ax_visits": 1220,
+     "heat": 203.0,
+     "orgs": [
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      },
+      {
+       "name": "Independent Researcher"
+      }
+     ],
+     "thumb": "data/thumbs/2611.31094.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
+     "listed": "2026-11-24",
+     "sections": [],
+     "listed_by": "arxiv"
+    },
+    {
      "id": "2611.26216",
      "title": "Frontier models need only one text to unmask its human or AI author",
      "authors": [
@@ -2297,7 +2325,7 @@
       "cs.CL"
      ],
      "published": "2026-11-19T14:56:21Z",
-     "updated": "2026-11-23T17:57:30Z",
+     "updated": "2026-11-28T17:20:45Z",
      "comment": "",
      "tags": [
       "LLM",
@@ -2463,9 +2491,9 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 57,
-     "ax_votes": 57,
+     "ax_votes": 59,
      "ax_visits": 594,
-     "heat": 173.4,
+     "heat": 175.4,
      "orgs": [
       {
        "name": "Tsinghua University",
@@ -2514,61 +2542,6 @@
      "listed_by": "arxiv"
     },
     {
-     "id": "2611.31094",
-     "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
-     "authors": [
-      "Xuanlei Zhao",
-      "Hailun Xu",
-      "Kai Wang",
-      "Yang Luo",
-      "Yingxuan Ren",
-      "Zirui Zhu",
-      "Yuxuan Lou",
-      "Kun Xu",
-      "Yan Wang",
-      "Kanchan Sarkar",
-      "Yang You"
-     ],
-     "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.LG"
-     ],
-     "published": "2026-11-23T17:38:43Z",
-     "updated": "2026-11-24T17:16:14Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "summary": {
-      "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
-      "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 26,
-     "ax_votes": 51,
-     "ax_visits": 956,
-     "heat": 172.6,
-     "orgs": [
-      {
-       "name": "NUS",
-       "ror": "01tgyzw49"
-      },
-      {
-       "name": "Independent Researcher"
-      }
-     ],
-     "thumb": "data/thumbs/2611.31094.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [],
-     "listed_by": "arxiv"
-    },
-    {
      "id": "2611.30111",
      "title": "RoboThink: Let the Agent Think, Let the Policy Act",
      "authors": [
@@ -2601,8 +2574,8 @@
      },
      "summary_source": "deepseek-flash",
      "ax_votes": 81,
-     "ax_visits": 916,
-     "heat": 172.6,
+     "ax_visits": 919,
+     "heat": 172.9,
      "orgs": [
       {
        "logo": "data/logos/tulane.edu.png",
@@ -2680,8 +2653,8 @@
      "summary_source": "deepseek-flash",
      "hf_upvotes": 108,
      "ax_votes": 17,
-     "ax_visits": 233,
-     "heat": 148.3,
+     "ax_visits": 235,
+     "heat": 148.5,
      "orgs": [
       {
        "name": "NTU",
