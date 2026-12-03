@@ -12494,5 +12494,724 @@
   "thumb": "data/thumbs/2611.36315.jpg",
   "w": 640,
   "h": 240
+ },
+ "2612.02442": {
+  "orgs": [
+   "Xi’an Jiaotong University",
+   "Zhejiang University",
+   "Fudan University",
+   "Microsoft Research"
+  ],
+  "affils": [
+   "December 2026\nFreehand: The Bitter Lesson\nComes to Agent Harnesses\nZezi Zeng1,∗,†\nYuke Zhao2,∗,†\nMuzhao Tian3,†\nYifan Yang4,‡\nQi Dai4\nBei Liu4\nKai Qiu4\nBohan Zhuang2\nJihua Zhu1,5,‡\nChong Luo4\n1 Xi’an Jiaotong University\n2 Zhejiang University\n3 Fudan University\n4 Microsoft Research\n5 State Key Laboratory of Human-Machine Hybrid Augmented Intelligence, Xi’an Jiaotong University\nThe Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually\noutgrown by general methods. We show that this lesson has now come to agent harnesses.\nMainstream harnesses decide a great deal on the model’s behalf—prompts prescribe how to\napproach a task, tool suites and timeouts fix how to act, and threshold compaction decides what\nto remember—and every such decision is fixed before the model has seen the task. For weaker\nmodels these presets are a crutch; for frontier models they become a cage. We introduce\nFreehand, a general-purpose harness built on one rule: give the model a shell, its own memory,\nand a meter—and let it decide everything else. Across five domains and three frontier model\nfamilies, Freehand is better, cheaper, and faster at the same time. It outscores the first-party\nharness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points\non average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each\nof the other harnesses takes 17–62% longer. It also outperforms OpenCode, Pi, DeepSeek\nHarness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier\nmodels the first-party harnesses win again. As models grow stronger, the best harness is the one\nthat decides the least.\nCode: https://github.com/microsoft/FreeHand\nPage: https://microsoft.github.io/FreeHand/\nCorrespondence: yifyang29@outlook.com, zhujh@xjtu.edu.cn\n∗Equal contribution.\n† Work done during an internship at MSRA.\n‡ Corresponding authors.\n$3\n$5\n$10\n$20\nPer-task cost ($, log scale), mean of 5 benchmarks\n54\n57\n60\n63\n66\nScore (%), mean of 5 benchmarks\nbetter\nGPT-6-astra\nCodex\n57.9%  ·  $7.83\nOpenCode\n58.9%  ·  $6.45\nPi\n60.1%  ·  $4.85\nDeepSeek Harness\n55.0%  ·  $20.25\nFreehand  62.8%  ·  $3.45\n$3\n$4\n$5\n$6\nPer-task cost ($, log scale), mean of 5 benchmarks\nbetter\nClaude Opus 5.5\nClaude Code\n58.8%  ·  $5.56\nOpenCode\n54.8%  ·  $3.86\nPi\n58.5%  ·  $4.14\nDeepSeek Harness\n59.9%  ·  $5.27\nFreehand  63.6%  ·  $3.00\nFigure 1 Performance and cost of mainstream harnesses and Freehand. Five-benchmark mean score vs.\nper-task cost (log scale). All baselines lie in the shaded region bounded by dashed lines from Freehand\n(costlier and lower-scoring); Freehand achieves the highest score and lowest cost in all 11 settings (Table 2).\narXiv:2612.02442v1  [cs.AI]  1 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.02442.jpg",
+  "w": 640,
+  "h": 208
+ },
+ "2612.02428": {
+  "orgs": [
+   "CUHK",
+   "PKU · 11 HKU · 12 TJU · 13 UCAS · 14 THU · 15 NJU · 16 HKUST · 17 SYSU · 18 RUC"
+  ],
+  "affils": [
+   "NOVEMBER 2026\nVideo Models as Generative Renderers:\nFoundations, Interfaces, Systems, and Beyond\nXinye Li1\nLiuzhou Zhang2\nTe Sun3\nShipeng Luo4\nLingshuai Lin5\nYijie Jin3\nZirui Lang3\nGuian Fang6\nHaoqin Hong7,8\nXuyang Liu9\nYuxuan Tian4\nChaoran Feng10\nYue Su11\nEnjun Du11,2\nShihong Huang4\nYuzhe Chen12\nJiarui Chen5\nJiaxin Fang5\nKexu Cheng13\nHanqing Wang2\nXiangnan Wu4\nJingwen Wu7\nHaojing Chen14\nYe Huang10\nZhenhao Zhang14\nSiyuan Li15\nDengpeng Wu14\nHaodong Chen16\nDisen Lan5\nYuanlei Wang17\nTinghe Zhang4\nWulin Xie4\nShu Wu4\nYan Huang4\nYanbiao Ma18\nShaofeng Zhang7\nYuchao Gu6\nKevin Qinghong Lin6\nZhijie Deng3\nFangqiang Ding2\nLinfeng Zhang3\nWai Lam1\n1 CUHK · 2 HKUST(GZ) · 3 SJTU · 4 CASIA · 5 FDU · 6 NUS · 7 USTC · 8 CityUHK · 9 PolyU\n10 PKU · 11 HKU · 12 TJU · 13 UCAS · 14 THU · 15 NJU · 16 HKUST · 17 SYSU · 18 RUC\nCore Contributors\nProject Lead\nSenior Authors\nA B S T R A C T\nComputer graphics separates building a scene from rendering it into pixels, whereas early text-to-video models folded\nboth tasks into one generator. Recent systems are separating them again: what a video contains and how it unfolds\nare increasingly specified upstream—through detailed prompts, reference images and clips, or spatial proxies from\nartists, programs, game engines, and simulators—leaving the video model to preserve what is specified and fill in the\nremaining visual detail. We call video models used this way generative renderers, and argue that video generation\nis shifting from open-ended content invention toward faithful conditional rendering. We organize external inputs\nalong a specification ladder: text prompts (tier 0), subject references (tier 1), combinations of images, clips, audio,\nand timed text (tier 2), and externally constructed structure (tier 3), supplied as a fixed clip before generation (3a) or\nstreamed from an evolving state (3b). Synthesizing over 340 works and comparing 72 representative systems across\ntiers 1–3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies\ngeneratively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from\n2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming.\nWe then review interfaces, proxy interpretation, training, streaming, adherence evaluation, and the conditions\nunder which this separation would fold back toward end-to-end generation.\n Survey Hub:\nhttps://genrender-hub.github.io\n§ GitHub Repo: https://github.com/GenRender-Hub/Awesome-Generative-Renderers\n# Contact:\nxyli@se.cuhk.edu.hk\nFigure 1. External specification in generative video rendering. Text describes content (tier 0), references\nanchor appearance (tier 1), and composed conditions specify separate content factors (tier 2). An external system\nsupplies a complete structural proxy before rendering (tier 3a) or streams proxy chunks as its state changes (tier 3b).\narXiv:2612.02428v1  [cs.CV]  1 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.02428.jpg",
+  "w": 361,
+  "h": 65
+ },
+ "2612.02084": {
+  "orgs": [
+   "Shanghai AI Lab"
+  ],
+  "affils": [
+   "\n\nLuxin Xu*\n\n  \nZhiqiu Zhang*\n\n  \nSong Dai*\n\n  \nFuting Wang*\n\n  \nYingpeng Ma*\n\n  \nYun Luo†\n\n  \nYansong Shi\n\n  \nHaodi Lei\n\n  \nChanglian Ma\n\n  \nYuhan Zhu\n\n  \nXuyang Hu\n\n  \nYang Yang\n\n  \nQi Zhang\n\n  \nYafu Li\n\n  \nTong Zhu\n\n  \nLimin Wang\n\n  \nYu ChengSage-Interaction Team, Shanghai AI Lab.* Equal Contribution.† Project Lead, luoyun1@pjlab.org.cn.Project: https://github.com/InternLM/Sage-InteractionHuggingface: internlm/Sage-Interaction\n\n=\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02084.jpg",
+  "w": 640,
+  "h": 360
+ },
+ "2612.02431": {
+  "orgs": [
+   "Fudan University",
+   "University of Southern California",
+   "Xi’an Jiaotong University",
+   "Microsoft",
+   "Shanghai Jiao Tong University",
+   "Yale University",
+   "Webpage: microsoft.github.io/EvalOpt/"
+  ],
+  "affils": [
+   "December 2026\nEvalOpt: Evolving Evaluators for Open-Ended Tasks with\nHuman Feedback\nMuzhao Tian1,∗,†\nAnzhe Cheng2,∗,†\nZezi Zeng3,∗,†\nYifan Yang4,5,‡\nYan Li5,†\nXin Gao6,†\nZisu Huang1,†\nJingwen Xu1,†\nMingxi Cheng4\nBei Liu4\nKai Qiu4\nQi Dai4\nDong Chen4\nYue Dong4\nXiaoqing Zheng1,‡\nChong Luo4\n1 Fudan University\n2 University of Southern California\n3 Xi’an Jiaotong University\n4 Microsoft\n5 Shanghai Jiao Tong University\n6 Yale University\nEvaluating open-ended outputs requires task-dependent judgments across multiple\naspects of quality that must be balanced in context. Existing proxy metrics and\nmodel-based evaluators do not consistently align with human preferences. Humans can\noften tell which of two outputs is better, but turning that judgment into an effective\nevaluation procedure is harder. Evaluator self-evolution offers a way to learn such\nprocedures from human feedback, but the direction of improvement is often ambiguous.\nThe same evaluation error can suggest several plausible corrections, while a useful\ndirection may require multiple revisions before producing a measurable gain. An\nunsuccessful early attempt therefore provides limited evidence about whether a direction\nis ineffective or simply underdeveloped, yet model-driven revision can shift to another\ncorrection after a non-improving candidate. We present EvalOpt, a framework for\nself-evolving evaluators across open-ended tasks with fixed base-model weights. EvalOpt\ncombines disagreement-based preference mining with depth-first evaluator evolution,\nexplicitly maintaining an improvement direction across revisions until diagnostics support\nmoving on or a rejection or resource limit is reached. Unsuccessful candidates guide\nfurther implementation without replacing the best evaluator retained on validation data.\nAcross 19 domains, EvalOpt reaches 69.6% held-out decisive-pair accuracy, exceeding the\ninitial Seed evaluator and GEPA, the strongest baseline, by 8.0 and 5.5 percentage points\nunder matched feedback and search budgets. On four analysis domains, it exceeds\nfixed-patience continuation by 3.9 points, while preference mining adds 1.8 points over\nrandom sampling in existing-label replay at the same feedback budget. Independent\nblinded judgments favor EvalOpt-guided over Seed-guided outputs at tie-aware preference\nrates of 60.8% for critique-guided refinement and 59.1% for reward-guided training.\nCorrespondence: yifyang29@outlook.com, zhengxq@fudan.edu.cn\nCode: github.com/microsoft/EvalOpt\nWebpage: microsoft.github.io/EvalOpt/\n∗Equal contribution.\n† Work done during an internship at Microsoft.\n‡ Corresponding authors.\n1\nIntroduction\nOpen-ended evaluation requires case-specific judgments across quality dimensions [1, 2].\nA\nsummary may require completeness or brevity; a slide for live discussion may prioritize clarity\nover detail. Metrics and model-based evaluators do not consistently match human preferences\n[3–6], yet humans often cannot express their judgments as an executable evaluation procedure [7].\narXiv:2612.02431v1  [cs.AI]  1 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.02431.jpg",
+  "w": 640,
+  "h": 380
+ },
+ "2612.02356": {
+  "orgs": [
+   "Shanghai AI Lab"
+  ],
+  "affils": [
+   "Sage-Med-Harness: Scaling Medical Agents with a\nCo-Evolving Component Ecosystem\n Website\n§ GitHub\nJiashi Lin*, Jianghan Shen*, Chenyu Wang, Jie Huang, Yiling Zhou, Junzhi Ning, Lu Lu, Mouxiao Bian,\nYun Zhong, Shaocong Wei, Min Cen, Jiawei Chen, Ye Du, Sida Song, Huihui Xu, Tianbin Li, Diping Song,\nJin Ye, Weiqian Zhao, Wei Li, Cheng Tang, Qiujuan Yan, Jinru Ding, Kangkun Mao, Zheng Yuan,\nRongzhao Zhang, Fang Yan, Minghui Zhang, Ming Hu, Junjun He, Na Zou, Jie Xu, Yirong Chen, Ziyan Huang†\nShanghai Artificial Intelligence Laboratory\n*Equal contribution.\n†Corresponding author: huangziyan@pjlab.org.cn."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.02356.jpg",
+  "w": 640,
+  "h": 271
+ },
+ "2611.38151": {
+  "orgs": [
+   "NTU",
+   "Nanjing University of Information Science and Technology Zhejiang University Moxin Technology",
+   "Inner Mongolia University University of Science and Technology of China Tongji University Fudan University"
+  ],
+  "affils": [
+   "Nanyang Technological University Institute of Advanced Intelligence and Computing, A*STAR",
+   "Nanjing University of Information Science and Technology Zhejiang University Moxin Technology",
+   "Inner Mongolia University University of Science and Technology of China Tongji University Fudan University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.38151.jpg",
+  "w": 640,
+  "h": 357
+ },
+ "2611.24892": {
+  "orgs": [
+   "UCLA"
+  ],
+  "affils": [
+   "November 19, 2026\nOn Evaluating User Simulators for\nInteractive Agents\nHengguang Zhou1,2\nI-Hung Hsu2\nLi Chen2\nPriyanshi Shrivastava2\nAnastasios Angelopoulos2\nWei-Lin Chiang2\nIon Stoica2\nCho-Jui Hsieh1,2\n1 UCLA\n2 Arena"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.24892.jpg",
+  "w": 640,
+  "h": 300
+ },
+ "2612.00862": {
+  "orgs": [
+   "Huawei Technologies"
+  ],
+  "affils": [
+   "LegoX\nLegoReview: Scaling Code Review Data with Verification\nfrom Pull Request Histories\nRuoyu Wang1\nJierun Chen2,†\nYuxin Jiang2\nChaofan Tao2\nShaowei Wang2\nSidi Yang3\nConghao Xiong2\nYiming Du2\nTiezheng Yu2\nKim-Hui Yap1\nLifeng Shang2\nXiao-Hui Li2\nHaoli Bai2,†\n1NTU\n2Huawei Technologies\n3HKU\n†Corresponding authors\nLegoX/LegoReview\nLego-X/LegoReview"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.00862.jpg",
+  "w": 478,
+  "h": 440
+ },
+ "2612.02452": {
+  "orgs": [
+   "Tsinghua University",
+   "Meituan Huazhong University of Science and Technology Nanjing University"
+  ],
+  "affils": [
+   "Tsinghua University University of Science and Technology of China",
+   "Meituan Huazhong University of Science and Technology Nanjing UniversityProject page: https://archernsy.github.io/CohereWorld/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02452.jpg",
+  "w": 640,
+  "h": 347
+ },
+ "2611.40361": {
+  "orgs": [
+   "University of Toronto"
+  ],
+  "affils": [
+   "Department of Physics, University of Toronto, Toronto, Ontario M5S 1A7, Canada"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.40361.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.39353": {
+  "orgs": [
+   "University of Trento",
+   "Shanghai Jiao Tong University",
+   "HKUST",
+   "University of International Relations"
+  ],
+  "affils": [
+   "LIFE-VLR: Revisiting Formation, Evolution, and Read-\nout in Visual Latent Reasoning\nHangui Lin1,∗, Yan Shu2,∗, Zequn Yang1,3,∗, Xuanming Shang1,3, Yuhang Han1,3,4,\nWenbin Duan5, Teng Long2\n1Shadoweave\n2University of Trento\n3Shanghai Jiao Tong University\n4The Hong Kong University of Science and Technology (Guangzhou)\n5University of International Relations\nVisual latent reasoning uses continuous hidden states as intermediate representations\nand has shown promising gains on multimodal tasks. However, existing systems\nrely on untested assumptions about where latent states should be extracted, whether\nthey need to change across steps, and what information the model can utilize from\nthem. We systematically examine these assumptions across the three stages of a latent\nstate’s lifecycle: formation, evolution, and readout. Specifically, we find that (1)\nduring formation, earlier decoder layers retain stronger visual alignment and often\noutperform the default final layer as state sources; (2) during evolution, cross-step\nstate variation is not required, whereas preserving visual focus improves accuracy\neven as state diversity decreases; and (3) during readout, task information is retained\nin latent states yet underutilized for answer prediction, creating a critical bottleneck\nalongside visual recovery. Guided by these findings, we propose a unified training\nprocedure that combines visually aligned layer selection, visual subspace grounding,\nand a staged curriculum for visual and task readout. Across nine benchmarks, two\nframeworks (LVR and MONET), and three backbones spanning 3B to 27B parameters,\nour approach improves accuracy in 51 of 54 comparisons by up to 17.35 percentage\npoints and maintains gains after reinforcement learning.\n∗Equal contribution\nCode: https://github.com/Sammy20207109/LIFE-VLR\nCorrespondence: yan.shu@unitn.it; linhangui@uir.edu.cn\n1\nIntroduction\nVisual reasoning challenges multimodal large language models (MLLMs) to ground relevant\nimage evidence [28] and draw multi-step inferences to answer a given question. Following\nits success in text, chain-of-thought (CoT) prompting has been extended to multimodal tasks,\nimproving accuracy through intermediate rationales expressed in language [26, 38]. To pre-\nserve perceptual details that language struggles to capture, thinking with images further inter-\nleaves explicit visual observations and manipulations with textual steps [12, 26]. Building on\ncontinuous latent reasoning [11], visual latent reasoning internalizes this process by encod-\ning visual evidence and task information jointly within continuous hidden states, offering a\npromising paradigm for multimodal inference [16, 36, 43].\nIn typical visual latent reasoning frameworks such as LVR [16] and MONET [36], an MLLM\nprocesses an image and a question by autoregressively generating a sequence of continuous\n1\narXiv:2611.39353v1  [cs.CV]  29 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.39353.jpg",
+  "w": 436,
+  "h": 440
+ },
+ "2612.02077": {
+  "orgs": [
+   "NUS",
+   "Peking University",
+   "Shanghai Jiao Tong University"
+  ],
+  "affils": [
+   "National University of Singapore",
+   "Peking University",
+   "School of Artificial Intelligence, Shanghai Jiao Tong University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02077.jpg",
+  "w": 640,
+  "h": 349
+ },
+ "2611.35509": {
+  "orgs": [
+   "University of Maryland"
+  ],
+  "affils": [
+   "University of Maryland, College Park Arizona State UniversityProject Page: https://jiayi-wu-leo.github.io/duoedit/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35509.jpg",
+  "w": 640,
+  "h": 235
+ },
+ "2612.00577": {
+  "orgs": [],
+  "affils": [
+   "Zero-Data On-Policy Self-Evolution of Large Language Models\nJiashuo Sun * 1 Xueqiang Xu * 1 Hao Zhang 2 Chengsong Huang 3 Shaokun Zhang 4 Yixuan Xie 1\nHeng Wang 1 Pengcheng Jiang 1 Tao Feng 1 Jiaxuan You 1 Jiaxin Huang 3 Shaowen Wang 1 Jiawei Han 1"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.00577.jpg",
+  "w": 640,
+  "h": 424
+ },
+ "2611.35688": {
+  "orgs": [
+   "KAIST AI",
+   "Amazon"
+  ],
+  "affils": [
+   "KAIST AI",
+   "Amazonhttps://memjev.github.io/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35688.jpg",
+  "w": 640,
+  "h": 230
+ },
+ "2612.01881": {
+  "orgs": [],
+  "affils": [
+   "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent\nReliability\nDolly Sah∗\nTanmay Sah∗\nHarshul Jain∗\nTanya Sah∗\nSaroj Pradhan†\n{dolly17sah, tradertanmay, harshuljain1393, tanyasah20}@gmail.com\nspradhan75@gatech.edu"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.01881.jpg",
+  "w": 640,
+  "h": 200
+ },
+ "2612.02332": {
+  "orgs": [
+   "NTU",
+   "NUS",
+   "Independent Researcher",
+   "Shanghai Jiao Tong University",
+   "University of Bristol",
+   "ETH Zurich",
+   "Singapore Management University"
+  ],
+  "affils": [
+   "Nanyang Technological University, Singapore",
+   "National University of Singapore",
+   "Independent Researcher",
+   "Shanghai Jiao Tong University",
+   "University of Bristol",
+   "ETH Zurich",
+   "Singapore Management University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02332.jpg",
+  "w": 640,
+  "h": 257
+ },
+ "2612.02403": {
+  "orgs": [
+   "Meta Superintelligence Labs",
+   "University of Rochester",
+   "University of Southern California",
+   "University of Maryland",
+   "Meta",
+   "University of Central Florida"
+  ],
+  "affils": [
+   "Meta Superintelligence Labs",
+   "University of Rochester",
+   "University of Southern California",
+   "University of Maryland, College Park",
+   "Meta",
+   "University of Central Florida"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02403.jpg",
+  "w": 640,
+  "h": 360
+ },
+ "2612.01681": {
+  "orgs": [
+   "Xiamen University",
+   "Key Lab of Digital Protection and Intelligent Processing ofIntangible Cultural Heritage of Fujian-Taiwan (XMU)",
+   "Washington University in St. Louis",
+   "NTU",
+   "Chinese Academy of Sciences"
+  ],
+  "affils": [
+   "Xiamen University",
+   "Key Lab of Digital Protection and Intelligent Processing ofIntangible Cultural Heritage of Fujian-Taiwan (XMU), Ministry of Culture and Tourism",
+   "Washington University in St. Louis",
+   "Nanyang Technological University",
+   "Institute of Automation, Chinese Academy of Sciences",
+   "Unisound"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01681.jpg",
+  "w": 573,
+  "h": 440
+ },
+ "2611.39488": {
+  "orgs": [
+   "Chung-Ang University",
+   "NAVER AI Lab"
+  ],
+  "affils": [
+   "DOMINO: A Cause-and-Effect-Aware Graph-based Agent and\nReal-World Benchmark for Physically Plausible Multi-Turn Image Editing\nJeahun Sung1,*\nSeungho Choi1,*\nTaekyung Kim2,†\nJihyong Oh1,†\n1 Chung-Ang University\n2 NAVER AI Lab\n({jhseong, choiseungho1019, jihyongoh}@cau.ac.kr)\n(taekyung.k@navercorp.com)\nProject page: https://cmlab-korea.github.io/DOMINO\na\nCausal Consistency Across Objects and Turns\nc\nDOMINO-Bench\nReal-world\nBefore\nAfter\nremove only the rightmost domino\nPhotographed before and after the edit\nMulti-turn sequences\n1-, 2-, or 3-turn edits + long-horizon\n2-turn\n3-turn\nlong-horizon\n(10 turn)\nEach turn continues from the previous result\nSingle- & mixed-physics scenarios\nCause & e(ect continuity\nNatural and physical instructions for each edit\n5 physical domains\n14 subcategories\nRigid-body mechanics\nDeformation & fracture\nFluid interactions\nOptics\nMagnetic interactions\nDrape dry \nwhite tissue\nplace one orange \nmagnet\nSprinkle cola onto \nthe tissue\nInitial:\nwater level\nContinuity:\nThe oil and water \nremain separate\nCause: Pour oil\nE/ect: Oil and \nwater don’t mix\n. . .\nb\nPerformance, E5iciency, and User Evaluation\nFold the paper \nvertically \nMove the light right\nUnfold, keeping the \ncrease\nInput\nTurn 1\nTurn 2\nTurn 3\nOurs\nFreqEdit (CVPR’26)\nFill the glass halfway\nMove the light left\n Stand the card \non the right \nInput\nTurn 1\nTurn 2\nTurn 3\nOurs\nReasonEdit-S (CVPR’26)\nInstruction\nCausal dependencies across interacting entities\nCausal dependencies across editing turns\nInstruction\nPerformance and \nE-iciency\nUser evaluation\nFigure 1.\nOverview of DOMINO and DOMINO-Bench. (a) DOMINO updates physical states and preserves unaffected attributes\nacross interacting entities and editing turns. (b) KRIS Knowledge [20] and EditReward (ER) [19] assess consistency with real-world\nknowledge and editing quality, respectively. DOMINO leads both metrics; bubble area indicates runtime. In a separate user evaluation,\nDOMINO also receives the highest ratings for instruction following and physical plausibility. (c) DOMINO-Bench provides 151 real-world\nsequences across ﬁve physical domains and 14 subcategories, covering single- and mixed-physics scenarios and short- and long-horizon\nediting."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.39488.jpg",
+  "w": 640,
+  "h": 243
+ },
+ "2611.39630": {
+  "orgs": [
+   "University of Tübingen",
+   "University of Siegen",
+   "University of Freiburg"
+  ],
+  "affils": [
+   "KAUST",
+   "Tübingen AI Center, University of Tübingen",
+   "University of Siegen",
+   "University of Freiburg"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.39630.jpg",
+  "w": 256,
+  "h": 256
+ },
+ "2610.19520": {
+  "orgs": [
+   "University",
+   "National Yang Ming Chiao Tung University National Cheng Kung University"
+  ],
+  "affils": [
+   "University at Albany, State University of New York",
+   "National Yang Ming Chiao Tung University National Cheng Kung Universityhttps://ming053l.github.io/Spectral-World-Renderer/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2610.19520.jpg",
+  "w": 640,
+  "h": 319
+ },
+ "2612.01153": {
+  "orgs": [
+   "Nanjing University"
+  ],
+  "affils": [
+   "School of Artificial Intelligence, Nanjing University",
+   "National Key Laboratory for Novel Software Technology, Nanjing University",
+   "{lihz, yehj}@lamda.nju.edu.cn"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01153.jpg",
+  "w": 587,
+  "h": 440
+ },
+ "2612.02012": {
+  "orgs": [
+   "\u00001Fudan University"
+  ],
+  "affils": [
+   "RoboEscape: Generating Verifiable Escape Rooms for\nLong-Horizon Robot-Use Agents\nKaining Ying1, Lihong Lin1, Haonan Han2, Zhiquan Wu1, Junyan He3, Chen Xin3,\nGuanglu Wan3, Jie Hu3, Henghui Ding1,\u00001Fudan University, 2Tsinghua University, 3Meituan\n\u0000Corresponding author\nEvaluating robot-use agents on long-horizon tasks requires diverse physical environments with verifiable\nsolutions and outcomes. We introduce RoboEscape, a framework for generating verifiable escape rooms\nfor robot-use agents. To escape, an agent must explore rooms, discover and combine clues, operate\nphysical mechanisms, and avoid irreversible mistakes. RoboEscape generates candidate levels by\ncomposing reusable mechanisms and validates them through symbolic planning and physical execution\nin Isaac Sim. The symbolic representation also enables automatic progress measurement and failure\nanalysis. We evaluate 11 models over 560 scored attempts, with all models tested on 20 single-room\nlevels and four on the full set of 100 levels across five difficulty tiers. The best observed escape rates\nare 60% on single-room levels and 18.8% on multi-room levels, revealing substantial challenges in\nlong-horizon reasoning and physical interaction.\nHomepage: https://FudanCVL.github.io/robotics/roboescape/\nCode: https://github.com/FudanCVL/roboescape\nHugging Face: https://huggingface.co/FudanCVL/roboescape\nEmail: hujie39@meituan.com, henghui.ding@gmail.com\n1\n2\n3\n4\n5\n6\nOutside\nRoom 4\nRoom 2\nRoom 3\nRoom 1\nTurn Dial: _★■\n1\nPush Handle, Laser: ♣__\n2\nEnter ♣★■\n3\nOpen Binder: ♪▲_\n4\nSwipe Card at Exit\n5\nPress Exit Button\n6\nFigure 1 An Escape Episode in RoboEscape. A physically verified escape room requires an agent to gather clues, revisit\nrooms, operate mechanisms, and complete a sequence of physical actions to escape.\n1\nIntroduction\nRecent advances in foundation models have enabled agents to perform complex tasks in digital environments\nthrough reasoning and tool use, including operating desktop applications [1, 2]. These capabilities are\nnow extending to the physical world, where general-purpose models can control robots as robot-use agents\n(RUAs) [3]. To study and evaluate these agents, we need diverse physical environments in which agents can\nexplore, reason, act, and receive reliable feedback over long horizons.\nRobot-use agents must connect perception and reasoning with physical actions. They need to actively gather\ninformation, interact with objects, and adapt their plans as the environment changes. Physical actions\ncan also have irreversible consequences, so an early mistake may prevent the agent from completing the\n1\narXiv:2612.02012v1  [cs.RO]  1 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.02012.jpg",
+  "w": 640,
+  "h": 290
+ },
+ "2611.30027": {
+  "orgs": [
+   "Northeastern University"
+  ],
+  "affils": [
+   "Northeastern University"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.30027.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.00750": {
+  "orgs": [
+   "University of Notre Dame 2University of Massachusetts Amherst 3Northeastern University"
+  ],
+  "affils": [
+   "\n\nSixue Xing1 Kerui Wu††footnotemark: \n          \n          \n          \n          \n          \n          \n        2 Haoyu He††footnotemark: \n          \n          \n          \n          \n          \n          \n        3 Yipin Guo1 Yiyu Shi1 \n\n\n\n1University of Notre Dame  2University of Massachusetts Amherst 3Northeastern University \n††thanks: ˜˜These authors contributed equally to this work."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.00750.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2611.36272": {
+  "orgs": [
+   "Computing Systems Lab"
+  ],
+  "affils": [
+   "Computing Systems Lab\nDiff4Diff: Differential Activation Quantization\nfor Diffusion Transformers\nPhilippe Bich, Chiara Boretti, Hyun-Min Chang, Lukas Cavigelli, Lorenz K Muller"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36272.jpg",
+  "w": 640,
+  "h": 316
+ },
+ "2611.39719": {
+  "orgs": [
+   "Fudan University"
+  ],
+  "affils": [
+   "SCENARIO: Physically Controllable Video Generation\nwith Physical Scene Guidance\nConghan Yue1, Yuanjie Chen1, Songlin Fan1, Yue Han1,\nWeiYao Zhang1, Chenchi Luo2, Zhineng Chen1,†\n1Institute of Trustworthy Embodied AI, Fudan University, 2China Mobile Shanghai ICT Co., Ltd."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.39719.jpg",
+  "w": 640,
+  "h": 326
+ },
+ "2611.23855": {
+  "orgs": [
+   "MIT"
+  ],
+  "affils": [
+   "Department of Mechanical Engineering, Massachusetts Institute of Technology",
+   "Cambridge, MA, USA",
+   "{ghadi, diananam, akshaygs, faez}@mit.edu"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.23855.jpg",
+  "w": 640,
+  "h": 208
+ },
+ "2612.00147": {
+  "orgs": [
+   "Westlake University"
+  ],
+  "affils": [
+   "Inception3D Lab, Westlake University",
+   "https://tenon.github.io"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.00147.jpg",
+  "w": 394,
+  "h": 362
+ },
+ "2611.40397": {
+  "orgs": [
+   "Tsinghua University"
+  ],
+  "affils": [
+   "LiveCraft: Benchmarking Long-Horizon Visual Agents\nin Real-Time Open Worlds\nChengxing Xie1, Deyao Hong1, Erle Zhu1, Mingyu Su1, Tongkai Yang2, Hongning Wang1\n1The Conversational AI (CoAI) Group, Tsinghua University\n2Ant Group\nCorrespondence to: Chengxing Xie <xiechengxing34@gmail.com>, Hongning Wang <hwai@tsinghua.edu.cn>\n Project Page\n Leaderboard\n§ Code\nõ Dataset\nA\nWood and shelter\nB\nStone tools and food\nC\nIron tools\nD\nDiamond mining\nE\nNether resources\nF\nStronghold search\nG\nEnd-portal access\nTen-hour mainline\nH\nDragon fight\nParkour\nDropper\nFind button\nMaze\nCombat\nEscape\nPuzzle\nMonument\nSurvival map\nMinigame\nFigure 1. Gameplay in LiveCraft: eight survival stages, a ten-hour mainline and one map from each of ten categories."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.40397.jpg",
+  "w": 640,
+  "h": 234
+ },
+ "2612.02439": {
+  "orgs": [
+   "NUS",
+   "NTU"
+  ],
+  "affils": [
+   "Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry\nCompilation to Editable Vectors\nGuian Fang1, Mengsha Liu2, Mike Zheng Shou1∗\n1Show Lab, National University of Singapore\n2Nanyang Technological University\nguianfang@u.nus.edu"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.02439.jpg",
+  "w": 640,
+  "h": 336
+ },
+ "2612.00853": {
+  "orgs": [
+   "University of Tokyo OMRON SINIC X Corporation Institute of Science Tokyo The University of Osaka"
+  ],
+  "affils": [
+   "The University of Tokyo OMRON SINIC X Corporation Institute of Science Tokyo The University of Osaka"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.00853.jpg",
+  "w": 640,
+  "h": 376
+ },
+ "2612.01696": {
+  "orgs": [
+   "Peking University"
+  ],
+  "affils": [
+   "\n\nHaotian Meng  \nTing Huang  \nMingju Gao  \nHao TangSchool of Computer Science, Peking University\n\nCorresponding author: bjdxtanghao@gmail.com.\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01696.jpg",
+  "w": 640,
+  "h": 292
+ },
+ "2612.02432": {
+  "orgs": [
+   "UC Santa Cruz University of North Carolina at Chapel Hill University of California"
+  ],
+  "affils": [
+   "\n\nYanqing Liu\n\n  \nLetian Zhang\n\n  \nHuaxiu Yao\n\n  \nZeyu Zheng\n\n  \nYuyin Zhou\n\n  \nCihang Xie\n\n  \n University of California, Santa Cruz  University of North Carolina at Chapel Hill  University of California, Berkeley\n\n  Project page\n\n  Code  Models  Data\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02432.jpg",
+  "w": 394,
+  "h": 324
+ },
+ "2611.38227": {
+  "orgs": [
+   "Shanghai AI Lab",
+   "Shanghai Jiao Tong University"
+  ],
+  "affils": [
+   "Shanghai Artificial Intelligence Laboratory",
+   "Shanghai Jiao Tong University*Equal contribution †Corresponding author"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.38227.jpg",
+  "w": 640,
+  "h": 319
+ },
+ "2612.00565": {
+  "orgs": [
+   "Case Western Reserve University",
+   "Amazon Web Services"
+  ],
+  "affils": [
+   "Case Western Reserve University",
+   "Amazon Web Services"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.00565.jpg",
+  "w": 600,
+  "h": 440
+ },
+ "2612.01473": {
+  "orgs": [
+   "UC Santa Barbara",
+   "NVIDIA"
+  ],
+  "affils": [
+   "University of California, Santa Barbara",
+   "NVIDIA"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01473.jpg",
+  "w": 640,
+  "h": 220
+ },
+ "2612.01964": {
+  "orgs": [
+   "Czech Technical University in Prague"
+  ],
+  "affils": [
+   "Visual Recognition Group, FEE, Czech Technical University in Prague"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01964.jpg",
+  "w": 440,
+  "h": 440
+ },
+ "2612.02438": {
+  "orgs": [
+   "NTU"
+  ],
+  "affils": [
+   "EmPACT Lab, Nanyang Technological University, Singapore"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02438.jpg",
+  "w": 390,
+  "h": 222
+ },
+ "2612.01730": {
+  "orgs": [
+   "Xiaomi Robotics"
+  ],
+  "affils": [
+   "\n\nXiaomi Robotics\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01730.jpg",
+  "w": 640,
+  "h": 353
+ },
+ "2612.01035": {
+  "orgs": [
+   "KAIST 2 RLWRLD"
+  ],
+  "affils": [
+   "\n\nMinsung Yoon1,2,\nYonghoon Dong1,2,\nSeonil Son2,\nSeongmin Lee2,\nJeongwon Pyo2,\nSung-Eui Yoon1\n\n\n1 KAIST  2 RLWRLD\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01035.jpg",
+  "w": 420,
+  "h": 222
+ },
+ "2612.01397": {
+  "orgs": [
+   "Figure 1. A Unitree G1 with SOLE crosses two wooden boxes"
+  ],
+  "affils": [
+   "SOLE Searching: Simulated Foot Drops for Perceptive Humanoid Locomotion\nShivam Sood1,2,*, Viswesh Nagaswamy Rajesh2, Somnath Sendhil Kumar2,\nSangkyung Kwak2, Jeric Lew1, Srujan Deolasee2, JungEun Kim2,\nChengyang He1, Jonathan Huang2, Guillaume Sartoretti1\nhttps://genrobo.github.io/SOLE/\nfoothold affordance\nfails\nholds\nSOLE\nsimulated\nfoot drops\nlabels\nFigure 1. A Unitree G1 with SOLE crosses two wooden boxes, a gap between pallets and a stair, steps up a curb outdoors, and walks\nup a running escalator. The depth image and the last second of LiDAR go into the SOLE encoder, trained with labels from simulated foot\ndrops (dashed), which predicts the terrain height (surface) and the foothold affordance (color) that its policy reads."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.01397.jpg",
+  "w": 640,
+  "h": 399
+ },
+ "2611.41901": {
+  "orgs": [
+   "Fudan University",
+   "Microsoft",
+   "Shanghai Jiao Tong University",
+   "Harvard University"
+  ],
+  "affils": [
+   "December 2026\nEnvOpt: Closed-Loop Environment Optimization for\nAgent Post-Training\nZisu Huang1,∗,†\nZicong Zhang3,4,∗,†\nJingwen Xu1,∗,†\nRui Wang1,∗,†\nYifan Yang2,3,‡\nMuzhao Tian1,†\nXuemei Gao2\nQi Dai2\nBei Liu2\nKai Qiu2\nDongdong Chen2\nXiaoqing Zheng1,‡\nChong Luo2\n1 Fudan University\n2 Microsoft\n3 Shanghai Jiao Tong University\n4 Harvard University\nData-centric recursive self-improvement (RSI) seeks to improve a model by repeatedly turning its\nevolving behavior into new training data. For tool-using agents, sustaining this process is more\ndifficult because the data are executable environments: each round must preserve a coherent and\ntight connection from observed behavior to training intent, executable realization, and realized\nlearning outcomes. Our analysis finds that even a capable agent frequently loses this connection,\nshowing an incomplete understanding of model behavior, unfaithful implementation of intended\nenvironments, and ineffective use of feedback across iterations. To address these challenges, we\nintroduce EnvOpt, a framework that organizes environment evolution around traceable training\ntargets. It combines a traceable behavioral map to expose recurring patterns, iterative\nenvironment construction to faithfully realize training targets as executable environments, and\ntarget-conditioned context refinement to facilitate accumulated feedback utilization. This turns\nenvironment generation from a sequence of isolated attempts into a closed-loop data improvement\nprocess that adapts as the target model changes. Extensive experiments on τ 2-Bench, BFCL-v4,\nand AppWorld show that EnvOpt yields substantial improvements in the target model’s\nperformance, while the vanilla agent baseline shows no consistent improvement trend.\nCorrespondence: yifyang29@outlook.com, zhengxq@fudan.edu.cn\nCode: https://github.com/microsoft/EnvOpt\nWebpage: https://microsoft.github.io/EnvOpt/\n∗Equal contribution.\n† Work done during an internship at MSRA.\n‡ Corresponding authors.\n1\nIntroduction\nRecursive self-improvement (RSI) asks whether AI systems can use evidence from one development\ncycle to improve the next. MetaRSI [1] identifies data, harness, and model as three writable\nsurfaces for improvement. Among these, autonomously developing training data and using it to\nupdate model parameters offers a key pathway toward stronger intelligence. We therefore focus on\nthe interaction between the data and model surfaces, where a data agent constructs and adapts\ntraining data as the target model evolves. RSIBench-Data [2] shows that agents can discover\nuseful data strategies but struggle to improve them consistently across training runs, exposing\na discovery–reliability gap. This raises a sharper question: when the target model changes, can\nfeedback from one training round reliably guide what data to construct next?\nWe study this question in the context of training agents to use tools more effectively, as tool use\nis a fundamental capability for modern agents. Training such agents extends beyond generating\nstatic samples because training data take the form of executable instances that define state, tool\nbehavior, tasks, and outcome verification. Systems for executable environment synthesis and\nscaling, including AgentScaler, EnvScaler, ScaleEnv, Agent World Model, and EnvFactory [3–7],\nshow that such resources can be constructed automatically. These works establish the feasibility of\narXiv:2611.41901v1  [cs.AI]  30 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.41901.jpg",
+  "w": 640,
+  "h": 384
+ },
+ "2611.40817": {
+  "orgs": [
+   "XPeng",
+   "Tsinghua University"
+  ],
+  "affils": [
+   "CodingDINO: Learning to Represent What We See\nas Code with Agentic Reinforcement Learning\nQize Yu1,2,∗, Hanzhen Zhang1,∗, Yue Chen2,∗, Jiarui Lu1,4,∗, Tianxing Chen3, Siqiao Huang5,\nWenxuan Song6, Minghua He2, Yuran Wang7, Junbo Niu2, Zhengyu Jia1, Zhihui Shang4, Bowen Ping2,\nXianming Liu1, Haoang Li6, Ping Luo3,†, Shuchang Zhou1,†, Zijian Wang1,†\n1XPeng Inc., 2Peking University, 3The University of Hong Kong, 4Chinese Academy of Sciences,\n5Tsinghua University, 6HKUST (GZ), 7National University of Singapore\n∗Equal contribution, †Corresponding authors\nimg2Threejs\nvideo2Threejs\nimg2Threejs\nimg2SVG\nimg2Threejs\nimg2Html\nimg2Threejs\nimg2Blender\nimg2Blender\nimg2SVG\nProject Page: https://skywalker-yqz.github.io/CodingDINO/\nCode: https://github.com/Skywalker-yqz/CodingDINO\nModel: https://huggingface.co/Skywalker0410/CodingDINO"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.40817.jpg",
+  "w": 615,
+  "h": 440
+ },
+ "2611.40122": {
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "affils": [
+   "Google DeepMind"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.40122.jpg",
+  "w": 640,
+  "h": 360
+ },
+ "2611.39519": {
+  "orgs": [
+   "NUS",
+   "HKUST"
+  ],
+  "affils": [
+   "National University of Singapore",
+   "USC",
+   "Independent",
+   "HKUST"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.39519.jpg",
+  "w": 405,
+  "h": 180
+ },
+ "2611.39194": {
+  "orgs": [
+   "NVIDIA",
+   "HKU",
+   "Stanford University"
+  ],
+  "affils": [
+   "TECHNICAL REPORT\nNovember 2026\nATLAS: Agentic Harness for Whole-Body Intelligence from\nHuman Video\nJunli Ren*1,3, Kaixiang Yao*1, Junfeng Long*1, Tao Huang3, Huayi Wang3, Yuxiao Chen2, Wenhao Ding2, Yan Wang2, Wenjie Luo2,\nBoris Ivanovic2†, Ping Luo3†, Masayoshi Tomizuka1†, Pieter Abbeel1†, Marco Pavone2,4†, Yuxin Chen1‡, Ran “Thomas” Tian1,2‡\n1UC Berkeley\n2Autonomous System & Physical AI Research Group, NVIDIA\n3The University of Hong Kong\n4Stanford University\nProject page: atlas-humanoid.github.io\nOne human video demonstration\n\"Go down the stairs, pick up the chip bag, and come back up.\"\nATLAS\nMiss\nRetry\nx4\nGrasp\nBack up\nRetries in Place\nLearns on the robot\nFully autonomous\nAll sensing onboard\nNo teleoperation\nNo policy switch\nNo task training in sim\nNo VLA/WAM\nFigure 1. ATLAS in the real world. From one human video demonstration, with no robot demonstrations, the robot goes down\nan outdoor staircase and comes back up with the chip bag its prompt names. Its first grasp misses, so it retries in place and\ngrasps the bag, learning on the robot as it goes. No pretrained vision-language or vision-language-action model is fine-tuned."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.39194.jpg",
+  "w": 420,
+  "h": 132
+ },
+ "2611.35712": {
+  "orgs": [
+   "Georgia Institute of Technology"
+  ],
+  "affils": [
+   "Georgia Institute of Technology"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35712.jpg",
+  "w": 566,
+  "h": 440
  }
 }

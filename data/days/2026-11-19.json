@@ -142,9 +142,9 @@
     "efficiency"
    ],
    "hf_upvotes": 21,
-   "ax_votes": 36,
+   "ax_votes": 37,
    "ax_visits": 692,
-   "heat": 126.2,
+   "heat": 127.2,
    "orgs": [
     {
      "name": "Ant Group",
@@ -248,9 +248,9 @@
     "agents"
    ],
    "hf_upvotes": 21,
-   "ax_votes": 20,
+   "ax_votes": 21,
    "ax_visits": 298,
-   "heat": 70.8,
+   "heat": 71.8,
    "orgs": [
     {
      "logo": "data/logos/mit.edu.png",
@@ -1958,67 +1958,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.24681",
-   "title": "DrawScore: Evaluating Generated CAD Models against Engineering Drawings",
-   "authors": [
-    "Haorui Chen",
-    "Shiteng Lu",
-    "Zhanyu Guo",
-    "Zaixi Li",
-    "Yunhe Ni",
-    "Yaosong Du",
-    "Yichen Xiang",
-    "Xiande Huang",
-    "Rui Huang"
-   ],
-   "abstract": "Automatic CAD generation is commonly evaluated with volumetric IoU, Chamfer Distance, and surface F-score, which barely penalize local errors that occupy only a small fraction of a part's volume or surface area, such as a misplaced hole or a slot on the wrong face, even though such errors are critical to manufacturing. We formalize these metrics in a unified integral form and show that the weight of a local error decays as the $(k+q)$-th power of its size, where $k$ is the dimension of the integration domain and $q$ is determined by the penalty function. Guided by this analysis, we propose DrawScore, which projects both models into three orthographic views with visible and hidden lines, as in engineering drawings, and applies a saturating penalty along the projected curves, so that the weight of a local error decays only linearly. Controlled experiments confirm the predicted decay orders, and on outputs of existing CAD generation agents, DrawScore exposes errors in outputs that IoU rates as nearly perfect. DrawScore further improves generation as a reinforcement learning reward and, for CAD generation from engineering drawings, serves as a test-time verifier without 3D ground truth or an additional reward model. Our code is available at https://github.com/UESTC-Simon/DrawScore.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.SE"
-   ],
-   "published": "2026-11-18T16:14:30Z",
-   "updated": "2026-11-18T16:14:30Z",
-   "comment": "",
-   "code_url": "https://github.com/UESTC-Simon/DrawScore",
-   "listed": "2026-11-19",
-   "tags": [
-    "3D",
-    "benchmark",
-    "image generation"
-   ],
-   "hf_upvotes": 6,
-   "ax_votes": 0,
-   "ax_visits": 46,
-   "heat": 10.6,
-   "orgs": [
-    {
-     "name": "University of Electronic Science and Technology of China",
-     "ror": "04qr3zq92"
-    },
-    {
-     "name": "De Artificial Intelligence Technology"
-    },
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    }
-   ],
-   "thumb": "data/thumbs/2611.24681.jpg",
-   "thumb_w": 640,
-   "thumb_h": 427,
-   "sections": [
-    "rl"
-   ],
-   "summary": {
-    "en": "DrawScore projects CAD models into three orthographic engineering-drawing views with visible and hidden lines and applies a saturating penalty along projected curves, reducing local-error weight decay to linear; it exposes errors that IoU barely penalizes and serves as an RL reward and test-time verifier.",
-    "zh": "针对 IoU、Chamfer Distance 和 surface F-score 几乎不惩罚错位孔、错面槽等局部错误的问题，DrawScore 将模型投影为带虚实线的三视图工程图，并沿投影曲线施加饱和惩罚使局部错误权重仅线性衰减，能识别 IoU 近满分输出中的错误，并可作为 RL 奖励和测试时验证器。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.24059",
    "title": "Replay, Don't Resample: Off-Policy Consolidation of Long-Horizon RL Experts",
    "authors": [
@@ -2076,6 +2015,67 @@
    "summary": {
     "en": "MRPD consolidates RL experts by replaying their training logs in expert order, recomputing policy gradients and distilling final expert distributions at logged prefixes without environment or reward calls, beating online RL and MOPD at ~1/7 the training compute on reasoning, search, and SQL.",
     "zh": "MRPD 将专家 RL 训练日志按专家学习顺序重放给学生模型，在记录的 token 前缀上重新计算策略梯度并蒸馏最终专家分布，无需环境交互或奖励模型；在 reasoning、search、SQL 三个长时程智能体任务上优于在线 RL 基线和同源专家的 MOPD，合并成本仅为训练专家的约 1/7。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.24681",
+   "title": "DrawScore: Evaluating Generated CAD Models against Engineering Drawings",
+   "authors": [
+    "Haorui Chen",
+    "Shiteng Lu",
+    "Zhanyu Guo",
+    "Zaixi Li",
+    "Yunhe Ni",
+    "Yaosong Du",
+    "Yichen Xiang",
+    "Xiande Huang",
+    "Rui Huang"
+   ],
+   "abstract": "Automatic CAD generation is commonly evaluated with volumetric IoU, Chamfer Distance, and surface F-score, which barely penalize local errors that occupy only a small fraction of a part's volume or surface area, such as a misplaced hole or a slot on the wrong face, even though such errors are critical to manufacturing. We formalize these metrics in a unified integral form and show that the weight of a local error decays as the $(k+q)$-th power of its size, where $k$ is the dimension of the integration domain and $q$ is determined by the penalty function. Guided by this analysis, we propose DrawScore, which projects both models into three orthographic views with visible and hidden lines, as in engineering drawings, and applies a saturating penalty along the projected curves, so that the weight of a local error decays only linearly. Controlled experiments confirm the predicted decay orders, and on outputs of existing CAD generation agents, DrawScore exposes errors in outputs that IoU rates as nearly perfect. DrawScore further improves generation as a reinforcement learning reward and, for CAD generation from engineering drawings, serves as a test-time verifier without 3D ground truth or an additional reward model. Our code is available at https://github.com/UESTC-Simon/DrawScore.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.SE"
+   ],
+   "published": "2026-11-18T16:14:30Z",
+   "updated": "2026-11-18T16:14:30Z",
+   "comment": "",
+   "code_url": "https://github.com/UESTC-Simon/DrawScore",
+   "listed": "2026-11-19",
+   "tags": [
+    "3D",
+    "benchmark",
+    "image generation"
+   ],
+   "hf_upvotes": 6,
+   "ax_votes": 0,
+   "ax_visits": 46,
+   "heat": 10.6,
+   "orgs": [
+    {
+     "name": "University of Electronic Science and Technology of China",
+     "ror": "04qr3zq92"
+    },
+    {
+     "name": "De Artificial Intelligence Technology"
+    },
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    }
+   ],
+   "thumb": "data/thumbs/2611.24681.jpg",
+   "thumb_w": 640,
+   "thumb_h": 427,
+   "sections": [
+    "rl"
+   ],
+   "summary": {
+    "en": "DrawScore projects CAD models into three orthographic engineering-drawing views with visible and hidden lines and applies a saturating penalty along projected curves, reducing local-error weight decay to linear; it exposes errors that IoU barely penalizes and serves as an RL reward and test-time verifier.",
+    "zh": "针对 IoU、Chamfer Distance 和 surface F-score 几乎不惩罚错位孔、错面槽等局部错误的问题，DrawScore 将模型投影为带虚实线的三视图工程图，并沿投影曲线施加饱和惩罚使局部错误权重仅线性衰减，能识别 IoU 近满分输出中的错误，并可作为 RL 奖励和测试时验证器。"
    },
    "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
