@@ -80,8 +80,8 @@
    },
    "summary_source": "deepseek-flash",
    "ax_votes": 294,
-   "ax_visits": 2965,
-   "heat": 590.5,
+   "ax_visits": 2978,
+   "heat": 591.8,
    "orgs": [
     {
      "logo": "data/logos/stanford.edu.png",
@@ -207,6 +207,61 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.31094",
+   "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+   "authors": [
+    "Xuanlei Zhao",
+    "Hailun Xu",
+    "Kai Wang",
+    "Yang Luo",
+    "Yingxuan Ren",
+    "Zirui Zhu",
+    "Yuxuan Lou",
+    "Kun Xu",
+    "Yan Wang",
+    "Kanchan Sarkar",
+    "Yang You"
+   ],
+   "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-11-23T17:38:43Z",
+   "updated": "2026-11-24T17:16:14Z",
+   "comment": "",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
+    "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 26,
+   "ax_votes": 75,
+   "ax_visits": 1604,
+   "heat": 261.4,
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "Independent Researcher"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31094.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.29897",
    "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
    "authors": [
@@ -266,61 +321,6 @@
    "thumb": "data/thumbs/2611.29897.jpg",
    "thumb_w": 640,
    "thumb_h": 272,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31094",
-   "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
-   "authors": [
-    "Xuanlei Zhao",
-    "Hailun Xu",
-    "Kai Wang",
-    "Yang Luo",
-    "Yingxuan Ren",
-    "Zirui Zhu",
-    "Yuxuan Lou",
-    "Kun Xu",
-    "Yan Wang",
-    "Kanchan Sarkar",
-    "Yang You"
-   ],
-   "abstract": "Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet also brings only marginal gains over SFT. We propose LoopRes, an effective, scalable, and simple approach that turns loops into significant and consistent gains for pretrained LLMs. Building on Attention Residuals, LoopRes lets each looped layer attend directly to the outputs of earlier loops. Since these outputs are iterates of the same layers and become harder to tell apart, we give each a trainable loop-aware key that encodes its structural identity. Attending to all earlier loops also lets layers skip intermediate ones, so we restrict each layer to a residual window of the latest W loops, forcing every loop to build incrementally on recent ones. Across 6 pretrained LLMs from 3 model families and 9 benchmarks, LoopRes delivers significant and consistent gains: at 2x compute, it improves Qwen3-1.7B-Base by 29.1% over SFT, more than doubling the gain of the state-of-the-art baseline. The gains hold on larger models up to 30B and across all three families. More importantly, from 1.7B to 8B, LoopRes scales more steeply than SFT as compute grows, reaching a higher ceiling while needing less compute on long outputs. These results establish LoopRes as an effective looping approach, delivering both better performance and better test-time scaling.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.LG"
-   ],
-   "published": "2026-11-23T17:38:43Z",
-   "updated": "2026-11-24T17:16:14Z",
-   "comment": "",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "LoopRes lets looped layers attend to earlier loops with trainable loop-aware keys and a residual window W; on 6 pretrained LLMs and 9 benchmarks it beats SFT by 29.1% on Qwen3-1.7B-Base at 2x compute and scales better.",
-    "zh": "LoopRes 通过让循环层关注此前各循环输出并引入可训练循环感知 key、限制残差窗口 W，将循环式微调用于预训练 LLM；在 6 个模型、9 个基准上，2 倍计算下 Qwen3-1.7B-Base 较 SFT 提升 29.1%，超过最强基线增益两倍，且在 30B 以内及三个模型家族上稳定，测试时扩展更优。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 26,
-   "ax_votes": 75,
-   "ax_visits": 1588,
-   "heat": 259.8,
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    },
-    {
-     "name": "Independent Researcher"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31094.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "arxiv"
@@ -479,8 +479,8 @@
    },
    "summary_source": "deepseek-flash",
    "ax_votes": 82,
-   "ax_visits": 952,
-   "heat": 177.2,
+   "ax_visits": 957,
+   "heat": 177.7,
    "orgs": [
     {
      "logo": "data/logos/tulane.edu.png",
@@ -568,8 +568,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 1,
    "ax_votes": 73,
-   "ax_visits": 924,
-   "heat": 166.4,
+   "ax_visits": 926,
+   "heat": 166.6,
    "orgs": [
     {
      "name": "Tsinghua University",
@@ -654,8 +654,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 109,
    "ax_votes": 18,
-   "ax_visits": 269,
-   "heat": 153.9,
+   "ax_visits": 273,
+   "heat": 154.3,
    "orgs": [
     {
      "name": "NTU",
@@ -719,8 +719,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 11,
    "ax_votes": 61,
-   "ax_visits": 763,
-   "heat": 148.3,
+   "ax_visits": 771,
+   "heat": 149.1,
    "orgs": [
     {
      "logo": "data/logos/hku.hk.png",
@@ -781,8 +781,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 32,
    "ax_votes": 36,
-   "ax_visits": 586,
-   "heat": 126.6,
+   "ax_visits": 592,
+   "heat": 127.2,
    "orgs": [
     {
      "logo": "data/logos/illinois.edu.png",
@@ -842,8 +842,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 88,
    "ax_votes": 5,
-   "ax_visits": 119,
-   "heat": 104.9,
+   "ax_visits": 120,
+   "heat": 105.0,
    "orgs": [
     {
      "name": "NUS",
@@ -954,8 +954,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 32,
    "ax_votes": 24,
-   "ax_visits": 303,
-   "heat": 86.3,
+   "ax_visits": 309,
+   "heat": 86.9,
    "orgs": [
     {
      "name": "SenseTime Research"
@@ -1022,8 +1022,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 62,
    "ax_votes": 2,
-   "ax_visits": 187,
-   "heat": 82.7,
+   "ax_visits": 188,
+   "heat": 82.8,
    "orgs": [
     {
      "logo": "data/logos/pku.edu.cn.png",
@@ -1101,8 +1101,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 58,
    "ax_votes": 5,
-   "ax_visits": 159,
-   "heat": 78.9,
+   "ax_visits": 162,
+   "heat": 79.2,
    "orgs": [
     {
      "logo": "data/logos/tencent.com.png",
@@ -1656,64 +1656,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.31240",
-   "title": "Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action",
-   "authors": [
-    "Seongchan Kim",
-    "Soowon Son",
-    "Sangoh Kim",
-    "Hyunah Ko",
-    "Eunbeen Hong",
-    "Hyunkoo Lee",
-    "Sanghyun Lee",
-    "WonJun Moon",
-    "Kihong Kim",
-    "Dongyeon Son",
-    "Woongchan Nam",
-    "Seungryong Kim"
-   ],
-   "abstract": "Reasoning vision-language-action (VLA) models for autonomous driving use chain-of-thought (CoT) reasoning to guide action generation, but incur substantial memory and computational costs. We study structured pruning for these models, focusing on preserving both scene understanding and trajectory prediction. Our analysis of Taylor importance in Alpamayo-1.5-10B shows that reasoning and trajectory objectives assign different importance to the same vision-language model (VLM) structures. In the action expert, MLP channels exhibit more stable importance rankings across denoising steps than query heads, and a small fraction of channels accounts for most of the measured importance. Based on these findings, we propose MoOP, which combines importance ranks from both objectives for VLM pruning and aggregates stepwise importance to select a fixed subset of expert MLP channels. At 24.0% total parameter reduction, VLM-only pruning with MoOP performs comparably to or slightly better than the strongest baselines in driving, while retaining 94.0% of the dense model's LingoQA score, far above all other methods. At a higher reduction of 30.0%, MoOP degrades much less than every other method, as it is the only one whose reasoning does not collapse. Removing 93.75% of expert MLP channels increases total parameter reduction to 39.4%, with nearly unchanged open-loop errors relative to VLM-only pruning and competitive closed-loop performance. The resulting model achieves a 1.37x end-to-end inference speedup and 36.6% lower peak memory than the dense model, without post-pruning fine-tuning.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-11-23T18:59:52Z",
-   "updated": "2026-11-23T18:59:52Z",
-   "comment": "45 pages. Project page: https://cvlab-kaist.github.io/MoOP",
-   "tags": [
-    "VLA",
-    "efficiency",
-    "driving",
-    "reasoning"
-   ],
-   "summary": {
-    "en": "MoOP prunes reasoning driving VLAs by fusing reasoning and trajectory importance ranks for VLM pruning and aggregating stepwise importance to select expert MLP channels; at 24.0% parameter reduction it matches or slightly beats strongest baselines, retains 94.0% LingoQA, and at 39.4% reduction delivers 1.37x speedup and 36.6% lower peak memory.",
-    "zh": "MoOP 面向自动驾驶推理 VLA 的结构化剪枝，融合推理与轨迹两个目标的重要性排序来剪 VLM，并按去噪步聚合重要性以固定选择 action expert 的 MLP 通道；在 Alpamayo-1.5-10B 上以 24.0% 参数量削减取得与最强基线相当或略优的驾驶表现，保留 94.0% 的 LingoQA 分数，39.4% 削减时端到端推理加速 1.37x、峰值内存降低 36.6%。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 25,
-   "ax_visits": 313,
-   "heat": 56.3,
-   "orgs": [
-    {
-     "name": "LG Innotek"
-    },
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31240.jpg",
-   "thumb_w": 640,
-   "thumb_h": 235,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.30254",
    "title": "Innata-0: A Native Embodied World System with Model-Agent Co-Design",
    "authors": [
@@ -1781,8 +1723,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 45,
    "ax_votes": 1,
-   "ax_visits": 110,
-   "heat": 57.0,
+   "ax_visits": 112,
+   "heat": 57.2,
    "orgs": [
     {
      "name": "Innata Team"
@@ -1791,6 +1733,64 @@
    "thumb": "data/thumbs/2611.30254.jpg",
    "thumb_w": 640,
    "thumb_h": 386,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.31240",
+   "title": "Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action",
+   "authors": [
+    "Seongchan Kim",
+    "Soowon Son",
+    "Sangoh Kim",
+    "Hyunah Ko",
+    "Eunbeen Hong",
+    "Hyunkoo Lee",
+    "Sanghyun Lee",
+    "WonJun Moon",
+    "Kihong Kim",
+    "Dongyeon Son",
+    "Woongchan Nam",
+    "Seungryong Kim"
+   ],
+   "abstract": "Reasoning vision-language-action (VLA) models for autonomous driving use chain-of-thought (CoT) reasoning to guide action generation, but incur substantial memory and computational costs. We study structured pruning for these models, focusing on preserving both scene understanding and trajectory prediction. Our analysis of Taylor importance in Alpamayo-1.5-10B shows that reasoning and trajectory objectives assign different importance to the same vision-language model (VLM) structures. In the action expert, MLP channels exhibit more stable importance rankings across denoising steps than query heads, and a small fraction of channels accounts for most of the measured importance. Based on these findings, we propose MoOP, which combines importance ranks from both objectives for VLM pruning and aggregates stepwise importance to select a fixed subset of expert MLP channels. At 24.0% total parameter reduction, VLM-only pruning with MoOP performs comparably to or slightly better than the strongest baselines in driving, while retaining 94.0% of the dense model's LingoQA score, far above all other methods. At a higher reduction of 30.0%, MoOP degrades much less than every other method, as it is the only one whose reasoning does not collapse. Removing 93.75% of expert MLP channels increases total parameter reduction to 39.4%, with nearly unchanged open-loop errors relative to VLM-only pruning and competitive closed-loop performance. The resulting model achieves a 1.37x end-to-end inference speedup and 36.6% lower peak memory than the dense model, without post-pruning fine-tuning.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-11-23T18:59:52Z",
+   "updated": "2026-11-23T18:59:52Z",
+   "comment": "45 pages. Project page: https://cvlab-kaist.github.io/MoOP",
+   "tags": [
+    "VLA",
+    "efficiency",
+    "driving",
+    "reasoning"
+   ],
+   "summary": {
+    "en": "MoOP prunes reasoning driving VLAs by fusing reasoning and trajectory importance ranks for VLM pruning and aggregating stepwise importance to select expert MLP channels; at 24.0% parameter reduction it matches or slightly beats strongest baselines, retains 94.0% LingoQA, and at 39.4% reduction delivers 1.37x speedup and 36.6% lower peak memory.",
+    "zh": "MoOP 面向自动驾驶推理 VLA 的结构化剪枝，融合推理与轨迹两个目标的重要性排序来剪 VLM，并按去噪步聚合重要性以固定选择 action expert 的 MLP 通道；在 Alpamayo-1.5-10B 上以 24.0% 参数量削减取得与最强基线相当或略优的驾驶表现，保留 94.0% 的 LingoQA 分数，39.4% 削减时端到端推理加速 1.37x、峰值内存降低 36.6%。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 25,
+   "ax_visits": 316,
+   "heat": 56.6,
+   "orgs": [
+    {
+     "name": "LG Innotek"
+    },
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31240.jpg",
+   "thumb_w": 640,
+   "thumb_h": 235,
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "arxiv"
@@ -1819,8 +1819,8 @@
     "benchmark"
    ],
    "ax_votes": 8,
-   "ax_visits": 475,
-   "heat": 55.5,
+   "ax_visits": 478,
+   "heat": 55.8,
    "orgs": [
     {
      "name": "AgroParisTech",
@@ -1949,8 +1949,8 @@
    },
    "summary_source": "deepseek-flash",
    "ax_votes": 6,
-   "ax_visits": 200,
-   "heat": 53.0,
+   "ax_visits": 201,
+   "heat": 53.1,
    "orgs": [
     {
      "name": "Zhejiang University",
@@ -1970,6 +1970,160 @@
    "listed": "2026-11-24",
    "sections": [],
    "hf_upvotes": 27,
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30597",
+   "title": "ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild",
+   "authors": [
+    "Yuxi Wang",
+    "Yufei Liu",
+    "Chengkai Jin",
+    "Qingyue Chen",
+    "Wenqi Ouyang",
+    "Tianyi Wei",
+    "Kerui Ren",
+    "Siyuan Huang",
+    "Zhiqi Shen",
+    "Hongsheng Li",
+    "Xingang Pan"
+   ],
+   "abstract": "Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Recent methods leverage pretrained video diffusion model (VDM) priors to recover occluded hands directly from full-frame videos, but their appearance-based depth regression generalizes poorly to unseen cameras. In this work, we propose ViDiHand2, a geometry-driven framework that reformulates VDM-based hand depth estimation from direct regression into fine-grained geometric constraint solving. Specifically, we introduce Fine-Grained Geometric Lifting and Clip-Level Ray Fitting, which recover metric depth by enforcing geometric consistency between pixel-aligned 2D joints and the metric structure of MANO hands, while leveraging temporal observations across the clip. Since the lifting relies on these 2D joints, to improve robustness under occlusion and image truncation, we further develop Confidence-Gated Fusion to adaptively combine geometrically lifted joints with MANO predictions according to localization confidence. Finally, we enhance the VDM backbone to better capture spatial-temporal representations and produce the per-frame 2D joint and MANO predictions that both steps rely on. Extensive experiments on seven public datasets demonstrate that ViDiHand2 consistently outperforms 18 baselines, reducing in-the-wild absolute joint error by 42% and detection failures by 8.82x compared with the best baseline on each metric, while running at 57 FPS. The project page is available at https://vidihand2.github.io/.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T12:33:36Z",
+   "updated": "2026-11-24T13:24:16Z",
+   "comment": "Main text 8 pages with supplementary material, 54 pages in total",
+   "tags": [
+    "3D",
+    "video generation",
+    "diffusion",
+    "robotics"
+   ],
+   "summary": {
+    "en": "ViDiHand2 reformulates VDM-based hand depth estimation as geometric constraint solving via Fine-Grained Geometric Lifting, Clip-Level Ray Fitting and Confidence-Gated Fusion, cutting in-the-wild joint error by 42% and detection failures by 8.82x at 57 FPS.",
+    "zh": "ViDiHand2 把基于视频扩散模型的单手深度估计从直接回归改为几何约束求解，用 Fine-Grained Geometric Lifting、Clip-Level Ray Fitting 和 Confidence-Gated Fusion 恢复遮挡下的米制 3D 手部运动，在 7 个公开数据集上优于 18 个基线，野外绝对关节误差降低 42%、检测失败减少 8.82 倍，运行速度 57 FPS。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 19,
+   "ax_votes": 12,
+   "ax_visits": 201,
+   "heat": 51.1,
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "logo": "data/logos/whu.edu.cn.png",
+     "name": "Wuhan University",
+     "ror": "033vjfk17"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30597.jpg",
+   "thumb_w": 395,
+   "thumb_h": 152,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30813",
+   "title": "HIVE-Bench: Evaluating Patch-Level Visual Representations for Egocentric Robot Manipulation",
+   "authors": [
+    "Qiwei Liang",
+    "Zhengtu Liang",
+    "Minghao Lai",
+    "Yikeng Chen",
+    "Yiming Wang",
+    "Boyang Cai",
+    "Yuetong Fang",
+    "Taowen Wang",
+    "Baiqiao Yin",
+    "Tianxing Chen",
+    "Yue Chen",
+    "Jiaming Liang",
+    "Guangyu Chen",
+    "Shaolong Zhu",
+    "Daolin Ma",
+    "Renjing Xu"
+   ],
+   "abstract": "Pretrained vision is a common start for robot learning, but most comparisons still score one pooled vector from a third-person image. Bimanual policies instead read dense patch tokens from cameras on the robot. We introduce HIVE-Bench: one shared flow-matching policy reads 20 encoders from seven families on 24 egocentric bimanual tasks, across adaptation, task sharing, and sweeps of data, model size, and layer. Keeping the patches matters. Averaging each view to one token removes most of the success, adaptation helps every pair we test, and one shared policy keeps most of the success of separate policies at a fraction of the updates. The same tokens are then scored with statistics, state and object readouts, published vision scores, and an inverse-dynamics readout. That readout of the commanded motion is one of the strongest measurements available before a policy is trained. Recognition, depth, and correspondence do not transfer reliably. Fine-tuning can improve the action readout even when other measurements move the other way, and no statistic is stable enough to replace a rollout before any deployment.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-11-23T15:06:14Z",
+   "updated": "2026-11-23T15:06:14Z",
+   "comment": "39 pages, 12 figures",
+   "tags": [
+    "robotics",
+    "VLM",
+    "benchmark",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "HIVE-Bench evaluates 20 encoders from 7 families with one shared flow-matching policy on 24 egocentric bimanual tasks, finding dense patch tokens essential and an inverse-dynamics readout of commanded motion the strongest pre-training predictor.",
+    "zh": "HIVE-Bench 用同一套 flow-matching 策略在 24 个第一人称双臂任务上评估 7 个家族共 20 个编码器，发现保留稠密 patch token 至关重要，把单视角取平均会损失大部分成功率；用指令运动做逆动力学读出是训练前最强的预测指标，识别、深度、对应关系等指标迁移并不可靠。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 11,
+   "ax_votes": 17,
+   "ax_visits": 228,
+   "heat": 50.8,
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Xense Robotics"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Zhongguancun Academy"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30813.jpg",
+   "thumb_w": 640,
+   "thumb_h": 208,
+   "listed": "2026-11-24",
+   "sections": [],
    "listed_by": "arxiv"
   },
   {
@@ -2037,160 +2191,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.30813",
-   "title": "HIVE-Bench: Evaluating Patch-Level Visual Representations for Egocentric Robot Manipulation",
-   "authors": [
-    "Qiwei Liang",
-    "Zhengtu Liang",
-    "Minghao Lai",
-    "Yikeng Chen",
-    "Yiming Wang",
-    "Boyang Cai",
-    "Yuetong Fang",
-    "Taowen Wang",
-    "Baiqiao Yin",
-    "Tianxing Chen",
-    "Yue Chen",
-    "Jiaming Liang",
-    "Guangyu Chen",
-    "Shaolong Zhu",
-    "Daolin Ma",
-    "Renjing Xu"
-   ],
-   "abstract": "Pretrained vision is a common start for robot learning, but most comparisons still score one pooled vector from a third-person image. Bimanual policies instead read dense patch tokens from cameras on the robot. We introduce HIVE-Bench: one shared flow-matching policy reads 20 encoders from seven families on 24 egocentric bimanual tasks, across adaptation, task sharing, and sweeps of data, model size, and layer. Keeping the patches matters. Averaging each view to one token removes most of the success, adaptation helps every pair we test, and one shared policy keeps most of the success of separate policies at a fraction of the updates. The same tokens are then scored with statistics, state and object readouts, published vision scores, and an inverse-dynamics readout. That readout of the commanded motion is one of the strongest measurements available before a policy is trained. Recognition, depth, and correspondence do not transfer reliably. Fine-tuning can improve the action readout even when other measurements move the other way, and no statistic is stable enough to replace a rollout before any deployment.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV"
-   ],
-   "published": "2026-11-23T15:06:14Z",
-   "updated": "2026-11-23T15:06:14Z",
-   "comment": "39 pages, 12 figures",
-   "tags": [
-    "robotics",
-    "VLM",
-    "benchmark",
-    "manipulation"
-   ],
-   "summary": {
-    "en": "HIVE-Bench evaluates 20 encoders from 7 families with one shared flow-matching policy on 24 egocentric bimanual tasks, finding dense patch tokens essential and an inverse-dynamics readout of commanded motion the strongest pre-training predictor.",
-    "zh": "HIVE-Bench 用同一套 flow-matching 策略在 24 个第一人称双臂任务上评估 7 个家族共 20 个编码器，发现保留稠密 patch token 至关重要，把单视角取平均会损失大部分成功率；用指令运动做逆动力学读出是训练前最强的预测指标，识别、深度、对应关系等指标迁移并不可靠。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 11,
-   "ax_votes": 17,
-   "ax_visits": 226,
-   "heat": 50.6,
-   "orgs": [
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "name": "Xense Robotics"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "Zhongguancun Academy"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30813.jpg",
-   "thumb_w": 640,
-   "thumb_h": 208,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30597",
-   "title": "ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild",
-   "authors": [
-    "Yuxi Wang",
-    "Yufei Liu",
-    "Chengkai Jin",
-    "Qingyue Chen",
-    "Wenqi Ouyang",
-    "Tianyi Wei",
-    "Kerui Ren",
-    "Siyuan Huang",
-    "Zhiqi Shen",
-    "Hongsheng Li",
-    "Xingang Pan"
-   ],
-   "abstract": "Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Recent methods leverage pretrained video diffusion model (VDM) priors to recover occluded hands directly from full-frame videos, but their appearance-based depth regression generalizes poorly to unseen cameras. In this work, we propose ViDiHand2, a geometry-driven framework that reformulates VDM-based hand depth estimation from direct regression into fine-grained geometric constraint solving. Specifically, we introduce Fine-Grained Geometric Lifting and Clip-Level Ray Fitting, which recover metric depth by enforcing geometric consistency between pixel-aligned 2D joints and the metric structure of MANO hands, while leveraging temporal observations across the clip. Since the lifting relies on these 2D joints, to improve robustness under occlusion and image truncation, we further develop Confidence-Gated Fusion to adaptively combine geometrically lifted joints with MANO predictions according to localization confidence. Finally, we enhance the VDM backbone to better capture spatial-temporal representations and produce the per-frame 2D joint and MANO predictions that both steps rely on. Extensive experiments on seven public datasets demonstrate that ViDiHand2 consistently outperforms 18 baselines, reducing in-the-wild absolute joint error by 42% and detection failures by 8.82x compared with the best baseline on each metric, while running at 57 FPS. The project page is available at https://vidihand2.github.io/.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-23T12:33:36Z",
-   "updated": "2026-11-24T13:24:16Z",
-   "comment": "Main text 8 pages with supplementary material, 54 pages in total",
-   "tags": [
-    "3D",
-    "video generation",
-    "diffusion",
-    "robotics"
-   ],
-   "summary": {
-    "en": "ViDiHand2 reformulates VDM-based hand depth estimation as geometric constraint solving via Fine-Grained Geometric Lifting, Clip-Level Ray Fitting and Confidence-Gated Fusion, cutting in-the-wild joint error by 42% and detection failures by 8.82x at 57 FPS.",
-    "zh": "ViDiHand2 把基于视频扩散模型的单手深度估计从直接回归改为几何约束求解，用 Fine-Grained Geometric Lifting、Clip-Level Ray Fitting 和 Confidence-Gated Fusion 恢复遮挡下的米制 3D 手部运动，在 7 个公开数据集上优于 18 个基线，野外绝对关节误差降低 42%、检测失败减少 8.82 倍，运行速度 57 FPS。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 19,
-   "ax_votes": 12,
-   "ax_visits": 200,
-   "heat": 51.0,
-   "orgs": [
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "logo": "data/logos/whu.edu.cn.png",
-     "name": "Wuhan University",
-     "ror": "033vjfk17"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30597.jpg",
-   "thumb_w": 395,
-   "thumb_h": 152,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.31209",
    "title": "WorldLatent: A Unified 4D Latent Space for World Perception and Generation",
    "authors": [
@@ -2215,8 +2215,8 @@
    ],
    "hf_upvotes": 14,
    "ax_votes": 14,
-   "ax_visits": 209,
-   "heat": 48.9,
+   "ax_visits": 210,
+   "heat": 49.0,
    "orgs": [
     {
      "name": "University of Maryland"
@@ -2269,8 +2269,8 @@
    },
    "summary_source": "deepseek-flash",
    "ax_votes": 23,
-   "ax_visits": 239,
-   "heat": 46.9,
+   "ax_visits": 243,
+   "heat": 47.3,
    "orgs": [
     {
      "logo": "data/logos/berkeley.edu.png",
@@ -2325,8 +2325,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 11,
    "ax_votes": 14,
-   "ax_visits": 213,
-   "heat": 46.3,
+   "ax_visits": 217,
+   "heat": 46.7,
    "orgs": [
     {
      "name": "Tsinghua University",
@@ -2468,9 +2468,9 @@
     "zh": "RoboInF是一个专注于具身操作中指令保真度的基准测试，通过固定初始场景和机器人状态，评估策略随指令变化调整行为的可靠性。随附的RoboInF-4K数据集包含4242个专家演示，对主流策略和智能体的评估表明任务完成度与忠实执行之间存在显著差距。"
    },
    "summary_source": "gemini-3.5-flash-lite",
-   "ax_votes": 19,
-   "ax_visits": 248,
-   "heat": 43.8,
+   "ax_votes": 20,
+   "ax_visits": 250,
+   "heat": 45.0,
    "sections": [],
    "orgs": [
     {
@@ -2650,8 +2650,8 @@
    "summary_source": "gemini-3.5-flash-lite",
    "hf_upvotes": 22,
    "ax_votes": 8,
-   "ax_visits": 98,
-   "heat": 39.8,
+   "ax_visits": 99,
+   "heat": 39.9,
    "orgs": [
     {
      "name": "NUS",
@@ -2690,8 +2690,8 @@
    ],
    "hf_upvotes": 15,
    "ax_votes": 10,
-   "ax_visits": 143,
-   "heat": 39.3,
+   "ax_visits": 146,
+   "heat": 39.6,
    "orgs": [
     {
      "name": "Technion – Israel Institute of Technology Google Research"
@@ -2917,6 +2917,93 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.30207",
+   "title": "What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym",
+   "authors": [
+    "Yikai Zhang",
+    "Mai Xu",
+    "Yunbei Zhang",
+    "Qirui Jin",
+    "Kenan Li",
+    "Yuwen Jia",
+    "Jinwei Yao",
+    "Xiangyu Zhang",
+    "Jielun Tan",
+    "Jin Pan",
+    "Zijian Jin",
+    "Xiao Sun"
+   ],
+   "abstract": "Reinforcement learning (RL) trains coding agents on software tasks whose hidden tests decide the reward, yet task collections check these tests only against the reference fix. We ask what makes a task good training data, focusing on the correctness of its reward labels. We audit SWE-Gym with two LLM families, and a suspected error counts only if execution reproduces it. We find that unsolved often means mislabelled: 74% of the tasks that a 9B base model never solves have a test that rejects correct fixes (a false negative), versus 20% of those it sometimes solves. We repair or remove such tasks, and the audited tasks that remain train better policies. At equal size and matched difficulty, models trained on them score 2.4 and 2.7 points higher on held-out tasks from SWE-bench Verified and SWE-bench Pro than models trained on the original tasks, whereas simply dropping the never-solved tasks shows no such gain. We further find that wrong patches that pass (false positives) make up about a quarter of all passing patches, and that new tests that catch a quarter of them do not change held-out scores detectably. A pass rate shows whether a task yields reward, not whether that reward is right, so the reward labels themselves must be checked. To this end, we release SWE-Gym-Verified with its 1,087 audited tasks, every verdict with its executed evidence, our training sets, and the full audit pipeline.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG",
+    "cs.SE"
+   ],
+   "published": "2026-11-23T07:45:13Z",
+   "updated": "2026-11-23T07:45:13Z",
+   "comment": "18 pages, 5 figures, 9 tables. Code at https://github.com/Arist12/SWE-Gym-Verified and dataset at https://huggingface.co/datasets/Arist12/SWE-Gym-Verified",
+   "code_url": "https://github.com/Arist12/SWE-Gym-Verified",
+   "tags": [
+    "code",
+    "agents",
+    "RL",
+    "dataset"
+   ],
+   "hf_upvotes": 19,
+   "ax_votes": 2,
+   "ax_visits": 110,
+   "heat": 32.0,
+   "orgs": [
+    {
+     "name": "AMD"
+    },
+    {
+     "logo": "data/logos/umich.edu.png",
+     "name": "University of Michigan",
+     "ror": "00jmfr291"
+    },
+    {
+     "logo": "data/logos/tulane.edu.png",
+     "name": "Tulane University",
+     "ror": "04vmvtb21"
+    },
+    {
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    },
+    {
+     "logo": "data/logos/ucl.ac.uk.png",
+     "name": "University College London",
+     "ror": "02jx3x895"
+    },
+    {
+     "logo": "data/logos/ucla.edu.png",
+     "name": "University of California, Los Angeles",
+     "ror": "046rm7j60"
+    },
+    {
+     "name": "New York University",
+     "ror": "0190ak572"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30207.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "summary": {
+    "en": "Auditing SWE-Gym reward labels reveals 74% of never-solved tasks have false-negative tests versus 20% of solvable ones; repairing them yields +2.4 and +2.7 points on SWE-bench Verified and Pro at equal size, releasing SWE-Gym-Verified with 1,087 audited tasks.",
+    "zh": "审计 SWE-Gym 奖励标签发现，9B 基座模型从未解出的任务中 74% 存在拒绝正确修复的假阴性测试（对比可解任务的 20%），修复或剔除后同规模同难度下模型在 SWE-bench Verified/Pro 上分别高出 2.4 和 2.7 分，并发布含 1,087 个审计任务的 SWE-Gym-Verified。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.28618",
    "title": "Distilling Visual Agents from Limited Interaction Experience",
    "authors": [
@@ -2964,93 +3051,6 @@
    "thumb_h": 363,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30207",
-   "title": "What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym",
-   "authors": [
-    "Yikai Zhang",
-    "Mai Xu",
-    "Yunbei Zhang",
-    "Qirui Jin",
-    "Kenan Li",
-    "Yuwen Jia",
-    "Jinwei Yao",
-    "Xiangyu Zhang",
-    "Jielun Tan",
-    "Jin Pan",
-    "Zijian Jin",
-    "Xiao Sun"
-   ],
-   "abstract": "Reinforcement learning (RL) trains coding agents on software tasks whose hidden tests decide the reward, yet task collections check these tests only against the reference fix. We ask what makes a task good training data, focusing on the correctness of its reward labels. We audit SWE-Gym with two LLM families, and a suspected error counts only if execution reproduces it. We find that unsolved often means mislabelled: 74% of the tasks that a 9B base model never solves have a test that rejects correct fixes (a false negative), versus 20% of those it sometimes solves. We repair or remove such tasks, and the audited tasks that remain train better policies. At equal size and matched difficulty, models trained on them score 2.4 and 2.7 points higher on held-out tasks from SWE-bench Verified and SWE-bench Pro than models trained on the original tasks, whereas simply dropping the never-solved tasks shows no such gain. We further find that wrong patches that pass (false positives) make up about a quarter of all passing patches, and that new tests that catch a quarter of them do not change held-out scores detectably. A pass rate shows whether a task yields reward, not whether that reward is right, so the reward labels themselves must be checked. To this end, we release SWE-Gym-Verified with its 1,087 audited tasks, every verdict with its executed evidence, our training sets, and the full audit pipeline.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.LG",
-    "cs.SE"
-   ],
-   "published": "2026-11-23T07:45:13Z",
-   "updated": "2026-11-23T07:45:13Z",
-   "comment": "18 pages, 5 figures, 9 tables. Code at https://github.com/Arist12/SWE-Gym-Verified and dataset at https://huggingface.co/datasets/Arist12/SWE-Gym-Verified",
-   "code_url": "https://github.com/Arist12/SWE-Gym-Verified",
-   "tags": [
-    "code",
-    "agents",
-    "RL",
-    "dataset"
-   ],
-   "hf_upvotes": 19,
-   "ax_votes": 2,
-   "ax_visits": 107,
-   "heat": 31.7,
-   "orgs": [
-    {
-     "name": "AMD"
-    },
-    {
-     "logo": "data/logos/umich.edu.png",
-     "name": "University of Michigan",
-     "ror": "00jmfr291"
-    },
-    {
-     "logo": "data/logos/tulane.edu.png",
-     "name": "Tulane University",
-     "ror": "04vmvtb21"
-    },
-    {
-     "logo": "data/logos/gatech.edu.png",
-     "name": "Georgia Institute of Technology",
-     "ror": "01zkghx44"
-    },
-    {
-     "logo": "data/logos/ucl.ac.uk.png",
-     "name": "University College London",
-     "ror": "02jx3x895"
-    },
-    {
-     "logo": "data/logos/ucla.edu.png",
-     "name": "University of California, Los Angeles",
-     "ror": "046rm7j60"
-    },
-    {
-     "name": "New York University",
-     "ror": "0190ak572"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30207.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
-   "summary": {
-    "en": "Auditing SWE-Gym reward labels reveals 74% of never-solved tasks have false-negative tests versus 20% of solvable ones; repairing them yields +2.4 and +2.7 points on SWE-bench Verified and Pro at equal size, releasing SWE-Gym-Verified with 1,087 audited tasks.",
-    "zh": "审计 SWE-Gym 奖励标签发现，9B 基座模型从未解出的任务中 74% 存在拒绝正确修复的假阴性测试（对比可解任务的 20%），修复或剔除后同规模同难度下模型在 SWE-bench Verified/Pro 上分别高出 2.4 和 2.7 分，并发布含 1,087 个审计任务的 SWE-Gym-Verified。"
-   },
-   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
@@ -3407,8 +3407,8 @@
    ],
    "hf_upvotes": 8,
    "ax_votes": 8,
-   "ax_visits": 83,
-   "heat": 24.3,
+   "ax_visits": 84,
+   "heat": 24.4,
    "listed": "2026-11-24",
    "sections": [
     "rl"
@@ -3848,6 +3848,66 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30636",
+   "title": "ABI: Actor-Free Behavior-Induced Representations for Zero-Shot Test-Time Guidance",
+   "authors": [
+    "Yifei Yao",
+    "Yude Zou",
+    "Guanbo Jiao",
+    "Jianming Ma",
+    "Xing Gao",
+    "Chunhua Shen"
+   ],
+   "abstract": "Behavior-cloning policies show strong ability in sequential control by generating coherent multi-step action chunks, yet their purely imitative objective limits zero-shot generalization to unseen tasks. While offline reinforcement learning offers principled policy improvement, existing methods either require task-specific reward supervision or remain tied to a specific actor during critic training or policy deployment, inflating training cost and restricting cross-policy generalization. We observe that evaluating actions under the data-collecting behavior largely preserves their relative value ordering across target policies, offering a way around actor coupling. Combining this property with reward-free successor prediction, we propose Actor-Free Behavior-Induced Representations (ABI) to learn multi-horizon action-chunk representations from unlabeled trajectories without reward supervision or actor training. At test time, pairing the frozen representation with lightweight task readouts forms a chunk critic that guides target policies without parameter updates and transfers directly across distinct unseen policies. Our analysis establishes when the value ordering is preserved across policies and when selecting among proposed chunks improves closed-loop return. Across 65 locomotion, navigation, and manipulation tasks, ABI's chunk critic guides weak imitation policies to match or surpass zero-shot RL baselines with high sample efficiency, outperforms existing zero-shot critics on identical proposals, and improves externally trained RL actors without retraining. From raw pixels, ABI delivers substantial guidance gains and surpasses prior zero-shot RL baselines on visual manipulation, highlighting its potential for visuomotor control.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-11-23T13:03:17Z",
+   "updated": "2026-11-23T13:03:17Z",
+   "comment": "Project page: https://securitycfs.github.io/ABI-demo/",
+   "tags": [
+    "RL",
+    "robotics",
+    "efficiency",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "ABI learns reward-free, actor-free multi-horizon action-chunk representations from unlabeled trajectories; a lightweight task readout forms a chunk critic that guides frozen policies, matching or surpassing zero-shot RL baselines across 65 tasks.",
+    "zh": "ABI 从无标签轨迹中学习无奖励、无 actor 训练的多步动作块表征，测试时仅配轻量任务读出构成 chunk critic 来引导冻结策略；在 65 个任务上引导弱模仿策略匹配或超越零样本 RL 基线，并跨策略迁移。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 8,
+   "ax_visits": 122,
+   "heat": 20.2,
+   "orgs": [
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30636.jpg",
+   "thumb_w": 640,
+   "thumb_h": 276,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.31239",
    "title": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
    "authors": [
@@ -3942,66 +4002,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.30636",
-   "title": "ABI: Actor-Free Behavior-Induced Representations for Zero-Shot Test-Time Guidance",
-   "authors": [
-    "Yifei Yao",
-    "Yude Zou",
-    "Guanbo Jiao",
-    "Jianming Ma",
-    "Xing Gao",
-    "Chunhua Shen"
-   ],
-   "abstract": "Behavior-cloning policies show strong ability in sequential control by generating coherent multi-step action chunks, yet their purely imitative objective limits zero-shot generalization to unseen tasks. While offline reinforcement learning offers principled policy improvement, existing methods either require task-specific reward supervision or remain tied to a specific actor during critic training or policy deployment, inflating training cost and restricting cross-policy generalization. We observe that evaluating actions under the data-collecting behavior largely preserves their relative value ordering across target policies, offering a way around actor coupling. Combining this property with reward-free successor prediction, we propose Actor-Free Behavior-Induced Representations (ABI) to learn multi-horizon action-chunk representations from unlabeled trajectories without reward supervision or actor training. At test time, pairing the frozen representation with lightweight task readouts forms a chunk critic that guides target policies without parameter updates and transfers directly across distinct unseen policies. Our analysis establishes when the value ordering is preserved across policies and when selecting among proposed chunks improves closed-loop return. Across 65 locomotion, navigation, and manipulation tasks, ABI's chunk critic guides weak imitation policies to match or surpass zero-shot RL baselines with high sample efficiency, outperforms existing zero-shot critics on identical proposals, and improves externally trained RL actors without retraining. From raw pixels, ABI delivers substantial guidance gains and surpasses prior zero-shot RL baselines on visual manipulation, highlighting its potential for visuomotor control.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-11-23T13:03:17Z",
-   "updated": "2026-11-23T13:03:17Z",
-   "comment": "Project page: https://securitycfs.github.io/ABI-demo/",
-   "tags": [
-    "RL",
-    "robotics",
-    "efficiency",
-    "manipulation"
-   ],
-   "summary": {
-    "en": "ABI learns reward-free, actor-free multi-horizon action-chunk representations from unlabeled trajectories; a lightweight task readout forms a chunk critic that guides frozen policies, matching or surpassing zero-shot RL baselines across 65 tasks.",
-    "zh": "ABI 从无标签轨迹中学习无奖励、无 actor 训练的多步动作块表征，测试时仅配轻量任务读出构成 chunk critic 来引导冻结策略；在 65 个任务上引导弱模仿策略匹配或超越零样本 RL 基线，并跨策略迁移。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 8,
-   "ax_visits": 121,
-   "heat": 20.1,
-   "orgs": [
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30636.jpg",
-   "thumb_w": 640,
-   "thumb_h": 276,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.26103",
    "title": "UniVEP: Unifying Velocity and Endpoint Prediction for Robot Manipulation",
    "authors": [
@@ -4051,6 +4051,99 @@
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.31117",
+   "title": "Self-Upgrading Embodied Agents",
+   "authors": [
+    "Jiajun Fan",
+    "Neil He",
+    "Qinglong Zheng",
+    "Changyi Yang",
+    "Tong Wei",
+    "Andy Mao",
+    "Zetian Li",
+    "Chaoran Cheng",
+    "Hui Ren",
+    "Ruihan Guo",
+    "Xianrui Zhong",
+    "Xizheng Yu",
+    "Jingyuan Li",
+    "Xi Zhu",
+    "Kaiqu Liang",
+    "Chang Xu",
+    "Zun Qian",
+    "Zidi Xiong",
+    "Yuezhu Zhao",
+    "Xu Huang",
+    "Ge Liu"
+   ],
+   "abstract": "An embodied agent built on a language model goes to work with the weights it was given and keeps them for life. To get better, it needs more training, or reflection, memory, search or prompts that cost every step and are lost when the task changes. Editing weights by reasoning, weight-space programming, could end this, but has stayed with models that only reason or relied on a far larger commercial model. We introduce the self-upgrading embodied agent, to our knowledge the first that learns from its own experience by upgrading its own weights on the job, between its tasks, with no training, no gradient, no reward model, no second model, no test-time scaling and no harness or prompt engineering. By day a 27B agent works in a household environment. At night it reads its record, finds many of its steps wasted on replies that reach the token limit before any action, traces the habit to one direction in its hidden states, and rewrites one tensor of its weights. An agent that rewrites itself must first never break itself, so it is its own examiner: it tests every change against its unchanged self on practice tasks and keeps only what holds. When an edit holds, the next day it is a better agent, at the same cost per step: over thousands of held-out episodes, 48 fresh seeds a task, its one kept edit makes it complete significantly more tasks, in fewer steps, with fewer wasted and fewer tokens. This self-improvement is multi-round, stable and continual: through the nights that follow, the upgrade holds, without collapse. Of four sizes of its family, only the 27B agent does this. From here on, an embodied agent need not keep training and inference apart: as it works, it gathers its own experience and upgrades itself, with no separate pre-training or post-training and no human intervention. We believe this opens lifelong continual learning for robots: stable, continual, recursive self-improvement.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-23T17:53:12Z",
+   "updated": "2026-11-23T17:53:12Z",
+   "comment": "",
+   "tags": [
+    "agents",
+    "LLM",
+    "robotics",
+    "efficiency"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 168,
+   "heat": 17.8,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "UIUC"
+    },
+    {
+     "name": "CMU"
+    },
+    {
+     "logo": "data/logos/brown.edu.png",
+     "name": "Brown University",
+     "ror": "05gq02987"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
+    },
+    {
+     "name": "Northeastern University"
+    },
+    {
+     "logo": "data/logos/harvard.edu.png",
+     "name": "Harvard University",
+     "ror": "03vek6s52"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    },
+    {
+     "logo": "data/logos/rutgers.edu.png",
+     "name": "Rutgers University",
+     "ror": "05vt9qd57"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31117.jpg",
+   "thumb_w": 483,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A 27B embodied agent rewrites one of its own weight tensors between tasks by tracing wasted token-limit replies to a hidden-state direction, validating each edit on practice tasks; over thousands of held-out episodes it completes more tasks in fewer steps and tokens, stably across rounds.",
+    "zh": "让27B具身智能体在任务间隙通过推理直接改写自身权重：夜间回放记录，定位导致回复触及token上限却无动作的隐藏状态方向，只保留在练习任务上验证有效的单张量修改；在数千held-out回合、每任务48个新种子上显著提升任务完成率、减少步数与token，且多轮稳定不崩溃。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.28960",
@@ -4221,99 +4314,6 @@
    "thumb_h": 238,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31117",
-   "title": "Self-Upgrading Embodied Agents",
-   "authors": [
-    "Jiajun Fan",
-    "Neil He",
-    "Qinglong Zheng",
-    "Changyi Yang",
-    "Tong Wei",
-    "Andy Mao",
-    "Zetian Li",
-    "Chaoran Cheng",
-    "Hui Ren",
-    "Ruihan Guo",
-    "Xianrui Zhong",
-    "Xizheng Yu",
-    "Jingyuan Li",
-    "Xi Zhu",
-    "Kaiqu Liang",
-    "Chang Xu",
-    "Zun Qian",
-    "Zidi Xiong",
-    "Yuezhu Zhao",
-    "Xu Huang",
-    "Ge Liu"
-   ],
-   "abstract": "An embodied agent built on a language model goes to work with the weights it was given and keeps them for life. To get better, it needs more training, or reflection, memory, search or prompts that cost every step and are lost when the task changes. Editing weights by reasoning, weight-space programming, could end this, but has stayed with models that only reason or relied on a far larger commercial model. We introduce the self-upgrading embodied agent, to our knowledge the first that learns from its own experience by upgrading its own weights on the job, between its tasks, with no training, no gradient, no reward model, no second model, no test-time scaling and no harness or prompt engineering. By day a 27B agent works in a household environment. At night it reads its record, finds many of its steps wasted on replies that reach the token limit before any action, traces the habit to one direction in its hidden states, and rewrites one tensor of its weights. An agent that rewrites itself must first never break itself, so it is its own examiner: it tests every change against its unchanged self on practice tasks and keeps only what holds. When an edit holds, the next day it is a better agent, at the same cost per step: over thousands of held-out episodes, 48 fresh seeds a task, its one kept edit makes it complete significantly more tasks, in fewer steps, with fewer wasted and fewer tokens. This self-improvement is multi-round, stable and continual: through the nights that follow, the upgrade holds, without collapse. Of four sizes of its family, only the 27B agent does this. From here on, an embodied agent need not keep training and inference apart: as it works, it gathers its own experience and upgrades itself, with no separate pre-training or post-training and no human intervention. We believe this opens lifelong continual learning for robots: stable, continual, recursive self-improvement.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T17:53:12Z",
-   "updated": "2026-11-23T17:53:12Z",
-   "comment": "",
-   "tags": [
-    "agents",
-    "LLM",
-    "robotics",
-    "efficiency"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 163,
-   "heat": 17.3,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "UIUC"
-    },
-    {
-     "name": "CMU"
-    },
-    {
-     "logo": "data/logos/brown.edu.png",
-     "name": "Brown University",
-     "ror": "05gq02987"
-    },
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    },
-    {
-     "name": "Northeastern University"
-    },
-    {
-     "logo": "data/logos/harvard.edu.png",
-     "name": "Harvard University",
-     "ror": "03vek6s52"
-    },
-    {
-     "logo": "data/logos/washington.edu.png",
-     "name": "University of Washington",
-     "ror": "00cvxb145"
-    },
-    {
-     "logo": "data/logos/rutgers.edu.png",
-     "name": "Rutgers University",
-     "ror": "05vt9qd57"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31117.jpg",
-   "thumb_w": 483,
-   "thumb_h": 440,
-   "summary": {
-    "en": "A 27B embodied agent rewrites one of its own weight tensors between tasks by tracing wasted token-limit replies to a hidden-state direction, validating each edit on practice tasks; over thousands of held-out episodes it completes more tasks in fewer steps and tokens, stably across rounds.",
-    "zh": "让27B具身智能体在任务间隙通过推理直接改写自身权重：夜间回放记录，定位导致回复触及token上限却无动作的隐藏状态方向，只保留在练习任务上验证有效的单张量修改；在数千held-out回合、每任务48个新种子上显著提升任务完成率、减少步数与token，且多轮稳定不崩溃。"
-   },
-   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
@@ -4646,6 +4646,37 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30134",
+   "title": "WASP: Continual Weight Adaptation for Streaming LLM Personalization",
+   "authors": [
+    "Linxi Xie",
+    "Chonghua Liao",
+    "Mengxuan Wu",
+    "Guandao Yang",
+    "Zhangyang Wang",
+    "Kai Wang"
+   ],
+   "abstract": "Personalized large language models (LLMs) should continually adapt to users' evolving preferences. Yet extracting preference changes from noisy interaction histories while supporting inexpensive updates remains challenging. We introduce WASP (Weight Adaptation for Streaming Personalization), a recurrent framework that captures fine-grained preferences directly from raw user interactions and generates personalized LoRA adapters without expensive per-user optimization. Specifically, WASP achieves this by training a shared hypernetwork that maintains a compact user representation and outputs adapter weights in a single forward pass. As new interactions arrive, WASP updates this representation without reprocessing full interaction history, enabling continual adaptation with per-update costs independent of history length. Experiments on personalization benchmarks and chronological interaction streams show that WASP sustains high-quality personalization over long horizons under fixed compute and storage budgets. Together, these results support efficient streaming personalization and facilitate privacy-preserving on-device deployment.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-23T06:43:50Z",
+   "updated": "2026-11-23T06:43:50Z",
+   "comment": "16 pages, 7 figures",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 64,
+   "heat": 13.4,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv",
+   "hf_upvotes": 5
+  },
+  {
    "id": "2611.29293",
    "title": "GALILEO: Geometric RoPE with Galilean Key Transport for Dynamic Scenes",
    "authors": [
@@ -4892,8 +4923,8 @@
    "summary_source": "deepseek-flash",
    "hf_upvotes": 5,
    "ax_votes": 1,
-   "ax_visits": 58,
-   "heat": 11.8,
+   "ax_visits": 59,
+   "heat": 11.9,
    "orgs": [
     {
      "logo": "data/logos/ucf.edu.png",
@@ -4952,8 +4983,8 @@
    },
    "summary_source": "gemini-3.5-flash-lite",
    "ax_votes": 5,
-   "ax_visits": 68,
-   "heat": 11.8,
+   "ax_visits": 70,
+   "heat": 12.0,
    "sections": [
     "rl"
    ],
@@ -5115,6 +5146,120 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30983",
+   "title": "MedUIGym: Evaluating and Training GUI Agents for Clinical Workflows",
+   "authors": [
+    "Yitong Qiao",
+    "Lei Liu",
+    "Yue Shen",
+    "Jian Wang",
+    "Jinjie Gu",
+    "Zhixuan Chu"
+   ],
+   "abstract": "Automating clinical workflows requires vision-language agents that can navigate dense graphical user interfaces (GUIs) in electronic health records (EHRs) and execute precise actions, yet many medical agents still rely on text or structured tool calls. In this work, we introduce MedUIGym, a scalable interactive environment comprising 15,739 tasks from 17 benchmark sources across six clinical task families for training and evaluating clinical GUI agents. In MedUIGym, agents perceive EHR states from screenshots and execute mouse-and-keyboard actions, as well as a paired native-tool interface over identical clinical data. The environment verifies both final answers and required clinical actions, and supports parallel trajectory collection for training. Benchmarking twelve vision-language models shows that current agents struggle across diverse clinical workflows, and simply increasing reasoning effort fails to yield consistent gains. Furthermore, MedUIGym supports offline learning from GUI trajectories and online reinforcement learning from task rewards. After training, both Qwen3.5 models perform better on in-domain clinical tasks and generalize to tasks from external sources. By unifying tasks from existing benchmarks, dual-interface evaluation, and GUI trajectory collection, MedUIGym provides a testbed for studying how vision-language agents complete clinical tasks through the EHR's graphical interface. Our project page is available at https://github.com/yitong-qiao/MedUIGym.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-23T16:41:20Z",
+   "updated": "2026-11-23T16:41:20Z",
+   "comment": "",
+   "code_url": "https://github.com/yitong-qiao/MedUIGym",
+   "tags": [
+    "agents",
+    "VLM",
+    "benchmark",
+    "dataset"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 75,
+   "heat": 11.5,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30983.jpg",
+   "thumb_w": 285,
+   "thumb_h": 440,
+   "summary": {
+    "en": "MedUIGym offers 15,739 EHR GUI tasks from 17 sources for training and evaluating vision-language clinical agents; twelve VLMs struggle, but offline GUI-trajectory learning and online RL improve Qwen3.5 models and generalize.",
+    "zh": "MedUIGym 构建了含 17 个基准源、6 类临床任务共 15,739 个任务的交互式 EHR 图形界面环境，供视觉语言代理从截图执行鼠标键盘操作；测试 12 个 VLM 均表现欠佳，经 GUI 轨迹离线学习与任务奖励在线 RL 训练后 Qwen3.5 系列在域内提升并能泛化到外部任务。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30075",
+   "title": "Context-Grounded Skill Internalization for Vision-Language Agents",
+   "authors": [
+    "Jinlin Liu",
+    "Yumeng He",
+    "Qihan Huang",
+    "Kevin Qinghong Lin",
+    "Han Peng"
+   ],
+   "abstract": "Skill internalization offers a way for agents to learn useful behaviors from skills and use them without explicit guidance in context at inference time. A common approach is to generate demonstration trajectories with the skill in context and then fine-tune the same model on its own trajectories with the skill removed. However, this leads to the problem that the model may learn to reference the removed skill, which we named as context misalignment (CoMi). In this work, we first analyze agent behaviors related to CoMi under this common pipeline. Across ALFWorld, WebShop, and ARC-AGI-1, skill-removed fine-tuning consistently results in CoMi: 12.2-46.0% of test trajectories reference the removed skill. To address this problem, we develop Context-Grounded Skill Internalization (CGSI). CGSI uses a sentence detector to identify unsupported references and then masks or rewrites the selected sentences before fine-tuning. Experimental results demonstrate the effectiveness of CGSI and reveal two key findings. (i) Compared with directly fine-tuning with the skill removed, CGSI reduces CoMi at test time by 72.5-94.6% while preserving task success. (ii) Compared with existing reinforcement learning-based skill-internalization baselines, CGSI achieves comparable performance with substantially less training time. CGSI also significantly reduces processing costs compared with large-scale trajectory auditing and correction.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-23T05:32:01Z",
+   "updated": "2026-11-23T05:32:01Z",
+   "comment": "30 pages, 13 figures, 23 tables, including supplementary material",
+   "tags": [
+    "agents",
+    "LLM",
+    "reasoning"
+   ],
+   "hf_upvotes": 6,
+   "ax_votes": 1,
+   "ax_visits": 40,
+   "heat": 11.0,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    },
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "logo": "data/logos/ox.ac.uk.png",
+     "name": "University of Oxford",
+     "ror": "052gg0110"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30075.jpg",
+   "thumb_w": 369,
+   "thumb_h": 440,
+   "summary": {
+    "en": "CGSI detects and masks or rewrites unsupported skill references before fine-tuning, cutting context misalignment by 72.5-94.6% on ALFWorld, WebShop, and ARC-AGI-1 while preserving task success.",
+    "zh": "针对技能移除微调中模型仍引用已移除技能的情境错位（CoMi）问题，CGSI用句子检测器识别并掩码或重写无依据引用再微调，在ALFWorld、WebShop、ARC-AGI-1上将测试时CoMi降低72.5-94.6%且保持任务成功率。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.30889",
    "title": "Tabular Foundation Models Are Surprisingly Effective In-Context Robot Learners",
    "authors": [
@@ -5187,59 +5332,6 @@
    "heat": 10.9,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30983",
-   "title": "MedUIGym: Evaluating and Training GUI Agents for Clinical Workflows",
-   "authors": [
-    "Yitong Qiao",
-    "Lei Liu",
-    "Yue Shen",
-    "Jian Wang",
-    "Jinjie Gu",
-    "Zhixuan Chu"
-   ],
-   "abstract": "Automating clinical workflows requires vision-language agents that can navigate dense graphical user interfaces (GUIs) in electronic health records (EHRs) and execute precise actions, yet many medical agents still rely on text or structured tool calls. In this work, we introduce MedUIGym, a scalable interactive environment comprising 15,739 tasks from 17 benchmark sources across six clinical task families for training and evaluating clinical GUI agents. In MedUIGym, agents perceive EHR states from screenshots and execute mouse-and-keyboard actions, as well as a paired native-tool interface over identical clinical data. The environment verifies both final answers and required clinical actions, and supports parallel trajectory collection for training. Benchmarking twelve vision-language models shows that current agents struggle across diverse clinical workflows, and simply increasing reasoning effort fails to yield consistent gains. Furthermore, MedUIGym supports offline learning from GUI trajectories and online reinforcement learning from task rewards. After training, both Qwen3.5 models perform better on in-domain clinical tasks and generalize to tasks from external sources. By unifying tasks from existing benchmarks, dual-interface evaluation, and GUI trajectory collection, MedUIGym provides a testbed for studying how vision-language agents complete clinical tasks through the EHR's graphical interface. Our project page is available at https://github.com/yitong-qiao/MedUIGym.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T16:41:20Z",
-   "updated": "2026-11-23T16:41:20Z",
-   "comment": "",
-   "code_url": "https://github.com/yitong-qiao/MedUIGym",
-   "tags": [
-    "agents",
-    "VLM",
-    "benchmark",
-    "dataset"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 71,
-   "heat": 11.1,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30983.jpg",
-   "thumb_w": 285,
-   "thumb_h": 440,
-   "summary": {
-    "en": "MedUIGym offers 15,739 EHR GUI tasks from 17 sources for training and evaluating vision-language clinical agents; twelve VLMs struggle, but offline GUI-trajectory learning and online RL improve Qwen3.5 models and generalize.",
-    "zh": "MedUIGym 构建了含 17 个基准源、6 类临床任务共 15,739 个任务的交互式 EHR 图形界面环境，供视觉语言代理从截图执行鼠标键盘操作；测试 12 个 VLM 均表现欠佳，经 GUI 轨迹离线学习与任务奖励在线 RL 训练后 Qwen3.5 系列在域内提升并能泛化到外部任务。"
-   },
-   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
@@ -5857,6 +5949,55 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.29868",
+   "title": "Arcadian: Open-Source Humanoid Ecosystem for Accessible and Customizable Research and Education",
+   "authors": [
+    "Zelin Shen",
+    "Gabriel Ramos Salinas",
+    "Qiyu Zhang",
+    "Yue Qin",
+    "Chen Qian",
+    "Yanran Ding"
+   ],
+   "abstract": "Reproducing and modifying a meter-scale humanoid remains challenging for research and teaching groups with limited fabrication resources and engineering support. This paper presents Arcadian, an open-source humanoid ecosystem that offers accessible and customizable humanoid hardware and software with community support. Arcadian aims to strike a balance among cost-effectiveness, structural durability, and full customizability, lowering the barrier to entry for research and education. Specifically, this meter-scale humanoid adopts metal-embedded 3D printing to achieve a high strength-to-cost ratio, eliminating the need for computer numerical control (CNC) machining while retaining design flexibility. Extensive simulation and hardware tests validate the design: a reinforcement-learning (RL) locomotion policy trained in simulation transfers to the hardware, and a virtual reality (VR) teleoperation interface drives both arms for simple manipulation tasks. The robot is around one meter tall and costs approximately $6,800 to build. All computer-aided design (CAD) models, the bill of materials, assembly documentation, and training and deployment code are publicly released, distributed through Tnkr.ai and MakerWorld and supported by a Discord server and a project forum through which community feedback informs design updates. The ecosystem resources are available at https://anonymous-humanoid.gitbook.io/docs.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-11-23T00:57:53Z",
+   "updated": "2026-11-23T00:57:53Z",
+   "comment": "8 pages, 10 figures, project website https://arcadian-humanoid.github.io/",
+   "tags": [
+    "humanoid",
+    "robotics",
+    "RL",
+    "dataset"
+   ],
+   "summary": {
+    "en": "Arcadian is an open-source meter-scale humanoid ecosystem using metal-embedded 3D printing to cut costs to about $6,800; an RL locomotion policy transfers from simulation to hardware, and VR teleoperation drives both arms for simple manipulation.",
+    "zh": "Arcadian 是一套开源米级人形机器人生态，硬件用金属嵌入 3D 打印实现高性价比，无需 CNC 加工，整机约 1 米高、造价约 6800 美元；仿真训练的 RL 行走策略成功迁移到实机，VR 遥操作可驱动双臂完成简单操作，CAD、物料清单与训练部署代码全部公开。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 0,
+   "ax_visits": 100,
+   "heat": 10.0,
+   "orgs": [
+    {
+     "logo": "data/logos/umich.edu.png",
+     "name": "University of Michigan",
+     "ror": "00jmfr291"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29868.jpg",
+   "thumb_w": 640,
+   "thumb_h": 396,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.31038",
    "title": "Boltz-Flow: Generating High-Quality Robot Action from Boltzmann Machine",
    "authors": [
@@ -5913,67 +6054,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.30075",
-   "title": "Context-Grounded Skill Internalization for Vision-Language Agents",
-   "authors": [
-    "Jinlin Liu",
-    "Yumeng He",
-    "Qihan Huang",
-    "Kevin Qinghong Lin",
-    "Han Peng"
-   ],
-   "abstract": "Skill internalization offers a way for agents to learn useful behaviors from skills and use them without explicit guidance in context at inference time. A common approach is to generate demonstration trajectories with the skill in context and then fine-tune the same model on its own trajectories with the skill removed. However, this leads to the problem that the model may learn to reference the removed skill, which we named as context misalignment (CoMi). In this work, we first analyze agent behaviors related to CoMi under this common pipeline. Across ALFWorld, WebShop, and ARC-AGI-1, skill-removed fine-tuning consistently results in CoMi: 12.2-46.0% of test trajectories reference the removed skill. To address this problem, we develop Context-Grounded Skill Internalization (CGSI). CGSI uses a sentence detector to identify unsupported references and then masks or rewrites the selected sentences before fine-tuning. Experimental results demonstrate the effectiveness of CGSI and reveal two key findings. (i) Compared with directly fine-tuning with the skill removed, CGSI reduces CoMi at test time by 72.5-94.6% while preserving task success. (ii) Compared with existing reinforcement learning-based skill-internalization baselines, CGSI achieves comparable performance with substantially less training time. CGSI also significantly reduces processing costs compared with large-scale trajectory auditing and correction.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T05:32:01Z",
-   "updated": "2026-11-23T05:32:01Z",
-   "comment": "30 pages, 13 figures, 23 tables, including supplementary material",
-   "tags": [
-    "agents",
-    "LLM",
-    "reasoning"
-   ],
-   "hf_upvotes": 6,
-   "ax_votes": 1,
-   "ax_visits": 39,
-   "heat": 10.9,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
-    },
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "logo": "data/logos/ox.ac.uk.png",
-     "name": "University of Oxford",
-     "ror": "052gg0110"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30075.jpg",
-   "thumb_w": 369,
-   "thumb_h": 440,
-   "summary": {
-    "en": "CGSI detects and masks or rewrites unsupported skill references before fine-tuning, cutting context misalignment by 72.5-94.6% on ALFWorld, WebShop, and ARC-AGI-1 while preserving task success.",
-    "zh": "针对技能移除微调中模型仍引用已移除技能的情境错位（CoMi）问题，CGSI用句子检测器识别并掩码或重写无依据引用再微调，在ALFWorld、WebShop、ARC-AGI-1上将测试时CoMi降低72.5-94.6%且保持任务成功率。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.30777",
    "title": "AvatarAnyone: Agentic Reconstruction of Mesh-Based Layered Avatars from YouTube Video",
    "authors": [
@@ -5996,55 +6076,6 @@
    "heat": 9.2,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.29868",
-   "title": "Arcadian: Open-Source Humanoid Ecosystem for Accessible and Customizable Research and Education",
-   "authors": [
-    "Zelin Shen",
-    "Gabriel Ramos Salinas",
-    "Qiyu Zhang",
-    "Yue Qin",
-    "Chen Qian",
-    "Yanran Ding"
-   ],
-   "abstract": "Reproducing and modifying a meter-scale humanoid remains challenging for research and teaching groups with limited fabrication resources and engineering support. This paper presents Arcadian, an open-source humanoid ecosystem that offers accessible and customizable humanoid hardware and software with community support. Arcadian aims to strike a balance among cost-effectiveness, structural durability, and full customizability, lowering the barrier to entry for research and education. Specifically, this meter-scale humanoid adopts metal-embedded 3D printing to achieve a high strength-to-cost ratio, eliminating the need for computer numerical control (CNC) machining while retaining design flexibility. Extensive simulation and hardware tests validate the design: a reinforcement-learning (RL) locomotion policy trained in simulation transfers to the hardware, and a virtual reality (VR) teleoperation interface drives both arms for simple manipulation tasks. The robot is around one meter tall and costs approximately $6,800 to build. All computer-aided design (CAD) models, the bill of materials, assembly documentation, and training and deployment code are publicly released, distributed through Tnkr.ai and MakerWorld and supported by a Discord server and a project forum through which community feedback informs design updates. The ecosystem resources are available at https://anonymous-humanoid.gitbook.io/docs.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-11-23T00:57:53Z",
-   "updated": "2026-11-23T00:57:53Z",
-   "comment": "8 pages, 10 figures, project website https://arcadian-humanoid.github.io/",
-   "tags": [
-    "humanoid",
-    "robotics",
-    "RL",
-    "dataset"
-   ],
-   "summary": {
-    "en": "Arcadian is an open-source meter-scale humanoid ecosystem using metal-embedded 3D printing to cut costs to about $6,800; an RL locomotion policy transfers from simulation to hardware, and VR teleoperation drives both arms for simple manipulation.",
-    "zh": "Arcadian 是一套开源米级人形机器人生态，硬件用金属嵌入 3D 打印实现高性价比，无需 CNC 加工，整机约 1 米高、造价约 6800 美元；仿真训练的 RL 行走策略成功迁移到实机，VR 遥操作可驱动双臂完成简单操作，CAD、物料清单与训练部署代码全部公开。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 0,
-   "ax_visits": 100,
-   "heat": 10.0,
-   "orgs": [
-    {
-     "logo": "data/logos/umich.edu.png",
-     "name": "University of Michigan",
-     "ror": "00jmfr291"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29868.jpg",
-   "thumb_w": 640,
-   "thumb_h": 396,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
    "listed_by": "arxiv"
   },
   {
@@ -6200,6 +6231,137 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30101",
+   "title": "Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation",
+   "authors": [
+    "Gengming Cui",
+    "Mingfei Han",
+    "Jiawei Zhang",
+    "Mozheng Liao",
+    "Yunkai Guo",
+    "Minghao Jin",
+    "Tingwen Du",
+    "Salman Khan",
+    "Xiaojun Chang",
+    "Zhihui Li"
+   ],
+   "abstract": "Robot foundation policies provide learned execution capabilities, while programming agents can reason about failures and construct recovery behaviors. Combining them effectively requires learning when intervention helps and when the policy can reliably resume. This challenge is inherently temporal: the physical world continues to evolve during reasoning, and a useful recovery may become infeasible before a decision takes effect. We introduce Agent on Guard (AoG), a hierarchical framework that improves collaboration between a frozen base policy and a programming agent through physical experience. An evolving outer planner allocates control as the physical state evolves, aligning decisions with the physical clock with attention to observation freshness, remaining recovery windows, and the time required for reasoning, recovery, and subsequent execution. Coupled inner loops jointly refine intervention timing, recovery skills, and handoff conditions. Rather than judging recovery by local correction alone, AoG uses downstream task progress, failure recurrence, final outcomes, and resource consumption to improve both recovery behaviors and scheduling. This turns temporary agent solutions into reusable collaboration capabilities that complement the frozen policy. On RoboDojo-Sim, AoG achieves a success rate of 50.57% and a task score of 57.26, exceeding the strongest evaluated baseline by 11.22 percentage points and 10.68 points, respectively. It also reduces end-to-end episode latency by 80.4% and online token consumption by 85.1% relative to the GPT-6 Astra agent.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-11-23T05:58:26Z",
+   "updated": "2026-11-23T05:58:26Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "robotics",
+    "agents",
+    "manipulation",
+    "reasoning"
+   ],
+   "summary": {
+    "en": "Agent on Guard hierarchically couples a frozen robot policy with a programming agent, allocating control by observation freshness and recovery windows and refining interventions from downstream outcomes; on RoboDojo-Sim it reaches 50.57% success, beating the best baseline by 11.22 points while cutting latency 80.4% and tokens 85.1% versus GPT-6 Astra.",
+    "zh": "Agent on Guard 让冻结的机器人基础策略与编程智能体分层协作，依据观测新鲜度、剩余恢复窗口和推理耗时动态分配控制权，并用下游任务进度和资源消耗迭代改进恢复与调度；在 RoboDojo-Sim 上成功率 50.57%、任务分 57.26，较最强基线分别高 11.22 个百分点和 10.68 分，端到端延迟与在线 token 消耗较 GPT-6 Astra 分别降低 80.4% 和 85.1%。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 2,
+   "ax_visits": 72,
+   "heat": 9.2,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "name": "LeapWing AI"
+    },
+    {
+     "name": "MBZUAI"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30101.jpg",
+   "thumb_w": 640,
+   "thumb_h": 339,
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30511",
+   "title": "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
+   "authors": [
+    "Joonhee Lim",
+    "Seonmyeong Lee",
+    "Sihwan Hwang",
+    "Hanbin Jang",
+    "Hiwon Shin",
+    "Dogun Kim",
+    "Hyelin Jo",
+    "Hyeonjun Jeong",
+    "Yongjae Lee",
+    "Junseong Kwak",
+    "Junhyeok Park",
+    "Satyam Mishra",
+    "Juyeb Shin",
+    "Uisung Kim",
+    "Hyeonseo Kim",
+    "Saparkhan Kassymbekov",
+    "Hailemichael Molla Gashaw",
+    "Abi Rahman Syamil",
+    "Mingyu Kim",
+    "Hyeongjun Kim",
+    "Yeina Lee",
+    "Moogeun Park",
+    "Dongsuk Kum"
+   ],
+   "abstract": "This report presents a comprehensive pipeline for developing an end-to-end (E2E) autonomous driving model for the Physical AI AV Track. The framework consists of data curation, HD map auto-labelling, data-driven imitation learning, and simulator-based reinforcement learning. To ensure safety in the closed-loop setting, we introduce a selection-based E2E planning approach that leverages object detection and BEV segmentation to filter out trajectory candidates likely to cause collisions or off-road driving. Trained on NVIDIA NuRec and the NVIDIA PAI-AV dataset, our method scores a fixed vocabulary of trajectory candidates for collision, drivable-area compliance, and progress learned from simulated rollouts, and selects the best candidate that passes the filter. This design highlights the effectiveness of combining E2E planning with perception-based trajectory filtering for safe and reliable closed-loop autonomous driving.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-11-23T11:30:01Z",
+   "updated": "2026-11-23T11:30:01Z",
+   "comment": "Innovation Award winner, Physical AI AV Track (PAI-AV), AlpaSim E2E Closed Loop Challenge 2026, with results shared at the NeurIPS 2026 World Models in Physical AI Workshop. 15 pages, 10 figures, 4 tables",
+   "tags": [
+    "driving",
+    "RL",
+    "agents",
+    "benchmark"
+   ],
+   "summary": {
+    "en": "An end-to-end autonomous driving pipeline with data curation, HD map auto-labelling, imitation learning and simulator RL; detection- and BEV-segmentation-based trajectory filtering selects safe trajectories, evaluated on NVIDIA NuRec and PAI-AV data.",
+    "zh": "面向 Physical AI AV Track 的端到端自动驾驶流水线，涵盖数据整理、HD 地图自动标注、模仿学习与仿真强化学习，并引入结合目标检测与 BEV 分割的轨迹过滤来选择安全轨迹；基于 NVIDIA NuRec 和 PAI-AV 数据训练，闭环评测中有效剔除碰撞与越界候选。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 1,
+   "ax_visits": 81,
+   "heat": 9.1,
+   "orgs": [
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30511.jpg",
+   "thumb_w": 640,
+   "thumb_h": 234,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.28752",
    "title": "VTLA-RL: Learning Visuotactile Policies for Load-Adaptive Grasping",
    "authors": [
@@ -6311,6 +6473,53 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.29936",
+   "title": "SAEPO: Sparse-Autoencoder-Guided Credit Assignment for Policy Optimization",
+   "authors": [
+    "Yusong Zhao",
+    "Zihao Zhao",
+    "Zirui Zhang",
+    "Tunyu Zhang",
+    "Ziyan Wang",
+    "Yi Wang",
+    "Chengzhi Mao",
+    "Hao Wang"
+   ],
+   "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has demonstrated strong performance in improving large language model (LLM) reasoning, yet its credit-assignment signal remains coarse. Outcome verifiers provide scalable supervision by judging whether a completed response is correct, but they do not directly indicate which intermediate reasoning tokens contribute to success or failure. As a result, policy optimization can be inefficient, especially when training base models directly from sparse outcome feedback. In this paper, we introduce SAEPO, a Sparse AutoEncoder-guided token-level credit assignment method for outcome-supervised Policy Optimization. Rather than treating correctness only as a rollout-level (sequence-level) signal, SAEPO uses a pretrained sparse autoencoder (SAE) to build token-level semantic representations within reasoning trajectories; it scores each token based on the SAE concepts (e.g., penalizing wrong \"final-answer\" tokens but rewarding correct \"reasoning-process\" tokens), learned in an unsupervised manner, to achieve fine-grained credit assignment. SAEPO is a plug-in advantage-shaping module compatible with various policy optimization algorithms. We instantiate SAEPO with both GRPO and GSPO, covering token-ratio and sequence-ratio policy-gradient objectives, and evaluate SAEPO across three LLM backbones on six math and two code benchmarks. Empirical results show that SAEPO improves both the math and code benchmark averages over the matched baselines, with gains of up to 6.63% and 5.57%, respectively. On Qwen3-1.7B-Base, training curves also show faster early accuracy growth. Feature and token-level analyses suggest that the SAE-derived signal favors question-relevant concepts and reasoning tokens.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-11-23T02:54:19Z",
+   "updated": "2026-11-23T02:54:19Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "RL",
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 48,
+   "heat": 8.8,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29936.jpg",
+   "thumb_w": 640,
+   "thumb_h": 243,
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.28445",
    "title": "Muted Distillation: Sealing Reasoning from Teacher Unlocks Token-Efficient Agents",
    "authors": [
@@ -6396,100 +6605,6 @@
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.30101",
-   "title": "Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation",
-   "authors": [
-    "Gengming Cui",
-    "Mingfei Han",
-    "Jiawei Zhang",
-    "Mozheng Liao",
-    "Yunkai Guo",
-    "Minghao Jin",
-    "Tingwen Du",
-    "Salman Khan",
-    "Xiaojun Chang",
-    "Zhihui Li"
-   ],
-   "abstract": "Robot foundation policies provide learned execution capabilities, while programming agents can reason about failures and construct recovery behaviors. Combining them effectively requires learning when intervention helps and when the policy can reliably resume. This challenge is inherently temporal: the physical world continues to evolve during reasoning, and a useful recovery may become infeasible before a decision takes effect. We introduce Agent on Guard (AoG), a hierarchical framework that improves collaboration between a frozen base policy and a programming agent through physical experience. An evolving outer planner allocates control as the physical state evolves, aligning decisions with the physical clock with attention to observation freshness, remaining recovery windows, and the time required for reasoning, recovery, and subsequent execution. Coupled inner loops jointly refine intervention timing, recovery skills, and handoff conditions. Rather than judging recovery by local correction alone, AoG uses downstream task progress, failure recurrence, final outcomes, and resource consumption to improve both recovery behaviors and scheduling. This turns temporary agent solutions into reusable collaboration capabilities that complement the frozen policy. On RoboDojo-Sim, AoG achieves a success rate of 50.57% and a task score of 57.26, exceeding the strongest evaluated baseline by 11.22 percentage points and 10.68 points, respectively. It also reduces end-to-end episode latency by 80.4% and online token consumption by 85.1% relative to the GPT-6 Astra agent.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV"
-   ],
-   "published": "2026-11-23T05:58:26Z",
-   "updated": "2026-11-23T05:58:26Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "robotics",
-    "agents",
-    "manipulation",
-    "reasoning"
-   ],
-   "summary": {
-    "en": "Agent on Guard hierarchically couples a frozen robot policy with a programming agent, allocating control by observation freshness and recovery windows and refining interventions from downstream outcomes; on RoboDojo-Sim it reaches 50.57% success, beating the best baseline by 11.22 points while cutting latency 80.4% and tokens 85.1% versus GPT-6 Astra.",
-    "zh": "Agent on Guard 让冻结的机器人基础策略与编程智能体分层协作，依据观测新鲜度、剩余恢复窗口和推理耗时动态分配控制权，并用下游任务进度和资源消耗迭代改进恢复与调度；在 RoboDojo-Sim 上成功率 50.57%、任务分 57.26，较最强基线分别高 11.22 个百分点和 10.68 分，端到端延迟与在线 token 消耗较 GPT-6 Astra 分别降低 80.4% 和 85.1%。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 2,
-   "ax_visits": 69,
-   "heat": 8.9,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "name": "LeapWing AI"
-    },
-    {
-     "name": "MBZUAI"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30101.jpg",
-   "thumb_w": 640,
-   "thumb_h": 339,
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30134",
-   "title": "WASP: Continual Weight Adaptation for Streaming LLM Personalization",
-   "authors": [
-    "Linxi Xie",
-    "Chonghua Liao",
-    "Mengxuan Wu",
-    "Guandao Yang",
-    "Zhangyang Wang",
-    "Kai Wang"
-   ],
-   "abstract": "Personalized large language models (LLMs) should continually adapt to users' evolving preferences. Yet extracting preference changes from noisy interaction histories while supporting inexpensive updates remains challenging. We introduce WASP (Weight Adaptation for Streaming Personalization), a recurrent framework that captures fine-grained preferences directly from raw user interactions and generates personalized LoRA adapters without expensive per-user optimization. Specifically, WASP achieves this by training a shared hypernetwork that maintains a compact user representation and outputs adapter weights in a single forward pass. As new interactions arrive, WASP updates this representation without reprocessing full interaction history, enabling continual adaptation with per-update costs independent of history length. Experiments on personalization benchmarks and chronological interaction streams show that WASP sustains high-quality personalization over long horizons under fixed compute and storage budgets. Together, these results support efficient streaming personalization and facilitate privacy-preserving on-device deployment.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T06:43:50Z",
-   "updated": "2026-11-23T06:43:50Z",
-   "comment": "16 pages, 7 figures",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 64,
-   "heat": 8.4,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.29008",
@@ -6642,6 +6757,61 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30145",
+   "title": "RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models",
+   "authors": [
+    "Yiheng Du",
+    "Jingqi Tian",
+    "Xu Jiang",
+    "Jiexuan Zhang",
+    "Shuyu Wang",
+    "Zecheng Tang",
+    "Jian Zhang"
+   ],
+   "abstract": "Long-horizon, history-dependent robotic manipulation often requires acting on visual cues that have disappeared, such as an object indicated earlier or a target hidden under a moving cup. The key challenge is to maintain what past evidence means for the next action as the scene changes. We introduce Recurrent Memory Reasoning (RMR), an explicit reasoning step that connects memory to action inside a vision-language-action model (VLA), with no external reasoning model. At each update, the VLA first infers an event from visual evidence, then revises the task state and grounds a subgoal in the current scene to guide action generation. Carrying the state and subgoal across updates lets remembered identities and task progress determine the current target, doubling RoboMME success over an otherwise identical model without recurrence. Joint training lets one VLA both reason and act; because its memory decisions are text tokens with exact likelihoods, GRPO refines them from rollout rewards without making action generation stochastic. Among the compared methods, RMR-VLA achieves the best results on RoboMME (66.46% overall, 79.83% on the Reference category) and LIBERO-Mem (90.08%).",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-11-23T06:49:35Z",
+   "updated": "2026-11-23T06:49:35Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "VLA",
+    "manipulation",
+    "imitation"
+   ],
+   "summary": {
+    "en": "RMR-VLA introduces Recurrent Memory Reasoning to connect memory and action, achieving 66.46% on RoboMME and 90.08% on LIBERO-Mem, doubling success over baselines.",
+    "zh": "RMR-VLA引入了循环记忆推理机制，通过显式推理步骤连接记忆与动作，在RoboMME上取得了66.46%的总体成功率，相比没有循环机制的同类模型成功率翻倍，并在LIBERO-Mem上达到了90.08%。"
+   },
+   "summary_source": "gemini-3.5-flash-lite",
+   "ax_votes": 1,
+   "ax_visits": 54,
+   "heat": 8.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30145.jpg",
+   "thumb_w": 640,
+   "thumb_h": 302,
+   "listed_by": "arxiv",
+   "hf_upvotes": 2
+  },
+  {
    "id": "2611.30171",
    "title": "Audio-Visual Rearrangement",
    "authors": [
@@ -6672,73 +6842,6 @@
    "heat": 8.3,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30511",
-   "title": "AXE: AlpaSim E2E Closed Loop Challenge Technical Report",
-   "authors": [
-    "Joonhee Lim",
-    "Seonmyeong Lee",
-    "Sihwan Hwang",
-    "Hanbin Jang",
-    "Hiwon Shin",
-    "Dogun Kim",
-    "Hyelin Jo",
-    "Hyeonjun Jeong",
-    "Yongjae Lee",
-    "Junseong Kwak",
-    "Junhyeok Park",
-    "Satyam Mishra",
-    "Juyeb Shin",
-    "Uisung Kim",
-    "Hyeonseo Kim",
-    "Saparkhan Kassymbekov",
-    "Hailemichael Molla Gashaw",
-    "Abi Rahman Syamil",
-    "Mingyu Kim",
-    "Hyeongjun Kim",
-    "Yeina Lee",
-    "Moogeun Park",
-    "Dongsuk Kum"
-   ],
-   "abstract": "This report presents a comprehensive pipeline for developing an end-to-end (E2E) autonomous driving model for the Physical AI AV Track. The framework consists of data curation, HD map auto-labelling, data-driven imitation learning, and simulator-based reinforcement learning. To ensure safety in the closed-loop setting, we introduce a selection-based E2E planning approach that leverages object detection and BEV segmentation to filter out trajectory candidates likely to cause collisions or off-road driving. Trained on NVIDIA NuRec and the NVIDIA PAI-AV dataset, our method scores a fixed vocabulary of trajectory candidates for collision, drivable-area compliance, and progress learned from simulated rollouts, and selects the best candidate that passes the filter. This design highlights the effectiveness of combining E2E planning with perception-based trajectory filtering for safe and reliable closed-loop autonomous driving.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-23T11:30:01Z",
-   "updated": "2026-11-23T11:30:01Z",
-   "comment": "Innovation Award winner, Physical AI AV Track (PAI-AV), AlpaSim E2E Closed Loop Challenge 2026, with results shared at the NeurIPS 2026 World Models in Physical AI Workshop. 15 pages, 10 figures, 4 tables",
-   "tags": [
-    "driving",
-    "RL",
-    "agents",
-    "benchmark"
-   ],
-   "summary": {
-    "en": "An end-to-end autonomous driving pipeline with data curation, HD map auto-labelling, imitation learning and simulator RL; detection- and BEV-segmentation-based trajectory filtering selects safe trajectories, evaluated on NVIDIA NuRec and PAI-AV data.",
-    "zh": "面向 Physical AI AV Track 的端到端自动驾驶流水线，涵盖数据整理、HD 地图自动标注、模仿学习与仿真强化学习，并引入结合目标检测与 BEV 分割的轨迹过滤来选择安全轨迹；基于 NVIDIA NuRec 和 PAI-AV 数据训练，闭环评测中有效剔除碰撞与越界候选。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 1,
-   "ax_visits": 79,
-   "heat": 8.9,
-   "orgs": [
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30511.jpg",
-   "thumb_w": 640,
-   "thumb_h": 234,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
    "listed_by": "arxiv"
   },
   {
@@ -6817,50 +6920,106 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.29936",
-   "title": "SAEPO: Sparse-Autoencoder-Guided Credit Assignment for Policy Optimization",
+   "id": "2611.29646",
+   "title": "JKO-GRPO: Augmenting GRPO with Wasserstein Proximal Steps for Flow-Matching VLAs",
    "authors": [
-    "Yusong Zhao",
-    "Zihao Zhao",
-    "Zirui Zhang",
-    "Tunyu Zhang",
-    "Ziyan Wang",
-    "Yi Wang",
-    "Chengzhi Mao",
-    "Hao Wang"
+    "Jiyong Kwon",
+    "Yikun Bai",
+    "Amirhossein Mollaali",
+    "Guang Lin"
    ],
-   "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has demonstrated strong performance in improving large language model (LLM) reasoning, yet its credit-assignment signal remains coarse. Outcome verifiers provide scalable supervision by judging whether a completed response is correct, but they do not directly indicate which intermediate reasoning tokens contribute to success or failure. As a result, policy optimization can be inefficient, especially when training base models directly from sparse outcome feedback. In this paper, we introduce SAEPO, a Sparse AutoEncoder-guided token-level credit assignment method for outcome-supervised Policy Optimization. Rather than treating correctness only as a rollout-level (sequence-level) signal, SAEPO uses a pretrained sparse autoencoder (SAE) to build token-level semantic representations within reasoning trajectories; it scores each token based on the SAE concepts (e.g., penalizing wrong \"final-answer\" tokens but rewarding correct \"reasoning-process\" tokens), learned in an unsupervised manner, to achieve fine-grained credit assignment. SAEPO is a plug-in advantage-shaping module compatible with various policy optimization algorithms. We instantiate SAEPO with both GRPO and GSPO, covering token-ratio and sequence-ratio policy-gradient objectives, and evaluate SAEPO across three LLM backbones on six math and two code benchmarks. Empirical results show that SAEPO improves both the math and code benchmark averages over the matched baselines, with gains of up to 6.63% and 5.57%, respectively. On Qwen3-1.7B-Base, training curves also show faster early accuracy growth. Feature and token-level analyses suggest that the SAE-derived signal favors question-relevant concepts and reasoning tokens.",
-   "primary": "cs.AI",
+   "abstract": "Flow-based vision-language-action (VLA) models such as $π_0,π_{0.5}$ generate continuous action chunks by flow matching, and online reinforcement learning (RL) can improve them beyond supervised fine-tuning. Existing methods, such as Flow-GRPO and $π_{\\mathrm{RL}}$, optimize likelihood ratios of stochastic denoising transitions, which reweight the sampled actions by their advantages but do not use the distances between them. We propose JKO-GRPO, which augments Flow-GRPO with Wasserstein proximal steps, with two contributions: (1) At each state, we treat the group of sampled actions as an empirical distribution and formulate policy improvement as a Jordan-Kinderlehrer-Otto (JKO) step. We use a soft discrete $c$-transform to construct transport targets from group-relative advantages and combine shared-noise regression of the deterministic flow sampler onto these targets and combined with the clipped Flow-GRPO objective without Kullback-Leibler (KL) regularization. (2) We extend this approach to sequential VLA control through random-time branching: we select one or multiple action-chunk indices along old-policy trajectories and independently apply group-level JKO updates using candidate continuations from the corresponding states.",
+   "primary": "cs.RO",
    "categories": [
-    "cs.AI",
-    "cs.CL",
+    "cs.RO",
     "cs.LG"
    ],
-   "published": "2026-11-23T02:54:19Z",
-   "updated": "2026-11-23T02:54:19Z",
+   "published": "2026-11-22T17:49:43Z",
+   "updated": "2026-11-22T17:49:43Z",
    "comment": "",
-   "listed": "2026-11-24",
    "tags": [
+    "VLA",
     "RL",
-    "VLM/LLM",
-    "benchmark"
+    "robotics"
    ],
-   "ax_votes": 4,
-   "ax_visits": 47,
-   "heat": 8.7,
+   "ax_votes": 2,
+   "ax_visits": 62,
+   "heat": 8.2,
+   "listed": "2026-11-24",
    "sections": [
     "rl"
    ],
    "orgs": [
     {
-     "logo": "data/logos/illinois.edu.png",
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28"
+     "name": "Purdue University"
     }
    ],
-   "thumb": "data/thumbs/2611.29936.jpg",
-   "thumb_w": 640,
-   "thumb_h": 243,
+   "thumb": "data/thumbs/2611.29646.jpg",
+   "thumb_w": 613,
+   "thumb_h": 440,
+   "summary": {
+    "en": "JKO-GRPO augments Flow-GRPO with Wasserstein proximal JKO steps: sampled action groups form empirical distributions, soft discrete c-transforms build transport targets from group-relative advantages, and shared-noise regression updates flow-matching VLA policies without KL regularization.",
+    "zh": "JKO-GRPO 在 Flow-GRPO 基础上引入 Wasserstein 近端步，把每个状态下采样的动作组视为经验分布，用软离散 c-transform 由组相对优势构造传输目标，并进行共享噪声回归；在序列 VLA 控制中采用随机时间分支，无需 KL 正则化即可改进流匹配 VLA 策略。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30659",
+   "title": "ActField: Learning Action Effects as Continuous-Time Latent Dynamics",
+   "authors": [
+    "Yunpeng Qing",
+    "Yuheng Huang",
+    "Changxu Wei",
+    "Yilun Kong",
+    "Yichen Shi",
+    "Shunyu Liu",
+    "Changqing Zou"
+   ],
+   "abstract": "Learning how actions change visual states is essential for prediction and decision-making in embodied tasks. Existing action-conditioned JEPA world models typically predict future representations at discrete observation intervals, leaving the temporal evolution of action effects implicit. We introduce ActField, a continuous-time JEPA world model that explicitly models latent state evolution through an action-conditioned vector field integrated over physical time. ActField separates action-independent evolution from action-induced changes, with the latter modulated by the latent context. A reference-conditioned representation and multi-step dynamics loss further support accurate long-horizon prediction. Together, these components provide a structured and temporally continuous formulation for predicting action-conditioned visual dynamics. Experiments across LIBERO, DROID, and BEHAVIOR demonstrate improved visual prediction fidelity and more accurate action-induced motion prediction over existing world models. Further evaluations on simulated and real-world manipulation tasks demonstrate the utility of ActField in improving downstream policy planning through VLM-guided action selection.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-23T13:21:11Z",
+   "updated": "2026-11-23T13:21:11Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "world model",
+    "manipulation",
+    "embodied",
+    "VLM/LLM"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 54,
+   "heat": 8.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/polyu.edu.hk.png",
+     "name": "Hong Kong Polytechnic University",
+     "ror": "0030zas98"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Zhejiang Lab",
+     "ror": "02m2h7991"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30659.jpg",
+   "thumb_w": 560,
+   "thumb_h": 440,
    "listed_by": "arxiv"
   },
   {
@@ -6912,61 +7071,6 @@
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30145",
-   "title": "RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models",
-   "authors": [
-    "Yiheng Du",
-    "Jingqi Tian",
-    "Xu Jiang",
-    "Jiexuan Zhang",
-    "Shuyu Wang",
-    "Zecheng Tang",
-    "Jian Zhang"
-   ],
-   "abstract": "Long-horizon, history-dependent robotic manipulation often requires acting on visual cues that have disappeared, such as an object indicated earlier or a target hidden under a moving cup. The key challenge is to maintain what past evidence means for the next action as the scene changes. We introduce Recurrent Memory Reasoning (RMR), an explicit reasoning step that connects memory to action inside a vision-language-action model (VLA), with no external reasoning model. At each update, the VLA first infers an event from visual evidence, then revises the task state and grounds a subgoal in the current scene to guide action generation. Carrying the state and subgoal across updates lets remembered identities and task progress determine the current target, doubling RoboMME success over an otherwise identical model without recurrence. Joint training lets one VLA both reason and act; because its memory decisions are text tokens with exact likelihoods, GRPO refines them from rollout rewards without making action generation stochastic. Among the compared methods, RMR-VLA achieves the best results on RoboMME (66.46% overall, 79.83% on the Reference category) and LIBERO-Mem (90.08%).",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-11-23T06:49:35Z",
-   "updated": "2026-11-23T06:49:35Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "VLA",
-    "manipulation",
-    "imitation"
-   ],
-   "summary": {
-    "en": "RMR-VLA introduces Recurrent Memory Reasoning to connect memory and action, achieving 66.46% on RoboMME and 90.08% on LIBERO-Mem, doubling success over baselines.",
-    "zh": "RMR-VLA引入了循环记忆推理机制，通过显式推理步骤连接记忆与动作，在RoboMME上取得了66.46%的总体成功率，相比没有循环机制的同类模型成功率翻倍，并在LIBERO-Mem上达到了90.08%。"
-   },
-   "summary_source": "gemini-3.5-flash-lite",
-   "ax_votes": 1,
-   "ax_visits": 53,
-   "heat": 8.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30145.jpg",
-   "thumb_w": 640,
-   "thumb_h": 302,
-   "listed_by": "arxiv",
-   "hf_upvotes": 2
   },
   {
    "id": "2611.28442",
@@ -7027,48 +7131,48 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.29646",
-   "title": "JKO-GRPO: Augmenting GRPO with Wasserstein Proximal Steps for Flow-Matching VLAs",
+   "id": "2611.29610",
+   "title": "Dr. Grasp-RL: Diverse and Robust Dexterous Grasping via Reinforcement Learning",
    "authors": [
-    "Jiyong Kwon",
-    "Yikun Bai",
-    "Amirhossein Mollaali",
-    "Guang Lin"
+    "Kunqi Xu",
+    "Xiaokang Sun",
+    "Xueyan Zou"
    ],
-   "abstract": "Flow-based vision-language-action (VLA) models such as $π_0,π_{0.5}$ generate continuous action chunks by flow matching, and online reinforcement learning (RL) can improve them beyond supervised fine-tuning. Existing methods, such as Flow-GRPO and $π_{\\mathrm{RL}}$, optimize likelihood ratios of stochastic denoising transitions, which reweight the sampled actions by their advantages but do not use the distances between them. We propose JKO-GRPO, which augments Flow-GRPO with Wasserstein proximal steps, with two contributions: (1) At each state, we treat the group of sampled actions as an empirical distribution and formulate policy improvement as a Jordan-Kinderlehrer-Otto (JKO) step. We use a soft discrete $c$-transform to construct transport targets from group-relative advantages and combine shared-noise regression of the deterministic flow sampler onto these targets and combined with the clipped Flow-GRPO objective without Kullback-Leibler (KL) regularization. (2) We extend this approach to sequential VLA control through random-time branching: we select one or multiple action-chunk indices along old-policy trajectories and independently apply group-level JKO updates using candidate continuations from the corresponding states.",
+   "abstract": "Human interaction with physical objects relies on a combination of dexterity and robustness. In robotic manipulation, dexterity requires not only flexible end effectors but also a diverse repertoire of manipulation strategies, while robustness requires closed-loop adaptation to disturbances and unexpected situations. Two prominent research directions in dexterous grasping have largely addressed these capabilities separately. Generative approaches model multimodal distributions to produce diverse grasp poses, but their reliance on open-loop execution can limit robustness. Reinforcement learning approaches learn closed-loop grasping policies, but can converge to a narrow range of successful grasping strategies, limiting behavioral diversity. We introduce a time-reversed curriculum with a coordinated reset mechanism that enables a simple MLP policy trained with PPO to capture multiple modes of the grasp-pose distribution while maintaining closed-loop control. Experiments demonstrate both diverse grasping behaviors and robust closed-loop execution. Trained on only approximately 400 objects, our policy further demonstrates strong generalization when evaluated on more than 20,000 unseen objects.",
    "primary": "cs.RO",
    "categories": [
-    "cs.RO",
-    "cs.LG"
+    "cs.RO"
    ],
-   "published": "2026-11-22T17:49:43Z",
-   "updated": "2026-11-22T17:49:43Z",
+   "published": "2026-11-22T17:04:16Z",
+   "updated": "2026-11-22T17:04:16Z",
    "comment": "",
    "tags": [
-    "VLA",
+    "robotics",
+    "manipulation",
     "RL",
-    "robotics"
+    "agents"
    ],
-   "ax_votes": 2,
-   "ax_visits": 62,
-   "heat": 8.2,
+   "summary": {
+    "en": "Dr. Grasp-RL trains a simple PPO MLP policy with a time-reversed curriculum and coordinated reset to learn diverse, closed-loop dexterous grasps from ~400 objects, generalizing to 20,000+ unseen objects.",
+    "zh": "Dr. Grasp-RL 用时间反转课程与协调重置机制训练 PPO 下的简单 MLP 策略，在约 400 个物体上学习多样且闭环的灵巧抓取，并在 20,000 多个未见物体上展现强泛化。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 1,
+   "ax_visits": 70,
+   "heat": 8.0,
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29610.jpg",
+   "thumb_w": 640,
+   "thumb_h": 302,
    "listed": "2026-11-24",
    "sections": [
     "rl"
    ],
-   "orgs": [
-    {
-     "name": "Purdue University"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29646.jpg",
-   "thumb_w": 613,
-   "thumb_h": 440,
-   "summary": {
-    "en": "JKO-GRPO augments Flow-GRPO with Wasserstein proximal JKO steps: sampled action groups form empirical distributions, soft discrete c-transforms build transport targets from group-relative advantages, and shared-noise regression updates flow-matching VLA policies without KL regularization.",
-    "zh": "JKO-GRPO 在 Flow-GRPO 基础上引入 Wasserstein 近端步，把每个状态下采样的动作组视为经验分布，用软离散 c-transform 由组相对优势构造传输目标，并进行共享噪声回归；在序列 VLA 控制中采用随机时间分支，无需 KL 正则化即可改进流匹配 VLA 策略。"
-   },
-   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
@@ -7097,64 +7201,6 @@
    "heat": 8.0,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30659",
-   "title": "ActField: Learning Action Effects as Continuous-Time Latent Dynamics",
-   "authors": [
-    "Yunpeng Qing",
-    "Yuheng Huang",
-    "Changxu Wei",
-    "Yilun Kong",
-    "Yichen Shi",
-    "Shunyu Liu",
-    "Changqing Zou"
-   ],
-   "abstract": "Learning how actions change visual states is essential for prediction and decision-making in embodied tasks. Existing action-conditioned JEPA world models typically predict future representations at discrete observation intervals, leaving the temporal evolution of action effects implicit. We introduce ActField, a continuous-time JEPA world model that explicitly models latent state evolution through an action-conditioned vector field integrated over physical time. ActField separates action-independent evolution from action-induced changes, with the latter modulated by the latent context. A reference-conditioned representation and multi-step dynamics loss further support accurate long-horizon prediction. Together, these components provide a structured and temporally continuous formulation for predicting action-conditioned visual dynamics. Experiments across LIBERO, DROID, and BEHAVIOR demonstrate improved visual prediction fidelity and more accurate action-induced motion prediction over existing world models. Further evaluations on simulated and real-world manipulation tasks demonstrate the utility of ActField in improving downstream policy planning through VLM-guided action selection.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T13:21:11Z",
-   "updated": "2026-11-23T13:21:11Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "world model",
-    "manipulation",
-    "embodied",
-    "VLM/LLM"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 52,
-   "heat": 8.2,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/polyu.edu.hk.png",
-     "name": "Hong Kong Polytechnic University",
-     "ror": "0030zas98"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "Zhejiang Lab",
-     "ror": "02m2h7991"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30659.jpg",
-   "thumb_w": 560,
-   "thumb_h": 440,
    "listed_by": "arxiv"
   },
   {
@@ -7288,51 +7334,6 @@
    "thumb_h": 150,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.29610",
-   "title": "Dr. Grasp-RL: Diverse and Robust Dexterous Grasping via Reinforcement Learning",
-   "authors": [
-    "Kunqi Xu",
-    "Xiaokang Sun",
-    "Xueyan Zou"
-   ],
-   "abstract": "Human interaction with physical objects relies on a combination of dexterity and robustness. In robotic manipulation, dexterity requires not only flexible end effectors but also a diverse repertoire of manipulation strategies, while robustness requires closed-loop adaptation to disturbances and unexpected situations. Two prominent research directions in dexterous grasping have largely addressed these capabilities separately. Generative approaches model multimodal distributions to produce diverse grasp poses, but their reliance on open-loop execution can limit robustness. Reinforcement learning approaches learn closed-loop grasping policies, but can converge to a narrow range of successful grasping strategies, limiting behavioral diversity. We introduce a time-reversed curriculum with a coordinated reset mechanism that enables a simple MLP policy trained with PPO to capture multiple modes of the grasp-pose distribution while maintaining closed-loop control. Experiments demonstrate both diverse grasping behaviors and robust closed-loop execution. Trained on only approximately 400 objects, our policy further demonstrates strong generalization when evaluated on more than 20,000 unseen objects.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-11-22T17:04:16Z",
-   "updated": "2026-11-22T17:04:16Z",
-   "comment": "",
-   "tags": [
-    "robotics",
-    "manipulation",
-    "RL",
-    "agents"
-   ],
-   "summary": {
-    "en": "Dr. Grasp-RL trains a simple PPO MLP policy with a time-reversed curriculum and coordinated reset to learn diverse, closed-loop dexterous grasps from ~400 objects, generalizing to 20,000+ unseen objects.",
-    "zh": "Dr. Grasp-RL 用时间反转课程与协调重置机制训练 PPO 下的简单 MLP 策略，在约 400 个物体上学习多样且闭环的灵巧抓取，并在 20,000 多个未见物体上展现强泛化。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 1,
-   "ax_visits": 70,
-   "heat": 8.0,
-   "orgs": [
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29610.jpg",
-   "thumb_w": 640,
-   "thumb_h": 302,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
    "listed_by": "arxiv"
   },
   {
@@ -7707,6 +7708,110 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30064",
+   "title": "How Latent Transition Geometry Matters for Planning in World Models",
+   "authors": [
+    "Xuanya Zhu",
+    "Da Li",
+    "Xiatian Zhu"
+   ],
+   "abstract": "World models support planning by predicting how the environment evolves under candidate actions. However, one-step predictive accuracy alone does not characterize multi-step planning utility, which depends on distinguishing candidate futures. This raises a natural question: How does latent transition geometry shape planning? We investigate this through an action-conditioned transition-field view, using curvature regularization as a controlled intervention. Across four continuous-control tasks, appropriately tuned regularization improves planning, while excessive regularization can be detrimental. By decomposing the transition field into affine and non-affine components, we find that regularization reduces action sensitivity mainly through the non-affine component. To assess its role in planning, we directly manipulate the non-affine action response in frozen models and show that it affects candidate selection and closed-loop success. Further analysis shows that curvature generally brings predicted futures closer together, while preserving more of the differences along the goal direction. This helps explain why the planning effects vary across tasks. We observe broadly consistent planning trends across five sampling- and gradient-based solvers on LeWM and similar rollout-geometry trends on DINO-WM. Qualitative attention visualizations reveal accompanying shifts toward task-relevant visual structure. Together, these findings clarify how latent transition geometry influences multi-step planning.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-11-23T05:13:19Z",
+   "updated": "2026-11-23T05:13:19Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "world model",
+    "manipulation"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 54,
+   "heat": 7.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/surrey.ac.uk.png",
+     "name": "University of Surrey",
+     "ror": "00ks66431"
+    },
+    {
+     "logo": "data/logos/york.ac.uk.png",
+     "name": "University of York",
+     "ror": "04m01e293"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30064.jpg",
+   "thumb_w": 640,
+   "thumb_h": 411,
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30477",
+   "title": "OVOGO: Offline Value-Guided On-Policy Generative Optimization for Flow-Based Vision-Language-Action Models",
+   "authors": [
+    "Rongzheng Yang",
+    "Jiaming Guo",
+    "Yuxuan Guo",
+    "Zihao Zhang",
+    "Yunkai Gao",
+    "Siming Lan",
+    "Shaohui Peng",
+    "Rui Zhang",
+    "Tianyun Ma",
+    "Xing Hu",
+    "Yunji Chen"
+   ],
+   "abstract": "Flow-based vision-language-action models can benefit from robot experience collected during deployment, but repeatedly acquiring new physical interactions for policy improvement is costly. Offline reinforcement learning provides a natural way to reuse collected experience, while flow-based policies offer an additional opportunity because fresh generation trajectories can be cheaply resampled from the current policy at replay observations. This motivates separating offline value learning from on-policy optimization of the generative process. We propose OVOGO, an offline reinforcement learning framework that realizes this separation for flow-based VLAs. A central challenge in this formulation is to learn a critic that remains grounded in logged robot experience while providing useful value signals for newly generated actions. OVOGO introduces a Return-Anchored Ranking Critic that combines in-sample distributional value learning with guarded local ranking, improving discrimination among generated actions without assigning them artificial return targets. The frozen critic then provides group-relative value signals for selected-transition optimization of fresh action candidates sampled from the current flow policy. Experiments on RoboTwin 2.0, DexJoCo, and LIBERO, as well as a real-robot dexterous manipulation task, show that OVOGO improves the initial VLA across all four settings and achieves higher success rates than the evaluated offline adaptation and value-guided baselines. These results suggest that offline robot experience can be repeatedly reused for value learning while inexpensive generative sampling supports policy optimization, providing an effective approach to experience-based post-training of flow-based VLAs.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-11-23T11:04:04Z",
+   "updated": "2026-11-23T11:04:04Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "VLA",
+    "RL",
+    "robotics",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "OVOGO separates offline value learning from on-policy optimization of flow-based VLA generation, using a Return-Anchored Ranking Critic to score freshly sampled actions. It improves the initial VLA on RoboTwin 2.0, DexJoCo, LIBERO, and a real dexterous manipulation task.",
+    "zh": "OVOGO 将离线价值学习与策略生成过程的在线优化分离，用 Return-Anchored Ranking Critic 结合样本内分布价值学习与受约束局部排序，为当前 flow 策略新采样的动作提供分组相对价值信号；在 RoboTwin 2.0、DexJoCo、LIBERO 及真实机器人灵巧操作任务上均提升初始 VLA，成功率高于所对比的离线适应与价值引导基线。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 2,
+   "ax_visits": 54,
+   "heat": 7.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30477.jpg",
+   "thumb_w": 640,
+   "thumb_h": 265,
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.28359",
    "title": "Contrastive On-Policy Distillation via Dual-Branch Supervision",
    "authors": [
@@ -7917,110 +8022,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.30064",
-   "title": "How Latent Transition Geometry Matters for Planning in World Models",
-   "authors": [
-    "Xuanya Zhu",
-    "Da Li",
-    "Xiatian Zhu"
-   ],
-   "abstract": "World models support planning by predicting how the environment evolves under candidate actions. However, one-step predictive accuracy alone does not characterize multi-step planning utility, which depends on distinguishing candidate futures. This raises a natural question: How does latent transition geometry shape planning? We investigate this through an action-conditioned transition-field view, using curvature regularization as a controlled intervention. Across four continuous-control tasks, appropriately tuned regularization improves planning, while excessive regularization can be detrimental. By decomposing the transition field into affine and non-affine components, we find that regularization reduces action sensitivity mainly through the non-affine component. To assess its role in planning, we directly manipulate the non-affine action response in frozen models and show that it affects candidate selection and closed-loop success. Further analysis shows that curvature generally brings predicted futures closer together, while preserving more of the differences along the goal direction. This helps explain why the planning effects vary across tasks. We observe broadly consistent planning trends across five sampling- and gradient-based solvers on LeWM and similar rollout-geometry trends on DINO-WM. Qualitative attention visualizations reveal accompanying shifts toward task-relevant visual structure. Together, these findings clarify how latent transition geometry influences multi-step planning.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-11-23T05:13:19Z",
-   "updated": "2026-11-23T05:13:19Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "world model",
-    "manipulation"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 53,
-   "heat": 7.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/surrey.ac.uk.png",
-     "name": "University of Surrey",
-     "ror": "00ks66431"
-    },
-    {
-     "logo": "data/logos/york.ac.uk.png",
-     "name": "University of York",
-     "ror": "04m01e293"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30064.jpg",
-   "thumb_w": 640,
-   "thumb_h": 411,
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30477",
-   "title": "OVOGO: Offline Value-Guided On-Policy Generative Optimization for Flow-Based Vision-Language-Action Models",
-   "authors": [
-    "Rongzheng Yang",
-    "Jiaming Guo",
-    "Yuxuan Guo",
-    "Zihao Zhang",
-    "Yunkai Gao",
-    "Siming Lan",
-    "Shaohui Peng",
-    "Rui Zhang",
-    "Tianyun Ma",
-    "Xing Hu",
-    "Yunji Chen"
-   ],
-   "abstract": "Flow-based vision-language-action models can benefit from robot experience collected during deployment, but repeatedly acquiring new physical interactions for policy improvement is costly. Offline reinforcement learning provides a natural way to reuse collected experience, while flow-based policies offer an additional opportunity because fresh generation trajectories can be cheaply resampled from the current policy at replay observations. This motivates separating offline value learning from on-policy optimization of the generative process. We propose OVOGO, an offline reinforcement learning framework that realizes this separation for flow-based VLAs. A central challenge in this formulation is to learn a critic that remains grounded in logged robot experience while providing useful value signals for newly generated actions. OVOGO introduces a Return-Anchored Ranking Critic that combines in-sample distributional value learning with guarded local ranking, improving discrimination among generated actions without assigning them artificial return targets. The frozen critic then provides group-relative value signals for selected-transition optimization of fresh action candidates sampled from the current flow policy. Experiments on RoboTwin 2.0, DexJoCo, and LIBERO, as well as a real-robot dexterous manipulation task, show that OVOGO improves the initial VLA across all four settings and achieves higher success rates than the evaluated offline adaptation and value-guided baselines. These results suggest that offline robot experience can be repeatedly reused for value learning while inexpensive generative sampling supports policy optimization, providing an effective approach to experience-based post-training of flow-based VLAs.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-23T11:04:04Z",
-   "updated": "2026-11-23T11:04:04Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "VLA",
-    "RL",
-    "robotics",
-    "manipulation"
-   ],
-   "summary": {
-    "en": "OVOGO separates offline value learning from on-policy optimization of flow-based VLA generation, using a Return-Anchored Ranking Critic to score freshly sampled actions. It improves the initial VLA on RoboTwin 2.0, DexJoCo, LIBERO, and a real dexterous manipulation task.",
-    "zh": "OVOGO 将离线价值学习与策略生成过程的在线优化分离，用 Return-Anchored Ranking Critic 结合样本内分布价值学习与受约束局部排序，为当前 flow 策略新采样的动作提供分组相对价值信号；在 RoboTwin 2.0、DexJoCo、LIBERO 及真实机器人灵巧操作任务上均提升初始 VLA，成功率高于所对比的离线适应与价值引导基线。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 2,
-   "ax_visits": 53,
-   "heat": 7.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30477.jpg",
-   "thumb_w": 640,
-   "thumb_h": 265,
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.13730",
    "title": "Deterministic, Reproducible Inference in Exact Integer Arithmetic, and Verifiable Distributed Inference as Its Consequence",
    "authors": [
@@ -8045,6 +8046,63 @@
    "heat": 6.9,
    "sections": [],
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.29453",
+   "title": "What Test-Time Training Corrects in Latent World Models? A Slow-Fast Approach",
+   "authors": [
+    "Shuaicheng Niu",
+    "Guohao Chen",
+    "Kevin Z. Shen",
+    "Yunbei Zhang",
+    "Peilin Zhao",
+    "Yinan Zhang",
+    "Cyril Leung"
+   ],
+   "abstract": "Latent world models plan toward a goal by predicting the outcomes of candidate actions, but under the distribution shift, prediction errors can lead the planner astray. Test-time training using executed actions helps, yet what it corrects and whether its updates should persist across episodes remains unclear. We address both by analyzing the world model's prediction error. On PushObj, an object-pushing task, we probe multiple actions from the same state and decompose the error into an offset shared across actions and an action-dependent component. The offset effectively shifts the planner's goal, and AdaJEPA mainly tracks it: the common shift alone recovers 91% of its planning gain. Part of the offset is episode-specific, so carrying its correction into the next episode does not help and may even hurt. The remaining offset recurs across episodes and action-dependent error can be or needs to be learned and retained from many episodes. Our sft-JEPA therefore uses two learners on different timescales: a fast learner that tracks the offset and resets each episode, and a slow LoRA learner that accumulates recurring knowledge across episodes. Across PushObj, PointMaze, zero-shot planning on RoboCasa (with DINO-WM), and OGBench (with LeWAM), sft-JEPA leads all benchmark averages, improving planning success over AdaJEPA by up to 22 points.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-11-22T12:52:53Z",
+   "updated": "2026-11-22T12:52:53Z",
+   "comment": "29 pages, 9 figures, 15 tables",
+   "listed": "2026-11-24",
+   "tags": [
+    "world model",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 69,
+   "heat": 6.9,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/ubc.ca.png",
+     "name": "University of British Columbia",
+     "ror": "03rmrcq20"
+    },
+    {
+     "logo": "data/logos/tulane.edu.png",
+     "name": "Tulane University",
+     "ror": "04vmvtb21"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29453.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.27494",
@@ -8274,57 +8332,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.30041",
-   "title": "Spiking World-Action Models for Robotic Manipulation",
-   "authors": [
-    "Mingquan Liu",
-    "Peng Zhou",
-    "Shanming Yao",
-    "Shuai Wang",
-    "Simo Wu",
-    "Malu Zhang"
-   ],
-   "abstract": "World action models (WAMs) predict how the world responds to actions and offer a promising path toward general embodied intelligence, but they are large and run the network many times per plan, so they are hard to deploy on robots. Spiking neural networks (SNNs) compute with sparse binary spikes and use additions instead of multiplications, which saves power. However, existing WAMs use dense videos as the world state, so a spiking version would spend most of its computation on the background. We therefore introduce SpikingWAM, the first spiking WAM, which uses a sparse task skeleton as the world state. Inspired by biological motor control, which attends only to the key positions of a task, the Task Skeleton State (TSS) keeps the keypoints of the arm and the task objects, and a small spiking front end estimates the object keypoints from images. Body Frame Spike Coding (BFSC) and Grid Coincidence Attention (GCA) keep millimetre precision, and the Persistent Single Step Readout (PSR) runs the network once per plan. On the simulated benchmarks LIBERO, LIBERO-Plus and RoboTwin 2.0, SpikingWAM achieves competitive success rates with far less energy than ANN methods and surpasses all compared methods on LIBERO-Plus. Real robot experiments further confirm its effectiveness. These results show that a task skeleton lets spiking networks implement WAMs at very low energy, offering a new solution for low power embodied intelligence. Project page: https://wxqnl.github.io/spikingwam/",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-23T04:48:43Z",
-   "updated": "2026-11-23T04:48:43Z",
-   "comment": "",
-   "tags": [
-    "world model",
-    "manipulation",
-    "simulation",
-    "control"
-   ],
-   "summary": {
-    "en": "SpikingWAM uses a sparse task skeleton as the world state to achieve energy-efficient robotic manipulation with competitive success rates across multiple benchmarks.",
-    "zh": "SpikingWAM利用稀疏任务骨架作为世界状态，结合主体帧尖峰编码与网格重合注意力机制，在模拟和真实机器人抓取基准测试中以极低能耗实现了与传统人工神经网络竞争力的成功率，并在LIBERO-Plus上超越了所有对比方法。"
-   },
-   "summary_source": "gemini-3.5-flash-lite",
-   "ax_votes": 0,
-   "ax_visits": 66,
-   "heat": 6.6,
-   "orgs": [
-    {
-     "name": "University of Electronic Science and Technology of China",
-     "ror": "04qr3zq92"
-    },
-    {
-     "name": "Northwestern Polytechnical University",
-     "ror": "01y0j0j86"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30041.jpg",
-   "thumb_w": 397,
-   "thumb_h": 440,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.29375",
    "title": "MusicListenBench: Can Audio LLMs Hear the Difference Yet?",
    "authors": [
@@ -8375,60 +8382,54 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.29453",
-   "title": "What Test-Time Training Corrects in Latent World Models? A Slow-Fast Approach",
+   "id": "2611.30041",
+   "title": "Spiking World-Action Models for Robotic Manipulation",
    "authors": [
-    "Shuaicheng Niu",
-    "Guohao Chen",
-    "Kevin Z. Shen",
-    "Yunbei Zhang",
-    "Peilin Zhao",
-    "Yinan Zhang",
-    "Cyril Leung"
+    "Mingquan Liu",
+    "Peng Zhou",
+    "Shanming Yao",
+    "Shuai Wang",
+    "Simo Wu",
+    "Malu Zhang"
    ],
-   "abstract": "Latent world models plan toward a goal by predicting the outcomes of candidate actions, but under the distribution shift, prediction errors can lead the planner astray. Test-time training using executed actions helps, yet what it corrects and whether its updates should persist across episodes remains unclear. We address both by analyzing the world model's prediction error. On PushObj, an object-pushing task, we probe multiple actions from the same state and decompose the error into an offset shared across actions and an action-dependent component. The offset effectively shifts the planner's goal, and AdaJEPA mainly tracks it: the common shift alone recovers 91% of its planning gain. Part of the offset is episode-specific, so carrying its correction into the next episode does not help and may even hurt. The remaining offset recurs across episodes and action-dependent error can be or needs to be learned and retained from many episodes. Our sft-JEPA therefore uses two learners on different timescales: a fast learner that tracks the offset and resets each episode, and a slow LoRA learner that accumulates recurring knowledge across episodes. Across PushObj, PointMaze, zero-shot planning on RoboCasa (with DINO-WM), and OGBench (with LeWAM), sft-JEPA leads all benchmark averages, improving planning success over AdaJEPA by up to 22 points.",
+   "abstract": "World action models (WAMs) predict how the world responds to actions and offer a promising path toward general embodied intelligence, but they are large and run the network many times per plan, so they are hard to deploy on robots. Spiking neural networks (SNNs) compute with sparse binary spikes and use additions instead of multiplications, which saves power. However, existing WAMs use dense videos as the world state, so a spiking version would spend most of its computation on the background. We therefore introduce SpikingWAM, the first spiking WAM, which uses a sparse task skeleton as the world state. Inspired by biological motor control, which attends only to the key positions of a task, the Task Skeleton State (TSS) keeps the keypoints of the arm and the task objects, and a small spiking front end estimates the object keypoints from images. Body Frame Spike Coding (BFSC) and Grid Coincidence Attention (GCA) keep millimetre precision, and the Persistent Single Step Readout (PSR) runs the network once per plan. On the simulated benchmarks LIBERO, LIBERO-Plus and RoboTwin 2.0, SpikingWAM achieves competitive success rates with far less energy than ANN methods and surpasses all compared methods on LIBERO-Plus. Real robot experiments further confirm its effectiveness. These results show that a task skeleton lets spiking networks implement WAMs at very low energy, offering a new solution for low power embodied intelligence. Project page: https://wxqnl.github.io/spikingwam/",
    "primary": "cs.RO",
    "categories": [
     "cs.RO",
-    "cs.LG"
+    "cs.AI"
    ],
-   "published": "2026-11-22T12:52:53Z",
-   "updated": "2026-11-22T12:52:53Z",
-   "comment": "29 pages, 9 figures, 15 tables",
-   "listed": "2026-11-24",
+   "published": "2026-11-23T04:48:43Z",
+   "updated": "2026-11-23T04:48:43Z",
+   "comment": "",
    "tags": [
     "world model",
-    "benchmark"
+    "manipulation",
+    "simulation",
+    "control"
    ],
+   "summary": {
+    "en": "SpikingWAM uses a sparse task skeleton as the world state to achieve energy-efficient robotic manipulation with competitive success rates across multiple benchmarks.",
+    "zh": "SpikingWAM利用稀疏任务骨架作为世界状态，结合主体帧尖峰编码与网格重合注意力机制，在模拟和真实机器人抓取基准测试中以极低能耗实现了与传统人工神经网络竞争力的成功率，并在LIBERO-Plus上超越了所有对比方法。"
+   },
+   "summary_source": "gemini-3.5-flash-lite",
    "ax_votes": 0,
-   "ax_visits": 69,
-   "heat": 6.9,
-   "sections": [
-    "rl"
-   ],
+   "ax_visits": 66,
+   "heat": 6.6,
    "orgs": [
     {
-     "name": "NTU",
-     "ror": "02e7b5302"
+     "name": "University of Electronic Science and Technology of China",
+     "ror": "04qr3zq92"
     },
     {
-     "logo": "data/logos/ubc.ca.png",
-     "name": "University of British Columbia",
-     "ror": "03rmrcq20"
-    },
-    {
-     "logo": "data/logos/tulane.edu.png",
-     "name": "Tulane University",
-     "ror": "04vmvtb21"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
+     "name": "Northwestern Polytechnical University",
+     "ror": "01y0j0j86"
     }
    ],
-   "thumb": "data/thumbs/2611.29453.jpg",
-   "thumb_w": 618,
+   "thumb": "data/thumbs/2611.30041.jpg",
+   "thumb_w": 397,
    "thumb_h": 440,
+   "listed": "2026-11-24",
+   "sections": [],
    "listed_by": "arxiv"
   },
   {
@@ -9073,6 +9074,47 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.29884",
+   "title": "Particle Belief Representations for Reinforcement Learning under Partial Observability",
+   "authors": [
+    "Himanshu Gupta",
+    "Brendan Crowe",
+    "Christoffer Heckman",
+    "Bradley Hayes",
+    "Zachary Sunberg"
+   ],
+   "abstract": "Particle filters flexibly represent complex, multimodal beliefs but expose them as weighted, unordered sets incompatible with conventional fixed-dimensional policies. We study particle-belief encodings as inputs to reinforcement-learning policies while holding belief estimation and policy optimization fixed. We compare statistical summaries, cumulant-generating-function (CGF) features, and permutation-invariant set encoders. Trainable encoders are learned end-to-end or pretrained through belief reconstruction or task-specific prediction. Across eight tasks, pooling-based set encoders and gradient CGF features are reliable end-to-end, while the Set Transformer achieves the highest performance with appropriate pretraining. Task-specific pretraining helps when its target captures decision-relevant belief structure, whereas reconstruction pretraining and latent alignment provide more selective benefits. For selecting and training particle-belief encoders in partially observable Markov decision processes, our results show that an encoding that reconstructs the belief well is not necessarily a good input for control.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-11-23T01:26:21Z",
+   "updated": "2026-11-23T01:26:21Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 35,
+   "heat": 5.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/colorado.edu.png",
+     "name": "University of Colorado Boulder",
+     "ror": "02ttsq026"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29884.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.29723",
    "title": "ApexID: Hierarchical Learning for Multi-Species Animal Re-Identification",
    "authors": [
@@ -9202,6 +9244,37 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30320",
+   "title": "Accuracy Is Not Evidence: Measuring and Training Evidence Dependence in Video Temporal Grounding",
+   "authors": [
+    "Zijie Jin",
+    "Shuai Zhao",
+    "Haoran Tao",
+    "Chaomin Huang",
+    "Liwen Luo"
+   ],
+   "abstract": "In video temporal grounding, a correct interval can come from finding the event, answering blind or fitting one annotation style, and Recall at IoU scores them alike. We measure evidence dependence, how much the answer rests on the event's frames. Our fixed-answer audit edits either the frames inside the annotated interval or, as a placebo, as many frames elsewhere in the same video, and compares the two drops in the annotated answer's likelihood. Supervised fine-tuning and three public checkpoints trained with IoU-reward reinforcement learning raise the accuracy of Qwen2.5-VL-7B by 9 to 20 points, partly by answering blind and by fitting one annotation. Yet their answers rest on the event no more than the base model's, and the same holds for IoU-reward training on our data at the audit's frame rate. This comparison is a difference of the model's own likelihoods, so we can train on it. A placebo contrast and a bound on the placebo drop rule out learning to react to any edit. With them, evidence dependence rises in all five base models we train, and the weight on clean supervision controls how much. Added to IoU-reward training, the objective raises evidence dependence while keeping the accuracy gain. Masking the event's frames makes the trained models decline or miss the event more often than their base; masking as many other frames does not. The dependence moves to another event when the query names it, and holds on a second dataset and under patch scrambling, an edit never used in training.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-11-23T09:03:10Z",
+   "updated": "2026-11-23T09:03:10Z",
+   "comment": "Preprint, 47 pages. Code, models and data: https://jinzijie-bupt.github.io/Accuracy-Is-Not-Evidence/",
+   "listed": "2026-11-24",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 44,
+   "heat": 5.4,
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.29588",
    "title": "How Multi-Timescale Memory Cools Optimization: Theory and Evidence from AdEMAMix",
    "authors": [
@@ -9262,78 +9335,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.29884",
-   "title": "Particle Belief Representations for Reinforcement Learning under Partial Observability",
-   "authors": [
-    "Himanshu Gupta",
-    "Brendan Crowe",
-    "Christoffer Heckman",
-    "Bradley Hayes",
-    "Zachary Sunberg"
-   ],
-   "abstract": "Particle filters flexibly represent complex, multimodal beliefs but expose them as weighted, unordered sets incompatible with conventional fixed-dimensional policies. We study particle-belief encodings as inputs to reinforcement-learning policies while holding belief estimation and policy optimization fixed. We compare statistical summaries, cumulant-generating-function (CGF) features, and permutation-invariant set encoders. Trainable encoders are learned end-to-end or pretrained through belief reconstruction or task-specific prediction. Across eight tasks, pooling-based set encoders and gradient CGF features are reliable end-to-end, while the Set Transformer achieves the highest performance with appropriate pretraining. Task-specific pretraining helps when its target captures decision-relevant belief structure, whereas reconstruction pretraining and latent alignment provide more selective benefits. For selecting and training particle-belief encoders in partially observable Markov decision processes, our results show that an encoding that reconstructs the belief well is not necessarily a good input for control.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.RO"
-   ],
-   "published": "2026-11-23T01:26:21Z",
-   "updated": "2026-11-23T01:26:21Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 35,
-   "heat": 5.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/colorado.edu.png",
-     "name": "University of Colorado Boulder",
-     "ror": "02ttsq026"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29884.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30320",
-   "title": "Accuracy Is Not Evidence: Measuring and Training Evidence Dependence in Video Temporal Grounding",
-   "authors": [
-    "Zijie Jin",
-    "Shuai Zhao",
-    "Haoran Tao",
-    "Chaomin Huang",
-    "Liwen Luo"
-   ],
-   "abstract": "In video temporal grounding, a correct interval can come from finding the event, answering blind or fitting one annotation style, and Recall at IoU scores them alike. We measure evidence dependence, how much the answer rests on the event's frames. Our fixed-answer audit edits either the frames inside the annotated interval or, as a placebo, as many frames elsewhere in the same video, and compares the two drops in the annotated answer's likelihood. Supervised fine-tuning and three public checkpoints trained with IoU-reward reinforcement learning raise the accuracy of Qwen2.5-VL-7B by 9 to 20 points, partly by answering blind and by fitting one annotation. Yet their answers rest on the event no more than the base model's, and the same holds for IoU-reward training on our data at the audit's frame rate. This comparison is a difference of the model's own likelihoods, so we can train on it. A placebo contrast and a bound on the placebo drop rule out learning to react to any edit. With them, evidence dependence rises in all five base models we train, and the weight on clean supervision controls how much. Added to IoU-reward training, the objective raises evidence dependence while keeping the accuracy gain. Masking the event's frames makes the trained models decline or miss the event more often than their base; masking as many other frames does not. The dependence moves to another event when the query names it, and holds on a second dataset and under patch scrambling, an edit never used in training.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-11-23T09:03:10Z",
-   "updated": "2026-11-23T09:03:10Z",
-   "comment": "Preprint, 47 pages. Code, models and data: https://jinzijie-bupt.github.io/Accuracy-Is-Not-Evidence/",
-   "listed": "2026-11-24",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 43,
-   "heat": 5.3,
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.31160",
    "title": "Habitats: A Framework for Open-Ended Evolution of Agent Objectives",
    "authors": [
@@ -9386,6 +9387,47 @@
    "heat": 5.1,
    "listed": "2026-11-24",
    "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.29856",
+   "title": "World Models Are the Right Foundation for Simulating Mars Terraforming",
+   "authors": [
+    "Sameera S Kashyap",
+    "Akshitha Nagaraj",
+    "Razvan Marinescu"
+   ],
+   "abstract": "Terraforming Mars is a long-horizon, action-conditioned control problem that requires predicting atmospheric responses to interventions over centuries to identify effective policies. This position paper argues that physics-regularized recurrent state-space world models are the most promising foundation for this setting. Data-driven climate emulators lack action-conditioning, and physics-based general circulation models (GCMs) are too expensive for policy search. Among learned world models, recurrent state-space architectures with physics constraints are better suited than transformer-based alternatives: they provide native uncertainty quantification through their stochastic-deterministic decomposition, remain stable under sparse non-terrestrial training data, and enforce physical consistency at each rollout step. To make this position concrete, we describe a potential architecture combining JEPA-inspired latent encoding, universal differential equation constraints, and a Dreamer-lineage planning head. We also introduce MarsWorld, an open benchmark proposal for intervention-conditioned planetary world models, and discuss broader implications and objections.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "astro-ph.EP",
+    "astro-ph.IM"
+   ],
+   "published": "2026-11-23T00:29:34Z",
+   "updated": "2026-11-23T00:29:34Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "world model",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 51,
+   "heat": 5.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ucsc.edu.png",
+     "name": "UC Santa Cruz",
+     "ror": "03s65by71"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29856.jpg",
+   "thumb_w": 374,
+   "thumb_h": 440,
    "listed_by": "arxiv"
   },
   {
@@ -9472,47 +9514,6 @@
    "thumb_h": 213,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.29856",
-   "title": "World Models Are the Right Foundation for Simulating Mars Terraforming",
-   "authors": [
-    "Sameera S Kashyap",
-    "Akshitha Nagaraj",
-    "Razvan Marinescu"
-   ],
-   "abstract": "Terraforming Mars is a long-horizon, action-conditioned control problem that requires predicting atmospheric responses to interventions over centuries to identify effective policies. This position paper argues that physics-regularized recurrent state-space world models are the most promising foundation for this setting. Data-driven climate emulators lack action-conditioning, and physics-based general circulation models (GCMs) are too expensive for policy search. Among learned world models, recurrent state-space architectures with physics constraints are better suited than transformer-based alternatives: they provide native uncertainty quantification through their stochastic-deterministic decomposition, remain stable under sparse non-terrestrial training data, and enforce physical consistency at each rollout step. To make this position concrete, we describe a potential architecture combining JEPA-inspired latent encoding, universal differential equation constraints, and a Dreamer-lineage planning head. We also introduce MarsWorld, an open benchmark proposal for intervention-conditioned planetary world models, and discuss broader implications and objections.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "astro-ph.EP",
-    "astro-ph.IM"
-   ],
-   "published": "2026-11-23T00:29:34Z",
-   "updated": "2026-11-23T00:29:34Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "world model",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 51,
-   "heat": 5.1,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/ucsc.edu.png",
-     "name": "UC Santa Cruz",
-     "ror": "03s65by71"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29856.jpg",
-   "thumb_w": 374,
-   "thumb_h": 440,
    "listed_by": "arxiv"
   },
   {

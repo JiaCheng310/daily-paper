@@ -1,0 +1,845 @@
+{
+ "date": "2026-12-03",
+ "category": "all",
+ "source": "hot",
+ "papers": [
+  {
+   "id": "2612.02557",
+   "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+   "authors": [
+    "Kehan Li",
+    "Kun Xiang",
+    "Zesen Cheng",
+    "Pengchong Qiao",
+    "Minghao Zhu",
+    "Bohan Hou",
+    "Xin Li",
+    "Minghua Zeng",
+    "Siteng Huang",
+    "Yaxi Zhao",
+    "Xu Wang",
+    "Siheng Li",
+    "Chengju Liu",
+    "Jianfei Yang",
+    "Deli Zhao",
+    "Mingxiu Chen"
+   ],
+   "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-01T18:32:32Z",
+   "updated": "2026-12-01T18:32:32Z",
+   "comment": "Technical Report",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "robotics",
+    "RL",
+    "manipulation"
+   ],
+   "hf_upvotes": 10,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 10.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "MolinX Team"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02557.jpg",
+   "thumb_w": 640,
+   "thumb_h": 213,
+   "summary": {
+    "zh": "Neso 让 4B 与 27B 的 LLM 直接从指令、视觉观测和机器人状态输出末端执行器命令，用树状课程、可验证任务进度和分阶段上下文退火在 LIBERO-Spatial 上做 RL，把 Neso-27B 成功率从 0.2% 提到 70.6%，蒸馏出的 Neso-4B 达 71.6%。",
+    "en": "Neso trains 4B and 27B LLM robot-use agents to output end-effector commands directly, using tree-structured curriculum RL; Neso-27B rises from 0.2% to 70.6% on LIBERO-Spatial, and distilled Neso-4B reaches 71.6%."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.40798",
+   "title": "AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly",
+   "authors": [
+    "Lian Fu",
+    "Fengbi Lan",
+    "Ruihan Yu",
+    "Kaipeng Zhang",
+    "Zhixiang Wang"
+   ],
+   "abstract": "Articulated 3D assets, doors, drawers, faucets, appliances, are essential ingredients for physical simulation, embodied AI training, and interactive content, yet authoring them remains expensive, because every part must be placed at the right pose and scale and every joint must be given the right pivot and axis. Feed-forward models are trained on a fixed set of categories and struggle with out-of-distribution objects, and procedural scripts must be written by hand for every new category. LLM agents that operate 3D tools generalize further, but they follow a procedure that a human writes once, so the same mistakes recur on every object. We instead let this procedure, the agent's Skill, improve from its own experience. An LLM-driven agent is given separate part meshes, a reference image, and a kinematic template, and must produce a valid description file. We present AgentAssemble, a self-improvement framework with two nested loops. In the inner Runtime Assembly Loop, an Executor agent assembles the parts under the current Skill, while a Runtime Validator script checks intermediate results without ground truth. In the outer Self-Improvement Loop, a GT-based Evaluator script scores each predicted URDF kinematically, invariant to naming, axis sign, and offset placement, and a Skill Evolver agent rewrites the Skill, including its checks and helper tools, from the resulting diagnostics. Both loops run on a lightweight, agent-native simulation and rendering engine on which many agents assemble in parallel. We also introduce ArtiAssembly, a benchmark of 300 articulated objects with ground-truth URDFs and sanitized part meshes. Experiments show that, through self-improvement alone and without any human edit, AgentAssemble raises the fitness on objects of held-out categories from 0.474 to 0.681, and that the improved Skill transfers to other Executor models.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-30T09:46:01Z",
+   "updated": "2026-11-30T09:46:01Z",
+   "comment": "32 pages, 11 figures, 12 tables. Project page: https://alaya-lab.github.io/AgentAssemble/",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "agents",
+    "3D",
+    "robotics",
+    "benchmark"
+   ],
+   "hf_upvotes": 7,
+   "ax_votes": 0,
+   "ax_visits": 11,
+   "heat": 8.1,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Alaya Lab"
+    },
+    {
+     "name": "University of Tokyo"
+    }
+   ],
+   "thumb": "data/thumbs/2611.40798.jpg",
+   "thumb_w": 640,
+   "thumb_h": 213,
+   "summary": {
+    "zh": "AgentAssemble 以双层自改进循环让 LLM agent 从自身经验重写装配 Skill：内层 Executor 在无真值校验下装配部件，外层用运动学不变的 URDF 评分驱动 Skill Evolver 改写 Skill；在 300 个铰接物体的 ArtiAssembly 基准上，未见类别的 fitness 从 0.474 升至 0.681，且改进后的 Skill 可迁移到其他 Executor 模型。",
+    "en": "AgentAssemble uses two nested self-improvement loops: an Executor assembles articulated 3D parts under a Skill, and a Skill Evolver rewrites it from kinematics-invariant URDF scores. On the 300-object ArtiAssembly benchmark, held-out-category fitness rises from 0.474 to 0.681 and transfers across Executor models."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.00215",
+   "title": "GRAVITY: Physically Grounded Audio-Visual Object Removal",
+   "authors": [
+    "Zijun Cui",
+    "Weiguo Pian",
+    "Kai Wang",
+    "Saksham Singh Kushwaha",
+    "Sayan Nag",
+    "Qi Chen",
+    "Kuldeep Kulkarni",
+    "Yapeng Tian"
+   ],
+   "abstract": "Removing an object from interactions changes the state of the world, and a different state leads to a different future: other objects could take new paths, contact new objects of different materials, and make new sounds. Recent video object removal methods begin to delete an object together with some of its effects: if a hand were deleted, the balloon it held would float up. However, these models fail when the removal leads to new contacts with different objects, and they do not generate the sounds of these new contacts. We introduce physically grounded audio-visual object removal, a new task that requires the edited audio and video to follow the causal consequences described in the removal instruction consistently with mechanics and acoustics. To observe how the same scene evolves from different world states, we simulate each scene with and without the target object in Isaac Sim and solve for the sound with modal synthesis and a GPU-accelerated wave solver. From these simulations, we build IsaacWave, the first dataset of its kind, with 49.6 hours of audio and video counterfactual pairs. We then train GRAVITY by fine-tuning a pretrained joint audio-video diffusion model (LTX-2.5) on IsaacWave and using two control branches to condition the model on a visual mask and an audio mask. On simulated scenes, given the same instructions, GRAVITY generates the new contacts and their sounds more faithfully than video removal, audio-visual editing, and cascaded methods, including those fine-tuned on IsaacWave. Trained only in simulation, GRAVITY generalizes what it learns to recordings of the real world. Removing an object is one of many ways to change the state of the world. We will release IsaacWave and we hope it will serve as a testbed for research on audio-visual world models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.SD"
+   ],
+   "published": "2026-11-30T19:11:29Z",
+   "updated": "2026-11-30T19:11:29Z",
+   "comment": "Project page: https://zijuncui.com/GRAVITY/",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "world model",
+    "dataset"
+   ],
+   "hf_upvotes": 11,
+   "ax_votes": 1,
+   "ax_visits": 4,
+   "heat": 12.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "University of Texas at Dallas"
+    },
+    {
+     "name": "ELLIS Institute Finland"
+    },
+    {
+     "logo": "data/logos/aalto.fi.png",
+     "name": "Aalto University",
+     "ror": "020hwjq30"
+    },
+    {
+     "logo": "data/logos/utoronto.ca.png",
+     "name": "University of Toronto",
+     "ror": "03dbr7087"
+    },
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    }
+   ],
+   "thumb": "data/thumbs/2612.00215.jpg",
+   "thumb_w": 640,
+   "thumb_h": 249,
+   "summary": {
+    "zh": "物理落地的视听物体移除任务，在Isaac Sim中仿真有无目标物体的场景并用模态合成与GPU波动求解器生成声音，构建49.6小时视听反事实对数据集IsaacWave，基于LTX-2.5微调并以视觉和音频掩码双控制分支训练GRAVITY，在仿真场景中比视频移除、视听编辑和级联方法更忠实地生成新接触及其声音，并能泛化到真实世界录像。",
+    "en": "Physically grounded audio-visual object removal; builds IsaacWave (49.6h counterfactual audio-video pairs) via Isaac Sim with modal synthesis and a GPU wave solver, and fine-tunes LTX-2.5 with visual and audio mask control branches into GRAVITY, which outperforms video removal, audio-visual editing, and cascaded baselines on simulated scenes and generalizes to real recordings."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.03426",
+   "title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+   "authors": [
+    "Mingxin Wang",
+    "Enyi Wang",
+    "Yikun Wang",
+    "Haoning Wu",
+    "Chuxi Xu",
+    "Bowen Jing",
+    "Bin Qian",
+    "Yingdong Hu",
+    "Yan Wang",
+    "Houde Liu"
+   ],
+   "abstract": "World action models (WAMs) have demonstrated promising capabilities in robotic manipulation, yet their limited access to historical observations hinders performance on memory-dependent tasks. Retaining extensive history incurs substantial computational costs, while aggressive compression risks discarding crucial temporal dynamics and fine-grained spatial details. To address these challenges, we propose MemE-WAM, a memory-efficient world action model that combines multiscale visual context with latent transition (LT) supervision. Our multiscale representation preserves recent observations at higher spatiotemporal resolutions while progressively compressing distant history, enabling efficient long-term context modeling. Crucially, rather than jointly generating latent actions for policy inference, we employ a training-only latent-action expert to predict past and future transitions, shaping compressed historical representations to retain task-relevant spatiotemporal information without additional inference-time computation. Extensive experiments demonstrate strong performance on RMBench (87.0%), RoboMME (69.5%), and real-world manipulation tasks. For action-chunk inference, MemE-WAM achieves a 2.8$\\times$ speedup over LingBot-VA by default and a 4.0$\\times$ speedup when both models use the same optimizations. These results highlight the effectiveness of LT-supervised multiscale memory for efficient long-horizon robotic manipulation.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-02T08:55:40Z",
+   "updated": "2026-12-02T08:55:40Z",
+   "comment": "Project website: https://thu-wangmx.github.io/MemE-WAM/",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "robotics",
+    "world model",
+    "efficiency",
+    "manipulation"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 3.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "name": "Spirit AI"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "University of Manchester",
+     "ror": "027m9bs27"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03426.jpg",
+   "thumb_w": 440,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "MemE-WAM 用多尺度视觉上下文保存近期高分辨率观测、渐进压缩远期历史，并以仅训练时的 latent-action expert 做潜在转移监督，在 RMBench 达 87.0%、RoboMME 69.5%，动作块推理比 LingBot-VA 快 2.8 倍。",
+    "en": "MemE-WAM combines multiscale visual memory with training-only latent transition supervision, reaching 87.0% on RMBench and 69.5% on RoboMME while speeding up action-chunk inference 2.8x over LingBot-VA."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.03216",
+   "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+   "authors": [
+    "Yiqian Zhang",
+    "Xiangzhao Hao",
+    "Yi Song",
+    "Yichen Zhang",
+    "Zhenyu Zhang",
+    "Shijie Wang",
+    "Jiaxu Miao",
+    "Shuohuan Wang",
+    "Jun Yu",
+    "Junchi Yan"
+   ],
+   "abstract": "Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging. Rather than relying on independent diffusion backbones or auxiliary VAE representations, we introduce Beers, an end-to-end UMM that directly preserves the native visual encoder and language backbone of a pretrained VLM, fully sharing multimodal computation across understanding, generation, and editing. To address the challenges of direct RGB prediction, we introduce a Dimension Bottleneck into the gated detail-residual pathway and append three Transformer blocks in the pixel prediction head. Furthermore, we construct a progressive training paradigm by incorporating Masked Image Reconstruction during pretraining and continuously co-training on instruction-based editing, which mitigates task conflicts, enables a smooth transfer from understanding to generation, and unlocks zero-shot generalization to multi-turn image editing. Extensive experiments demonstrate that Beers achieves state-of-the-art generation performance among UMMs of comparable scale while nearly fully preserving the VLM's understanding capabilities.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-02T05:53:48Z",
+   "updated": "2026-12-02T05:53:48Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "VLM",
+    "image generation",
+    "multimodal",
+    "pretraining"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 2.0,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/baidu.com.png",
+     "name": "Baidu"
+    },
+    {
+     "name": "HDU"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "CASIA"
+    },
+    {
+     "name": "HITSZ"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03216.jpg",
+   "thumb_w": 640,
+   "thumb_h": 238,
+   "summary": {
+    "zh": "Beers 在预训练 VLM 原生的视觉编码器与语言骨干上端到端直接做像素空间生成，通过门控细节残差路径中的 Dimension Bottleneck 与三个 Transformer 块构成的像素预测头，结合预训练阶段的 Masked Image Reconstruction 与指令编辑持续联合训练，在同规模 UMM 中取得 SOTA 生成性能并几乎完整保留理解能力，还支持零样本多轮图像编辑。",
+    "en": "Beers builds an end-to-end UMM on a pretrained VLM's native encoder and language backbone, adding a Dimension Bottleneck gated detail-residual pathway and a three-block pixel head; masked image reconstruction pretraining plus instruction-editing co-training yields state-of-the-art same-scale generation while preserving understanding."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.03276",
+   "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
+   "authors": [
+    "Zhifeng Gu",
+    "Ying Chen",
+    "Zhe Hu",
+    "Rui Jiang",
+    "Zhengjie Zhang",
+    "Lei Yi",
+    "Wenwei Zhang",
+    "Yixiao Ge",
+    "Bing Wang"
+   ],
+   "abstract": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve together. We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution. At its core is a Compositional Experience Graph that explicitly represents experiences and their relations. State-Grounded Experience Composition retrieves paths connecting current and target states, composing experiences from different tasks to guide execution in new tasks. Joint Experience Evolution uses execution trajectories and usage feedback to jointly plan updates to experiences and their relations while accounting for their dependencies. Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-02T06:51:26Z",
+   "updated": "2026-12-02T06:51:26Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "robotics",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/polyu.edu.hk.png",
+     "name": "Hong Kong Polytechnic University",
+     "ror": "0030zas98"
+    },
+    {
+     "logo": "data/logos/xiaopeng.com.png",
+     "name": "XPENG",
+     "ror": "05a5cgn70"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03276.jpg",
+   "thumb_w": 640,
+   "thumb_h": 296,
+   "summary": {
+    "zh": "EmbodiEvo 用执行反馈驱动经验的持续演化：以 Compositional Experience Graph 显式表示经验及其关系，检索连接当前与目标状态的路径组合经验，并联合规划经验与关系更新；在 EB-Habitat、EB-ALFRED、EmbodiedCLBench 上分别超过最强基线 9.0%、5.7%、10.0%。",
+    "en": "EmbodiEvo uses execution feedback to continually evolve an explicit Compositional Experience Graph of experiences and their relations, composing cross-task paths and jointly planning updates; it beats the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.41228",
+   "title": "Supervise Relations, Not Answers: Relational State Identification for Spatial World Models",
+   "authors": [
+    "Yihao Hu",
+    "Pan Wang",
+    "Yitong Lin",
+    "Xianglong Zeng",
+    "Deyuan Liu",
+    "Mingda Wan",
+    "Hang Wang",
+    "Yongqi Tong",
+    "Wei Wu",
+    "Zhihao Wen"
+   ],
+   "abstract": "Spatial answers do not uniquely determine the world they describe: two visual histories can agree on when a sink and a plant appeared together but not on which way the observer turned. Trained on one answer at a time, a model can therefore merge histories that other questions must tell apart, which we call query-induced state aliasing. We instead cast spatial representation learning as relational state identification: a representation should keep every distinction that a family of grounded operations needs. WorldIDE, an 8B vision-language model fine-tuned on four complementary relation families (categorical, metric, trajectory, and observer motion) with source-verifiable targets, improves mean accuracy on OST-Bench, UCS-Bench, and SIS-Bench by 13.25 points over its matched base model. Controlled history pairs show that WorldIDE better separates histories that differ in timing, and geometric probes find that models with similar accuracy can recover spatial quantities with different consistency. In short, relations teach what single answers leave out, and probes reveal what accuracy alone hides.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-30T14:01:49Z",
+   "updated": "2026-11-30T14:01:49Z",
+   "comment": "41 pages",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "VLM",
+    "world model",
+    "reasoning",
+    "benchmark"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 1.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Ant International"
+    },
+    {
+     "name": "Westlake University",
+     "ror": "05hfa4n20"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    }
+   ],
+   "thumb": "data/thumbs/2611.41228.jpg",
+   "thumb_w": 391,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "WorldIDE 用类别、度量、轨迹、观察者运动四类关系监督 8B 视觉语言模型，在 OST-Bench、UCS-Bench、SIS-Bench 上平均准确率较匹配基座模型提升 13.25 分，并能更好区分时序不同的历史。",
+    "en": "WorldIDE fine-tunes an 8B VLM with four relation families—categorical, metric, trajectory, and observer motion—raising mean accuracy by 13.25 points over its base model on OST-Bench, UCS-Bench, and SIS-Bench."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.03165",
+   "title": "DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation",
+   "authors": [
+    "Zhongjin Luo",
+    "Haiyang Sun",
+    "Naiyu Fang",
+    "Zhenwei Wu",
+    "Shuhan Fang",
+    "Zhoujian Li",
+    "Siyuan Huang",
+    "Jianbo Liu",
+    "Hongsheng Li"
+   ],
+   "abstract": "Large-scale demonstration datasets and standardized benchmarks have advanced gripper-based manipulation, yet extending this progress to dexterous hands requires resources that capture fine-grained hand-object interactions within functional tasks. Script-based generators require task-specific engineering, while teleoperation incurs substantial operator effort, limiting the behaviors available for learning and evaluation. We introduce DexUnison, a simulation benchmark comprising 100 tabletop tasks across diverse application settings, covering sustained in-hand manipulation and independent finger actuation within functional activities. Each task pairs demonstrations for policy learning with executable environments, configurable initial states, and task-specific evaluators. We propose DexFactory, an automated Data Engine coordinating scene construction, manipulation synthesis, and evaluator generation. Code-as-Policy (CaP) generates task objects and control programs from language prompts, while reference-guided reinforcement learning transforms retargeted human interactions from videos and 3D data into robot policies. These learned policies provide demonstrations and callable skills, connecting dexterous contact control with CaP's geometric reasoning and task sequencing. CaP incorporates a recursive self-improvement (RSI) mechanism, coupling within-task debugging with cross-task reuse of validated code and procedural knowledge to support incremental benchmark expansion. Evaluation of representative policies shows that DexUnison remains highly challenging, establishing a testbed for advancing reliable dexterous manipulation. The project page is available at https://dexunison.github.io/",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-12-02T05:07:57Z",
+   "updated": "2026-12-02T05:07:57Z",
+   "comment": "Project page: https://dexunison.github.io/",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "robotics",
+    "manipulation",
+    "benchmark",
+    "dataset"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 1.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "ACE Robotics"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "CPII under InnoHK"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03165.jpg",
+   "thumb_w": 640,
+   "thumb_h": 437,
+   "summary": {
+    "zh": "DexUnison 构建了包含 100 个桌面任务的仿真基准，覆盖灵巧手持续手内操作与独立手指控制，并配套演示数据、可执行环境与任务评估器；配套的 DexFactory 数据引擎用 Code-as-Policy 与参考引导强化学习自动生成演示与技能，代表性策略评测显示该基准仍具高难度。",
+    "en": "DexUnison is a 100-task simulated benchmark for dexterous hands covering in-hand manipulation and finger actuation, with demos and evaluators; the DexFactory data engine auto-generates demonstrations via Code-as-Policy and reference-guided RL, and representative policies still struggle."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.02645",
+   "title": "Self-tuning Evolutionary Search in Quantum Circuits for Classification and Continuous Control",
+   "authors": [
+    "Devroop Kar",
+    "Ryan Vogt",
+    "Travis Desell"
+   ],
+   "abstract": "Evolutionary quantum architecture search can discover compact variational circuits, but its performance depends on how circuits are trained and how crossover and mutation generate new candidates. We extend simplex hyperparameter optimization (SHO) in EXAQC to evolve the settings that govern quantum circuit search alongside the circuits and their training hyperparameters. In island populations, SHO uses settings from donor genomes to propose crossover rates, mutation counts, and selection weights for eight mutation operators. Each proposal governs how the next circuit is generated. Drawing donors from the target island allows different operator settings to be explored in parallel. We evaluate SHO on four UCI classification datasets and five reinforcement learning environments. In classification, after 2,000 genome evaluations, SHO reduces mean final loss by 20% on Iris and 48% on Wine relative to fixed island settings. In reinforcement learning, after 10,000 evaluations, CartPole reaches a return of 500 in every run, and Walker2d achieves a mean weighted return of $1069 \\pm 294$ across island topologies. Learning rates change most consistently across tasks, while crossover and mutation settings generally stay near their initial values. The results show which settings change when SHO uses fitness to guide updates and how islands can adapt the rules they use to generate new circuits.",
+   "primary": "cs.NE",
+   "categories": [
+    "cs.NE",
+    "cs.AI",
+    "cs.LG",
+    "quant-ph"
+   ],
+   "published": "2026-12-01T19:22:07Z",
+   "updated": "2026-12-01T19:22:07Z",
+   "comment": "Submitted to EvoLearn 2027 (part of EvoStar 2027)",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Rochester Institute of Technology",
+     "ror": "00v4yb702",
+     "logo": "data/logos/rit.edu.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02645.jpg",
+   "thumb_w": 393,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "将 simplex 超参数优化（SHO）扩展至 EXAQC，在岛屿种群中用供体基因组演化交叉率、变异数与选择权重，从而在量子电路搜索中同步调整搜索规则；在 Iris 和 Wine 分类任务上相较固定岛屿设置分别降低 20% 和 48% 的最终损失，CartPole 每次运行都达到 500 回报，Walker2d 平均加权回报为 1069±294。",
+    "en": "Extending simplex hyperparameter optimization (SHO) in EXAQC, donor genomes from island populations evolve crossover rates, mutation counts and selection weights for quantum circuit search. On Iris and Wine, final loss drops 20% and 48% versus fixed island settings; CartPole reaches return 500 in every run and Walker2d averages 1069±294."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.02821",
+   "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+   "authors": [
+    "Zijian Chen",
+    "Gonçalo Faria",
+    "Jingming Zhuo",
+    "Rulin Shao",
+    "Shashank Gupta",
+    "Dongfu Jiang",
+    "Luke Zettlemoyer",
+    "Pang Wei Koh",
+    "Noah A. Smith",
+    "Faeze Brahman",
+    "Pradeep Dasigi",
+    "Akari Asai"
+   ],
+   "abstract": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and verifiers grounded in the collection, and expands the local search corpus with web pages an agent is likely to issue queries for. We use DR-Anything to construct training environments for general web search, finance, and science. Local retrieval reduces search wait time per rollout 233-fold, enabling substantially higher training throughput without per-query API fees. We observe no sim-to-real gap across the three domains, with agents trained in simulation matching the performance of those trained using live search. Trained entirely in these simulated environments, our model, DR-Tulu2-4B, sets a new state of the art among open Deep Research agents on 9 of 10 diverse benchmarks, outperforming specialized agents nearly 10 times its size and on par with general models nearly 100 times its size.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-01T21:56:20Z",
+   "updated": "2026-12-01T21:56:20Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "RL",
+    "retrieval",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Allen Institute for AI",
+     "ror": "05w520734",
+     "logo": "data/logos/allenai.org.png"
+    },
+    {
+     "logo": "data/logos/uwaterloo.ca.png",
+     "name": "University of Waterloo",
+     "ror": "01aff2v68"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    },
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02821.jpg",
+   "thumb_w": 383,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "DR-Anything 联合设计研究任务与模拟搜索环境，构建通用网络、金融、科学三类训练环境，使单次 rollout 检索等待降低 233 倍；纯模拟训练的 DR-Tulu2-4B 在 10 个基准中 9 个达开源 Deep Research agent 最优，超过近 10 倍规模专用模型，媲美近 100 倍规模通用模型。",
+    "en": "DR-Anything co-designs research tasks and simulated search environments, cutting per-rollout retrieval wait 233-fold; trained purely in simulation, DR-Tulu2-4B sets state of the art on 9 of 10 Deep Research benchmarks among open agents."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.02901",
+   "title": "Q-Map Fusion: Recovering Shared World Models from Frozen Value Functions",
+   "authors": [
+    "Fangzhou Lin",
+    "Shuo Xing",
+    "Xin Li",
+    "Wenbin He",
+    "Zhengzhong Tu",
+    "Liu Ren"
+   ],
+   "abstract": "Value functions in reinforcement learning are tied to specific rewards and termination rules, yet tasks within the same environment share the underlying transition dynamics. We study how value functions learned separately across tasks can be consolidated after training to support planning for new objectives. Building on Bellman inversion, we treat frozen Q-functions as complementary linear measurements of the unknown transition law and propose Q-Map Fusion to jointly fit a single shared dynamics model. Model recovery relies only on the source Q-functions and known task specifications, requiring no training trajectories, no updates to the source networks, and no additional environment interaction. Once recovered, the shared model supports multi-step planning under unseen rewards, new safety or termination constraints, and shifted state coordinates. For finite-state recovery, our theoretical analysis establishes two properties of multi-task value inversion. First, accurate planning does not require uniquely identifying the full transition matrix: a one-step backup for a new task is controlled whenever its next-state value function is well approximated by the source Bellman measurements and a constant offset. Second, because value estimation errors enter both current and successor states, redundant or nearly collinear tasks can amplify noise through large representation coefficients, whereas diverse tasks resolve transition ambiguities with better-conditioned representations. Experiments across FourRooms (deterministic, windy, and nonlocal teleporting dynamics) and continuous control (MountainCar, Pendulum, and Reacher) show effective dynamics recovery and planning on held-out tasks. Matched-budget and controlled perturbation studies further verify that task complementarity and robustness to value errors jointly govern the benefit of fusing additional Q-functions.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-01T23:43:30Z",
+   "updated": "2026-12-01T23:43:30Z",
+   "comment": "24 pages, 8 figures, 17 tables",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "world model",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/tamu.edu.png",
+     "name": "Texas A&M University",
+     "ror": "01f5ytq51"
+    },
+    {
+     "name": "Worcester Polytechnic Institute",
+     "ror": "05ejpqr48",
+     "logo": "data/logos/wpi.edu.png"
+    },
+    {
+     "name": "Tohoku University",
+     "ror": "01dq60k83",
+     "logo": "data/logos/dei.tohoku.ac.jp.png"
+    },
+    {
+     "name": "Bosch",
+     "logo": "data/logos/bosch.com.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02901.jpg",
+   "thumb_w": 366,
+   "thumb_h": 420,
+   "summary": {
+    "zh": "Q-Map Fusion 将冻结的 Q 函数视为转移规律的互补线性测量，无需轨迹、网络更新或环境交互即可联合拟合共享动力学模型；实验在 FourRooms 与 MountainCar、Pendulum、Reacher 上实现有效的动力学恢复与样本外任务规划。",
+    "en": "Q-Map Fusion treats frozen Q-functions as complementary linear measurements of transition dynamics, jointly fitting a shared model without trajectories or environment interaction; experiments on FourRooms and continuous control show effective dynamics recovery and held-out task planning."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.02991",
+   "title": "Hybrid Quantum--Classical Proximal Policy Optimization with Variational Quantum Circuits",
+   "authors": [
+    "Sheng-Chieh Tseng",
+    "Samuel Yen-Chi Chen",
+    "Ying-Jer Kao"
+   ],
+   "abstract": "Variational quantum algorithms (VQAs) provide a promising route for leveraging noisy intermediate-scale quantum (NISQ) devices and quantum simulators in machine learning. In this work, we propose an end-to-end hybrid quantum--classical reinforcement learning (RL) architecture in which a variational quantum circuit (VQC) replaces the conventional deep neural network feature extractor. Using amplitude embedding, we encode a structured partial observation vector (151 features, zero-padded to 256 dimensions) into an 8-qubit quantum state and integrate the resulting quantum representation into the Proximal Policy Optimization (PPO) framework for stable policy updates. Experiments on MiniGrid demonstrate that the proposed hybrid PPO agent trains faster and more stably than hybrid baselines built on Advantage Actor--Critic (A2C) and Double Deep Q-Network (DDQN) under a shared 50{,}000-episode budget. On MiniGrid 5 by 5 Empty, PPO reaches the theoretical optimal-return level at approximately 20{,}000 episodes and surpasses the best performance of A2C and DDQN within fewer than 10{,}000 episodes, whereas A2C remains below the optimal level at 50{,}000 episodes and DDQN fails to reach the optimum and exhibits late-stage performance degradation within the same 50{,}000-episode budget. We further observe favorable trainable-parameter efficiency in noiseless simulation: the VQC-based agent, with 303 total trainable parameters (80 quantum; 223 classical), achieves performance comparable to classical baselines requiring on the order of 1000 parameters.",
+   "primary": "quant-ph",
+   "categories": [
+    "quant-ph",
+    "cs.LG"
+   ],
+   "published": "2026-12-02T02:02:24Z",
+   "updated": "2026-12-02T02:02:24Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "efficiency",
+    "theory"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "National Taiwan University",
+     "ror": "05bqach95"
+    },
+    {
+     "name": "Brookhaven National Laboratory",
+     "ror": "02ex6cf31",
+     "logo": "data/logos/bnl.gov.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02991.jpg",
+   "thumb_w": 640,
+   "thumb_h": 215,
+   "summary": {
+    "zh": "混合量子-经典强化学习架构，用振幅编码将151维观测（补零至256维）编码为8量子比特变分量子电路（VQC）取代深度网络特征提取器，接入PPO。MiniGrid 5x5 Empty上约2万回合达最优回报，少于1万回合超越A2C与DDQN最佳表现；VQC智能体仅303个可训练参数（80量子+223经典）即媲美约千参数经典基线。",
+    "en": "A variational quantum circuit replaces the deep feature extractor in PPO, encoding 151-dim observations via amplitude embedding into 8 qubits; on MiniGrid 5x5 Empty it reaches optimal return in ~20k episodes, beats A2C/DDQN within 10k, using only 303 trainable parameters."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.03065",
+   "title": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
+   "authors": [
+    "Zechao Chen",
+    "Sijie Wang",
+    "Zheng Bian",
+    "Xiang Li",
+    "Runping Chen",
+    "Dabiao Huang",
+    "Zeyong Cai",
+    "Jianshe Zhang",
+    "Zhe Liu",
+    "Jiayu Pan",
+    "Yonghan Dong",
+    "Yaoyuan Wang"
+   ],
+   "abstract": "We introduce a task construction method for evaluating coding agents on full-lifecycle LLM infrastructure engineering. Each task fixes the model workload, required computation, state transitions, and performance objectives while leaving implementation choices open. Using this method, we construct AscendInfraBench: 24 tasks on Ascend NPUs across Pre-Training, Reinforcement Learning (RL) Training, and Serving, spanning 4 engineering scopes---Implementation Optimization, Joint Optimization, Model Adaptation, and Open Build. We evaluate 9 agents in 216 runs under a 2-hour development budget per task, analyzing correctness and performance improvement. Our study yields 3 findings: (1) Agents can already optimize supplied implementations, integrate new models, and independently build complete infrastructure, yet these scopes test distinct engineering capabilities---agents show different strengths in correct delivery and speedup across Pre-Training, RL Training, and Serving. (2) Development trajectories reveal agents choosing system architectures, diagnosing bottlenecks and correctness bugs, and using runtime feedback to validate or revise their designs. (3) Performance optimization often changes how computation, state transitions, and execution dependencies are implemented, and agents still struggle to achieve real speedups while preserving correctness. This weakness is particularly pronounced in RL Training, where model computation, training updates, weight transfer, and subsequent generation must be correctly integrated. https://ascendinfrabench.github.io/",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-02T03:22:47Z",
+   "updated": "2026-12-02T03:22:47Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark",
+    "agents",
+    "code",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/huawei.com.png",
+     "name": "Huawei"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/neu.edu.png",
+     "name": "Northeastern University",
+     "ror": "03awzbc87"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03065.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "AscendInfraBench 在 Ascend NPU 上构建了 24 个覆盖预训练、RL 训练与推理服务的全生命周期基础设施工程任务，并用 9 个 coding agent 执行 216 次、每次限时 2 小时的评测，发现 agent 已能优化实现和搭建完整基础设施，但在保持正确性的同时取得真实加速仍然困难，RL 训练场景尤为突出。",
+    "en": "AscendInfraBench benchmarks coding agents on 24 full-lifecycle LLM infrastructure tasks on Ascend NPUs across pre-training, RL training, and serving; 9 agents over 216 runs can optimize and build infrastructure but struggle for real speedups with correctness, especially in RL training."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.03067",
+   "title": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models",
+   "authors": [
+    "Boshi Zhang",
+    "SiYuan Ma",
+    "Yudong Gao",
+    "Yutian Zhang",
+    "Fenghua Zhang",
+    "Xiaojin Huang",
+    "Runhan Huang"
+   ],
+   "abstract": "Looped models scale computation by repeatedly applying shared weights across depths, but reward fine-tuning typically pays for every pass used at deployment. We investigate whether improving a deep computation requires learning from equally deep rollouts. We evaluate mainstream open-weight looped models, including Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop, and LoopVL, across image generation, language reasoning, and vision-language understanding. Under matched training-time budgets, shallow training outperforms full-depth training in almost all primary image and language comparisons and remains competitive across additional seeds and rewards. Training at shallow depths with informative reward signals can unlock improvements at greater recurrent depths through shared weights. The effective training depth depends on whether shallow outputs provide informative reward signals. At deployment, reusing the trained core across all passes outperforms every single-position substitution on both image backbones. These gains extend across deployment depths and generalize beyond the training reward. Shallow reward fine-tuning thus offers a plug-and-play approach to depth-scalable improvement, without architectural changes or additional training objectives.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-02T03:26:03Z",
+   "updated": "2026-12-02T03:26:03Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "reasoning",
+    "image generation",
+    "multimodal",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03067.jpg",
+   "thumb_w": 620,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "浅层奖励微调在Looped-DiT、Ouro、Huginn等循环模型上，几乎全部图像与语言主实验优于全深度训练，且共享权重可将收益迁移到更深部署深度。",
+    "en": "Shallow reward fine-tuning on looped models like Looped-DiT, Ouro, and Huginn beats full-depth training in almost all image and language comparisons, with shared weights transferring gains to deeper deployment depths."
+   },
+   "summary_source": "deepseek-flash"
+  }
+ ]
+}

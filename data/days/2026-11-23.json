@@ -1923,6 +1923,59 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.27765",
+   "title": "Weave: Routing-Adaptive Runtime Warp Scheduling for MoE Megakernels",
+   "authors": [
+    "Ziyu Huang",
+    "Yangjie Zhou",
+    "Chenhao Zhu",
+    "Hongzhe Yan",
+    "Tianwei Qiao",
+    "Sicheng He",
+    "Zihan Liu",
+    "Peng Yu",
+    "Shulai Zhang",
+    "Xingxun Tang",
+    "Xinhao Luo",
+    "Minyi Guo",
+    "Xiu Lin",
+    "Yinghao Yu",
+    "Guodong Yang",
+    "Liping Zhang",
+    "Shixuan Sun",
+    "Qingyun Chen",
+    "Jingwen Leng"
+   ],
+   "abstract": "The Mixture-of-Experts (MoE) architecture is widely used in mainstream large language models. Under expert parallelism (EP), state-of-the-art systems fuse each MoE layer into a persistent megakernel for high performance. By the nature of EP, each GPU's communication and computation volumes vary with the routing result. However, prior work either fixes how GPU resources are divided between communication and computation at compile time (e.g., MegaMoE), or adapts to runtime dynamism only at coarse-grained SM granularity (e.g., mKernel), dedicating whole SMs to communication and leaving their Tensor Cores idle. At the finer warp granularity within each SM, static warp schedules can neither match routing-dependent loads nor prevent warps from idling while waiting for inputs or after finishing their assigned work. Therefore, we propose Weave, an MoE megakernel with three key designs. First, a spatial schedule allocates resources between communication and computation at both SM and warp granularities to match each GPU's load. Second, a temporal schedule switches warp roles as execution progresses, enlisting all warps at the start and end of a layer and selectively handing output scatter to idle communication warps. Third, a fused cost model jointly selects both schedules per GPU at launch from runtime routing statistics. Across all evaluated platforms, Weave outperforms the strongest baselines: under EP8 over DeepGEMM-MegaMoE, it speeds up the MoE layer by 1.30x geomean and up to 1.97x on SM103, and by 1.24x geomean and up to 1.72x on SM90; under EP16 on CDNA3, it beats the fastest official RCCL+AITER baseline by 1.44x geomean (up to 2.87x; 1.67x over vLLM).",
+   "primary": "cs.DC",
+   "categories": [
+    "cs.DC"
+   ],
+   "published": "2026-11-20T15:55:34Z",
+   "updated": "2026-11-20T15:55:34Z",
+   "comment": "",
+   "tags": [],
+   "ax_votes": 1,
+   "ax_visits": 75,
+   "heat": 8.5,
+   "orgs": [
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27765.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed": "2026-11-23",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.27645",
    "title": "Efficient VLA Reinforcement Learning via Subchunk Rollouts in Latent World Models",
    "authors": [
@@ -1976,59 +2029,6 @@
    "sections": [
     "rl"
    ],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.27765",
-   "title": "Weave: Routing-Adaptive Runtime Warp Scheduling for MoE Megakernels",
-   "authors": [
-    "Ziyu Huang",
-    "Yangjie Zhou",
-    "Chenhao Zhu",
-    "Hongzhe Yan",
-    "Tianwei Qiao",
-    "Sicheng He",
-    "Zihan Liu",
-    "Peng Yu",
-    "Shulai Zhang",
-    "Xingxun Tang",
-    "Xinhao Luo",
-    "Minyi Guo",
-    "Xiu Lin",
-    "Yinghao Yu",
-    "Guodong Yang",
-    "Liping Zhang",
-    "Shixuan Sun",
-    "Qingyun Chen",
-    "Jingwen Leng"
-   ],
-   "abstract": "The Mixture-of-Experts (MoE) architecture is widely used in mainstream large language models. Under expert parallelism (EP), state-of-the-art systems fuse each MoE layer into a persistent megakernel for high performance. By the nature of EP, each GPU's communication and computation volumes vary with the routing result. However, prior work either fixes how GPU resources are divided between communication and computation at compile time (e.g., MegaMoE), or adapts to runtime dynamism only at coarse-grained SM granularity (e.g., mKernel), dedicating whole SMs to communication and leaving their Tensor Cores idle. At the finer warp granularity within each SM, static warp schedules can neither match routing-dependent loads nor prevent warps from idling while waiting for inputs or after finishing their assigned work. Therefore, we propose Weave, an MoE megakernel with three key designs. First, a spatial schedule allocates resources between communication and computation at both SM and warp granularities to match each GPU's load. Second, a temporal schedule switches warp roles as execution progresses, enlisting all warps at the start and end of a layer and selectively handing output scatter to idle communication warps. Third, a fused cost model jointly selects both schedules per GPU at launch from runtime routing statistics. Across all evaluated platforms, Weave outperforms the strongest baselines: under EP8 over DeepGEMM-MegaMoE, it speeds up the MoE layer by 1.30x geomean and up to 1.97x on SM103, and by 1.24x geomean and up to 1.72x on SM90; under EP16 on CDNA3, it beats the fastest official RCCL+AITER baseline by 1.44x geomean (up to 2.87x; 1.67x over vLLM).",
-   "primary": "cs.DC",
-   "categories": [
-    "cs.DC"
-   ],
-   "published": "2026-11-20T15:55:34Z",
-   "updated": "2026-11-20T15:55:34Z",
-   "comment": "",
-   "tags": [],
-   "ax_votes": 1,
-   "ax_visits": 75,
-   "heat": 8.5,
-   "orgs": [
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27765.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "listed": "2026-11-23",
-   "sections": [],
    "listed_by": "arxiv"
   },
   {
