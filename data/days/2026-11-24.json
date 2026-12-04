@@ -229,7 +229,7 @@
     "cs.LG"
    ],
    "published": "2026-11-23T17:38:43Z",
-   "updated": "2026-11-24T17:16:14Z",
+   "updated": "2026-12-03T17:13:20Z",
    "comment": "",
    "tags": [
     "LLM",
@@ -614,6 +614,59 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.31154",
+   "title": "Attention Latent Feedback",
+   "authors": [
+    "Xuyuan Xiong",
+    "Siyu Chen",
+    "Mengzhao Chen",
+    "Yue Su",
+    "Zhuoran Yang",
+    "Ping Luo",
+    "Xihui Liu"
+   ],
+   "abstract": "During autoregressive decoding, the deeper representations of the previous token have already been computed, yet shallow layers at the current token cannot read them directly because standard self-attention connects positions only at the same depth. We introduce Attention Latent Feedback (ALF), an architecture that allows every sublayer to attend to the outputs of the deeper layers at the previous position. Training unrolls this cross-position recurrence into two parallel passes, whereas decoding remains single-pass using cached previous-token states. Across mixture-of-experts models with up to 4.0B parameters, ALF lowers held-out loss by 0.022-0.024 nats over the standard residual with about 1.1% decoding FLOP overhead, and consistently outperforms prior final-state feedback across all three scales on both standard and attention residual backbones. On MoE-1.6B, ALF matches a $1.38\\times$ larger baseline token budget, and on MoE-4.0B it lifts average accuracy across seventeen downstream benchmarks from 45.1% to 47.0%. Analysis further reveals that intermediate and nearby deeper layers drive most of this benefit, allowing a fixed nearest-window variant to retain 89%-94% of the gain at linear read cost while learned attention widens its margin with scale.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-23T18:21:05Z",
+   "updated": "2026-11-23T18:21:05Z",
+   "comment": "",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "Attention Latent Feedback lets each sublayer attend to deeper layers' outputs at the previous position, lowering held-out loss by 0.022-0.024 nats at ~1.1% decoding FLOP overhead and lifting MoE-4.0B average accuracy from 45.1% to 47.0%.",
+    "zh": "Attention Latent Feedback (ALF) 让每个子层关注前一个位置更深层的输出，训练时展开为两遍并行计算、解码仍为单遍；在最多 4.0B 参数的 MoE 模型上使 held-out loss 比标准残差降低 0.022–0.024 nats，解码 FLOP 开销约 1.1%，MoE-4.0B 在十七个下游基准上平均准确率从 45.1% 提升到 47.0%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 11,
+   "ax_votes": 68,
+   "ax_visits": 812,
+   "heat": 160.2,
+   "orgs": [
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "logo": "data/logos/yale.edu.png",
+     "name": "Yale University",
+     "ror": "03v76x132"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31154.jpg",
+   "thumb_w": 640,
+   "thumb_h": 246,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.31201",
    "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
    "authors": [
@@ -688,59 +741,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.31154",
-   "title": "Attention Latent Feedback",
-   "authors": [
-    "Xuyuan Xiong",
-    "Siyu Chen",
-    "Mengzhao Chen",
-    "Yue Su",
-    "Zhuoran Yang",
-    "Ping Luo",
-    "Xihui Liu"
-   ],
-   "abstract": "During autoregressive decoding, the deeper representations of the previous token have already been computed, yet shallow layers at the current token cannot read them directly because standard self-attention connects positions only at the same depth. We introduce Attention Latent Feedback (ALF), an architecture that allows every sublayer to attend to the outputs of the deeper layers at the previous position. Training unrolls this cross-position recurrence into two parallel passes, whereas decoding remains single-pass using cached previous-token states. Across mixture-of-experts models with up to 4.0B parameters, ALF lowers held-out loss by 0.022-0.024 nats over the standard residual with about 1.1% decoding FLOP overhead, and consistently outperforms prior final-state feedback across all three scales on both standard and attention residual backbones. On MoE-1.6B, ALF matches a $1.38\\times$ larger baseline token budget, and on MoE-4.0B it lifts average accuracy across seventeen downstream benchmarks from 45.1% to 47.0%. Analysis further reveals that intermediate and nearby deeper layers drive most of this benefit, allowing a fixed nearest-window variant to retain 89%-94% of the gain at linear read cost while learned attention widens its margin with scale.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-23T18:21:05Z",
-   "updated": "2026-11-23T18:21:05Z",
-   "comment": "",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "Attention Latent Feedback lets each sublayer attend to deeper layers' outputs at the previous position, lowering held-out loss by 0.022-0.024 nats at ~1.1% decoding FLOP overhead and lifting MoE-4.0B average accuracy from 45.1% to 47.0%.",
-    "zh": "Attention Latent Feedback (ALF) 让每个子层关注前一个位置更深层的输出，训练时展开为两遍并行计算、解码仍为单遍；在最多 4.0B 参数的 MoE 模型上使 held-out loss 比标准残差降低 0.022–0.024 nats，解码 FLOP 开销约 1.1%，MoE-4.0B 在十七个下游基准上平均准确率从 45.1% 提升到 47.0%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 11,
-   "ax_votes": 68,
-   "ax_visits": 812,
-   "heat": 160.2,
-   "orgs": [
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "logo": "data/logos/yale.edu.png",
-     "name": "Yale University",
-     "ror": "03v76x132"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31154.jpg",
-   "thumb_w": 640,
-   "thumb_h": 246,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.31098",
    "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
    "authors": [
@@ -780,9 +780,9 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 32,
-   "ax_votes": 41,
+   "ax_votes": 43,
    "ax_visits": 638,
-   "heat": 136.8,
+   "heat": 138.8,
    "orgs": [
     {
      "logo": "data/logos/illinois.edu.png",
@@ -1656,6 +1656,64 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.31240",
+   "title": "Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action",
+   "authors": [
+    "Seongchan Kim",
+    "Soowon Son",
+    "Sangoh Kim",
+    "Hyunah Ko",
+    "Eunbeen Hong",
+    "Hyunkoo Lee",
+    "Sanghyun Lee",
+    "WonJun Moon",
+    "Kihong Kim",
+    "Dongyeon Son",
+    "Woongchan Nam",
+    "Seungryong Kim"
+   ],
+   "abstract": "Reasoning vision-language-action (VLA) models for autonomous driving use chain-of-thought (CoT) reasoning to guide action generation, but incur substantial memory and computational costs. We study structured pruning for these models, focusing on preserving both scene understanding and trajectory prediction. Our analysis of Taylor importance in Alpamayo-1.5-10B shows that reasoning and trajectory objectives assign different importance to the same vision-language model (VLM) structures. In the action expert, MLP channels exhibit more stable importance rankings across denoising steps than query heads, and a small fraction of channels accounts for most of the measured importance. Based on these findings, we propose MoOP, which combines importance ranks from both objectives for VLM pruning and aggregates stepwise importance to select a fixed subset of expert MLP channels. At 24.0% total parameter reduction, VLM-only pruning with MoOP performs comparably to or slightly better than the strongest baselines in driving, while retaining 94.0% of the dense model's LingoQA score, far above all other methods. At a higher reduction of 30.0%, MoOP degrades much less than every other method, as it is the only one whose reasoning does not collapse. Removing 93.75% of expert MLP channels increases total parameter reduction to 39.4%, with nearly unchanged open-loop errors relative to VLM-only pruning and competitive closed-loop performance. The resulting model achieves a 1.37x end-to-end inference speedup and 36.6% lower peak memory than the dense model, without post-pruning fine-tuning.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-11-23T18:59:52Z",
+   "updated": "2026-11-23T18:59:52Z",
+   "comment": "45 pages. Project page: https://cvlab-kaist.github.io/MoOP",
+   "tags": [
+    "VLA",
+    "efficiency",
+    "driving",
+    "reasoning"
+   ],
+   "summary": {
+    "en": "MoOP prunes reasoning driving VLAs by fusing reasoning and trajectory importance ranks for VLM pruning and aggregating stepwise importance to select expert MLP channels; at 24.0% parameter reduction it matches or slightly beats strongest baselines, retains 94.0% LingoQA, and at 39.4% reduction delivers 1.37x speedup and 36.6% lower peak memory.",
+    "zh": "MoOP 面向自动驾驶推理 VLA 的结构化剪枝，融合推理与轨迹两个目标的重要性排序来剪 VLM，并按去噪步聚合重要性以固定选择 action expert 的 MLP 通道；在 Alpamayo-1.5-10B 上以 24.0% 参数量削减取得与最强基线相当或略优的驾驶表现，保留 94.0% 的 LingoQA 分数，39.4% 削减时端到端推理加速 1.37x、峰值内存降低 36.6%。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 26,
+   "ax_visits": 323,
+   "heat": 58.3,
+   "orgs": [
+    {
+     "name": "LG Innotek"
+    },
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31240.jpg",
+   "thumb_w": 640,
+   "thumb_h": 235,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.30254",
    "title": "Innata-0: A Native Embodied World System with Model-Agent Co-Design",
    "authors": [
@@ -1733,64 +1791,6 @@
    "thumb": "data/thumbs/2611.30254.jpg",
    "thumb_w": 640,
    "thumb_h": 386,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31240",
-   "title": "Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action",
-   "authors": [
-    "Seongchan Kim",
-    "Soowon Son",
-    "Sangoh Kim",
-    "Hyunah Ko",
-    "Eunbeen Hong",
-    "Hyunkoo Lee",
-    "Sanghyun Lee",
-    "WonJun Moon",
-    "Kihong Kim",
-    "Dongyeon Son",
-    "Woongchan Nam",
-    "Seungryong Kim"
-   ],
-   "abstract": "Reasoning vision-language-action (VLA) models for autonomous driving use chain-of-thought (CoT) reasoning to guide action generation, but incur substantial memory and computational costs. We study structured pruning for these models, focusing on preserving both scene understanding and trajectory prediction. Our analysis of Taylor importance in Alpamayo-1.5-10B shows that reasoning and trajectory objectives assign different importance to the same vision-language model (VLM) structures. In the action expert, MLP channels exhibit more stable importance rankings across denoising steps than query heads, and a small fraction of channels accounts for most of the measured importance. Based on these findings, we propose MoOP, which combines importance ranks from both objectives for VLM pruning and aggregates stepwise importance to select a fixed subset of expert MLP channels. At 24.0% total parameter reduction, VLM-only pruning with MoOP performs comparably to or slightly better than the strongest baselines in driving, while retaining 94.0% of the dense model's LingoQA score, far above all other methods. At a higher reduction of 30.0%, MoOP degrades much less than every other method, as it is the only one whose reasoning does not collapse. Removing 93.75% of expert MLP channels increases total parameter reduction to 39.4%, with nearly unchanged open-loop errors relative to VLM-only pruning and competitive closed-loop performance. The resulting model achieves a 1.37x end-to-end inference speedup and 36.6% lower peak memory than the dense model, without post-pruning fine-tuning.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-11-23T18:59:52Z",
-   "updated": "2026-11-23T18:59:52Z",
-   "comment": "45 pages. Project page: https://cvlab-kaist.github.io/MoOP",
-   "tags": [
-    "VLA",
-    "efficiency",
-    "driving",
-    "reasoning"
-   ],
-   "summary": {
-    "en": "MoOP prunes reasoning driving VLAs by fusing reasoning and trajectory importance ranks for VLM pruning and aggregating stepwise importance to select expert MLP channels; at 24.0% parameter reduction it matches or slightly beats strongest baselines, retains 94.0% LingoQA, and at 39.4% reduction delivers 1.37x speedup and 36.6% lower peak memory.",
-    "zh": "MoOP 面向自动驾驶推理 VLA 的结构化剪枝，融合推理与轨迹两个目标的重要性排序来剪 VLM，并按去噪步聚合重要性以固定选择 action expert 的 MLP 通道；在 Alpamayo-1.5-10B 上以 24.0% 参数量削减取得与最强基线相当或略优的驾驶表现，保留 94.0% 的 LingoQA 分数，39.4% 削减时端到端推理加速 1.37x、峰值内存降低 36.6%。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 26,
-   "ax_visits": 323,
-   "heat": 58.3,
-   "orgs": [
-    {
-     "name": "LG Innotek"
-    },
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31240.jpg",
-   "thumb_w": 640,
-   "thumb_h": 235,
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "arxiv"
@@ -2039,70 +2039,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.28202",
-   "title": "AutoPILOT: A Visual Agent Harness for Real-Time Gameplay",
-   "authors": [
-    "Mark Zhao",
-    "Pengcheng Wang",
-    "Rui Yang",
-    "Jiarui Yao",
-    "Xirui Jiang",
-    "Yuxi Chen",
-    "Bingxuan Li",
-    "Hanyang Chen",
-    "Ke Yang",
-    "Manling Li",
-    "Tong Zhang",
-    "Huan Zhang"
-   ],
-   "abstract": "Multimodal foundation models can play video games well when the game waits for them, but often fail when it keeps running. We find that much of this gap lies in the harness, which decides what the model sees, what it remembers, and how its outputs become actions over time. Existing harnesses such as VISTA improve the first two, yet turn each model call into at most one action, so the agent acts only as often as its model thinks. We introduce AutoPILOT, which changes the third: in each model call, the model can send a primitive action, start an open-loop macro, or write a closed-loop controller that keeps playing from the screen without further model calls until it hands control back. To evaluate agents in real-time games, we build AFK-Bench, 120 diverse browser games grouped by how they respond to inaction and playable in real time or with the clock paused. With GPT-6.1 Sol under the same budgets, AutoPILOT reaches 68.6% real-time success against 38.3% for VISTA, and on GameWorld it keeps 80.0% in real time while VISTA drops from 84.1% to 42.9%. Its gains hold across closed and open-source models, and it reaches VISTA's final success rate at a fifth of its API cost. Our results suggest that how a harness turns model outputs into actions over time is a central yet underexplored part of agent design, and we hope AutoPILOT and AFK-Bench will serve as a foundation for agents in a world that does not wait.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-20T18:56:49Z",
-   "updated": "2026-11-25T00:54:12Z",
-   "comment": "33 pages, 10 figures, 21 tables. Project page: https://autopilot-harness.github.io/",
-   "tags": [
-    "agents",
-    "multimodal",
-    "benchmark",
-    "VLM"
-   ],
-   "summary": {
-    "en": "AutoPILOT lets each model call emit a primitive action, an open-loop macro, or a closed-loop controller that keeps playing without further calls. On new AFK-Bench, GPT-6.1 Sol hits 68.6% real-time success versus VISTA's 38.3%, and 80.0% on GameWorld.",
-    "zh": "AutoPILOT 把 harness 的模型输出转成持续动作：模型可发原语动作、启动开环宏或写闭环控制器，在无新模型调用下继续玩；新建 AFK-Bench（120 款浏览器游戏），GPT-6.1 Sol 实时成功率 68.6%，VISTA 为 38.3%，GameWorld 保持 80.0% 而 VISTA 跌至 42.9%，并以五分之一 API 成本达到 VISTA 最终成功率。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 36,
-   "ax_votes": 7,
-   "ax_visits": 80,
-   "heat": 51.0,
-   "orgs": [
-    {
-     "logo": "data/logos/illinois.edu.png",
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28"
-    },
-    {
-     "logo": "data/logos/gatech.edu.png",
-     "name": "Georgia Institute of Technology",
-     "ror": "01zkghx44"
-    },
-    {
-     "logo": "data/logos/northwestern.edu.png",
-     "name": "Northwestern University",
-     "ror": "000e0be47"
-    }
-   ],
-   "thumb": "data/thumbs/2611.28202.jpg",
-   "thumb_w": 397,
-   "thumb_h": 430,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.30813",
    "title": "HIVE-Bench: Evaluating Patch-Level Visual Representations for Egocentric Robot Manipulation",
    "authors": [
@@ -2191,47 +2127,68 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.31209",
-   "title": "WorldLatent: A Unified 4D Latent Space for World Perception and Generation",
+   "id": "2611.28202",
+   "title": "AutoPILOT: A Visual Agent Harness for Real-Time Gameplay",
    "authors": [
-    "Jingxi Chen",
-    "Yujia Chen",
-    "Cornelia Fermuller",
-    "Yiannis Aloimonos",
-    "Wen-Sheng Chu",
-    "Du Tran"
+    "Mark Zhao",
+    "Pengcheng Wang",
+    "Rui Yang",
+    "Jiarui Yao",
+    "Xirui Jiang",
+    "Yuxi Chen",
+    "Bingxuan Li",
+    "Hanyang Chen",
+    "Ke Yang",
+    "Manling Li",
+    "Tong Zhang",
+    "Huan Zhang"
    ],
-   "abstract": "Generative Pre-Training (GPT) represents a profound milestone in natural language processing, serving as the foundation for most of today's state-of-the-art large language models. By casting diverse understanding and generation problems into a shared token representation, GPT enables a single architecture and unified optimization loop to master heterogeneous tasks across massive corpora, giving rise to powerful foundation models for natural language. In contrast, 4D spatiotemporal vision lacks a common representational protocol: perception (such as depth and camera estimation) and generation are either handled by separate one-way pipelines or bolted together from unaligned single-modality spaces. In this work, we introduce WorldLatent, a framework that formulates a unified 4D latent space as a common protocol for both world perception and generation. Rather than relying on fragmented, task-specific models or stacked single-modality representations, our framework proposes a multimodal VAE architecture that compresses and fuses complex 4D visual appearance, geometry, and dynamics into a single structured latent representation. Within this formulation, perception and generation operate as complementary denoising processes over the same latent space, enabling one generative model to learn both capabilities simultaneously within a single training loop. Experiments across representative 4D benchmarks verify that our fused latent protocol achieves specialist-level zero-shot 4D perception, coherent 4D generation, and controllable editing from a single model. By demonstrating that diverse 4D tasks can be seamlessly unified under a shared representational protocol, our work provides a scalable foundation for general-purpose 4D spatial intelligence.",
-   "primary": "cs.CV",
+   "abstract": "Multimodal foundation models can play video games well when the game waits for them, but often fail when it keeps running. We find that much of this gap lies in the harness, which decides what the model sees, what it remembers, and how its outputs become actions over time. Existing harnesses such as VISTA improve the first two, yet turn each model call into at most one action, so the agent acts only as often as its model thinks. We introduce AutoPILOT, which changes the third: in each model call, the model can send a primitive action, start an open-loop macro, or write a closed-loop controller that keeps playing from the screen without further model calls until it hands control back. To evaluate agents in real-time games, we build AFK-Bench, 120 diverse browser games grouped by how they respond to inaction and playable in real time or with the clock paused. With GPT-6.1 Sol under the same budgets, AutoPILOT reaches 68.6% real-time success against 38.3% for VISTA, and on GameWorld it keeps 80.0% in real time while VISTA drops from 84.1% to 42.9%. Its gains hold across closed and open-source models, and it reaches VISTA's final success rate at a fifth of its API cost. Our results suggest that how a harness turns model outputs into actions over time is a central yet underexplored part of agent design, and we hope AutoPILOT and AFK-Bench will serve as a foundation for agents in a world that does not wait.",
+   "primary": "cs.AI",
    "categories": [
-    "cs.CV"
+    "cs.AI"
    ],
-   "published": "2026-11-23T18:53:44Z",
-   "updated": "2026-11-23T18:53:44Z",
-   "comment": "Project Website: http://WorldLatent.github.io",
+   "published": "2026-11-20T18:56:49Z",
+   "updated": "2026-11-25T00:54:12Z",
+   "comment": "33 pages, 10 figures, 21 tables. Project page: https://autopilot-harness.github.io/",
    "tags": [
-    "VLM/LLM",
-    "benchmark"
+    "agents",
+    "multimodal",
+    "benchmark",
+    "VLM"
    ],
-   "hf_upvotes": 14,
-   "ax_votes": 14,
-   "ax_visits": 223,
-   "heat": 50.3,
+   "summary": {
+    "en": "AutoPILOT lets each model call emit a primitive action, an open-loop macro, or a closed-loop controller that keeps playing without further calls. On new AFK-Bench, GPT-6.1 Sol hits 68.6% real-time success versus VISTA's 38.3%, and 80.0% on GameWorld.",
+    "zh": "AutoPILOT 把 harness 的模型输出转成持续动作：模型可发原语动作、启动开环宏或写闭环控制器，在无新模型调用下继续玩；新建 AFK-Bench（120 款浏览器游戏），GPT-6.1 Sol 实时成功率 68.6%，VISTA 为 38.3%，GameWorld 保持 80.0% 而 VISTA 跌至 42.9%，并以五分之一 API 成本达到 VISTA 最终成功率。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 36,
+   "ax_votes": 7,
+   "ax_visits": 80,
+   "heat": 51.0,
    "orgs": [
     {
-     "name": "University of Maryland"
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
     },
     {
-     "logo": "data/logos/google.com.png",
-     "name": "Google"
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    },
+    {
+     "logo": "data/logos/northwestern.edu.png",
+     "name": "Northwestern University",
+     "ror": "000e0be47"
     }
    ],
-   "thumb": "data/thumbs/2611.31209.jpg",
-   "thumb_w": 640,
-   "thumb_h": 241,
+   "thumb": "data/thumbs/2611.28202.jpg",
+   "thumb_w": 397,
+   "thumb_h": 430,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
+   "listed_by": "hf"
   },
   {
    "id": "2611.31118",
@@ -2281,6 +2238,49 @@
    "thumb": "data/thumbs/2611.31118.jpg",
    "thumb_w": 618,
    "thumb_h": 440,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.31209",
+   "title": "WorldLatent: A Unified 4D Latent Space for World Perception and Generation",
+   "authors": [
+    "Jingxi Chen",
+    "Yujia Chen",
+    "Cornelia Fermuller",
+    "Yiannis Aloimonos",
+    "Wen-Sheng Chu",
+    "Du Tran"
+   ],
+   "abstract": "Generative Pre-Training (GPT) represents a profound milestone in natural language processing, serving as the foundation for most of today's state-of-the-art large language models. By casting diverse understanding and generation problems into a shared token representation, GPT enables a single architecture and unified optimization loop to master heterogeneous tasks across massive corpora, giving rise to powerful foundation models for natural language. In contrast, 4D spatiotemporal vision lacks a common representational protocol: perception (such as depth and camera estimation) and generation are either handled by separate one-way pipelines or bolted together from unaligned single-modality spaces. In this work, we introduce WorldLatent, a framework that formulates a unified 4D latent space as a common protocol for both world perception and generation. Rather than relying on fragmented, task-specific models or stacked single-modality representations, our framework proposes a multimodal VAE architecture that compresses and fuses complex 4D visual appearance, geometry, and dynamics into a single structured latent representation. Within this formulation, perception and generation operate as complementary denoising processes over the same latent space, enabling one generative model to learn both capabilities simultaneously within a single training loop. Experiments across representative 4D benchmarks verify that our fused latent protocol achieves specialist-level zero-shot 4D perception, coherent 4D generation, and controllable editing from a single model. By demonstrating that diverse 4D tasks can be seamlessly unified under a shared representational protocol, our work provides a scalable foundation for general-purpose 4D spatial intelligence.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T18:53:44Z",
+   "updated": "2026-11-23T18:53:44Z",
+   "comment": "Project Website: http://WorldLatent.github.io",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "hf_upvotes": 14,
+   "ax_votes": 14,
+   "ax_visits": 223,
+   "heat": 50.3,
+   "orgs": [
+    {
+     "name": "University of Maryland"
+    },
+    {
+     "logo": "data/logos/google.com.png",
+     "name": "Google"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31209.jpg",
+   "thumb_w": 640,
+   "thumb_h": 241,
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "arxiv"
@@ -2488,6 +2488,60 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.31115",
+   "title": "RUIBench: What Makes a Good Robot-Use Interface?",
+   "authors": [
+    "Yanzhe Chen",
+    "Zhijun Cao",
+    "Zechen Bai",
+    "Wenzheng Zeng",
+    "Kevin Yuchen Ma",
+    "Yiqi Lin",
+    "Guoqiang Liang",
+    "Xiaokang Liu",
+    "Ke Sun",
+    "Kevin Qinghong Lin",
+    "Mike Zheng Shou"
+   ],
+   "abstract": "Foundation models can reason about complex physical tasks, yet translating this intelligence into reliable robot execution remains challenging. We argue that a critical, often overlooked factor is the robot-use interface (RUI), which determines how agents express and execute physical actions. To systematically study its impact, we introduce RUIBench, comprising 30 manipulation tasks across five suites spanning world knowledge, in-context learning, discovery, dynamic interaction, and contact-rich manipulation. We further develop RUIKit, a unified framework that crosses six action abstractions with two interaction forms, yielding 13 interfaces under shared perception and control. In simulation, changing only the RUI shifts a frontier agent's success rate from 45% to 81%, and that of a fine-tuned 4B model from 13% to 47%. Our analysis reveals that effective interfaces reduce unnecessary decisions while preserving essential feedback, with their benefits shaped by agent behavior and physical uncertainty. We further uncover a verification gap, where agents frequently declare success despite observable failures, revealing the need for task-level verification beyond individual actions. Together, these findings establish RUI design as a critical factor in embodied agent reliability.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV",
+    "cs.MM"
+   ],
+   "published": "2026-11-23T17:52:55Z",
+   "updated": "2026-11-23T17:52:55Z",
+   "comment": "Project website: https://showlab.github.io/RUIBench",
+   "tags": [
+    "manipulation",
+    "benchmark",
+    "simulation"
+   ],
+   "summary": {
+    "en": "We introduce RUIBench and RUIKit to study robot-use interfaces, showing that interface design can shift an agent's success rate from 45% to 81% in simulation.",
+    "zh": "推出了包含30个操作任务的RUIBench和统一框架RUIKit，用于系统研究机器人使用接口（RUI）对具身智能体可靠性的影响。仿真实验表明，仅改变RUI就能将前沿智能体的成功率从45%提升至81%，微调4B模型的成功率从13%提升至47%。"
+   },
+   "summary_source": "gemini-3.5-flash-lite",
+   "hf_upvotes": 22,
+   "ax_votes": 9,
+   "ax_visits": 103,
+   "heat": 41.3,
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31115.jpg",
+   "thumb_w": 640,
+   "thumb_h": 351,
+   "listed": "2026-11-24",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.25927",
    "title": "Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models",
    "authors": [
@@ -2560,60 +2614,6 @@
    "listed": "2026-11-24",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.31115",
-   "title": "RUIBench: What Makes a Good Robot-Use Interface?",
-   "authors": [
-    "Yanzhe Chen",
-    "Zhijun Cao",
-    "Zechen Bai",
-    "Wenzheng Zeng",
-    "Kevin Yuchen Ma",
-    "Yiqi Lin",
-    "Guoqiang Liang",
-    "Xiaokang Liu",
-    "Ke Sun",
-    "Kevin Qinghong Lin",
-    "Mike Zheng Shou"
-   ],
-   "abstract": "Foundation models can reason about complex physical tasks, yet translating this intelligence into reliable robot execution remains challenging. We argue that a critical, often overlooked factor is the robot-use interface (RUI), which determines how agents express and execute physical actions. To systematically study its impact, we introduce RUIBench, comprising 30 manipulation tasks across five suites spanning world knowledge, in-context learning, discovery, dynamic interaction, and contact-rich manipulation. We further develop RUIKit, a unified framework that crosses six action abstractions with two interaction forms, yielding 13 interfaces under shared perception and control. In simulation, changing only the RUI shifts a frontier agent's success rate from 45% to 81%, and that of a fine-tuned 4B model from 13% to 47%. Our analysis reveals that effective interfaces reduce unnecessary decisions while preserving essential feedback, with their benefits shaped by agent behavior and physical uncertainty. We further uncover a verification gap, where agents frequently declare success despite observable failures, revealing the need for task-level verification beyond individual actions. Together, these findings establish RUI design as a critical factor in embodied agent reliability.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.CV",
-    "cs.MM"
-   ],
-   "published": "2026-11-23T17:52:55Z",
-   "updated": "2026-11-23T17:52:55Z",
-   "comment": "Project website: https://showlab.github.io/RUIBench",
-   "tags": [
-    "manipulation",
-    "benchmark",
-    "simulation"
-   ],
-   "summary": {
-    "en": "We introduce RUIBench and RUIKit to study robot-use interfaces, showing that interface design can shift an agent's success rate from 45% to 81% in simulation.",
-    "zh": "推出了包含30个操作任务的RUIBench和统一框架RUIKit，用于系统研究机器人使用接口（RUI）对具身智能体可靠性的影响。仿真实验表明，仅改变RUI就能将前沿智能体的成功率从45%提升至81%，微调4B模型的成功率从13%提升至47%。"
-   },
-   "summary_source": "gemini-3.5-flash-lite",
-   "hf_upvotes": 22,
-   "ax_votes": 9,
-   "ax_visits": 103,
-   "heat": 41.3,
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31115.jpg",
-   "thumb_w": 640,
-   "thumb_h": 351,
-   "listed": "2026-11-24",
-   "sections": [],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.31015",
@@ -4677,6 +4677,62 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.30997",
+   "title": "Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation",
+   "authors": [
+    "Xinxin Liu",
+    "Anh Dao",
+    "Wenrui Bao",
+    "Rafid Ahmed",
+    "Bingxin Xu",
+    "Ming Li",
+    "Chen Chen",
+    "Yuzhang Shang"
+   ],
+   "abstract": "Building general-purpose robots is a central goal in robotics. Agentic robotics pursues this goal with planners that control robots through tool calls. However, existing methods either rely on proprietary models accessed through APIs, which incur high costs and latency, or post-train a planner with reinforcement learning (RL) in a single domain, requiring a separate specialist for each domain with incompatible tools. In large language model (LLM) post-training, multi-teacher on-policy distillation (MOPD) has been used to consolidate domain specialists into a single generalist. Yet whether MOPD can build a generalist planner for agentic robotics, how well it performs, and how it compares with other consolidation methods remain unexplored. In this paper, we systematically study these questions: we introduce Robo-MOPD, which trains a single student on closed-loop rollouts in simulation under token-level supervision from matching frozen specialists, and compare it with weight merging, off-policy specialist supervised fine-tuning (SFT), and multi-domain online RL. Experiments on LIBERO-PRO and RoboCasa365 show that a single 9B Robo-MOPD planner reaches 72.9% and 44.8% success (58.9% average), surpassing all consolidated baselines in average success and both 9B specialists on their respective benchmarks. Robo-MOPD excels on long-horizon tasks, outperforming multi-domain online RL by 13.0 percentage points on LIBERO-10.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-11-23T16:49:38Z",
+   "updated": "2026-11-23T16:49:38Z",
+   "comment": "",
+   "listed": "2026-11-24",
+   "tags": [
+    "planning",
+    "RL",
+    "VLM/LLM",
+    "simulation"
+   ],
+   "summary": {
+    "en": "Robo-MOPD consolidates domain specialists into a single planner via multi-teacher on-policy distillation, achieving 58.9% average success on LIBERO-PRO and RoboCasa365, outperforming all baselines.",
+    "zh": "Robo-MOPD通过多教师在线策略蒸馏将多个领域专家的知识整合进单个学生规划器中，在仿真闭环交互中进行Token级监督。实验表明，单个9B的Robo-MOPD规划器在LIBERO-PRO和RoboCasa365上分别取得了72.9%和44.8%的成功率，平均成功率达到58.9%，超越了所有对比基线。"
+   },
+   "summary_source": "gemini-3.5-flash-lite",
+   "ax_votes": 6,
+   "ax_visits": 73,
+   "heat": 13.3,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ucf.edu.png",
+     "name": "University of Central Florida",
+     "ror": "036nfer12"
+    },
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30997.jpg",
+   "thumb_w": 438,
+   "thumb_h": 440,
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.29293",
    "title": "GALILEO: Geometric RoPE with Galilean Key Transport for Dynamic Scenes",
    "authors": [
@@ -4830,62 +4886,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.30997",
-   "title": "Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation",
-   "authors": [
-    "Xinxin Liu",
-    "Anh Dao",
-    "Wenrui Bao",
-    "Rafid Ahmed",
-    "Bingxin Xu",
-    "Ming Li",
-    "Chen Chen",
-    "Yuzhang Shang"
-   ],
-   "abstract": "Building general-purpose robots is a central goal in robotics. Agentic robotics pursues this goal with planners that control robots through tool calls. However, existing methods either rely on proprietary models accessed through APIs, which incur high costs and latency, or post-train a planner with reinforcement learning (RL) in a single domain, requiring a separate specialist for each domain with incompatible tools. In large language model (LLM) post-training, multi-teacher on-policy distillation (MOPD) has been used to consolidate domain specialists into a single generalist. Yet whether MOPD can build a generalist planner for agentic robotics, how well it performs, and how it compares with other consolidation methods remain unexplored. In this paper, we systematically study these questions: we introduce Robo-MOPD, which trains a single student on closed-loop rollouts in simulation under token-level supervision from matching frozen specialists, and compare it with weight merging, off-policy specialist supervised fine-tuning (SFT), and multi-domain online RL. Experiments on LIBERO-PRO and RoboCasa365 show that a single 9B Robo-MOPD planner reaches 72.9% and 44.8% success (58.9% average), surpassing all consolidated baselines in average success and both 9B specialists on their respective benchmarks. Robo-MOPD excels on long-horizon tasks, outperforming multi-domain online RL by 13.0 percentage points on LIBERO-10.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-11-23T16:49:38Z",
-   "updated": "2026-11-23T16:49:38Z",
-   "comment": "",
-   "listed": "2026-11-24",
-   "tags": [
-    "planning",
-    "RL",
-    "VLM/LLM",
-    "simulation"
-   ],
-   "summary": {
-    "en": "Robo-MOPD consolidates domain specialists into a single planner via multi-teacher on-policy distillation, achieving 58.9% average success on LIBERO-PRO and RoboCasa365, outperforming all baselines.",
-    "zh": "Robo-MOPD通过多教师在线策略蒸馏将多个领域专家的知识整合进单个学生规划器中，在仿真闭环交互中进行Token级监督。实验表明，单个9B的Robo-MOPD规划器在LIBERO-PRO和RoboCasa365上分别取得了72.9%和44.8%的成功率，平均成功率达到58.9%，超越了所有对比基线。"
-   },
-   "summary_source": "gemini-3.5-flash-lite",
-   "ax_votes": 6,
-   "ax_visits": 73,
-   "heat": 13.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/ucf.edu.png",
-     "name": "University of Central Florida",
-     "ror": "036nfer12"
-    },
-    {
-     "logo": "data/logos/usc.edu.png",
-     "name": "University of Southern California",
-     "ror": "03taz7m60"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30997.jpg",
-   "thumb_w": 438,
-   "thumb_h": 440,
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.30900",
    "title": "GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind",
    "authors": [
@@ -4942,6 +4942,59 @@
    "sections": [
     "rl"
    ],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.30983",
+   "title": "MedUIGym: Evaluating and Training GUI Agents for Clinical Workflows",
+   "authors": [
+    "Yitong Qiao",
+    "Lei Liu",
+    "Yue Shen",
+    "Jian Wang",
+    "Jinjie Gu",
+    "Zhixuan Chu"
+   ],
+   "abstract": "Automating clinical workflows requires vision-language agents that can navigate dense graphical user interfaces (GUIs) in electronic health records (EHRs) and execute precise actions, yet many medical agents still rely on text or structured tool calls. In this work, we introduce MedUIGym, a scalable interactive environment comprising 15,739 tasks from 17 benchmark sources across six clinical task families for training and evaluating clinical GUI agents. In MedUIGym, agents perceive EHR states from screenshots and execute mouse-and-keyboard actions, as well as a paired native-tool interface over identical clinical data. The environment verifies both final answers and required clinical actions, and supports parallel trajectory collection for training. Benchmarking twelve vision-language models shows that current agents struggle across diverse clinical workflows, and simply increasing reasoning effort fails to yield consistent gains. Furthermore, MedUIGym supports offline learning from GUI trajectories and online reinforcement learning from task rewards. After training, both Qwen3.5 models perform better on in-domain clinical tasks and generalize to tasks from external sources. By unifying tasks from existing benchmarks, dual-interface evaluation, and GUI trajectory collection, MedUIGym provides a testbed for studying how vision-language agents complete clinical tasks through the EHR's graphical interface. Our project page is available at https://github.com/yitong-qiao/MedUIGym.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-23T16:41:20Z",
+   "updated": "2026-11-23T16:41:20Z",
+   "comment": "",
+   "code_url": "https://github.com/yitong-qiao/MedUIGym",
+   "tags": [
+    "agents",
+    "VLM",
+    "benchmark",
+    "dataset"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 81,
+   "heat": 12.1,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2611.30983.jpg",
+   "thumb_w": 285,
+   "thumb_h": 440,
+   "summary": {
+    "en": "MedUIGym offers 15,739 EHR GUI tasks from 17 sources for training and evaluating vision-language clinical agents; twelve VLMs struggle, but offline GUI-trajectory learning and online RL improve Qwen3.5 models and generalize.",
+    "zh": "MedUIGym 构建了含 17 个基准源、6 类临床任务共 15,739 个任务的交互式 EHR 图形界面环境，供视觉语言代理从截图执行鼠标键盘操作；测试 12 个 VLM 均表现欠佳，经 GUI 轨迹离线学习与任务奖励在线 RL 训练后 Qwen3.5 系列在域内提升并能泛化到外部任务。"
+   },
+   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
@@ -5003,59 +5056,6 @@
    "thumb_h": 334,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30983",
-   "title": "MedUIGym: Evaluating and Training GUI Agents for Clinical Workflows",
-   "authors": [
-    "Yitong Qiao",
-    "Lei Liu",
-    "Yue Shen",
-    "Jian Wang",
-    "Jinjie Gu",
-    "Zhixuan Chu"
-   ],
-   "abstract": "Automating clinical workflows requires vision-language agents that can navigate dense graphical user interfaces (GUIs) in electronic health records (EHRs) and execute precise actions, yet many medical agents still rely on text or structured tool calls. In this work, we introduce MedUIGym, a scalable interactive environment comprising 15,739 tasks from 17 benchmark sources across six clinical task families for training and evaluating clinical GUI agents. In MedUIGym, agents perceive EHR states from screenshots and execute mouse-and-keyboard actions, as well as a paired native-tool interface over identical clinical data. The environment verifies both final answers and required clinical actions, and supports parallel trajectory collection for training. Benchmarking twelve vision-language models shows that current agents struggle across diverse clinical workflows, and simply increasing reasoning effort fails to yield consistent gains. Furthermore, MedUIGym supports offline learning from GUI trajectories and online reinforcement learning from task rewards. After training, both Qwen3.5 models perform better on in-domain clinical tasks and generalize to tasks from external sources. By unifying tasks from existing benchmarks, dual-interface evaluation, and GUI trajectory collection, MedUIGym provides a testbed for studying how vision-language agents complete clinical tasks through the EHR's graphical interface. Our project page is available at https://github.com/yitong-qiao/MedUIGym.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T16:41:20Z",
-   "updated": "2026-11-23T16:41:20Z",
-   "comment": "",
-   "code_url": "https://github.com/yitong-qiao/MedUIGym",
-   "tags": [
-    "agents",
-    "VLM",
-    "benchmark",
-    "dataset"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 81,
-   "heat": 12.1,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30983.jpg",
-   "thumb_w": 285,
-   "thumb_h": 440,
-   "summary": {
-    "en": "MedUIGym offers 15,739 EHR GUI tasks from 17 sources for training and evaluating vision-language clinical agents; twelve VLMs struggle, but offline GUI-trajectory learning and online RL improve Qwen3.5 models and generalize.",
-    "zh": "MedUIGym 构建了含 17 个基准源、6 类临床任务共 15,739 个任务的交互式 EHR 图形界面环境，供视觉语言代理从截图执行鼠标键盘操作；测试 12 个 VLM 均表现欠佳，经 GUI 轨迹离线学习与任务奖励在线 RL 训练后 Qwen3.5 系列在域内提升并能泛化到外部任务。"
-   },
-   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
@@ -5196,6 +5196,63 @@
    "thumb_h": 211,
    "listed": "2026-11-24",
    "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.29014",
+   "title": "Population-Based Post-Training for Large Language Models",
+   "authors": [
+    "Yixuan Even Xu",
+    "Aleksei Petrenko",
+    "Raja Giryes",
+    "Jackson Hamburger",
+    "Kevin Chen",
+    "Fei Fang",
+    "J. Zico Kolter",
+    "Philipp Krähenbühl"
+   ],
+   "abstract": "Reinforcement learning with verifiable rewards (RLVR) is one of the most popular post-training paradigms for large language models. RLVR typically trains a single model under hyperparameters chosen before training begins, while researchers tune hyperparameters across consecutive runs. We introduce Population-Based Post-Training (PBPT), which trains several models in parallel and lets the training process do the tuning through population-based training. PBPT periodically evaluates models on a validation set. High-performers are duplicated and their hyperparameters perturbed to explore new configurations. Low-performers stop training and are replaced by these copies. On reasoning benchmarks (Enigmata, Nemotron) and interactive tool-use environments (Gaia2, AppWorld), PBPT produces stronger agents than compute-matched groups of independent RLVR learners. Furthermore, PBPT is able to recover from poor initial hyperparameters, automatically discovering better settings over the course of training.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-21T19:50:24Z",
+   "updated": "2026-11-21T19:50:24Z",
+   "comment": "31 pages, 10 figures, 10 tables",
+   "tags": [
+    "LLM",
+    "RL",
+    "reasoning",
+    "agents"
+   ],
+   "summary": {
+    "en": "PBPT trains multiple LLMs in parallel with population-based hyperparameter tuning: periodically evaluate, duplicate and perturb top performers, replace losers. It beats compute-matched independent RLVR learners on Enigmata, Nemotron, Gaia2 and AppWorld, recovering from poor initial hyperparameters.",
+    "zh": "PBPT 并行训练多个模型，并通过基于种群的训练（population-based training）自动调节超参数：定期在验证集上评估模型，复制表现好的并扰动其超参数，淘汰表现差的；在 Enigmata、Nemotron 和 Gaia2、AppWorld 上，它训练的 agent 强于同等算力下独立训练的 RLVR 模型，并能从较差的初始超参数中恢复。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 5,
+   "ax_visits": 60,
+   "heat": 11.0,
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    },
+    {
+     "logo": "data/logos/apple.com.png",
+     "name": "Apple"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29014.jpg",
+   "thumb_w": 464,
+   "thumb_h": 440,
+   "listed": "2026-11-24",
+   "sections": [
+    "rl"
+   ],
    "listed_by": "arxiv"
   },
   {
@@ -5889,63 +5946,6 @@
    "thumb_h": 216,
    "listed": "2026-11-24",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.29014",
-   "title": "Population-Based Post-Training for Large Language Models",
-   "authors": [
-    "Yixuan Even Xu",
-    "Aleksei Petrenko",
-    "Raja Giryes",
-    "Jackson Hamburger",
-    "Kevin Chen",
-    "Fei Fang",
-    "J. Zico Kolter",
-    "Philipp Krähenbühl"
-   ],
-   "abstract": "Reinforcement learning with verifiable rewards (RLVR) is one of the most popular post-training paradigms for large language models. RLVR typically trains a single model under hyperparameters chosen before training begins, while researchers tune hyperparameters across consecutive runs. We introduce Population-Based Post-Training (PBPT), which trains several models in parallel and lets the training process do the tuning through population-based training. PBPT periodically evaluates models on a validation set. High-performers are duplicated and their hyperparameters perturbed to explore new configurations. Low-performers stop training and are replaced by these copies. On reasoning benchmarks (Enigmata, Nemotron) and interactive tool-use environments (Gaia2, AppWorld), PBPT produces stronger agents than compute-matched groups of independent RLVR learners. Furthermore, PBPT is able to recover from poor initial hyperparameters, automatically discovering better settings over the course of training.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-11-21T19:50:24Z",
-   "updated": "2026-11-21T19:50:24Z",
-   "comment": "31 pages, 10 figures, 10 tables",
-   "tags": [
-    "LLM",
-    "RL",
-    "reasoning",
-    "agents"
-   ],
-   "summary": {
-    "en": "PBPT trains multiple LLMs in parallel with population-based hyperparameter tuning: periodically evaluate, duplicate and perturb top performers, replace losers. It beats compute-matched independent RLVR learners on Enigmata, Nemotron, Gaia2 and AppWorld, recovering from poor initial hyperparameters.",
-    "zh": "PBPT 并行训练多个模型，并通过基于种群的训练（population-based training）自动调节超参数：定期在验证集上评估模型，复制表现好的并扰动其超参数，淘汰表现差的；在 Enigmata、Nemotron 和 Gaia2、AppWorld 上，它训练的 agent 强于同等算力下独立训练的 RLVR 模型，并能从较差的初始超参数中恢复。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 5,
-   "ax_visits": 60,
-   "heat": 11.0,
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    },
-    {
-     "logo": "data/logos/apple.com.png",
-     "name": "Apple"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29014.jpg",
-   "thumb_w": 464,
-   "thumb_h": 440,
-   "listed": "2026-11-24",
-   "sections": [
-    "rl"
-   ],
    "listed_by": "arxiv"
   },
   {
