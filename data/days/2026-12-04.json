@@ -1,0 +1,643 @@
+{
+ "date": "2026-12-04",
+ "category": "all",
+ "source": "hot",
+ "papers": [
+  {
+   "id": "2612.03306",
+   "title": "Rethinking Active Perception with Passive VLMs",
+   "authors": [
+    "Sangoh Lee",
+    "Sangwoo Mo",
+    "Wook-Shin Han"
+   ],
+   "abstract": "Vision-language models (VLMs) excel at interpreting what they see, but the evidence a question needs is often out of view, e.g., inside a closed container or behind an occluding object. Active perception acquires such missing evidence, yet choosing an informative action requires anticipating a view not yet seen. This choice often comes from an exploration strategy developed separately from the model that interprets observations. We show that pretrained VLMs already know how to explore, and identify the conditions under which this capability approaches oracle-view accuracy. One frozen VLM selects camera and interaction commands and decides when to answer, without additional active perception training or an external exploration strategy. We elicit this capability by having the model state the evidence it needs, predict what an action will reveal, and review the resulting observation before choosing its next action. Across 17 tasks and 2,420 ESI-Bench questions, Qwen3.8-27B and Muse Glimmer-30B reach 72.8% and 68.3% average task accuracy, within 0.7 and 2.5 points of their oracle-view accuracies, and on held-out scenes Qwen exceeds the strongest of five exploration baselines by 11.2 points with fewer actions. This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it. Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions. On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-12-02T07:19:59Z",
+   "updated": "2026-12-02T07:19:59Z",
+   "comment": "Project page: https://leesangoh.github.io/rethinking-active-perception/",
+   "listed": "2026-12-04",
+   "listed_by": "hf",
+   "tags": [
+    "VLM",
+    "agents",
+    "robotics",
+    "reasoning"
+   ],
+   "hf_upvotes": 8,
+   "ax_votes": 0,
+   "ax_visits": 7,
+   "heat": 8.7,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "POSTECH"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03306.jpg",
+   "thumb_w": 640,
+   "thumb_h": 213,
+   "summary": {
+    "zh": "让冻结的 VLM 自行选择相机与交互动作并判断何时作答，通过陈述所需证据、预测动作将揭示的内容并复核观测来激发探索能力；在 17 个任务、2,420 道 ESI-Bench 题上，Qwen3.8-27B 与 Muse Glimmer-30B 平均准确率达 72.8% 和 68.3%，距各自 oracle 视图仅 0.7 与 2.5 分，Qwen 在留出场景上比最强基线高 11.2 分且动作更少。",
+    "en": "Frozen VLMs select camera and interaction actions and decide when to answer by stating needed evidence, predicting action outcomes, and reviewing observations, reaching 72.8% and 68.3% on ESI-Bench, within 0.7 and 2.5 points of oracle-view accuracy."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.00725",
+   "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+   "authors": [
+    "Ran Chen",
+    "Haodong Wang",
+    "Haojian Huang"
+   ],
+   "abstract": "As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world. Yet existing benchmarks rarely disentangle whether an agent fails to find evidence, reason over it, or execute multi-stage dependencies. We introduce PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers that cross exploration scope with puzzle complexity. Across six frontier MLLMs, we uncover a striking knowing--doing chasm: models readily solve standalone puzzles---and reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level. Trajectory diagnostics show that models usually locate key clues and act purposefully, but struggle to perceive failed physical actions visually and to sustain multi-stage plans. To mitigate long-horizon state loss, we propose CoordMem, an evidence-grounded memory architecture that decouples memory curation from action selection; selectively surfacing task-relevant context lifts escape rate by +4.2%, whereas dumping full memory yields zero gain.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-01T02:03:56Z",
+   "updated": "2026-12-01T02:03:56Z",
+   "comment": "Technical report. 30 pages, 6 figures, 5 tables",
+   "listed": "2026-12-04",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "agents",
+    "benchmark",
+    "reasoning"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 3,
+   "heat": 2.3,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2612.00725.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "summary": {
+    "zh": "PuzzleMixEscape 是一个交互式 3D 密室逃脱基准，含 94 个关卡、六类能力和四个难度层级；六个前沿 MLLM 在复杂谜题叠加广泛探索时逃脱率仅 9.1%，线索集中时可达 81.8%，人类则全部通关；CoordMem 记忆架构将记忆整理与动作选择解耦，选择性呈现相关上下文使逃脱率提升 4.2%。",
+    "en": "PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels, exposes a knowing-doing gap: six frontier MLLMs drop to 9.1% escape rate under combined exploration and complex puzzles versus 81.8% with localized clues, while CoordMem's selective memory curation adds 4.2%."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04850",
+   "title": "CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization",
+   "authors": [
+    "Hongyaoxing Gu",
+    "Keke Li",
+    "Zhuoyuan Wu",
+    "Hengrui Ma",
+    "Ruilin Hu",
+    "Jun Zhang",
+    "Xinle Du",
+    "Jie Zhang",
+    "Wei Zhang",
+    "Yue Li",
+    "Mingcheng Wan"
+   ],
+   "abstract": "Post-training quantization (PTQ) compresses large language model weights to 4 bits, sharing one low-precision scale across a small block in MXFP4 and NVFP4: E8M0 for MXFP4, E4M3 plus an FP32 multiplier for NVFP4. That scale cannot be optimized continuously and rounded afterwards, because a new scale moves the boundary that decides the codes and new codes move the best scale. We present \\textbf{CHALICE}, which optimizes the deployable configuration---codes, stored scales, and global multiplier---under one frozen quadratic objective on the layer output, for symmetric and asymmetric calibration alike. Existing PTQ algorithms generate candidates; one criterion accepts them. The global multiplier is solved in closed form per candidate, an incremental verifier scores candidates exactly at a cost quadratic in the move support rather than in the layer, and a coupled sweep over codes and scales returns an $\\varepsilon$-locally optimal configuration on a declared neighborhood. Across ten model--format blocks (three Qwen, two Llama-3.1), perplexity stays within 0.09 of the strongest baseline in eight, and CHALICE leads the average in four blocks and AIME25 in three, by up to 2.6 points on Qwen3.5-9B at NVFP4; an ablation there lowers calibration layer loss from 3.82 to 3.13 and WikiText-2 perplexity from 9.28 to 8.81.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-03T02:33:36Z",
+   "updated": "2026-12-03T02:33:36Z",
+   "comment": "",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "pretraining"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04850.jpg",
+   "thumb_w": 640,
+   "thumb_h": 196,
+   "summary": {
+    "zh": "CHALICE 在单一冻结的层输出二次目标下联合优化码本、存储缩放因子与全局乘子，采用增量验证器精确评分候选，在十个模型–格式组合中八处困惑度与最强基线差距不超过 0.09，并在 Qwen3.5-9B 的 NVFP4 上最多领先 2.6 分。",
+    "en": "CHALICE jointly optimizes codes, stored scales and a global multiplier under one frozen layer-output quadratic objective with an incremental verifier, staying within 0.09 perplexity of the best baseline in eight of ten model–format blocks and leading by up to 2.6 points."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.05524",
+   "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+   "authors": [
+    "Yuchao Gu",
+    "Guian Fang",
+    "Yiren Song",
+    "Junyi Wu",
+    "Lan Chen",
+    "Jingyu Xin",
+    "Yuxin Jiang",
+    "Guanqi Zhan",
+    "Liming Lu",
+    "Junyu Chen",
+    "Wenhang Ge",
+    "Qi Mao",
+    "Yixuan Ye",
+    "Dongyue Lu",
+    "Junchao Huang",
+    "Mike Zheng Shou",
+    "Song Han",
+    "Han Cai"
+   ],
+   "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-03T11:44:42Z",
+   "updated": "2026-12-03T11:44:42Z",
+   "comment": "Project page at https://nvlabs.github.io/AnyFlow/2.0",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "diffusion",
+    "video generation",
+    "efficiency",
+    "image generation"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    }
+   ],
+   "thumb": "data/thumbs/2612.05524.jpg",
+   "thumb_w": 640,
+   "thumb_h": 304,
+   "summary": {
+    "zh": "AnyFlow 2.0 是单阶段扩散蒸馏框架，采用分布轨迹回归（DTR），在同一 on-policy 学生状态的连续轨迹上联合施加轨迹与分布监督，并引入参数化 fake score 减少分布混合；在 5.6B–33B 的文生图、文生视频和全模态扩散模型上取得无数据蒸馏 SOTA。",
+    "en": "AnyFlow 2.0 is a single-stage diffusion distillation framework with distributional trajectory regression that jointly supervises the same on-policy intermediate states, using a parameterized fake score to reduce distribution mixing and achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models from 5.6B to 33B parameters."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.32562",
+   "title": "Sol$^{3}$: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing",
+   "authors": [
+    "Guoxin Fan",
+    "Weilun Feng",
+    "Chuanguang Yang",
+    "Mingqiang Wu",
+    "Xiaokun Liu",
+    "Jitao Lu",
+    "Zhulin An",
+    "Libo Huang",
+    "Boyu Diao",
+    "Di Gao",
+    "Yongjun Xu"
+   ],
+   "abstract": "Sol-Attn (Sparsifying online attention) combines sparse exact computation with low-cost representative approximation to accelerate training-free inference in diffusion video models. However, intra-block attention can focus on only a few tokens. While preserving these key interactions exactly, the block-level decision incurs the cost of evaluating many low-response members. We propose Sol$^{3}$, a training-free hierarchical sparse attention method that further refines how exact computations are allocated. First, we introduce Gaussian-guided hierarchical routing, which determines the scope of exact computation step by step, from blocks to tokens, using statistical thresholds at each level. Only a subset of members within Mixed blocks that require refinement is selected for exact computation, while representative terms approximate the remaining members. We further design heterogeneous routing statistics that combine block-center correlations with variations in Key and Value within blocks to identify blocks that are difficult to approximate. Among these Mixed blocks, we uniformly compare raw token relevance to select members requiring exact computation. Experiments on video generation, audio-video co-generation, and world simulation tasks demonstrate that Sol$^{3}$ achieves 86% attention sparsity and delivers a $3.07\\times$ attention speedup while preserving quality. Our code is available at https://github.com/FofGofx/sol3.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T13:10:35Z",
+   "updated": "2026-11-24T13:10:35Z",
+   "comment": "",
+   "code_url": "https://github.com/FofGofx/sol3",
+   "listed": "2026-12-04",
+   "listed_by": "hf",
+   "tags": [
+    "video generation",
+    "efficiency",
+    "diffusion"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 29,
+   "heat": 4.9,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Xiamen Institute of Data Intelligence"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32562.jpg",
+   "thumb_w": 640,
+   "thumb_h": 317,
+   "summary": {
+    "zh": "Sol$^{3}$ 是一种免训练的分层稀疏注意力方法，通过高斯引导的分层路由与异构路由统计，从块到 token 逐步确定精确计算范围，在视频生成等任务上实现 86% 稀疏度和 3.07 倍注意力加速且保持质量。",
+    "en": "Sol$^{3}$ is a training-free hierarchical sparse attention method using Gaussian-guided hierarchical routing and heterogeneous block statistics to allocate exact computation from blocks to tokens, achieving 86% sparsity and 3.07x attention speedup in video generation."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04644",
+   "title": "A Simple Weighted Regression for Private Linear Contextual Bandits",
+   "authors": [
+    "Xingyu Zhou"
+   ],
+   "abstract": "We study linear contextual bandits with adversarial contexts under joint differential privacy (JDP), where both contexts and rewards are sensitive. We develop a simple weighted variant of LinUCB that achieves high-probability regret $\\widetilde O(d\\sqrt{T}+d^{5/2}\\sqrt{\\log(2/δ)}/\\varepsilon)$ under $(\\varepsilon,δ)$-JDP, where $d$ is the feature dimension and $T$ is the horizon. Thus, privacy incurs an additive cost that grows only polylogarithmically with $T$. Inspired by corruption-robust linear bandits, our key idea is to use uncertainty-dependent weights to control the sensitivity of regression statistics in the geometry relevant to prediction error. This allows us to keep the confidence radius at its nonprivate statistical scale and absorb the privacy cost through the regret associated with downweighting. We further develop a private rare-update mechanism that releases noisy regression increments over adaptively chosen disjoint blocks, avoiding tree-based continual release. The resulting algorithm maintains a single weighted ridge regression state, requires $O(d^2)$ storage beyond the current action set, and performs only $\\widetilde O(d)$ regression updates with high probability.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-02T21:20:42Z",
+   "updated": "2026-12-02T21:20:42Z",
+   "comment": "",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "theory",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Wayne State University",
+     "ror": "01070mq45"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04644.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "针对联合差分隐私下的线性上下文老虎机，提出LinUCB的加权变体，用不确定性相关权重控制回归统计量的敏感度，使置信半径保持非隐私尺度，在(ε,δ)-JDP下实现高概率遗憾Õ(d√T+d^{5/2}√log(2/δ)/ε)。",
+    "en": "A weighted LinUCB variant with uncertainty-dependent weights bounds regression sensitivity under joint differential privacy, achieving high-probability regret Õ(d√T + d^{5/2}√log(2/δ)/ε) for private linear contextual bandits."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04778",
+   "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+   "authors": [
+    "Bomin Wei",
+    "Junwei Yu",
+    "Yiming Qin",
+    "Konstantinos Kallidromitis",
+    "Jiaxin Ge",
+    "Trevor Darrell",
+    "XuDong Wang"
+   ],
+   "abstract": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-03T01:01:40Z",
+   "updated": "2026-12-03T01:01:40Z",
+   "comment": "20 pages, including references and appendix",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "reasoning",
+    "VLM",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ucla.edu.png",
+     "name": "University of California, Los Angeles",
+     "ror": "046rm7j60"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "University of California, Berkeley",
+     "ror": "01an7q238"
+    },
+    {
+     "logo": "data/logos/duke.edu.png",
+     "name": "Duke University",
+     "ror": "00py81415"
+    },
+    {
+     "name": "Panasonic",
+     "ror": "03gtgnn53",
+     "logo": "data/logos/sanin-panasonic.jp.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04778.jpg",
+   "thumb_w": 575,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "Chain-of-Multimodal-Thought（CoMT）将自由文本与连续视觉隐变量交错推理，用 DINOv2、Depth Anything V2 和 SAM 3 蒸馏监督隐变量，并以 RL 后训练；在 16 个多模态基准上平均超过 CoVT-4B 4.8 分，感知类基准较 Vero 高 2.0 分。",
+    "en": "Chain-of-Multimodal-Thought (CoMT) interleaves free-form text with continuous visual latents, distilling DINOv2, Depth Anything V2, and SAM 3 supervision and RL post-training; it beats CoVT-4B by 4.8 points on 16 multimodal benchmarks and Vero by 2.0 points on perception benchmarks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04785",
+   "title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+   "authors": [
+    "Hyeongjun Yun",
+    "Taesan Kim",
+    "Dongjoon Hong",
+    "Junui Hong",
+    "Jihoon Oh",
+    "Kijung Park",
+    "MinCheol Cho",
+    "Kihyuk Song",
+    "Jaegul Choo",
+    "Chung Park"
+   ],
+   "abstract": "Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE.",
+   "primary": "cs.IR",
+   "categories": [
+    "cs.IR",
+    "cs.AI"
+   ],
+   "published": "2026-12-03T01:08:22Z",
+   "updated": "2026-12-03T01:08:22Z",
+   "comment": "Accepted at NeurIPS 2026",
+   "code_url": "https://github.com/cpark88/CURE",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "RL",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "SK Telecom"
+    },
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04785.jpg",
+   "thumb_w": 640,
+   "thumb_h": 231,
+   "summary": {
+    "zh": "针对非重叠用户跨域推荐缺乏监督信号的问题，先用 LLM 智能体流水线由源域历史生成目标域伪监督，再用 CURE 通过用户级联合归一化耦合域内与跨域梯度更新；在 Amazon Reviews 和 MovieLens 上稳定优于基线，线上 A/B 测试点击率较现有 ML 方法提升 56%。",
+    "en": "An LLM agentic pipeline builds target-domain pseudo supervision from source-domain histories for non-overlapping cross-domain recommendation; CURE couples in-domain and cross-domain gradients via user-level joint normalization, beating baselines on Amazon Reviews and MovieLens and lifting online CTR by 56%."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04817",
+   "title": "Wand3D: Arm-as-Wand Calibration and Canonical 3D Lifting for Camera-Transferable Robot Manipulation",
+   "authors": [
+    "Cheng Niu",
+    "Sheng-Jen Hsieh"
+   ],
+   "abstract": "We study how to reuse a trained manipulation policy after its external camera is moved, without target-view demonstrations or fine-tuning. Such moves are common when workstations are reconfigured and can sharply reduce policy success even though the task remains unchanged. We propose Wand3D, in which the robot locates the camera itself through a short, task-independent arm sweep. Using the recovered pose, Wand3D aligns and fuses external and wrist observations in a canonical robot-frame grid, whose locations retain the same physical meaning across camera placements. This representation enables the trained policy to operate with unchanged parameters. In simulation on five RLBench tasks and 40 unseen camera placements, half outside the training range, Wand3D achieves 72.8% average closed-loop success, 17.6 percentage points above the strongest baseline, which receives the same estimated poses. Average success is only 0.7 points lower outside the training range. Replacing the estimated poses with ground truth changes average success by less than two points in either camera set.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-03T01:55:54Z",
+   "updated": "2026-12-03T01:55:54Z",
+   "comment": "19 pages, 7 figures, 6 tables. Submitted to Knowledge-Based Systems",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "manipulation",
+    "alignment",
+    "3D"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/tamu.edu.png",
+     "name": "Texas A&M University",
+     "ror": "01f5ytq51"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04817.jpg",
+   "thumb_w": 640,
+   "thumb_h": 222,
+   "summary": {
+    "zh": "Wand3D 让机器人通过一段与任务无关的短臂扫动自行估计外部相机位姿，再把外部视角与腕部视角融合到统一的机器人坐标系网格中，使已训练的策略无需微调即可适应相机移动；在 RLBench 五个任务、40 个未见相机位置上闭环保真平均成功率 72.8%，比最强基线高 17.6 个百分点。",
+    "en": "Wand3D lets a robot self-calibrate its external camera via a short task-agnostic arm sweep, then fuses external and wrist views in a canonical robot-frame grid so trained policies transfer without fine-tuning, reaching 72.8% average success on RLBench, 17.6 points above the strongest baseline."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04874",
+   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+   "authors": [
+    "Zaid Khan",
+    "Joykirat Singh",
+    "Runchu Tian",
+    "Justin Chih-Yao Chen",
+    "Akshay Nambi",
+    "Hyunji Lee",
+    "Elias Stengel-Eskin",
+    "Mohit Bansal"
+   ],
+   "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-03T02:58:18Z",
+   "updated": "2026-12-03T02:58:18Z",
+   "comment": "First two authors contributed equally. Code+Data+Models: https://github.com/joykirat18/Tmin",
+   "code_url": "https://github.com/joykirat18/Tmin",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "RL",
+    "alignment",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "UNC Chapel Hill"
+    },
+    {
+     "logo": "data/logos/microsoft.com.png",
+     "name": "Microsoft"
+    },
+    {
+     "name": "UT Austin",
+     "ror": "00hj54h04",
+     "logo": "data/logos/utexas.edu.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04874.jpg",
+   "thumb_w": 640,
+   "thumb_h": 236,
+   "summary": {
+    "zh": "TMin 用小型自适应可学习任务池做 RL 后训练，在四块 48GB RTX 6000 Ada 上训练的 TMin-4B 于 TerminalBench-Lite 和 TerminalBench 2.1 上追平 TMax-4B，单次训练成本低一个数量级，且可扩展到 27B。",
+    "en": "TMin post-trains terminal agents with RL on a small adaptive task pool, matching TMax-4B on TerminalBench-Lite and 2.1 with 4 workstation GPUs at 10x lower compute, and scales to 27B."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04946",
+   "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+   "authors": [
+    "Qingyao Li",
+    "Xinyi Dai",
+    "Di Yin",
+    "Xing Sun",
+    "Weiwen Liu",
+    "Weinan Zhang",
+    "Yong Yu"
+   ],
+   "abstract": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By writing verified product forecasts into the agent's reasoning at key decision points during training, PreVision teaches the agent to anticipate outcomes and act on its own predictions. On ProWM-Bench, which evaluates agent and world-model ability on the same real repository tasks, PreVision improves trial-level task success over agent-only training by 10.4 percentage points on SWE-MM and 7.7 points on SWE-rebench V2 + ScaleSWE, while also improving product-level prediction. These results show that learning to forecast product outcomes within the agent's reasoning translates world-model capability into better task completion.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.SE"
+   ],
+   "published": "2026-12-03T04:12:17Z",
+   "updated": "2026-12-03T04:12:17Z",
+   "comment": "16 pages, 9 figures, 4 tables. Code: https://github.com/SIMONLQY/PreVision. Dataset: https://huggingface.co/datasets/simonlqy/ProWM-Bench",
+   "code_url": "https://github.com/SIMONLQY/PreVision",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "code",
+    "world model",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04946.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "PreVision 让 coding agent 在训练时把已验证的产品级预测写入推理过程，使其能预测代码是否通过官方测试以及渲染后程序的行为；在 ProWM-Bench 上，SWE-MM 任务成功率比仅训练 agent 提升 10.4 个百分点，SWE-rebench V2 + ScaleSWE 提升 7.7 个百分点。",
+    "en": "PreVision trains coding agents to internalize product-level world modeling by writing verified product forecasts into reasoning at key decisions, improving trial-level success by 10.4 points on SWE-MM and 7.7 points on SWE-rebench V2 + ScaleSWE on ProWM-Bench."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.04948",
+   "title": "QUEST: Q-Learning for Uncertainty-Guided Efficient Search Teams",
+   "authors": [
+    "Arsh Verma",
+    "Tejus Gupta",
+    "Jeff Schneider"
+   ],
+   "abstract": "Robot teams searching large outdoor areas must make online decisions about where each robot should sense next, with the goal of locating all objects in as little time as possible. Searching efficiently requires the robots to spread across different regions and to weigh long-term benefit over immediate gain, for example clearing a small unsearched area nearby before departing for a distant part of the map. Each decision commits a robot to a multi-step route, and poor waypoint choices waste budget: a robot revisits ground that it or a teammate has already searched, or heads early for a remote region, spending travel on the way and leaving nearby gaps that cost a return trip and erode overall coverage. We present QUEST, a decentralized graph Q-learning framework in which each robot makes independent, asynchronous decisions based on the shared belief about the environment, its remaining budget, and information about its teammates' positions and chosen routes, if available. QUEST learns the long-term value of each waypoint choice with graph-attention Q-networks trained on a standard Bellman objective, and one interface serves single robots, homogeneous teams, and heterogeneous UAV-UGV teams. In simulation, our results show that its advantage over baselines grows as more robots contribute to searching the same unsearched ground. With four ground robots it reaches an F-score of 0.910, versus 0.875 for the strongest learned baseline over 1,000 episodes. This widening lead remains consistent across three independent training seeds and persists under communication outages and robot failures never seen in training. We further show that the same formulation supports a single heterogeneous policy that transfers to team compositions it never trained on, finding objects earlier with 10% less travel and 12% less redundant coverage.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG",
+    "cs.MA"
+   ],
+   "published": "2026-12-03T04:14:36Z",
+   "updated": "2026-12-03T04:14:36Z",
+   "comment": "Published at NeurIPS 2026, Dec 6 -12, 2026, Sydney, Australia",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "RL",
+    "agents",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04948.jpg",
+   "thumb_w": 640,
+   "thumb_h": 254,
+   "summary": {
+    "zh": "QUEST 是去中心化图 Q-learning 框架，机器人基于共享信念、剩余预算和队友路线用 graph-attention Q 网络异步选择航点；四台地面机器人 1000 回合取得 F-score 0.910，优于最强学习基线 0.875，且通信中断与故障下仍稳定。",
+    "en": "QUEST is a decentralized graph Q-learning framework where robots asynchronously pick waypoints via graph-attention Q-networks using shared belief, budget, and teammate routes; four ground robots reach F-score 0.910 versus 0.875 for the best learned baseline."
+   },
+   "summary_source": "deepseek-flash"
+  }
+ ]
+}
