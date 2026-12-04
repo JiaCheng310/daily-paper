@@ -14890,5 +14890,426 @@
   "thumb": "data/thumbs/2612.04357.jpg",
   "w": 640,
   "h": 317
+ },
+ "2612.06322": {
+  "orgs": [
+   "NVIDIA"
+  ],
+  "affils": [
+   "\n\nSeokju Cho\n\n  \nChan Hee Song\n\n  \nAbhishek Badki\n\n  \nHang Su\n\n  \nBowen Wen\n\n  \nRyo Hachiuma\n\n  \nByung-Kwan Lee\n\n  \nSiyi Chen\n\n  \nValts Blukis\n\n  \nChiao-An Yang\n\n  \nSifei Liu\n\n  \nStan Birchfield\n\n  \nJan Kautz\n\n  \nSeungryong Kim\n\n  \nYu-Chiang Frank Wang\n\n  \nMin-Hung Chen\n\n  \nNVIDIA  University of Michigan, Ann Arbor  Purdue University  KAIST\n\n†Work done during an internship at NVIDIA.\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06322.jpg",
+  "w": 609,
+  "h": 440
+ },
+ "2612.05163": {
+  "orgs": [
+   "Hong Kong Polytechnic University",
+   "XPENG Robotics"
+  ],
+  "affils": [
+   "The Hong Kong Polytechnic University",
+   "XPENG Robotics https://xpeng-robotics.github.io/EviPilot"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05163.jpg",
+  "w": 640,
+  "h": 216
+ },
+ "2612.05986": {
+  "orgs": [
+   "AMAP CV Lab | Alibaba Group",
+   "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+   "ABot-World Team"
+  ],
+  "affils": [
+   "AMAP CV Lab | Alibaba Group\nTechnical Report\nABot-World-0.5: Reliable Physical Intelligence via Scaling\nABot-World Team\nDecember 2026"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.05986.jpg",
+  "w": 640,
+  "h": 382
+ },
+ "2612.05439": {
+  "orgs": [
+   "East China Normal University",
+   "UC Los Angeles",
+   "Fudan University",
+   "Shanghai Jiao Tong University"
+  ],
+  "affils": [
+   "East China Normal University",
+   "University of California, Los Angeles",
+   "Fudan University",
+   "Shanghai Jiao Tong University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05439.jpg",
+  "w": 640,
+  "h": 270
+ },
+ "2612.06137": {
+  "orgs": [
+   "Zhejiang University",
+   "Anhui SparkShield Intelligent Technology",
+   "Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security"
+  ],
+  "affils": [
+   "The State Key Laboratory of Blockchain and Data Security, Zhejiang University, Hangzhou, China",
+   "Anhui SparkShield Intelligent Technology, Hefei, China",
+   "Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security, Hangzhou, China",
+   "iFLYTEK, Hefei, China"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06137.jpg",
+  "w": 640,
+  "h": 266
+ },
+ "2612.05233": {
+  "orgs": [
+   "University of Trento"
+  ],
+  "affils": [
+   "Compatible Multimodal Continual Learning Across\nModel Upgrades\nMarco Garosi1, Niccolò Biondi1, Tatiana Tommasi2, Massimiliano Mancini1, Elisa Ricci1,3\n1University of Trento, 2Politecnico di Torino, 3Fondazione Bruno Kessler\nContinual learning systems are built to last, but their base models are not. As Multimodal\nLarge Language Models improve, deployed systems must transfer acquired capabilities to\nnew models without original task data. We introduce a new Continual Learning (CL) setting in\nwhich the base model is replaced mid-stream without past task data, and learning resumes. A\nsuccessful upgrade achieves a compatible replacement: retaining acquired skills, improving\ngeneral abilities over the old system, and outperforming the unadapted new model on prior\ntasks. Transferring knowledge at replacement time risks propagating the forgetting accumu-\nlated by the old model. To address this, we propose CoBe, which captures behavior when\neach task is learned, before it can be forgotten. After every task, CoBe writes a task bequest of\nweb-retrieved images, generated questions, and model answers, storing no original examples.\nAt replacement, training on bequests requires neither the retired model nor architectural cor-\nrespondence. Across 72 configurations (three benchmarks, eight model upgrades, three CL\nmethods), CoBe achieves 38 compatible replacements (vs. ≤10 for baselines) and outperforms\nthe old system in 61 cases.\nDATE\nDecember 3, 2026\nCONTACT\nmarco.garosi@unitn.it\nCODE\nhttps://github.com/marco-garosi/CoBe\nWEBSITE\nhttps://cobe.marcogarosi.com\n1.\nIntroduction\nMultimodal Large Language Models (MLLMs) have advanced rapidly, with new and stronger versions\nreleased every few months [1, 2, 75, 87]. Yet once deployed, they must keep up with new tasks,\ndomains, and user needs without full retraining. Multimodal Continual Instruction Tuning (MCIT)\naddresses this by adding new capabilities to a model over time, while preserving what it has already\nlearned [9, 26, 79]. This continual learning scheme avoids full retraining, but it binds the acquired\ncapabilities to a single base model. When a newer MLLM is released, these capabilities must be\nabandoned or relearned, which is rarely feasible: privacy regulations often restrict data retention [57,\n69], and rehearsal-free MCIT methods deliberately avoid storing training examples [42, 79]. This\nraises a fundamental question: how can a continual learner outlive its base model?\nTo answer it, we introduce a new continual learning setting in which the base MLLM is replaced during\nthe task sequence without past task data, and learning continues on the new model (Figure 1). We\ncall a replacement compatible if the resulting system satisfies ①knowledge preservation, retaining\nacquired capabilities; ②general gain, improving general abilities over the old system; and ③non-\ntriviality, outperforming the new base MLLM’s zero-shot performance on the learned tasks. The last\ntwo rule out upgrades that fail to improve general abilities over the retired system, or gains that come\n1\narXiv:2612.05233v1  [cs.CV]  3 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.05233.jpg",
+  "w": 581,
+  "h": 440
+ },
+ "2612.05871": {
+  "orgs": [
+   "Chinese Academy of Sciences",
+   "Northwestern Polytechnical University"
+  ],
+  "affils": [
+   "\n\n\n\nFan Yang1,3,4,*  Yipu Wang2,3,4,*  Han Wang4,*  Shurong Zheng1,3,4,*  Zhaowen Li3,*\n\nYidong Ma6  Jiang Shao5  Hao Wu6  Chaoyang Zhao3  Ming Tang3\n\nFeng-Long Xie6  Xu Tang6  Feilong Chen3,6  Xiaolong Zheng2,3,4  Jinqiao Wang1,3,4\n\n\n1Foundation Model Research Center, Institute of Automation, Chinese Academy of Sciences, China\n\n2State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences\n\n3Institute of Automation, Chinese Academy of Sciences, China 4University of Chinese Academy of Sciences, China\n\n5Northwestern Polytechnical University, China  6Xiaohongshu Inc., China\n\n*Equal contribution.\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05871.jpg",
+  "w": 640,
+  "h": 299
+ },
+ "2611.25460": {
+  "orgs": [
+   "LoongForge Team",
+   "Baidu"
+  ],
+  "affils": [
+   "LoongForge-Embodied: A Unified Framework\nfor Training Heterogeneous Embodied Models\nLoongForge Team\nBaidu, Inc.\nTraining Vision-Language-Action (VLA) models and World-Action Models (WAMs) is computationally ex-\npensive, while their heterogeneous architectures and fragmented training stacks make system optimizations\ndifficult to reuse across models. To address these challenges, we present LoongForge-Embodied, a native-\nPyTorch framework that unifies and accelerates the training of heterogeneous embodied models. At its core,\nLoongForge-Embodied introduces a common abstraction layer that decouples model-specific implementations\nfrom shared training infrastructure, enabling cross-model reuse without constraining individual architectures\nor execution requirements. Building on this unified infrastructure, the framework combines reusable accelera-\ntion mechanisms with model-specific and hardware-aware optimization strategies across computation, execu-\ntion, memory, data I/O, and distributed communication, including FP8-based communication optimizations for\nDDP and FSDP. Beyond training acceleration, LoongForge-Embodied integrates a unified data infrastructure\nwith a pipeline for synthesizing robot data from egocentric data, and an efficient evaluation framework that\nsupports concurrency and optimized computation in simulator. Experiments across representative VLA and\nWAM models demonstrate 1.47×–4.38× end-to-end training throughput improvements over their correspond-\ning open-source baselines, as well as 4.1×–23.2× faster evaluation under the same protocols.\nWebsite: https://baidu-baige.github.io/LoongForge\nGithub: https://github.com/baidu-baige/LoongForge\nCheckpoints: https://huggingface.co/LoongForge\n1 Introduction\nRecent advances in Vision-Language-Action (VLA) models and World-Action Models (WAMs) have driven\nembodied learning toward larger and more heterogeneous model architectures. VLA models such as Open-\nVLA [21], π0.5 [18], and GR00T [40] integrate pretrained vision-language backbones with diverse action-\ngeneration modules, while world-action approaches such as Unified World Models [64], Cosmos Policy\n[22], and DreamZero [57] couple action prediction with video generation or future-state modeling. Mean-\nwhile, large-scale multi-robot datasets [11, 20] have substantially expanded the volume and diversity of em-\nbodied training data. Together, these developments give rise to heterogeneous training workloads with dis-\ntinct computation graphs, memory footprints, communication patterns, and data-processing requirements.\nConsequently, efficiently scaling embodied foundation models requires training infrastructure capable of\naccommodating such diversity while delivering high performance.\narXiv:2611.25460v1  [cs.AI]  19 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.25460.jpg",
+  "w": 640,
+  "h": 320
+ },
+ "2612.05501": {
+  "orgs": [
+   "NVIDIA"
+  ],
+  "affils": [
+   "\n\n\n\n\n\nMerav Keidar1∗  Tzofi Klinghoffer2∗  Tomer Borreda1  Or Litany1,3\n\n1Technion   2MIT   3NVIDIA\n\nProject Page: https://radgb.github.io\n\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05501.jpg",
+  "w": 640,
+  "h": 229
+ },
+ "2612.04683": {
+  "orgs": [
+   "Princeton University"
+  ],
+  "affils": [
+   "Princeton University"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.04683.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.06090": {
+  "orgs": [
+   "Physical Intelligence Team",
+   "Shanghai AI Lab"
+  ],
+  "affils": [
+   "\n\nPhysical Intelligence Team\n\n  \nShanghai AI Laboratory\n\nFull author list in Contributors section\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06090.jpg",
+  "w": 640,
+  "h": 419
+ },
+ "2612.06302": {
+  "orgs": [
+   "Tel Aviv University",
+   "Flatiron Institute"
+  ],
+  "affils": [
+   "Tel Aviv University",
+   "Flatiron Institute"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06302.jpg",
+  "w": 640,
+  "h": 200
+ },
+ "2612.06315": {
+  "orgs": [],
+  "affils": [
+   "JOURNAL OF LATEX CLASS FILES, VOL. XX, NO. XX, XXX XXXX\n1\nControlEarth: Controllable Ultra-High-Resolution\nImage Generation for Earth Observation\nZiqi Ye, Zepeng Xin, Zhen Zou, Danfeng Li, Ziyang Gong, Hongruixuan Chen, Di Wang, Xiaoxing Hu, Dongshuo Yin,\nZhihang Zhong, Yue Zhou, Xiangyong Cao, Xue Yang, Yansheng Li, Haifeng Li, Feng Xu, Haipeng Wang, Junchi Yan"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.06315.jpg",
+  "w": 640,
+  "h": 302
+ },
+ "2612.06310": {
+  "orgs": [
+   "Cornell University"
+  ],
+  "affils": [
+   "Cornell University",
+   "DecartProject page: https://cornell-vailab.github.io/DnA/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06310.jpg",
+  "w": 640,
+  "h": 353
+ },
+ "2612.06318": {
+  "orgs": [
+   "National Yang Ming Chiao Tung University"
+  ],
+  "affils": [
+   "Cheng-Kuan Lin",
+   "Department of Computer Science, National Yang Ming Chiao Tung University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06318.jpg",
+  "w": 640,
+  "h": 325
+ },
+ "2612.02329": {
+  "orgs": [
+   "CUHK",
+   "Khalifa University Adobe Research"
+  ],
+  "affils": [
+   "Department of Computer Science and Engineering, The Chinese University of Hong Kong",
+   "Department of Computer Science, Khalifa University Adobe Research"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.02329.jpg",
+  "w": 492,
+  "h": 440
+ },
+ "2612.05770": {
+  "orgs": [
+   "ETH Zurich",
+   "ETH AI Center 4Duke University"
+  ],
+  "affils": [
+   "\n\n\n\nZifan Wang1   Riccardo De Santi2,3   Michael M. Zavlanos4\n\nAndreas Krause2,3   Karl H. Johansson1\n\n\n1KTH Royal Institute of Technology  2ETH Zurich\n3ETH AI Center  4Duke University\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05770.jpg",
+  "w": 587,
+  "h": 440
+ },
+ "2612.06147": {
+  "orgs": [
+   "NTU",
+   "Beijing University of Posts and Telecommunications",
+   "Tsinghua University"
+  ],
+  "affils": [
+   "LoopEngine: Recursive Self-Improvement of\nGeneralist Robot Policies from Deployment\nRollouts\nBofang Jia1†, Runxu He1, Xinyang Song1, Fengyin Ke1, Jingbo Gao1, Qi Zhang1,\nWei Xiao2, Zhenyu Wu3, Haichao Liu1, Haoqian Wang1, Shizhe Zhang1, Jingsong Liang1,\nYingqi Zheng1, Peizhi Tang1, Minghui Lin4, Yuquan Xue1, Xiaofeng Wang5, Zheng Zhu6,\nWanhua Li1, Ziwei Wang1B\n1Nanyang Technological University, 2Fudan University,\n3Beijing University of Posts and Telecommunications, 4National University of Singapore,\n5Tsinghua University, 6GigaAI\n†Project lead, BCorresponding author"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.06147.jpg",
+  "w": 394,
+  "h": 254
+ },
+ "2612.05294": {
+  "orgs": [
+   "Southeast University",
+   "Southern University of Science and Technology",
+   "Hong Kong Polytechnic University",
+   "Shenzhen University",
+   "Shenzhen University of Advanced Technology",
+   "Northwestern Polytechnical University",
+   "Xi’an Jiaotong University"
+  ],
+  "affils": [
+   "Zero-Tracker: Enabling Zero-Shot Cross-Embodiment\nWhole-Body Tracking\nvia Dual-Space Jacobian Transformers\nYifei Huang1,7,∗\nYazhao Yang2,∗\nZhihui Cai2\nXiaolong Wu5\nWeijia Li3\nTianle Shi4\nJi Jin5\nZihao Liu6,7\nJianzhuang Zhao6\nSonglin Dong5\nXinyuan Chang7\nYihong Gong8\nDian Shen1,†\nZhiheng Ma5,7,†\n1Southeast University\n2Southern University of Science and Technology\n3The Hong Kong Polytechnic University\n4Shenzhen University\n5Shenzhen University of Advanced Technology\n6Northwestern Polytechnical University\n7Primotion\n8Xi’an Jiaotong University\n∗Equal contribution\n†Corresponding authors\nProject Page: https://zero-tracker.github.io/"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.05294.jpg",
+  "w": 581,
+  "h": 440
+ },
+ "2612.06298": {
+  "orgs": [
+   "NUS"
+  ],
+  "affils": [
+   "National University of Singapore,"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06298.jpg",
+  "w": 640,
+  "h": 331
+ },
+ "2612.05429": {
+  "orgs": [
+   "Tsinghua University"
+  ],
+  "affils": [
+   "Tsinghua University, Shengshu Technology ; Open-source Model: Code (GitHub) Weights (Hugging Face) ; Try it: https://vidu.com/vidu-stream"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05429.jpg",
+  "w": 640,
+  "h": 246
+ },
+ "2612.05521": {
+  "orgs": [],
+  "affils": [
+   "QUOTIENT-LINEAR MRD CODES ON CIRCULAR-SHIFT REGISTERS\n1\nQuotient-Linear MRD Codes on Circular-Shift\nRegisters\nZiyang Chen, Zongpeng Li, Senior Member, IEEE, Zhe Zhai, and Qifu Tyler Sun, Member, IEEE"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.05521.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.05606": {
+  "orgs": [
+   "Shanghai Jiao Tong University",
+   "Alibaba Group",
+   "Tsinghua University",
+   "NUS"
+  ],
+  "affils": [
+   "Shanghai Jiao Tong University",
+   "Alibaba Group",
+   "Tsinghua University",
+   "National University of Singaporehttps://seven7sun.github.io/TopoRefine/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05606.jpg",
+  "w": 640,
+  "h": 410
+ },
+ "2612.06015": {
+  "orgs": [
+   "Pennsylvania State University",
+   "Tsinghua University",
+   "Oregon State University"
+  ],
+  "affils": [
+   "Pennsylvania State University",
+   "Tsinghua University",
+   "Oregon State University",
+   "AG2.aiProject homepage: https://cadagentbench.github.io"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06015.jpg",
+  "w": 640,
+  "h": 273
+ },
+ "2612.06259": {
+  "orgs": [
+   "UC San Diego"
+  ],
+  "affils": [
+   "University of California, San Diego"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06259.jpg",
+  "w": 640,
+  "h": 354
+ },
+ "2612.06285": {
+  "orgs": [
+   "Qualcomm AI Research is an initiative of Qualcomm Technologies"
+  ],
+  "affils": [
+   "FireAnt: Efficient on-device agentic phone\ncontrol\nAmir Jalalirad*, Tribhuvanesh Orekondy*, Aleix Torres-Camps*, Àlex Batlle Casellas*, Aleksandr Er-\nmolov*, Arnau Padrés Masdemont*, Motasem Alfarra, Dharmesh Tailor, Corrado Rainone, Davide Belli,\nSuparna S Nair, Christos Louizos, Jordi Ros-Giralt†, Ork de Rooij†*, Arash Behboodi†, Bence Major†*\nMost work on autonomous phone control treats efficiency as a question of agent design alone: shrink\nor speed up the policy while leaving the environment it acts in – almost always a real, GUI-first appli-\ncation, driven through screenshots and a vision-language backbone – untouched. This default is not\nincidental: public benchmarks that control include the controlling of real apps don’t offer workarounds\nwhen those apps only expose GUI as interfacing option. As a result, the strongest available agents for\nthat interface are large vision-language models (LVMs). Attempts at increasing system efficiency start\nfrom LVMs as starting point, rather than as a property of the system as a whole. We argue efficiency is\ninstead an end-to-end property of the environment and the agent together, and should be designed\nfor jointly from the outset. We instantiate this view with an API-first framework for agentic phone con-\ntrol, called FireAnt: target applications are mocked as lightweight FastAPI servers rather than full GUI\nstacks, giving a cheap, scalable substrate for data generation and training; the agent plans and acts\nexclusively over these structured APIs, never over pixels; and a Portable Action Layer reconciles the\ninterface differences between this mocked training-time environment and the real, on-device target\nenvironment, so the same policy deploys to either without retraining. Our harness is also flexible and\nenables different common agentic functionalities (like context management or safety). Training with\nthe mock environments and the Portable Action Layer, the resulting policy Pareto-dominates the GUI-\ngrounded and frontier general-purpose baselines in success rate versus efficiency on both Mobile-\nWorld and MobileGym++, and we show it enables efficient control of real phone applications under\nthe memory and latency constraints of on-device deployment.\nProject page:\nhttps://qualcomm-ai-research.github.io/device-api-agent/.\n1\nIntroduction\nAutonomous control of mobile phones – navigating device features, booking a ride, filing an expense, triaging a\nmailbox – is one of the most commercially relevant targets for agentic LLMs, and the dominant approach today\ntreats the phone as a pixel grid: an agent screenshots the screen, grounds a handful of candidate elements, and\nemits a tap or swipe at a set of coordinates [1; 2; 3]. Since these approaches rely on the user interface, the appeal\nof GUI-grounded agents is that they work on any user-facing application. However, routing agent actions through\npixels instead of through the applications’ underlying APIs means re-deriving, screenshot by screenshot, structure\nthat was already there, at the cost of context length, latency, and robustness to UI redesigns.\nBecause nearly every benchmark involving control of real applications relies at least partially on GUI interaction,\nand because the strongest available agents for GUI control are large vision-language models, the field has settled\ninto treating efficiency as a problem of the agent alone: the environment is taken as given, and the only lever left\n*Core contributors\n†Project leads\nQualcomm AI Research is an initiative of Qualcomm Technologies, Inc.\n1\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.06285.jpg",
+  "w": 640,
+  "h": 276
+ },
+ "2612.05318": {
+  "orgs": [
+   "Humanoid Robotics (Shanghai)",
+   "Beijing Institute of Technology"
+  ],
+  "affils": [
+   "Humanoid Robotics (Shanghai) Co., Ltd., Shanghai 201203, China.",
+   "Beijing Institute of Technology, Beijing, China."
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.05318.jpg",
+  "w": 640,
+  "h": 302
+ },
+ "2612.06111": {
+  "orgs": [
+   "Disney Research Imagineering"
+  ],
+  "affils": [
+   "\n\nDavid Müller\n\n  \nSammy Christen\n\n  \nDario Mylonopoulos\n\n  \nMoritz Bächer\n††thanks: The authors are with Disney Research Imagineering."
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06111.jpg",
+  "w": 420,
+  "h": 291
+ },
+ "2612.01678": {
+  "orgs": [
+   "Shanghai Jiao Tong University",
+   "Zhejiang University Baidu Beijing Zhongguancun Academy"
+  ],
+  "affils": [
+   "Shanghai Jiao Tong University University of Hong Kong United Arab Emirates University",
+   "Zhejiang University Baidu Beijing Zhongguancun AcademyProject Page: https://zhutengjie.github.io/LocoMan_page/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.01678.jpg",
+  "w": 640,
+  "h": 219
  }
 }
