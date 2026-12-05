@@ -471,6 +471,56 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.32067",
+   "title": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
+   "authors": [
+    "Sirui Liang",
+    "Xuanlong Yu",
+    "Longfei Liu",
+    "Xiaodong Cun",
+    "Xi Shen"
+   ],
+   "abstract": "We propose LoopDVR, a framework for converting pretrained Transformer-based dense visual recognition models into parameter-efficient looped networks. Rather than reducing the network width or depth directly, LoopDVR reuses Transformer blocks across layers in both the ViT backbone and Transformer decoder, reducing the number of parameters while retaining the original computational structure. However, naively sharing parameters can disrupt the distinct transformations learned at different depths. To address this challenge, we identify suitable sharing groups based on inter-layer representation dissimilarity and keep the final backbone block independent for multi-scale feature construction. We then initialize each shared backbone block with the pretrained weights of its group's terminal layer to better preserve the learned representations. An independent Loop Adapter at each layer further helps retain depth-specific transformations within shared blocks. Subsequently, we distill visual representations into the looped backbone and integrate it with a looped decoder for task-specific training. Experiments demonstrate that LoopDVR achieves the best accuracy--parameter trade-offs across dense recognition tasks. Compared with the reference models, it reduces parameters by approximately 28% while maintaining competitive accuracy. Notably, LoopDet-S achieves 50.9 box AP with only 7.0M parameters, highlighting its effectiveness in compact models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T06:55:42Z",
+   "updated": "2026-11-24T06:55:42Z",
+   "comment": "Project page: https://siruuui.github.io/LoopDVR/ ; Github Repo: https://github.com/Intellindust-AI-Lab/LoopDVR",
+   "code_url": "https://github.com/Intellindust-AI-Lab/LoopDVR",
+   "tags": [
+    "efficiency",
+    "detection",
+    "segmentation",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "LoopDVR reuses Transformer blocks across ViT backbone and decoder layers via representation-dissimilarity-based sharing groups, terminal-layer initialization, and per-layer Loop Adapters; it cuts parameters ~28% at comparable accuracy, with LoopDet-S reaching 50.9 box AP using 7.0M parameters.",
+    "zh": "LoopDVR 按层间表示差异划分共享组，将 ViT 骨干与 Transformer 解码器中的块跨层复用，并以组末层预训练权重初始化、配合逐层 Loop Adapter 保留深度特有变换，再经表示蒸馏训练；参数减少约 28% 且精度相当，LoopDet-S 以 7.0M 参数取得 50.9 box AP。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 11,
+   "ax_votes": 36,
+   "ax_visits": 343,
+   "heat": 81.3,
+   "orgs": [
+    {
+     "name": "Great Bay University",
+     "ror": "01hdgge16"
+    },
+    {
+     "name": "Intellindust AI Lab"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32067.jpg",
+   "thumb_w": 640,
+   "thumb_h": 292,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.31358",
    "title": "Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation",
    "authors": [
@@ -523,56 +573,6 @@
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.32067",
-   "title": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
-   "authors": [
-    "Sirui Liang",
-    "Xuanlong Yu",
-    "Longfei Liu",
-    "Xiaodong Cun",
-    "Xi Shen"
-   ],
-   "abstract": "We propose LoopDVR, a framework for converting pretrained Transformer-based dense visual recognition models into parameter-efficient looped networks. Rather than reducing the network width or depth directly, LoopDVR reuses Transformer blocks across layers in both the ViT backbone and Transformer decoder, reducing the number of parameters while retaining the original computational structure. However, naively sharing parameters can disrupt the distinct transformations learned at different depths. To address this challenge, we identify suitable sharing groups based on inter-layer representation dissimilarity and keep the final backbone block independent for multi-scale feature construction. We then initialize each shared backbone block with the pretrained weights of its group's terminal layer to better preserve the learned representations. An independent Loop Adapter at each layer further helps retain depth-specific transformations within shared blocks. Subsequently, we distill visual representations into the looped backbone and integrate it with a looped decoder for task-specific training. Experiments demonstrate that LoopDVR achieves the best accuracy--parameter trade-offs across dense recognition tasks. Compared with the reference models, it reduces parameters by approximately 28% while maintaining competitive accuracy. Notably, LoopDet-S achieves 50.9 box AP with only 7.0M parameters, highlighting its effectiveness in compact models.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T06:55:42Z",
-   "updated": "2026-11-24T06:55:42Z",
-   "comment": "Project page: https://siruuui.github.io/LoopDVR/ ; Github Repo: https://github.com/Intellindust-AI-Lab/LoopDVR",
-   "code_url": "https://github.com/Intellindust-AI-Lab/LoopDVR",
-   "tags": [
-    "efficiency",
-    "detection",
-    "segmentation",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "LoopDVR reuses Transformer blocks across ViT backbone and decoder layers via representation-dissimilarity-based sharing groups, terminal-layer initialization, and per-layer Loop Adapters; it cuts parameters ~28% at comparable accuracy, with LoopDet-S reaching 50.9 box AP using 7.0M parameters.",
-    "zh": "LoopDVR 按层间表示差异划分共享组，将 ViT 骨干与 Transformer 解码器中的块跨层复用，并以组末层预训练权重初始化、配合逐层 Loop Adapter 保留深度特有变换，再经表示蒸馏训练；参数减少约 28% 且精度相当，LoopDet-S 以 7.0M 参数取得 50.9 box AP。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 11,
-   "ax_votes": 36,
-   "ax_visits": 343,
-   "heat": 81.3,
-   "orgs": [
-    {
-     "name": "Great Bay University",
-     "ror": "01hdgge16"
-    },
-    {
-     "name": "Intellindust AI Lab"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32067.jpg",
-   "thumb_w": 640,
-   "thumb_h": 292,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.25403",
@@ -972,6 +972,59 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.33010",
+   "title": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
+   "authors": [
+    "Xuanchen Liu",
+    "Hejun Zhang",
+    "Boxuan Dong",
+    "Ying Wu",
+    "Heshuai Li",
+    "Wen Gao",
+    "Yonghong Tian",
+    "Weihao Yu"
+   ],
+   "abstract": "Can a simple mirror expose the limitations of today's robotic manipulation policies? Inspired by the mirror self-recognition test in animal cognition, we investigate whether robot policies can reliably manipulate physical objects in scenes containing their reflections. We introduce RoboDojo-Mirror, a benchmark built on RoboDojo that preserves task objectives, success criteria, and policy checkpoints while comparing a mirror-free baseline with single-mirror, dual-mirror, and mirrored-tabletop conditions. Across five policies spanning Vision-Language-Action models, World Action Models, and agentic policies, every mirror condition reduces aggregate success rates: averaged over the three conditions, the drop ranges from 10.8 to 56.7 percentage points across policies, and it reaches 62.5 points on the mirrored tabletop. Because a mirror is also a physical obstacle, we compare it against geometrically matched non-reflective panels; 50--88\\% of mirror-specific failures occur without recorded robot--panel contact, so direct collisions alone do not explain the degradation. Trajectory and contact analyses instead reveal recurring behaviors consistent with phantom targeting of reflected objects and spatial mislocalization of real ones. Targeted diagnostics further characterize grasping near reflections, policy-dependent pushing progress, and physical-target interaction under main-camera occlusion. Real-robot experiments with $π_{0.5}$ and FastWAM also show lower overall success rates under the upright-mirror and mirrored-tabletop conditions. These findings reveal a shared vulnerability to reflective environments across diverse robot policies and motivate reflection-aware evaluation of embodied intelligence. Code is available at https://github.com/iPPLab/robodojo-mirror.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-11-24T17:32:00Z",
+   "updated": "2026-11-24T17:32:00Z",
+   "comment": "Code: https://github.com/iPPLab/robodojo-mirror",
+   "code_url": "https://github.com/iPPLab/robodojo-mirror",
+   "tags": [
+    "robotics",
+    "VLA",
+    "benchmark",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "RoboDojo-Mirror benchmarks five VLA, world-action and agentic policies under mirror conditions, cutting success by 10.8-56.7 points (up to 62.5 on mirrored tabletops), with failures linked to reflected-object phantom targeting.",
+    "zh": "RoboDojo-Mirror 基准在无镜、单镜、双镜和镜面桌面条件下对比五种 VLA、世界动作模型和 agent 策略，平均成功率下降 10.8–56.7 个百分点，镜面桌面下最多降 62.5 个百分点；几何匹配的非反射面板对照显示 50–88% 的镜面相关失败并无接触，归因于反射物幻影定位与真实物体空间错位。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 35,
+   "ax_votes": 6,
+   "ax_visits": 152,
+   "heat": 56.2,
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    }
+   ],
+   "thumb": "data/thumbs/2611.33010.jpg",
+   "thumb_w": 640,
+   "thumb_h": 304,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.32183",
    "title": "ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks",
    "authors": [
@@ -1047,59 +1100,6 @@
    "thumb": "data/thumbs/2611.32183.jpg",
    "thumb_w": 640,
    "thumb_h": 395,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.33010",
-   "title": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
-   "authors": [
-    "Xuanchen Liu",
-    "Hejun Zhang",
-    "Boxuan Dong",
-    "Ying Wu",
-    "Heshuai Li",
-    "Wen Gao",
-    "Yonghong Tian",
-    "Weihao Yu"
-   ],
-   "abstract": "Can a simple mirror expose the limitations of today's robotic manipulation policies? Inspired by the mirror self-recognition test in animal cognition, we investigate whether robot policies can reliably manipulate physical objects in scenes containing their reflections. We introduce RoboDojo-Mirror, a benchmark built on RoboDojo that preserves task objectives, success criteria, and policy checkpoints while comparing a mirror-free baseline with single-mirror, dual-mirror, and mirrored-tabletop conditions. Across five policies spanning Vision-Language-Action models, World Action Models, and agentic policies, every mirror condition reduces aggregate success rates: averaged over the three conditions, the drop ranges from 10.8 to 56.7 percentage points across policies, and it reaches 62.5 points on the mirrored tabletop. Because a mirror is also a physical obstacle, we compare it against geometrically matched non-reflective panels; 50--88\\% of mirror-specific failures occur without recorded robot--panel contact, so direct collisions alone do not explain the degradation. Trajectory and contact analyses instead reveal recurring behaviors consistent with phantom targeting of reflected objects and spatial mislocalization of real ones. Targeted diagnostics further characterize grasping near reflections, policy-dependent pushing progress, and physical-target interaction under main-camera occlusion. Real-robot experiments with $π_{0.5}$ and FastWAM also show lower overall success rates under the upright-mirror and mirrored-tabletop conditions. These findings reveal a shared vulnerability to reflective environments across diverse robot policies and motivate reflection-aware evaluation of embodied intelligence. Code is available at https://github.com/iPPLab/robodojo-mirror.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.RO"
-   ],
-   "published": "2026-11-24T17:32:00Z",
-   "updated": "2026-11-24T17:32:00Z",
-   "comment": "Code: https://github.com/iPPLab/robodojo-mirror",
-   "code_url": "https://github.com/iPPLab/robodojo-mirror",
-   "tags": [
-    "robotics",
-    "VLA",
-    "benchmark",
-    "manipulation"
-   ],
-   "summary": {
-    "en": "RoboDojo-Mirror benchmarks five VLA, world-action and agentic policies under mirror conditions, cutting success by 10.8-56.7 points (up to 62.5 on mirrored tabletops), with failures linked to reflected-object phantom targeting.",
-    "zh": "RoboDojo-Mirror 基准在无镜、单镜、双镜和镜面桌面条件下对比五种 VLA、世界动作模型和 agent 策略，平均成功率下降 10.8–56.7 个百分点，镜面桌面下最多降 62.5 个百分点；几何匹配的非反射面板对照显示 50–88% 的镜面相关失败并无接触，归因于反射物幻影定位与真实物体空间错位。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 35,
-   "ax_votes": 6,
-   "ax_visits": 152,
-   "heat": 56.2,
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    }
-   ],
-   "thumb": "data/thumbs/2611.33010.jpg",
-   "thumb_w": 640,
-   "thumb_h": 304,
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
@@ -2181,6 +2181,53 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.32131",
+   "title": "Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?",
+   "authors": [
+    "Tianliang Lv",
+    "Hao Li",
+    "Xinchao Xu",
+    "Zhengkun Zhang",
+    "Ju Huo"
+   ],
+   "abstract": "Large language models have shown strong capabilities on complex tasks, yet how to control their reasoning effort remains a significant challenge for practical deployment. This paper provides a systematic investigation of reasoning-effort training, contrasting reinforcement learning (RL) with on-policy distillation (OPD). We find that compressing reasoning and separating effort tiers are governed by different signals. Length-penalized RL reliably compresses a single policy, reducing thinking on AIME25 by 70\\% without accuracy loss, but collapses the tiers when they are trained jointly. Multi-teacher OPD separates them: across 33 benchmarks, low and medium use 58\\% and 43\\% fewer thinking tokens than high, while high improves on the reference policy by 3.1 points. We trace this difference to the training signal. A sequence-level reward cannot tell tier-specific behavior from shared behavior, whereas OPD supplies a tier-specific target at every visited state, including the decision to stop. Building on this analysis, we show that a single token-level KL anchor on the high tier is sufficient to learn separated tiers within one RL stage, and that natural-language effort instructions make this separation emerge from the start of training, yielding a policy competitive with multi-teacher OPD at matched thinking length. Finally, the separation built by dense targets holds only on the states seen in training: it does not carry over to unseen agentic tasks, where effort acts mainly through the number of interaction turns, whereas the compression induced by sequence-level rewards does.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-24T07:45:23Z",
+   "updated": "2026-11-24T07:45:23Z",
+   "comment": "Technical Report",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "RL",
+    "efficiency"
+   ],
+   "ax_votes": 13,
+   "ax_visits": 137,
+   "heat": 26.7,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/baidu.com.png",
+     "name": "Baidu"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32131.jpg",
+   "thumb_w": 640,
+   "thumb_h": 214,
+   "summary": {
+    "en": "Compares RL and on-policy distillation for reasoning-effort training: length-penalized RL cuts AIME25 thinking by 70% without accuracy loss, while multi-teacher OPD separates effort tiers across 33 benchmarks, with high tier gaining 3.1 points.",
+    "zh": "系统对比强化学习与on-policy distillation在推理努力训练上的差异：长度惩罚RL使AIME25思考量减少70%且不掉点，多教师OPD在33个基准上让低/中档分别少用58%和43%思考token，且高档比参考策略高3.1分。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.32617",
    "title": "VenusOCR2.0: Towards Efficient and Effective Document Parsing",
    "authors": [
@@ -2364,53 +2411,6 @@
    "summary": {
     "en": "Bathys 9B and 27B deep search agents train via verifiable question synthesis, SFT, KTO, and CM-GSPO under context compression, reaching 66.51% and 80.49% on BrowseComp with self-verification and conditional retries.",
     "zh": "Bathys 9B 与 27B 深度搜索智能体基于可验证问题合成、轨迹构建与上下文压缩下的在线 RL 训练，采用 SFT、KTO 与 CM-GSPO 三阶段流程，在带轨迹自验证和条件重试的评测下于 BrowseComp 分别取得 66.51% 与 80.49%。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.32131",
-   "title": "Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?",
-   "authors": [
-    "Tianliang Lv",
-    "Hao Li",
-    "Xinchao Xu",
-    "Zhengkun Zhang",
-    "Ju Huo"
-   ],
-   "abstract": "Large language models have shown strong capabilities on complex tasks, yet how to control their reasoning effort remains a significant challenge for practical deployment. This paper provides a systematic investigation of reasoning-effort training, contrasting reinforcement learning (RL) with on-policy distillation (OPD). We find that compressing reasoning and separating effort tiers are governed by different signals. Length-penalized RL reliably compresses a single policy, reducing thinking on AIME25 by 70\\% without accuracy loss, but collapses the tiers when they are trained jointly. Multi-teacher OPD separates them: across 33 benchmarks, low and medium use 58\\% and 43\\% fewer thinking tokens than high, while high improves on the reference policy by 3.1 points. We trace this difference to the training signal. A sequence-level reward cannot tell tier-specific behavior from shared behavior, whereas OPD supplies a tier-specific target at every visited state, including the decision to stop. Building on this analysis, we show that a single token-level KL anchor on the high tier is sufficient to learn separated tiers within one RL stage, and that natural-language effort instructions make this separation emerge from the start of training, yielding a policy competitive with multi-teacher OPD at matched thinking length. Finally, the separation built by dense targets holds only on the states seen in training: it does not carry over to unseen agentic tasks, where effort acts mainly through the number of interaction turns, whereas the compression induced by sequence-level rewards does.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-24T07:45:23Z",
-   "updated": "2026-11-24T07:45:23Z",
-   "comment": "Technical Report",
-   "tags": [
-    "LLM",
-    "reasoning",
-    "RL",
-    "efficiency"
-   ],
-   "ax_votes": 13,
-   "ax_visits": 137,
-   "heat": 26.7,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/baidu.com.png",
-     "name": "Baidu"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32131.jpg",
-   "thumb_w": 640,
-   "thumb_h": 214,
-   "summary": {
-    "en": "Compares RL and on-policy distillation for reasoning-effort training: length-penalized RL cuts AIME25 thinking by 70% without accuracy loss, while multi-teacher OPD separates effort tiers across 33 benchmarks, with high tier gaining 3.1 points.",
-    "zh": "系统对比强化学习与on-policy distillation在推理努力训练上的差异：长度惩罚RL使AIME25思考量减少70%且不掉点，多教师OPD在33个基准上让低/中档分别少用58%和43%思考token，且高档比参考策略高3.1分。"
    },
    "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
@@ -2730,6 +2730,56 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.32539",
+   "title": "Avalon-M1: Reinforcement Learning from Collective Rewards",
+   "authors": [
+    "Iliyan Zarov",
+    "Henry Course",
+    "Anthony Hartshorn",
+    "Ran Achiron",
+    "Louis Roche",
+    "Akshit Sinha",
+    "Chengxi Taylor",
+    "Ross Taylor"
+   ],
+   "abstract": "We introduce reinforcement learning from collective rewards (RLCR), a recipe for jointly training language models to act as agent organisations under latency constraints. A CEO and up to eight specialists share one policy, co-ordinate through a message board and workspace, and are trained with a common outcome-derived advantage. The deadline makes parallel work valuable when it increases the return earned before the cap. We train Avalon-M1-Mini (120B) across 147 environments. For the trained model, eight-hire organisational execution raises IMO-ProofBench-Advanced scores from 23.8% to 39.0% relative to single-agent execution. Across 12 benchmarks, organisations achieve similar average scores at approximately one-third the derived latency of token-matched single-agent execution and just over half that of eight independent attempts followed by selection. The trained model also outperforms Nemotron 3 Super, post-trained from the same base model, across all evaluations when comparing each model's best tested configuration. On EdgeBench, organisations overtake the single agent after approximately 0.4 derived hours. Over the course of training, organisations develop hierarchies to manage communication costs, invest more in peer review, and alter how work is divided. Safety evaluations find near-universal refusal of harmful actions but sustained declines in external reporting in two of three oversight scenarios. These results establish a shared-advantage baseline for studying organisational learning, performance-latency trade-offs, and collective oversight.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-24T13:00:42Z",
+   "updated": "2026-11-24T13:00:42Z",
+   "comment": "",
+   "tags": [
+    "LLM",
+    "agents",
+    "RL",
+    "alignment"
+   ],
+   "ax_votes": 8,
+   "ax_visits": 142,
+   "heat": 23.2,
+   "orgs": [
+    {
+     "name": "General Reasoning"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32539.jpg",
+   "thumb_w": 640,
+   "thumb_h": 200,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
+   "summary": {
+    "en": "RLCR jointly trains a shared-policy CEO and up to eight specialists via a message board and workspaces with a collective outcome advantage; Avalon-M1-Mini (120B) raises IMO-ProofBench-Advanced from 23.8% to 39.0% with eight-hire execution at about one-third the latency.",
+    "zh": "RLCR 让共享同一策略的 CEO 与最多八名专家通过留言板和共享工作区协作，以共同结果优势联合训练 Avalon-M1-Mini（120B），覆盖 147 个环境；八人组织执行将 IMO-ProofBench-Advanced 从 23.8% 提升至 39.0%，在 12 个基准上以约三分之一延迟达到相近均分。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2611.31481",
    "title": "SwiftLoop: Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers",
    "authors": [
@@ -2791,56 +2841,6 @@
    "thumb_w": 640,
    "thumb_h": 210,
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.32539",
-   "title": "Avalon-M1: Reinforcement Learning from Collective Rewards",
-   "authors": [
-    "Iliyan Zarov",
-    "Henry Course",
-    "Anthony Hartshorn",
-    "Ran Achiron",
-    "Louis Roche",
-    "Akshit Sinha",
-    "Chengxi Taylor",
-    "Ross Taylor"
-   ],
-   "abstract": "We introduce reinforcement learning from collective rewards (RLCR), a recipe for jointly training language models to act as agent organisations under latency constraints. A CEO and up to eight specialists share one policy, co-ordinate through a message board and workspace, and are trained with a common outcome-derived advantage. The deadline makes parallel work valuable when it increases the return earned before the cap. We train Avalon-M1-Mini (120B) across 147 environments. For the trained model, eight-hire organisational execution raises IMO-ProofBench-Advanced scores from 23.8% to 39.0% relative to single-agent execution. Across 12 benchmarks, organisations achieve similar average scores at approximately one-third the derived latency of token-matched single-agent execution and just over half that of eight independent attempts followed by selection. The trained model also outperforms Nemotron 3 Super, post-trained from the same base model, across all evaluations when comparing each model's best tested configuration. On EdgeBench, organisations overtake the single agent after approximately 0.4 derived hours. Over the course of training, organisations develop hierarchies to manage communication costs, invest more in peer review, and alter how work is divided. Safety evaluations find near-universal refusal of harmful actions but sustained declines in external reporting in two of three oversight scenarios. These results establish a shared-advantage baseline for studying organisational learning, performance-latency trade-offs, and collective oversight.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-11-24T13:00:42Z",
-   "updated": "2026-11-24T13:00:42Z",
-   "comment": "",
-   "tags": [
-    "LLM",
-    "agents",
-    "RL",
-    "alignment"
-   ],
-   "ax_votes": 8,
-   "ax_visits": 142,
-   "heat": 23.2,
-   "orgs": [
-    {
-     "name": "General Reasoning"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32539.jpg",
-   "thumb_w": 640,
-   "thumb_h": 200,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "summary": {
-    "en": "RLCR jointly trains a shared-policy CEO and up to eight specialists via a message board and workspaces with a collective outcome advantage; Avalon-M1-Mini (120B) raises IMO-ProofBench-Advanced from 23.8% to 39.0% with eight-hire execution at about one-third the latency.",
-    "zh": "RLCR 让共享同一策略的 CEO 与最多八名专家通过留言板和共享工作区协作，以共同结果优势联合训练 Avalon-M1-Mini（120B），覆盖 147 个环境；八人组织执行将 IMO-ProofBench-Advanced 从 23.8% 提升至 39.0%，在 12 个基准上以约三分之一延迟达到相近均分。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv",
-   "hf_upvotes": 1
   },
   {
    "id": "2611.31977",
@@ -4214,6 +4214,41 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.33145",
+   "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+   "authors": [
+    "Zehan Zheng",
+    "Yanyuan Chen",
+    "Deming Li",
+    "Yutao Tang",
+    "Jianwen Xie",
+    "Alan Yuille",
+    "Jieneng Chen",
+    "Cheng Peng"
+   ],
+   "abstract": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial reasoning in static images or synthetic indoor environments, where semantic shortcuts often suffice, making it difficult to faithfully evaluate spatial reasoning capabilities in the wild. In light of this, we present Lost on Campus, a benchmark for evaluating ESR in large-scale real-world outdoor 3D environments reconstructed by 3D Gaussian Splatting. Our benchmark introduces a unified reasoning-action evaluation framework that seamlessly integrates diagnostic QA for isolated reasoning with closed-loop interactive navigation for active reasoning under multimodal instructions. To enable fine-grained diagnosis, we evaluate six capability aspects of ESR: action grounding, spatial foresight, metric awareness, goal-directed planning, ego-allocentric localization, and spatio-temporal consistency. Extensive experiments reveal that: (i) Compared to indoor settings, real-world outdoor environments impose substantially higher demands on spatial reasoning, where existing models exhibit poor performance; (ii) VLMs still struggle with fine-grained visual alignment, with failures in spatial foresight and ego-allocentric localization emerging as primary bottlenecks; (iii) Improving multimodal interaction capabilities and long-term spatial reasoning is crucial for advancing embodied intelligence. These findings highlight that faithful evaluation of ESR demands benchmarks tightly coupling perception, reasoning and action within realistic and continuous environments.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T18:57:48Z",
+   "updated": "2026-11-24T18:57:48Z",
+   "comment": "NeurIPS 2026. Project page: https://dyfcalid.github.io/Lost-on-Campus/",
+   "tags": [
+    "embodied",
+    "VLM/LLM",
+    "navigation",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 75,
+   "heat": 12.5,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv",
+   "hf_upvotes": 3
+  },
+  {
    "id": "2611.32639",
    "title": "ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning",
    "authors": [
@@ -4776,41 +4811,6 @@
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.33145",
-   "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
-   "authors": [
-    "Zehan Zheng",
-    "Yanyuan Chen",
-    "Deming Li",
-    "Yutao Tang",
-    "Jianwen Xie",
-    "Alan Yuille",
-    "Jieneng Chen",
-    "Cheng Peng"
-   ],
-   "abstract": "Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial reasoning in static images or synthetic indoor environments, where semantic shortcuts often suffice, making it difficult to faithfully evaluate spatial reasoning capabilities in the wild. In light of this, we present Lost on Campus, a benchmark for evaluating ESR in large-scale real-world outdoor 3D environments reconstructed by 3D Gaussian Splatting. Our benchmark introduces a unified reasoning-action evaluation framework that seamlessly integrates diagnostic QA for isolated reasoning with closed-loop interactive navigation for active reasoning under multimodal instructions. To enable fine-grained diagnosis, we evaluate six capability aspects of ESR: action grounding, spatial foresight, metric awareness, goal-directed planning, ego-allocentric localization, and spatio-temporal consistency. Extensive experiments reveal that: (i) Compared to indoor settings, real-world outdoor environments impose substantially higher demands on spatial reasoning, where existing models exhibit poor performance; (ii) VLMs still struggle with fine-grained visual alignment, with failures in spatial foresight and ego-allocentric localization emerging as primary bottlenecks; (iii) Improving multimodal interaction capabilities and long-term spatial reasoning is crucial for advancing embodied intelligence. These findings highlight that faithful evaluation of ESR demands benchmarks tightly coupling perception, reasoning and action within realistic and continuous environments.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T18:57:48Z",
-   "updated": "2026-11-24T18:57:48Z",
-   "comment": "NeurIPS 2026. Project page: https://dyfcalid.github.io/Lost-on-Campus/",
-   "tags": [
-    "embodied",
-    "VLM/LLM",
-    "navigation",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 75,
-   "heat": 10.5,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv",
-   "hf_upvotes": 1
   },
   {
    "id": "2611.33257",
