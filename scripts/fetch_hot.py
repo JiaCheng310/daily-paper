@@ -46,19 +46,19 @@ SECTIONS = {
 }
 
 
-def get(url, retries=3, timeout=60):
+def get(url, retries=3, timeout=60, retry_on=(429, 500, 502, 503, 504), backoff=3):
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:
-            if exc.code == 404 or attempt == retries or exc.code not in (429, 500, 502, 503, 504):
+            if exc.code == 404 or attempt == retries or exc.code not in retry_on:
                 raise
         except (urllib.error.URLError, TimeoutError):
             if attempt == retries:
                 raise
-        time.sleep(3 * (attempt + 1))
+        time.sleep(backoff * (attempt + 1))
 
 
 def submission_window(published):
@@ -154,15 +154,36 @@ def alphaxiv_feed(sort, interval, pages, page_size, topics=None):
 
 
 def arxiv_metadata(ids):
-    """arXiv API, 100 ids per request, 3 s apart (arXiv's guideline)."""
+    """arXiv API, 100 ids per request, 3 s apart (arXiv's guideline).
+
+    arXiv sometimes refuses a GitHub runner for a while with 403 (it failed the whole
+    daily run on 2026-12-01), so 403 is retried with a longer pause, and a chunk that still
+    fails is skipped: its new papers wait for the next run, papers already on the site keep
+    their metadata. After two failed chunks in a row the rest is not asked."""
     out = {}
     ids = sorted(ids)
+    failed = in_a_row = 0
     for start in range(0, len(ids), 100):
         chunk = ids[start:start + 100]
         query = urllib.parse.urlencode({"id_list": ",".join(chunk), "max_results": len(chunk)})
-        for paper in parse_arxiv(get(f"https://export.arxiv.org/api/query?{query}", timeout=120)):
+        try:
+            body = get(f"https://export.arxiv.org/api/query?{query}", timeout=120,
+                       retry_on=(403, 429, 500, 502, 503, 504), backoff=15)
+        except Exception as exc:
+            failed, in_a_row = failed + 1, in_a_row + 1
+            print(f"arXiv ids {chunk[0]}..{chunk[-1]} skipped: {exc}", file=sys.stderr)
+            if in_a_row == 2:
+                print(f"arXiv: giving up after two failed chunks in a row, "
+                      f"{len(ids) - start - len(chunk)} ids not asked", file=sys.stderr)
+                break
+            time.sleep(3)
+            continue
+        in_a_row = 0
+        for paper in parse_arxiv(body):
             out[paper["id"]] = paper
         time.sleep(3)
+    if failed:
+        print(f"arXiv: metadata for {len(out)} of {len(ids)} ids", file=sys.stderr)
     return out
 
 
