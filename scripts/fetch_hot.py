@@ -47,7 +47,10 @@ SECTIONS = {
 
 
 def get(url, retries=3, timeout=60, retry_on=(429, 500, 502, 503, 504), backoff=3):
+    """Body of url. Each retry is logged, so a slow step shows whether a site refused or
+    timed out (and was retried) or was only slow to answer."""
     for attempt in range(retries + 1):
+        started = time.monotonic()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -55,10 +58,15 @@ def get(url, retries=3, timeout=60, retry_on=(429, 500, 502, 503, 504), backoff=
         except urllib.error.HTTPError as exc:
             if exc.code == 404 or attempt == retries or exc.code not in retry_on:
                 raise
-        except (urllib.error.URLError, TimeoutError):
+            reason = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError) as exc:
             if attempt == retries:
                 raise
-        time.sleep(backoff * (attempt + 1))
+            reason = f"{type(exc).__name__}: {getattr(exc, 'reason', exc)}"
+        wait = backoff * (attempt + 1)
+        print(f"retry {attempt + 1}/{retries} in {wait}s: {reason} after {time.monotonic() - started:.0f}s, "
+              f"{urllib.parse.urlsplit(url).hostname}", file=sys.stderr, flush=True)
+        time.sleep(wait)
 
 
 def submission_window(published):
@@ -163,6 +171,7 @@ def arxiv_metadata(ids):
     out = {}
     ids = sorted(ids)
     failed = in_a_row = 0
+    started = time.monotonic()
     for start in range(0, len(ids), 100):
         chunk = ids[start:start + 100]
         query = urllib.parse.urlencode({"id_list": ",".join(chunk), "max_results": len(chunk)})
@@ -182,8 +191,8 @@ def arxiv_metadata(ids):
         for paper in parse_arxiv(body):
             out[paper["id"]] = paper
         time.sleep(3)
-    if failed:
-        print(f"arXiv: metadata for {len(out)} of {len(ids)} ids", file=sys.stderr)
+    print(f"arXiv: metadata for {len(out)} of {len(ids)} ids in {time.monotonic() - started:.0f}s"
+          + (f", {failed} chunks skipped" if failed else ""), file=sys.stderr if failed else sys.stdout)
     return out
 
 

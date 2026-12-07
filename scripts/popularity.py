@@ -59,9 +59,13 @@ def _wait(host):
         time.sleep(left)
 
 
-def _hold(host, seconds):
+def _hold(host, seconds, why):
+    now = time.monotonic()
     with _hold_lock:
-        _hold_until[host] = max(_hold_until.get(host, 0), time.monotonic() + seconds)
+        idle = _hold_until.get(host, 0) <= now  # log a hold once, not once per worker
+        _hold_until[host] = max(_hold_until.get(host, 0), now + seconds)
+    if idle:
+        print(f"{host}: {why}, holding requests for {seconds:.0f}s", file=sys.stderr, flush=True)
 
 
 def _retry_after(exc):
@@ -81,7 +85,7 @@ def get_json(url, retries=3):
             with urllib.request.urlopen(req, timeout=30) as resp:
                 quota = _QUOTA.search(resp.headers.get("RateLimit") or "")  # HF: '"api";r=489;t=212'
                 if quota and int(quota[1]) < 10:
-                    _hold(host, int(quota[2]) + 1)
+                    _hold(host, int(quota[2]) + 1, f"{quota[1]} requests left in the rate-limit window")
                 return json.load(resp)
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
@@ -90,11 +94,14 @@ def get_json(url, retries=3):
                 raise
             if exc.code == 429:
                 quota = _QUOTA.search(exc.headers.get("RateLimit") or "")
-                _hold(host, _retry_after(exc) or (int(quota[2]) + 1 if quota else 30 * (attempt + 1)))
+                _hold(host, _retry_after(exc) or (int(quota[2]) + 1 if quota else 30 * (attempt + 1)), "HTTP 429")
                 continue
-        except (urllib.error.URLError, TimeoutError):
+            reason = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError) as exc:
             if attempt == retries:
                 raise
+            reason = f"{type(exc).__name__}: {getattr(exc, 'reason', exc)}"
+        print(f"retry {attempt + 1}/{retries} in {2 * (attempt + 1)}s: {reason}, {url}", file=sys.stderr, flush=True)
         time.sleep(2 * (attempt + 1))
 
 
