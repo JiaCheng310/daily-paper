@@ -2,7 +2,7 @@ name: Daily update
 
 # Every day: collect the popular papers on Hugging Face and alphaXiv, refresh upvotes, add preview images and
 # organizations, write tags + one-line summaries + organizations (Gemini) for each day's top 30,
-# commit, redeploy.
+# commit (the push redeploys GitHub Pages).
 #
 # arXiv announces new papers Sunday-Thursday at 20:00 US Eastern, i.e. 08:00-09:00
 # Beijing time Monday-Friday. 04:30 UTC = 12:30 Beijing: after the announcement in summer
@@ -15,14 +15,36 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: read  # the late-run check lists this workflow's runs
 
 concurrency:
   group: data-update
   cancel-in-progress: false
 
 jobs:
+  # GitHub starts scheduled runs late, often by 9+ hours, and sometimes not at all, so the
+  # schedule is a backup for a run started on time from outside (workflow_dispatch). A
+  # scheduled run that finds a successful run from the last 20 hours does nothing. It waits
+  # in the data-update queue first, so a run still going counts once it has finished.
+  late:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w daily.yml -s success --created ">=$since" --json databaseId --jq length)
+          echo "successful daily runs since $since: $n"
+          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
   daily:
+    needs: late
+    # Also runs when the check was skipped (not a scheduled run) or failed.
+    if: ${{ !cancelled() && needs.late.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -66,8 +88,4 @@ jobs:
           fi
           git commit -m "Daily update $(date -u +%F)"
           git pull --rebase origin main
-          git push
-      - name: Rebuild GitHub Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          git push  # the push itself rebuilds GitHub Pages

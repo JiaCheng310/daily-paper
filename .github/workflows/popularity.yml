@@ -11,14 +11,37 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: read  # the late-run check lists recent runs
 
 concurrency:
   group: data-update
   cancel-in-progress: false
 
 jobs:
+  # Late scheduled runs bunch up (a run due at 01:23 UTC has started at 09:00), and the
+  # schedule is a backup for runs started on time from outside. A scheduled run that finds
+  # a successful popularity or daily run (it refreshes upvotes too) from the last 3 hours
+  # does nothing.
+  late:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -s success --created ">=$since" -L 50 --json workflowName \
+            --jq '[.[] | select(.workflowName == "Update popularity" or .workflowName == "Daily update")] | length')
+          echo "successful popularity/daily runs since $since: $n"
+          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
   popularity:
+    needs: late
+    # Also runs when the check was skipped (not a scheduled run) or failed.
+    if: ${{ !cancelled() && needs.late.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -65,8 +88,4 @@ jobs:
           fi
           git commit -m "Update popularity"
           git pull --rebase origin main
-          git push
-      - name: Rebuild GitHub Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          git push  # the push itself rebuilds GitHub Pages
