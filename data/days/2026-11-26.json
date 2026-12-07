@@ -91,10 +91,10 @@
     "zh": "Agentic LongLive 用独立 GPU 上的记忆 agent 以文本状态和实体图像维护人物、物体、场景一致性，并通过辅助 GPU 预填充注意力 sink，使 LongLive-2.0 在 LongStory-Online 上持久状态准确率提升 26.3 点、主角身份提升 44.9 点、重访地点一致性提升 40.4 点，额外耗时约 1%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 27,
+   "hf_upvotes": 28,
    "ax_votes": 102,
    "ax_visits": 1174,
-   "heat": 246.4,
+   "heat": 247.4,
    "orgs": [
     {
      "logo": "data/logos/nvidia.com.png",
@@ -158,7 +158,7 @@
    "summary_source": "deepseek-flash",
    "ax_votes": 82,
    "ax_visits": 984,
-   "heat": 190.4,
+   "heat": 191.4,
    "orgs": [
     {
      "logo": "data/logos/emory.edu.png",
@@ -199,7 +199,7 @@
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv",
-   "hf_upvotes": 10
+   "hf_upvotes": 11
   },
   {
    "id": "2611.34821",
@@ -279,9 +279,9 @@
     "pretraining"
    ],
    "hf_upvotes": 5,
-   "ax_votes": 69,
+   "ax_votes": 70,
    "ax_visits": 1033,
-   "heat": 177.3,
+   "heat": 178.3,
    "orgs": [
     {
      "logo": "data/logos/epfl.ch.png",
@@ -496,9 +496,9 @@
     "VLA",
     "efficiency"
    ],
-   "ax_votes": 8,
+   "ax_votes": 9,
    "ax_visits": 158,
-   "heat": 141.8,
+   "heat": 142.8,
    "sections": [
     "rl"
    ],
@@ -518,6 +518,47 @@
     "zh": "EponaX 将多视角环视观测压缩为紧凑表示并与结构化导航联合建模，训练时预测未来外观、几何与语义，部署时仅保留轨迹通路，在 NAVSIM v1 达 92.5 PDMS、v2 navhard 48.3 EPDMS，并在上海约 240 km 实车测试中以 10 Hz 完成车载规划，每百公里 3–5 次安全相关干预。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.30844",
+   "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+   "authors": [
+    "Lernie Li",
+    "Yuanliu Liu",
+    "Pengfei Xiong",
+    "Wei Zhang"
+   ],
+   "abstract": "Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT (DyLoMo-DiT), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens. This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers. It also allocates compute dynamically, varying the number of passes across noise levels. Experiments show that DyLoMo-DiT makes more effective use of parameter and compute budgets, with further gains from assigning more passes to low-noise steps. On ImageNet $256\\times256$, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets. For text-to-image generation, a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs. 0.673), with less than one tenth of its active parameters (1.05B vs. 12B).",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-11-23T15:27:20Z",
+   "updated": "2026-11-23T15:27:20Z",
+   "comment": "46 pages, 29 figures, 33 tables. Code, weights and project page: https://oneboxcream.github.io/DyLoMo-DiT/",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "efficiency",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "DyLoMo-DiT reuses weight-shared looped middle layers with sparse MoE experts and noise-dependent compute allocation, cutting FID 11-24% vs DiT and 36-56% vs DiT-MoE on ImageNet 256×256, and scoring 0.714 GenEval versus FLUX.1's 0.673 with 1.05B active parameters.",
+    "zh": "DyLoMo-DiT 通过权重共享的循环复用中间层并配合稀疏 MoE 专家，在不增加参数的前提下加深网络并按噪声水平动态分配计算；在 ImageNet 256×256 上相同参数与算力预算下，FID 相比 DiT 降低 11–24%、相比 DiT-MoE 降低 36–56%，文生图 GenEval 得分 0.714 超过 FLUX.1 的 0.673，活跃参数仅 1.05B。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 92,
+   "ax_votes": 4,
+   "ax_visits": 104,
+   "heat": 106.4,
+   "orgs": [],
+   "thumb": "data/thumbs/2611.30844.jpg",
+   "thumb_w": 273,
+   "thumb_h": 440,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "hf"
   },
   {
    "id": "2611.34147",
@@ -565,47 +606,6 @@
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.30844",
-   "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
-   "authors": [
-    "Lernie Li",
-    "Yuanliu Liu",
-    "Pengfei Xiong",
-    "Wei Zhang"
-   ],
-   "abstract": "Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT (DyLoMo-DiT), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens. This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers. It also allocates compute dynamically, varying the number of passes across noise levels. Experiments show that DyLoMo-DiT makes more effective use of parameter and compute budgets, with further gains from assigning more passes to low-noise steps. On ImageNet $256\\times256$, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets. For text-to-image generation, a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs. 0.673), with less than one tenth of its active parameters (1.05B vs. 12B).",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-11-23T15:27:20Z",
-   "updated": "2026-11-23T15:27:20Z",
-   "comment": "46 pages, 29 figures, 33 tables. Code, weights and project page: https://oneboxcream.github.io/DyLoMo-DiT/",
-   "tags": [
-    "image generation",
-    "diffusion",
-    "efficiency",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "DyLoMo-DiT reuses weight-shared looped middle layers with sparse MoE experts and noise-dependent compute allocation, cutting FID 11-24% vs DiT and 36-56% vs DiT-MoE on ImageNet 256×256, and scoring 0.714 GenEval versus FLUX.1's 0.673 with 1.05B active parameters.",
-    "zh": "DyLoMo-DiT 通过权重共享的循环复用中间层并配合稀疏 MoE 专家，在不增加参数的前提下加深网络并按噪声水平动态分配计算；在 ImageNet 256×256 上相同参数与算力预算下，FID 相比 DiT 降低 11–24%、相比 DiT-MoE 降低 36–56%，文生图 GenEval 得分 0.714 超过 FLUX.1 的 0.673，活跃参数仅 1.05B。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 92,
-   "ax_votes": 4,
-   "ax_visits": 104,
-   "heat": 106.4,
-   "orgs": [],
-   "thumb": "data/thumbs/2611.30844.jpg",
-   "thumb_w": 273,
-   "thumb_h": 440,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "hf"
   },
   {
    "id": "2611.30965",
@@ -1956,6 +1956,60 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34912",
+   "title": "LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE",
+   "authors": [
+    "Jiachen An",
+    "Sijie Zhao",
+    "Le Li",
+    "Hongyu Liu",
+    "Zhiyuan Li",
+    "Tianyu Yang",
+    "Xiaoyu Kong",
+    "Xunliang Cai",
+    "Yong Zhang",
+    "Chi-Man Pun",
+    "Xiaoming Wei",
+    "Xiaodong Cun"
+   ],
+   "abstract": "While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines. Existing VAEs and their acceleration methods rely mainly on heavy convolutions or full frame attention, and most focus only on decoding, leaving encoding costly for streaming conditional generation and editing. This raises a natural question: Do video VAE encoding and decoding actually require such global spatiotemporal modeling? By analyzing the effective receptive fields of pretrained video VAEs, we find that both encoding and decoding a patch rely almost entirely on its spatial and temporal neighbors. To exploit this strong locality, we introduce LiveVAE, a streaming encoder and decoder built on causal window attention, which cuts per frame compute while keeping the temporal KV cache bounded for streaming. Decoupled encoder/decoder distillation followed by joint finetuning preserves the pretrained latent space, making LiveVAE a drop-in replacement for the original VAE. On MiniMax-H3, LiveVAE achieves 5.2-6.2x faster encoding and 3.0-3.3x faster decoding than the official VAE with higher PSNR. Paired with our dedicated inference infrastructure, LiveVAE pushes the speedup to 13.4x with almost no quality loss. Code and models will be released.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T18:57:14Z",
+   "updated": "2026-11-25T18:57:14Z",
+   "comment": "Project page: https://livevae.github.io/ Code: https://github.com/MeiGen-AI/LiveVAE",
+   "code_url": "https://github.com/MeiGen-AI/LiveVAE",
+   "tags": [],
+   "hf_upvotes": 3,
+   "ax_votes": 14,
+   "ax_visits": 183,
+   "heat": 35.3,
+   "orgs": [
+    {
+     "name": "Great Bay University",
+     "ror": "01hdgge16"
+    },
+    {
+     "logo": "data/logos/um.edu.mo.png",
+     "name": "University of Macau",
+     "ror": "01r4q9n85"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34912.jpg",
+   "thumb_w": 640,
+   "thumb_h": 371,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.33579",
    "title": "DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data",
    "authors": [
@@ -2064,60 +2118,6 @@
    "sections": [],
    "listed_by": "arxiv",
    "hf_upvotes": 23
-  },
-  {
-   "id": "2611.34912",
-   "title": "LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE",
-   "authors": [
-    "Jiachen An",
-    "Sijie Zhao",
-    "Le Li",
-    "Hongyu Liu",
-    "Zhiyuan Li",
-    "Tianyu Yang",
-    "Xiaoyu Kong",
-    "Xunliang Cai",
-    "Yong Zhang",
-    "Chi-Man Pun",
-    "Xiaoming Wei",
-    "Xiaodong Cun"
-   ],
-   "abstract": "While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines. Existing VAEs and their acceleration methods rely mainly on heavy convolutions or full frame attention, and most focus only on decoding, leaving encoding costly for streaming conditional generation and editing. This raises a natural question: Do video VAE encoding and decoding actually require such global spatiotemporal modeling? By analyzing the effective receptive fields of pretrained video VAEs, we find that both encoding and decoding a patch rely almost entirely on its spatial and temporal neighbors. To exploit this strong locality, we introduce LiveVAE, a streaming encoder and decoder built on causal window attention, which cuts per frame compute while keeping the temporal KV cache bounded for streaming. Decoupled encoder/decoder distillation followed by joint finetuning preserves the pretrained latent space, making LiveVAE a drop-in replacement for the original VAE. On MiniMax-H3, LiveVAE achieves 5.2-6.2x faster encoding and 3.0-3.3x faster decoding than the official VAE with higher PSNR. Paired with our dedicated inference infrastructure, LiveVAE pushes the speedup to 13.4x with almost no quality loss. Code and models will be released.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T18:57:14Z",
-   "updated": "2026-11-25T18:57:14Z",
-   "comment": "Project page: https://livevae.github.io/ Code: https://github.com/MeiGen-AI/LiveVAE",
-   "code_url": "https://github.com/MeiGen-AI/LiveVAE",
-   "tags": [],
-   "hf_upvotes": 3,
-   "ax_votes": 14,
-   "ax_visits": 183,
-   "heat": 35.3,
-   "orgs": [
-    {
-     "name": "Great Bay University",
-     "ror": "01hdgge16"
-    },
-    {
-     "logo": "data/logos/um.edu.mo.png",
-     "name": "University of Macau",
-     "ror": "01r4q9n85"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34912.jpg",
-   "thumb_w": 640,
-   "thumb_h": 371,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.29259",
@@ -3156,6 +3156,71 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34327",
+   "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems",
+   "authors": [
+    "Yue Xu",
+    "Leikun Yin",
+    "Ruiming Min",
+    "Yufeng Lai",
+    "Justin Andrew Johnson",
+    "Sitao Luan",
+    "Xiaotong Shen"
+   ],
+   "abstract": "Multi-agent systems (MAS) built on large language models (LLMs) outperform single-agent systems, but inter-agent communication incurs substantial token overhead. While assigning a large LLM to every agent is common, it results in inefficient resource utilization, leaving the system far from the Pareto frontier. The cost of answering a query is set jointly by how many agents are recruited, the role and LLM assigned to each, and communication topology among them. Most existing routers treat cost only implicitly rather than as an explicit optimization constraint. A fixed accuracy-cost preference also cannot express how much a caller is willing to pay for a particular query. We introduce MeterRouter, a budget-aware dynamic router that incrementally synthesizes a collaboration graph by selecting each agent's role, LLM, incoming connections, and termination conditioned on the query and a per-query monetary budget. We initialize the router by imitating successful execution graphs, then jointly refine its decisions with a variant of Group Relative Policy Optimization (GRPO) whose reward favors correct answers and penalizes spending and budget overruns. Across five benchmarks and a three-tier LLM pool, MeterRouter is (1) accurate, achieving performance comparable to the strongest MAS; (2) economical, reaching that accuracy at 82% lower cost than the strongest MAS router and extending the accuracy-cost frontier beyond the ceiling of single-agent systems; and (3) controllable, adapting its spending to the specified budget while rarely exceeding it.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.MA"
+   ],
+   "published": "2026-11-25T13:09:13Z",
+   "updated": "2026-11-26T08:42:51Z",
+   "comment": "",
+   "tags": [
+    "agents",
+    "LLM",
+    "efficiency",
+    "RL"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 166,
+   "heat": 19.6,
+   "listed": "2026-11-26",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Minnesota",
+     "ror": "017zqws13"
+    },
+    {
+     "logo": "data/logos/databricks.com.png",
+     "name": "Databricks",
+     "ror": "01ynzx943"
+    },
+    {
+     "logo": "data/logos/mila.quebec.png",
+     "name": "Mila - Quebec Artificial Intelligence Institute",
+     "ror": "05c22rx21"
+    },
+    {
+     "logo": "data/logos/umontreal.ca.png",
+     "name": "Université de Montréal",
+     "ror": "0161xgx34"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34327.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "summary": {
+    "en": "MeterRouter incrementally synthesizes collaboration graphs under per-query monetary budgets, selecting each agent's role, LLM, and connections, and refining with a GRPO variant; it matches the strongest multi-agent systems at 82% lower cost.",
+    "zh": "MeterRouter 根据每个查询的金额预算，逐步合成协作图，为每个 agent 选择角色、LLM 和连接，并用 GRPO 变体联合优化；在五个基准上达到与最强多智能体系统相当的性能，成本比最强路由器低 82%，且能适应预算很少超支。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.34785",
    "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
    "authors": [
@@ -3246,71 +3311,6 @@
    "thumb_h": 312,
    "listed": "2026-11-26",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.34327",
-   "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems",
-   "authors": [
-    "Yue Xu",
-    "Leikun Yin",
-    "Ruiming Min",
-    "Yufeng Lai",
-    "Justin Andrew Johnson",
-    "Sitao Luan",
-    "Xiaotong Shen"
-   ],
-   "abstract": "Multi-agent systems (MAS) built on large language models (LLMs) outperform single-agent systems, but inter-agent communication incurs substantial token overhead. While assigning a large LLM to every agent is common, it results in inefficient resource utilization, leaving the system far from the Pareto frontier. The cost of answering a query is set jointly by how many agents are recruited, the role and LLM assigned to each, and communication topology among them. Most existing routers treat cost only implicitly rather than as an explicit optimization constraint. A fixed accuracy-cost preference also cannot express how much a caller is willing to pay for a particular query. We introduce MeterRouter, a budget-aware dynamic router that incrementally synthesizes a collaboration graph by selecting each agent's role, LLM, incoming connections, and termination conditioned on the query and a per-query monetary budget. We initialize the router by imitating successful execution graphs, then jointly refine its decisions with a variant of Group Relative Policy Optimization (GRPO) whose reward favors correct answers and penalizes spending and budget overruns. Across five benchmarks and a three-tier LLM pool, MeterRouter is (1) accurate, achieving performance comparable to the strongest MAS; (2) economical, reaching that accuracy at 82% lower cost than the strongest MAS router and extending the accuracy-cost frontier beyond the ceiling of single-agent systems; and (3) controllable, adapting its spending to the specified budget while rarely exceeding it.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.MA"
-   ],
-   "published": "2026-11-25T13:09:13Z",
-   "updated": "2026-11-26T08:42:51Z",
-   "comment": "",
-   "tags": [
-    "agents",
-    "LLM",
-    "efficiency",
-    "RL"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 166,
-   "heat": 19.6,
-   "listed": "2026-11-26",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "University of Minnesota",
-     "ror": "017zqws13"
-    },
-    {
-     "logo": "data/logos/databricks.com.png",
-     "name": "Databricks",
-     "ror": "01ynzx943"
-    },
-    {
-     "logo": "data/logos/mila.quebec.png",
-     "name": "Mila - Quebec Artificial Intelligence Institute",
-     "ror": "05c22rx21"
-    },
-    {
-     "logo": "data/logos/umontreal.ca.png",
-     "name": "Université de Montréal",
-     "ror": "0161xgx34"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34327.jpg",
-   "thumb_w": 640,
-   "thumb_h": 360,
-   "summary": {
-    "en": "MeterRouter incrementally synthesizes collaboration graphs under per-query monetary budgets, selecting each agent's role, LLM, and connections, and refining with a GRPO variant; it matches the strongest multi-agent systems at 82% lower cost.",
-    "zh": "MeterRouter 根据每个查询的金额预算，逐步合成协作图，为每个 agent 选择角色、LLM 和连接，并用 GRPO 变体联合优化；在五个基准上达到与最强多智能体系统相当的性能，成本比最强路由器低 82%，且能适应预算很少超支。"
-   },
-   "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
   },
   {
