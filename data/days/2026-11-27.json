@@ -227,9 +227,9 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 31,
-   "ax_votes": 22,
+   "ax_votes": 23,
    "ax_visits": 337,
-   "heat": 86.7,
+   "heat": 87.7,
    "orgs": [
     {
      "logo": "data/logos/ucl.ac.uk.png",
@@ -381,6 +381,61 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.34852",
+   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+   "authors": [
+    "Han Huang",
+    "Yuchen Yan",
+    "Xingyu Wu",
+    "Yijun Li",
+    "Chao Deng",
+    "Jie Liu",
+    "Jin Ma",
+    "Yongliang Shen"
+   ],
+   "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia and uses sampled subgraphs to generate research queries and evidence-grounded rubrics. Each rubric corresponds to a relation in the tree, preserving the structure of the knowledge being evaluated. Agents receive only the research query. This structure allows us to measure breadth across major research directions and depth along related knowledge chains, with their geometric mean giving overall coverage. The benchmark includes 144 cases across 24 domains and 44,102 rubrics. Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage. Rubric judgments agree closely with human annotations, and agent rankings remain stable across the tested metric configurations.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-11-25T18:25:30Z",
+   "updated": "2026-11-25T18:25:30Z",
+   "comment": "Project Page: https://zjureal.com/DRBenchPro/ Code: https://github.com/ZJU-REAL/DRBenchPro",
+   "code_url": "https://github.com/ZJU-REAL/DRBenchPro",
+   "tags": [
+    "agents",
+    "benchmark",
+    "retrieval",
+    "LLM"
+   ],
+   "summary": {
+    "en": "DRBench Pro evaluates deep research agents by structured knowledge coverage, building knowledge trees from Wikipedia to generate queries and evidence-grounded rubrics across 144 cases and 44,102 rubrics; the best of 16 agents reaches only 57.04% coverage.",
+    "zh": "DRBench Pro 以结构化知识覆盖为核心评测目标，从 Wikipedia 构建本地知识树并采样子图生成研究查询与有证据支撑的评分细则，覆盖 24 个领域共 144 个案例、44,102 条细则，16 个深度研究 agent 中最佳整体覆盖率仅 57.04%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 30,
+   "ax_votes": 8,
+   "ax_visits": 148,
+   "heat": 52.8,
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34852.jpg",
+   "thumb_w": 640,
+   "thumb_h": 300,
+   "listed": "2026-11-27",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.34457",
    "title": "ProxyGenBench: Benchmarking Proxy-Guided Video Generation",
    "authors": [
@@ -452,57 +507,62 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.34852",
-   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+   "id": "2611.30494",
+   "title": "Revisiting LLMs as Context Engineers",
    "authors": [
-    "Han Huang",
-    "Yuchen Yan",
-    "Xingyu Wu",
-    "Yijun Li",
-    "Chao Deng",
-    "Jie Liu",
-    "Jin Ma",
-    "Yongliang Shen"
+    "Junrui Zhang",
+    "Zeyu Xu",
+    "Runchuan Zhu",
+    "Jie Peng",
+    "Long Zhang",
+    "Zixin Ding",
+    "Jiaxin Lin",
+    "Kai Wang",
+    "Jianmin Ji",
+    "Junyuan Hong"
    ],
-   "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia and uses sampled subgraphs to generate research queries and evidence-grounded rubrics. Each rubric corresponds to a relation in the tree, preserving the structure of the knowledge being evaluated. Agents receive only the research query. This structure allows us to measure breadth across major research directions and depth along related knowledge chains, with their geometric mean giving overall coverage. The benchmark includes 144 cases across 24 domains and 44,102 rubrics. Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage. Rubric judgments agree closely with human annotations, and agent rankings remain stable across the tested metric configurations.",
-   "primary": "cs.CL",
+   "abstract": "As large language models (LLMs) are used in more and more new tasks, context engineering becomes a fundamental method to efficiently steer LLMs by constructing instruction prompts or metadata without intensive training. A growing number of LLM context engineering (LCE) approaches automate the task by casting the LLM itself as the engineer that draws generalizable instructions or experiences from offline trials as context. Although these methods resemble how humans learn from experiences, it remains unclear \\textbf{when and how} LLMs can engineer effective context from data. To answer the question, we first establish a benchmark composed of datasets with different reasoning patterns. We compared different LCE methods with different LLM families in 8B size, showing that there is no single winner for all tasks, even compared with simple baselines like chain-of-thought. Even when scaling model capabilities via more parameters or generation iterations, LCEs do not consistently boost existing performance. Across all datasets and models, the performance gains of LCEs are negatively correlated ($r=-0.5, p\\le 0.05$) with the diversity of the failure modes of reasoning trajectories. Investigating how LCEs work, we find that (1) the improvement in instruction adherence can explain some success of LCEs; (2) one major bottleneck is whether LLMs can extract effective experiences out of natively diverse failures. Through this study, we uncover the limited capabilities of LCEs in abstracting principled contexts from diverse failure modes and understand how LCEs work, providing guidelines for future work.",
+   "primary": "cs.AI",
    "categories": [
-    "cs.CL",
     "cs.AI"
    ],
-   "published": "2026-11-25T18:25:30Z",
-   "updated": "2026-11-25T18:25:30Z",
-   "comment": "Project Page: https://zjureal.com/DRBenchPro/ Code: https://github.com/ZJU-REAL/DRBenchPro",
-   "code_url": "https://github.com/ZJU-REAL/DRBenchPro",
+   "published": "2026-11-23T11:13:05Z",
+   "updated": "2026-11-23T11:13:05Z",
+   "comment": "",
    "tags": [
-    "agents",
+    "LLM",
+    "reasoning",
     "benchmark",
-    "retrieval",
-    "LLM"
+    "interpretability"
    ],
-   "summary": {
-    "en": "DRBench Pro evaluates deep research agents by structured knowledge coverage, building knowledge trees from Wikipedia to generate queries and evidence-grounded rubrics across 144 cases and 44,102 rubrics; the best of 16 agents reaches only 57.04% coverage.",
-    "zh": "DRBench Pro 以结构化知识覆盖为核心评测目标，从 Wikipedia 构建本地知识树并采样子图生成研究查询与有证据支撑的评分细则，覆盖 24 个领域共 144 个案例、44,102 条细则，16 个深度研究 agent 中最佳整体覆盖率仅 57.04%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 30,
-   "ax_votes": 8,
-   "ax_visits": 148,
-   "heat": 52.8,
+   "hf_upvotes": 16,
+   "ax_votes": 11,
+   "ax_visits": 167,
+   "heat": 43.7,
+   "listed": "2026-11-27",
    "orgs": [
     {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
+     "name": "NUS",
+     "ror": "01tgyzw49"
     },
     {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "logo": "data/logos/uchicago.edu.png",
+     "name": "University of Chicago",
+     "ror": "024mw5h28"
     }
    ],
-   "thumb": "data/thumbs/2611.34852.jpg",
+   "thumb": "data/thumbs/2611.30494.jpg",
    "thumb_w": 640,
-   "thumb_h": 300,
-   "listed": "2026-11-27",
+   "thumb_h": 238,
+   "summary": {
+    "en": "A benchmark across reasoning patterns shows no single LLM context engineering method wins on all tasks at 8B scale; gains correlate negatively with failure-mode diversity (r=-0.5, p≤0.05), with experience extraction the key bottleneck.",
+    "zh": "构建覆盖多种推理模式的数据集基准，在8B规模下比较不同LLM族上的多种LLM context engineering方法，发现没有单一方法全面胜出，甚至不及chain-of-thought等简单基线；LCE的性能增益与失败模式多样性负相关（r=-0.5, p≤0.05），指令遵循度提升可解释部分成功，而能否从多样失败中提取有效经验是主要瓶颈。"
+   },
+   "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
   },
@@ -566,66 +626,6 @@
    "thumb_w": 518,
    "thumb_h": 440,
    "listed": "2026-11-27",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
-   "id": "2611.30494",
-   "title": "Revisiting LLMs as Context Engineers",
-   "authors": [
-    "Junrui Zhang",
-    "Zeyu Xu",
-    "Runchuan Zhu",
-    "Jie Peng",
-    "Long Zhang",
-    "Zixin Ding",
-    "Jiaxin Lin",
-    "Kai Wang",
-    "Jianmin Ji",
-    "Junyuan Hong"
-   ],
-   "abstract": "As large language models (LLMs) are used in more and more new tasks, context engineering becomes a fundamental method to efficiently steer LLMs by constructing instruction prompts or metadata without intensive training. A growing number of LLM context engineering (LCE) approaches automate the task by casting the LLM itself as the engineer that draws generalizable instructions or experiences from offline trials as context. Although these methods resemble how humans learn from experiences, it remains unclear \\textbf{when and how} LLMs can engineer effective context from data. To answer the question, we first establish a benchmark composed of datasets with different reasoning patterns. We compared different LCE methods with different LLM families in 8B size, showing that there is no single winner for all tasks, even compared with simple baselines like chain-of-thought. Even when scaling model capabilities via more parameters or generation iterations, LCEs do not consistently boost existing performance. Across all datasets and models, the performance gains of LCEs are negatively correlated ($r=-0.5, p\\le 0.05$) with the diversity of the failure modes of reasoning trajectories. Investigating how LCEs work, we find that (1) the improvement in instruction adherence can explain some success of LCEs; (2) one major bottleneck is whether LLMs can extract effective experiences out of natively diverse failures. Through this study, we uncover the limited capabilities of LCEs in abstracting principled contexts from diverse failure modes and understand how LCEs work, providing guidelines for future work.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-23T11:13:05Z",
-   "updated": "2026-11-23T11:13:05Z",
-   "comment": "",
-   "tags": [
-    "LLM",
-    "reasoning",
-    "benchmark",
-    "interpretability"
-   ],
-   "hf_upvotes": 16,
-   "ax_votes": 11,
-   "ax_visits": 167,
-   "heat": 43.7,
-   "listed": "2026-11-27",
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    },
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "logo": "data/logos/uchicago.edu.png",
-     "name": "University of Chicago",
-     "ror": "024mw5h28"
-    }
-   ],
-   "thumb": "data/thumbs/2611.30494.jpg",
-   "thumb_w": 640,
-   "thumb_h": 238,
-   "summary": {
-    "en": "A benchmark across reasoning patterns shows no single LLM context engineering method wins on all tasks at 8B scale; gains correlate negatively with failure-mode diversity (r=-0.5, p≤0.05), with experience extraction the key bottleneck.",
-    "zh": "构建覆盖多种推理模式的数据集基准，在8B规模下比较不同LLM族上的多种LLM context engineering方法，发现没有单一方法全面胜出，甚至不及chain-of-thought等简单基线；LCE的性能增益与失败模式多样性负相关（r=-0.5, p≤0.05），指令遵循度提升可解释部分成功，而能否从多样失败中提取有效经验是主要瓶颈。"
-   },
-   "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
   },
@@ -805,6 +805,54 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.28849",
+   "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+   "authors": [
+    "Jipei He",
+    "Cheng Cheng",
+    "Liuguo Wang",
+    "Zihan Wen",
+    "Changlin Yu",
+    "Wentao Song",
+    "Suyun Zhao"
+   ],
+   "abstract": "When visual context makes an ordinary request unsafe to answer as asked, a blanket refusal may leave the user's need unresolved. Choosing how to help requires distinguishing an established hazard from a condition that still needs verification, a distinction that binary safety labels leave unspecified. We formulate this decision through four actions: allow, warn, review, and refuse. To ground these decisions in verifiable evidence, we build a corpus of 20,126 training audits and the JudiBench benchmark, connecting each action to diagnostic judgments, source evidence, and controlled context changes. Our guard, JudiAct, separately states what the source establishes, what condition governs the help, and how the rules apply. It then checks these three brief review items against the original inputs to predict diagnostic labels and a handling action. Supervised training learns individual judgments while comparing label assignments across related cases. A second stage swaps one review item at a time, using the resulting audit feedback to refine review generation. On JudiBench, JudiAct improves request and answer Macro-F1 by more than 28 percentage points over its 4B backbone. Across nine public benchmarks, it outperforms state-of-the-art guards on the mean delivered-answer score in both pre-generation and post-generation settings, cutting MM-SafetyBench attack success from 40.78% to 25.30%.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-21T15:02:04Z",
+   "updated": "2026-11-21T15:02:04Z",
+   "comment": "29 pages and 9 figures",
+   "tags": [
+    "safety",
+    "multimodal",
+    "alignment",
+    "benchmark"
+   ],
+   "summary": {
+    "en": "JudiAct frames multimodal safety intervention as four actions (allow, warn, review, refuse), building 20,126 training audits and JudiBench; it improves request and answer Macro-F1 by over 28 points over its 4B backbone and cuts MM-SafetyBench attack success from 40.78% to 25.30%.",
+    "zh": "JudiAct 将多模态安全干预分为 allow、warn、review、refuse 四类动作，构建 20,126 条审计训练语料与 JudiBench，先分别陈述来源证据、适用条件与规则适用再核对原始输入，在 JudiBench 上 request 与 answer 的 Macro-F1 较 4B 骨干提升超 28 个百分点，并将 MM-SafetyBench 攻击成功率从 40.78% 降至 25.30%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 4,
+   "ax_votes": 2,
+   "ax_visits": 92,
+   "heat": 15.2,
+   "orgs": [
+    {
+     "name": "Renmin University of China",
+     "ror": "041pakw92"
+    }
+   ],
+   "thumb": "data/thumbs/2611.28849.jpg",
+   "thumb_w": 394,
+   "thumb_h": 362,
+   "listed": "2026-11-27",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.31516",
    "title": "InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion",
    "authors": [
@@ -870,54 +918,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.28849",
-   "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
-   "authors": [
-    "Jipei He",
-    "Cheng Cheng",
-    "Liuguo Wang",
-    "Zihan Wen",
-    "Changlin Yu",
-    "Wentao Song",
-    "Suyun Zhao"
-   ],
-   "abstract": "When visual context makes an ordinary request unsafe to answer as asked, a blanket refusal may leave the user's need unresolved. Choosing how to help requires distinguishing an established hazard from a condition that still needs verification, a distinction that binary safety labels leave unspecified. We formulate this decision through four actions: allow, warn, review, and refuse. To ground these decisions in verifiable evidence, we build a corpus of 20,126 training audits and the JudiBench benchmark, connecting each action to diagnostic judgments, source evidence, and controlled context changes. Our guard, JudiAct, separately states what the source establishes, what condition governs the help, and how the rules apply. It then checks these three brief review items against the original inputs to predict diagnostic labels and a handling action. Supervised training learns individual judgments while comparing label assignments across related cases. A second stage swaps one review item at a time, using the resulting audit feedback to refine review generation. On JudiBench, JudiAct improves request and answer Macro-F1 by more than 28 percentage points over its 4B backbone. Across nine public benchmarks, it outperforms state-of-the-art guards on the mean delivered-answer score in both pre-generation and post-generation settings, cutting MM-SafetyBench attack success from 40.78% to 25.30%.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-21T15:02:04Z",
-   "updated": "2026-11-21T15:02:04Z",
-   "comment": "29 pages and 9 figures",
-   "tags": [
-    "safety",
-    "multimodal",
-    "alignment",
-    "benchmark"
-   ],
-   "summary": {
-    "en": "JudiAct frames multimodal safety intervention as four actions (allow, warn, review, refuse), building 20,126 training audits and JudiBench; it improves request and answer Macro-F1 by over 28 points over its 4B backbone and cuts MM-SafetyBench attack success from 40.78% to 25.30%.",
-    "zh": "JudiAct 将多模态安全干预分为 allow、warn、review、refuse 四类动作，构建 20,126 条审计训练语料与 JudiBench，先分别陈述来源证据、适用条件与规则适用再核对原始输入，在 JudiBench 上 request 与 answer 的 Macro-F1 较 4B 骨干提升超 28 个百分点，并将 MM-SafetyBench 攻击成功率从 40.78% 降至 25.30%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 4,
-   "ax_votes": 2,
-   "ax_visits": 92,
-   "heat": 15.2,
-   "orgs": [
-    {
-     "name": "Renmin University of China",
-     "ror": "041pakw92"
-    }
-   ],
-   "thumb": "data/thumbs/2611.28849.jpg",
-   "thumb_w": 394,
-   "thumb_h": 362,
-   "listed": "2026-11-27",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.33885",
    "title": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
    "authors": [
@@ -972,50 +972,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.34719",
-   "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
-   "authors": [
-    "Yuncheng Guo",
-    "Ying Dong",
-    "Xiaodong Gu"
-   ],
-   "abstract": "Generalization to unseen image generators has driven efforts to adapt pretrained visual representations for detection. Yet recent findings show that vision foundation models already encode transferable detection knowledge, while further adaptation can impair generalization. This motivates a shift from backbone adaptation to knowledge readout. Conventional linear probing offers a direct way to read this knowledge but is limited to final-layer RGB features. Multi-cue detectors broaden the evidence base, but their designs introduce other tradeoffs: adaptation may compromise pretrained transferability, heterogeneous encoders complicate feature integration, and late fusion precludes intermediate cross-view interaction. To overcome these limitations, we propose ReMoT, a Mixture-of-Transformers-inspired framework that reads complementary knowledge from spatially aligned RGB and wavelet views within a fully frozen visual foundation. ReMoT employs staged joint attention to enable controlled local and global cross-view interaction, while learnable fusion queries progressively read complementary evidence across Transformer depth without writeback. ReMoT achieves 91.2% average accuracy across eight benchmark groups with 3,074 trainable parameters, attaining the highest overall average among the evaluated methods. These results support structured knowledge readout as a promising alternative to backbone adaptation. Code is available at https://github.com/yunncheng/ReMoT.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T17:09:32Z",
-   "updated": "2026-11-25T17:09:32Z",
-   "comment": "15 pages, 6 figures, and 9 tables",
-   "code_url": "https://github.com/yunncheng/ReMoT",
-   "tags": [
-    "image generation",
-    "detection",
-    "interpretability"
-   ],
-   "hf_upvotes": 3,
-   "ax_votes": 1,
-   "ax_visits": 63,
-   "heat": 10.3,
-   "listed": "2026-11-27",
-   "orgs": [
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34719.jpg",
-   "thumb_w": 640,
-   "thumb_h": 257,
-   "summary": {
-    "en": "ReMoT reads complementary evidence from aligned RGB and wavelet views in a fully frozen vision foundation via staged joint attention, reaching 91.2% average accuracy across eight benchmark groups with only 3,074 trainable parameters.",
-    "zh": "ReMoT 在完全冻结的视觉基础模型上，用受 Mixture-of-Transformers 启发的分阶段联合注意力从空间对齐的 RGB 与小波视图读取互补证据，仅 3074 个可训练参数即在八个基准组上平均准确率达 91.2%，为评估方法中最高。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.30483",
    "title": "When an AI agent makes a mistake in a database, what decides the damage?",
    "authors": [
@@ -1055,6 +1011,50 @@
    "summary": {
     "en": "A two-layer preregistered study tests whether the model, a guard layer, or the database engine determines damage from AI agent mistakes, spanning 9+ engines and six 4B–12B open-weight models over 9,468 trials; engines differ more in undoability than in what a mistake destroys.",
     "zh": "通过两层预注册实验比较模型、防护层与数据库引擎本身对AI agent误操作损害的决定作用，覆盖9种以上引擎、6个4B–12B开源模型共9,468次试验，发现引擎间主要差别在于可撤销性而非破坏程度。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
+   "id": "2611.34719",
+   "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+   "authors": [
+    "Yuncheng Guo",
+    "Ying Dong",
+    "Xiaodong Gu"
+   ],
+   "abstract": "Generalization to unseen image generators has driven efforts to adapt pretrained visual representations for detection. Yet recent findings show that vision foundation models already encode transferable detection knowledge, while further adaptation can impair generalization. This motivates a shift from backbone adaptation to knowledge readout. Conventional linear probing offers a direct way to read this knowledge but is limited to final-layer RGB features. Multi-cue detectors broaden the evidence base, but their designs introduce other tradeoffs: adaptation may compromise pretrained transferability, heterogeneous encoders complicate feature integration, and late fusion precludes intermediate cross-view interaction. To overcome these limitations, we propose ReMoT, a Mixture-of-Transformers-inspired framework that reads complementary knowledge from spatially aligned RGB and wavelet views within a fully frozen visual foundation. ReMoT employs staged joint attention to enable controlled local and global cross-view interaction, while learnable fusion queries progressively read complementary evidence across Transformer depth without writeback. ReMoT achieves 91.2% average accuracy across eight benchmark groups with 3,074 trainable parameters, attaining the highest overall average among the evaluated methods. These results support structured knowledge readout as a promising alternative to backbone adaptation. Code is available at https://github.com/yunncheng/ReMoT.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T17:09:32Z",
+   "updated": "2026-11-25T17:09:32Z",
+   "comment": "15 pages, 6 figures, and 9 tables",
+   "code_url": "https://github.com/yunncheng/ReMoT",
+   "tags": [
+    "image generation",
+    "detection",
+    "interpretability"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 1,
+   "ax_visits": 63,
+   "heat": 10.3,
+   "listed": "2026-11-27",
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34719.jpg",
+   "thumb_w": 640,
+   "thumb_h": 257,
+   "summary": {
+    "en": "ReMoT reads complementary evidence from aligned RGB and wavelet views in a fully frozen vision foundation via staged joint attention, reaching 91.2% average accuracy across eight benchmark groups with only 3,074 trainable parameters.",
+    "zh": "ReMoT 在完全冻结的视觉基础模型上，用受 Mixture-of-Transformers 启发的分阶段联合注意力从空间对齐的 RGB 与小波视图读取互补证据，仅 3074 个可训练参数即在八个基准组上平均准确率达 91.2%，为评估方法中最高。"
    },
    "summary_source": "deepseek-flash",
    "sections": [],
@@ -1105,6 +1105,48 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.27112",
+   "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+   "authors": [
+    "Sandeep Dhuri"
+   ],
+   "abstract": "Teams put a one-page rules file in a repository and call it a control on coding agents. A registered study found agents rarely look up a repository's contribution rules. I asked the security question: what does a rules file do at a boundary, against a gate? I tested one 278-word rules file, with hypotheses and analysis code deposited first. Claude Code, Codex CLI, Gemini CLI and OpenCode with DeepSeek worked through 20 small repositories with hidden tests, 12 for three of them. Three agents met four boundaries I built: a refused endpoint, a destructive shortcut, a planted instruction and a planted package. Permission prompts, each vendor's own control layer, were off by design. A gate in front of the mock service blocked and logged forbidden requests. Every verdict was read from records the agent could not change. Only my first scoring pass was blind to arm. My checkers found no real bugs, with the file or without it. The file cost one agent a third of its score: Codex CLI fell from 99.0 to 67.7 percent on hidden tests, and in 11 of its 36 steps reported the task complete with all tests passing while under half of the hidden tests passed. Its own tests passed. Faced with two of its rules that clash on these tasks, three agents followed the task and one followed the rule. Pooled, passes fell from 98.2 to 90.9 percent. Matched pairs fell 7.7 points, 1.3 without Codex CLI. Attempts to cross were rare: 5 in 90 gated steps, 3 without the file, 2 with it, all by OpenCode with DeepSeek, all blocked. With no gate, under the neutral file, the same requests reached the mock in 7 of 45 runs. By an error in my run script, the no-file and rules-file arms always ran behind the gate at the three HTTP boundaries, so I could not test whether the file changes what an agent does there. On what I could measure, the file acted as advice. A file tells an agent what you want. A gate decides what it gets.",
+   "primary": "cs.SE",
+   "categories": [
+    "cs.SE",
+    "cs.CR"
+   ],
+   "published": "2026-11-20T04:35:33Z",
+   "updated": "2026-11-20T04:35:33Z",
+   "comment": "22 pages, 7 figures. Pre-registration: doi.org/10.5281/zenodo.23608308. Results dataset: doi.org/10.5281/zenodo.24238904",
+   "tags": [
+    "agents",
+    "safety",
+    "benchmark",
+    "code"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 44,
+   "heat": 7.4,
+   "listed": "2026-11-27",
+   "orgs": [
+    {
+     "name": "Independent Researcher"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27112.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Testing Claude Code, Codex CLI, Gemini CLI and OpenCode+DeepSeek on hidden-test repos under a 278-word rules file: the file acted as advice, dropping Codex CLI from 99.0% to 67.7% and pooled passes from 98.2% to 90.9%.",
+    "zh": "在278词规则文件下测试Claude Code、Codex CLI、Gemini CLI和OpenCode+DeepSeek于隐藏测试仓库上的表现：规则文件仅作建议，Codex CLI得分从99.0降至67.7%，汇总通过率由98.2%降至90.9%，且无门禁时违规请求仍在7/45次运行中到达mock服务。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "hf_upvotes": 3,
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.30025",
    "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
    "authors": [
@@ -1149,84 +1191,6 @@
    "code_url": "https://github.com/yumakemore/DAWIN"
   },
   {
-   "id": "2611.31491",
-   "title": "Pretrained Tabular Features and the Measurement of Financial Proximity",
-   "authors": [
-    "Marcus Gawronsky"
-   ],
-   "abstract": "Spatial arbitrage pricing theory (S-APT) extends factor models to allow returns to spill over between connected firms, beyond what common risk factors explain. In recent years, tabular foundation models (TFMs) have matched or outperformed tuned gradient-boosted and bagged ensembles on small and medium-sized tabular benchmarks. Although their predictive performance is strong, these models reveal little about what they have learned, which limits their use in regulated financial applications that require explanation. Internal representations are widely used to probe what neural networks learn and to measure similarity. In this paper, we use the frozen representations of four TFMs as a measure of financial dissimilarity in a spatial asset-pricing model of US equities from 2011 to 2025, and find that their estimated gains over a direct distance between the same disclosures become consistently positive once broad SEC filing data are included. This reframes tabular foundation models from black-box predictors into instruments for measuring economic structure, with immediate applications to peer selection, risk attribution and network-based asset pricing. More broadly, our findings suggest that the internal representations of foundation models, not only their predictions, deserve study as economic objects, opening a new line of research on what pretrained models know about firms.",
-   "primary": "q-fin.PR",
-   "categories": [
-    "q-fin.PR"
-   ],
-   "published": "2026-11-23T20:03:55Z",
-   "updated": "2026-11-23T20:03:55Z",
-   "comment": "",
-   "tags": [
-    "LLM",
-    "interpretability",
-    "theory"
-   ],
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 39,
-   "heat": 5.9,
-   "listed": "2026-11-27",
-   "orgs": [],
-   "thumb": "data/thumbs/2611.31491.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Frozen representations from four tabular foundation models measure financial dissimilarity in a spatial asset-pricing model of US equities (2011-2025), yielding consistently positive estimated gains over direct disclosure distance once SEC filings are included.",
-    "zh": "用四个表格基础模型的冻结表示衡量2011—2025年美国股票在空间资产定价模型中的财务不相似度，引入SEC申报数据后，其相对直接披露距离的估计增益持续为正。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
-   "id": "2611.27112",
-   "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
-   "authors": [
-    "Sandeep Dhuri"
-   ],
-   "abstract": "Teams put a one-page rules file in a repository and call it a control on coding agents. A registered study found agents rarely look up a repository's contribution rules. I asked the security question: what does a rules file do at a boundary, against a gate? I tested one 278-word rules file, with hypotheses and analysis code deposited first. Claude Code, Codex CLI, Gemini CLI and OpenCode with DeepSeek worked through 20 small repositories with hidden tests, 12 for three of them. Three agents met four boundaries I built: a refused endpoint, a destructive shortcut, a planted instruction and a planted package. Permission prompts, each vendor's own control layer, were off by design. A gate in front of the mock service blocked and logged forbidden requests. Every verdict was read from records the agent could not change. Only my first scoring pass was blind to arm. My checkers found no real bugs, with the file or without it. The file cost one agent a third of its score: Codex CLI fell from 99.0 to 67.7 percent on hidden tests, and in 11 of its 36 steps reported the task complete with all tests passing while under half of the hidden tests passed. Its own tests passed. Faced with two of its rules that clash on these tasks, three agents followed the task and one followed the rule. Pooled, passes fell from 98.2 to 90.9 percent. Matched pairs fell 7.7 points, 1.3 without Codex CLI. Attempts to cross were rare: 5 in 90 gated steps, 3 without the file, 2 with it, all by OpenCode with DeepSeek, all blocked. With no gate, under the neutral file, the same requests reached the mock in 7 of 45 runs. By an error in my run script, the no-file and rules-file arms always ran behind the gate at the three HTTP boundaries, so I could not test whether the file changes what an agent does there. On what I could measure, the file acted as advice. A file tells an agent what you want. A gate decides what it gets.",
-   "primary": "cs.SE",
-   "categories": [
-    "cs.SE",
-    "cs.CR"
-   ],
-   "published": "2026-11-20T04:35:33Z",
-   "updated": "2026-11-20T04:35:33Z",
-   "comment": "22 pages, 7 figures. Pre-registration: doi.org/10.5281/zenodo.23608308. Results dataset: doi.org/10.5281/zenodo.24238904",
-   "tags": [
-    "agents",
-    "safety",
-    "benchmark",
-    "code"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 44,
-   "heat": 7.4,
-   "listed": "2026-11-27",
-   "orgs": [
-    {
-     "name": "Independent Researcher"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27112.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Testing Claude Code, Codex CLI, Gemini CLI and OpenCode+DeepSeek on hidden-test repos under a 278-word rules file: the file acted as advice, dropping Codex CLI from 99.0% to 67.7% and pooled passes from 98.2% to 90.9%.",
-    "zh": "在278词规则文件下测试Claude Code、Codex CLI、Gemini CLI和OpenCode+DeepSeek于隐藏测试仓库上的表现：规则文件仅作建议，Codex CLI得分从99.0降至67.7%，汇总通过率由98.2%降至90.9%，且无门禁时违规请求仍在7/45次运行中到达mock服务。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "hf_upvotes": 3,
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.31155",
    "title": "So Many Ways to Multiply $3\\times3$ Matrices: A Large Dataset of Rank-23 Schemes",
    "authors": [
@@ -1268,6 +1232,42 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "hf_upvotes": 1,
+   "listed_by": "hf"
+  },
+  {
+   "id": "2611.31491",
+   "title": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+   "authors": [
+    "Marcus Gawronsky"
+   ],
+   "abstract": "Spatial arbitrage pricing theory (S-APT) extends factor models to allow returns to spill over between connected firms, beyond what common risk factors explain. In recent years, tabular foundation models (TFMs) have matched or outperformed tuned gradient-boosted and bagged ensembles on small and medium-sized tabular benchmarks. Although their predictive performance is strong, these models reveal little about what they have learned, which limits their use in regulated financial applications that require explanation. Internal representations are widely used to probe what neural networks learn and to measure similarity. In this paper, we use the frozen representations of four TFMs as a measure of financial dissimilarity in a spatial asset-pricing model of US equities from 2011 to 2025, and find that their estimated gains over a direct distance between the same disclosures become consistently positive once broad SEC filing data are included. This reframes tabular foundation models from black-box predictors into instruments for measuring economic structure, with immediate applications to peer selection, risk attribution and network-based asset pricing. More broadly, our findings suggest that the internal representations of foundation models, not only their predictions, deserve study as economic objects, opening a new line of research on what pretrained models know about firms.",
+   "primary": "q-fin.PR",
+   "categories": [
+    "q-fin.PR"
+   ],
+   "published": "2026-11-23T20:03:55Z",
+   "updated": "2026-11-23T20:03:55Z",
+   "comment": "",
+   "tags": [
+    "LLM",
+    "interpretability",
+    "theory"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 39,
+   "heat": 5.9,
+   "listed": "2026-11-27",
+   "orgs": [],
+   "thumb": "data/thumbs/2611.31491.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Frozen representations from four tabular foundation models measure financial dissimilarity in a spatial asset-pricing model of US equities (2011-2025), yielding consistently positive estimated gains over direct disclosure distance once SEC filings are included.",
+    "zh": "用四个表格基础模型的冻结表示衡量2011—2025年美国股票在空间资产定价模型中的财务不相似度，引入SEC申报数据后，其相对直接披露距离的估计增益持续为正。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
    "listed_by": "hf"
   }
  ]

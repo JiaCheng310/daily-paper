@@ -100,9 +100,9 @@
     "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
    },
    "summary_source": "deepseek-flash",
-   "ax_votes": 291,
+   "ax_votes": 292,
    "ax_visits": 3842,
-   "heat": 676.2,
+   "heat": 677.2,
    "orgs": [
     {
      "logo": "data/logos/stanford.edu.png",
@@ -365,53 +365,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.32884",
-   "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
-   "authors": [
-    "Richmond Sin Jing Xuan",
-    "Peilin Feng",
-    "Wenbin Wang",
-    "Soujanya Poria"
-   ],
-   "abstract": "AI agents working on long tasks often commit to an answer before they have enough evidence, a behavior called laziness. In our evaluations, they frequently commit even while their stated belief still names several possible answers. An outcome reward at the end of the episode scores only the final answer, so it cannot teach the agent when to commit, because a lucky guess receives the same reward as an answer backed by evidence. During training, however, the simulator can compute the exact posterior over the answer at every step and tell whether the evidence is already enough. We propose Reinforcement Learning with Verifiable Beliefs (RLVB), which rewards the agent for taking further steps while this posterior still allows several answers and for committing once the evidence is sufficient. The reward needs no judge, critic or reward model, and it never reads the belief line the agent writes before each action. We also introduce Pro Worlds, a benchmark of visual puzzles where the agent views a large world through a small window. We evaluate three vision-language models on three benchmarks, two of which are never seen in training. RLVB improves the base model in all nine settings, by 17.1% on average. Under the outcome reward, GRPO and PPO fall below the base model on average. RLVB also outperforms PPO with a process reward from an LLM judge by 9.3% on average while using 1.6 times fewer GPU-hours. The trained agent answers with sufficient evidence in 51%, 12% and 74% of the episodes on the three benchmarks, against 8%, 0.4% and 36% for the base model. Its accuracy gain therefore comes from answering more often at high levels of evidence. The belief line shows how the agent reaches this evidence: it acts on its own belief. It commits at only 0.1 to 2.2% of the turns at which the evidence is insufficient and its line still names several answers, against 3 to 68% for the base model.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-24T16:17:51Z",
-   "updated": "2026-11-24T16:17:51Z",
-   "comment": "",
-   "tags": [
-    "agents",
-    "RL",
-    "reasoning",
-    "VLM"
-   ],
-   "summary": {
-    "en": "RLVB rewards agents for continuing while the simulator's exact answer posterior still admits multiple options and committing once evidence suffices, requiring no judge or reward model; it beats base models by 17.1% on average across nine settings and LLM-judge PPO by 9.3% with 1.6x fewer GPU-hours.",
-    "zh": "RLVB 利用训练时模拟器可算出的答案后验，奖励智能体在后验仍含多个候选时继续探索、证据充分时提交答案，无需评判器或奖励模型；在三个视觉谜题基准的九个设置上平均超过基模型 17.1%，比使用 LLM 评判过程奖励的 PPO 高 9.3% 且省 1.6 倍 GPU 时。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 66,
-   "ax_votes": 9,
-   "ax_visits": 163,
-   "heat": 91.3,
-   "orgs": [
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32884.jpg",
-   "thumb_w": 330,
-   "thumb_h": 188,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.28947",
    "title": "Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
    "authors": [
@@ -518,6 +471,53 @@
    "thumb_h": 292,
    "listed": "2026-11-25",
    "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.32884",
+   "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
+   "authors": [
+    "Richmond Sin Jing Xuan",
+    "Peilin Feng",
+    "Wenbin Wang",
+    "Soujanya Poria"
+   ],
+   "abstract": "AI agents working on long tasks often commit to an answer before they have enough evidence, a behavior called laziness. In our evaluations, they frequently commit even while their stated belief still names several possible answers. An outcome reward at the end of the episode scores only the final answer, so it cannot teach the agent when to commit, because a lucky guess receives the same reward as an answer backed by evidence. During training, however, the simulator can compute the exact posterior over the answer at every step and tell whether the evidence is already enough. We propose Reinforcement Learning with Verifiable Beliefs (RLVB), which rewards the agent for taking further steps while this posterior still allows several answers and for committing once the evidence is sufficient. The reward needs no judge, critic or reward model, and it never reads the belief line the agent writes before each action. We also introduce Pro Worlds, a benchmark of visual puzzles where the agent views a large world through a small window. We evaluate three vision-language models on three benchmarks, two of which are never seen in training. RLVB improves the base model in all nine settings, by 17.1% on average. Under the outcome reward, GRPO and PPO fall below the base model on average. RLVB also outperforms PPO with a process reward from an LLM judge by 9.3% on average while using 1.6 times fewer GPU-hours. The trained agent answers with sufficient evidence in 51%, 12% and 74% of the episodes on the three benchmarks, against 8%, 0.4% and 36% for the base model. Its accuracy gain therefore comes from answering more often at high levels of evidence. The belief line shows how the agent reaches this evidence: it acts on its own belief. It commits at only 0.1 to 2.2% of the turns at which the evidence is insufficient and its line still names several answers, against 3 to 68% for the base model.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-24T16:17:51Z",
+   "updated": "2026-11-24T16:17:51Z",
+   "comment": "",
+   "tags": [
+    "agents",
+    "RL",
+    "reasoning",
+    "VLM"
+   ],
+   "summary": {
+    "en": "RLVB rewards agents for continuing while the simulator's exact answer posterior still admits multiple options and committing once evidence suffices, requiring no judge or reward model; it beats base models by 17.1% on average across nine settings and LLM-judge PPO by 9.3% with 1.6x fewer GPU-hours.",
+    "zh": "RLVB 利用训练时模拟器可算出的答案后验，奖励智能体在后验仍含多个候选时继续探索、证据充分时提交答案，无需评判器或奖励模型；在三个视觉谜题基准的九个设置上平均超过基模型 17.1%，比使用 LLM 评判过程奖励的 PPO 高 9.3% 且省 1.6 倍 GPU 时。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 66,
+   "ax_votes": 9,
+   "ax_visits": 163,
+   "heat": 91.3,
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32884.jpg",
+   "thumb_w": 330,
+   "thumb_h": 188,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
    "listed_by": "arxiv"
   },
   {
@@ -706,48 +706,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.28719",
-   "title": "KMed-31B Technical Report",
-   "authors": [
-    "KMed Team"
-   ],
-   "abstract": "We present KMed-31B, a medical large language model post-trained from an open-weight model for on-premises deployment with limited hardware. Post-training a model for diverse medical tasks remains difficult, because improving one kind of task can lower performance on another. We attribute this to differences between tasks in expected output and available feedback. Medical question answering and diagnosis prediction have reference answers, whereas clinical inquiry has no single correct response and is judged with rubrics. We therefore divide medical training tasks into four categories by these two properties, train one specialist per category with a reward that its feedback supports, and integrate the specialists into a single student with Multi-teacher On-policy Delta Distillation (MOPD$^2$). For clinical inquiry, we build Synthetic Health Dialogue, a simulated corpus of consultations with lay users and clinicians whose patient cases span common clinical presentations in primary care. Relative to its base model, KMed-31B raises HealthBench Hard from 22.95 to 41.87 and HealthBench Professional from 37.92 to 50.20 in non-thinking mode, and from 23.80 to 51.48 and from 41.97 to 59.18 in thinking mode, while its scores on four multiple-choice medical benchmarks are maintained or slightly improved. KMed-31B has the highest unadjusted HealthBench Hard score among the compared models, including proprietary ones, and scores higher on HealthBench Professional than every open-weight model we compare, including models with more than ten times as many total parameters. Applied to another base model, Qwen3.8-27B, the same training recipe also raises both HealthBench scores. We describe the training recipe, data construction, and settings in detail so that institutions requiring on-premises deployment can develop medical models from open-weight foundations.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI"
-   ],
-   "published": "2026-11-21T10:24:49Z",
-   "updated": "2026-11-21T10:24:49Z",
-   "comment": "Technical Report; 26 pages, 7 figures, 9 tables",
-   "tags": [
-    "LLM",
-    "alignment",
-    "dataset",
-    "efficiency"
-   ],
-   "summary": {
-    "en": "KMed-31B post-trains an open-weight model by splitting medical tasks into four feedback-based categories, training specialists, then merging them via Multi-teacher On-policy Delta Distillation; HealthBench Hard rises from 22.95 to 41.87.",
-    "zh": "KMed-31B 从开放权重模型后训练而来，按输出形式与反馈类型把医学任务分为四类，各类训练专用专家模型，再用 Multi-teacher On-policy Delta Distillation (MOPD$^2$) 合并为单一学生模型；非思考模式下 HealthBench Hard 由 22.95 升至 41.87，Professional 由 37.92 升至 50.20，四个多选题医学基准持平或略升。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 35,
-   "ax_votes": 17,
-   "ax_visits": 203,
-   "heat": 72.3,
-   "orgs": [
-    {
-     "name": "NAVER"
-    }
-   ],
-   "thumb": "data/thumbs/2611.28719.jpg",
-   "thumb_w": 640,
-   "thumb_h": 376,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.30017",
    "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
    "authors": [
@@ -849,6 +807,48 @@
    ],
    "hf_upvotes": 16,
    "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.28719",
+   "title": "KMed-31B Technical Report",
+   "authors": [
+    "KMed Team"
+   ],
+   "abstract": "We present KMed-31B, a medical large language model post-trained from an open-weight model for on-premises deployment with limited hardware. Post-training a model for diverse medical tasks remains difficult, because improving one kind of task can lower performance on another. We attribute this to differences between tasks in expected output and available feedback. Medical question answering and diagnosis prediction have reference answers, whereas clinical inquiry has no single correct response and is judged with rubrics. We therefore divide medical training tasks into four categories by these two properties, train one specialist per category with a reward that its feedback supports, and integrate the specialists into a single student with Multi-teacher On-policy Delta Distillation (MOPD$^2$). For clinical inquiry, we build Synthetic Health Dialogue, a simulated corpus of consultations with lay users and clinicians whose patient cases span common clinical presentations in primary care. Relative to its base model, KMed-31B raises HealthBench Hard from 22.95 to 41.87 and HealthBench Professional from 37.92 to 50.20 in non-thinking mode, and from 23.80 to 51.48 and from 41.97 to 59.18 in thinking mode, while its scores on four multiple-choice medical benchmarks are maintained or slightly improved. KMed-31B has the highest unadjusted HealthBench Hard score among the compared models, including proprietary ones, and scores higher on HealthBench Professional than every open-weight model we compare, including models with more than ten times as many total parameters. Applied to another base model, Qwen3.8-27B, the same training recipe also raises both HealthBench scores. We describe the training recipe, data construction, and settings in detail so that institutions requiring on-premises deployment can develop medical models from open-weight foundations.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-11-21T10:24:49Z",
+   "updated": "2026-11-21T10:24:49Z",
+   "comment": "Technical Report; 26 pages, 7 figures, 9 tables",
+   "tags": [
+    "LLM",
+    "alignment",
+    "dataset",
+    "efficiency"
+   ],
+   "summary": {
+    "en": "KMed-31B post-trains an open-weight model by splitting medical tasks into four feedback-based categories, training specialists, then merging them via Multi-teacher On-policy Delta Distillation; HealthBench Hard rises from 22.95 to 41.87.",
+    "zh": "KMed-31B 从开放权重模型后训练而来，按输出形式与反馈类型把医学任务分为四类，各类训练专用专家模型，再用 Multi-teacher On-policy Delta Distillation (MOPD$^2$) 合并为单一学生模型；非思考模式下 HealthBench Hard 由 22.95 升至 41.87，Professional 由 37.92 升至 50.20，四个多选题医学基准持平或略升。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 35,
+   "ax_votes": 17,
+   "ax_visits": 203,
+   "heat": 72.3,
+   "orgs": [
+    {
+     "name": "NAVER"
+    }
+   ],
+   "thumb": "data/thumbs/2611.28719.jpg",
+   "thumb_w": 640,
+   "thumb_h": 376,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "hf"
   },
   {
    "id": "2611.33148",
@@ -1309,69 +1309,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.32198",
-   "title": "MoGe-4D: Efficient, Flexible, and Unified Dense 4D Reconstruction and Tracking",
-   "authors": [
-    "Ruicheng Wang",
-    "Linlin Xin",
-    "Sicheng Xu",
-    "Jianfeng Xiang",
-    "Zelong Lv",
-    "Yu Deng",
-    "Yue Dong",
-    "Guangzhong Sun",
-    "Tong Zhang",
-    "Jiaolong Yang"
-   ],
-   "abstract": "Reconstructing dynamic scenes from RGB video requires reasoning about both 3D geometry and motion across viewpoints, yet existing methods either split reconstruction and tracking into fragmented pipelines or face prohibitive dense spatiotemporal decoding costs. We introduce MoGe-4D, a feed-forward framework that unifies geometry and motion prediction via ordered queries of paired allocentric and egocentric dynamic point maps. Each query maps source pixels to a target time simultaneously in both camera frames, resolving relative camera pose in closed form while flexibly serving depth, dynamic registration, and dense 3D tracking. For efficient dense querying, MoGe-4D decouples scene modeling from query decoding: a high-capacity context encoder caches coarse global spatiotemporal features once, while a lightweight query encoder rapidly decodes dense point maps at flexible resolutions. Furthermore, as supervising dense 4D queries demands continuous 3D correspondences whose raw trajectory storage is prohibitive, we introduce RigIDTrack, a synthetic data pipeline and dataset that compresses surface dynamics into rigidity-regularized affine bodies, recovering exact arbitrary-frame 3D trajectories with $\\sim15\\%$ storage overhead over RGB-D video. Across diverse benchmarks, MoGe-4D achieves state-of-the-art dense 3D tracking, matches dedicated 3D foundation models in reconstruction, and runs substantially faster than prior 4D baselines.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T08:45:41Z",
-   "updated": "2026-11-26T07:42:45Z",
-   "comment": "Project Page: https://microsoft.github.io/MoGe-4D",
-   "tags": [
-    "3D",
-    "world model",
-    "efficiency",
-    "dataset"
-   ],
-   "summary": {
-    "en": "MoGe-4D unifies geometry and motion prediction via ordered queries of paired allocentric and egocentric dynamic point maps, using a cached context encoder and lightweight query decoder; with the RigIDTrack dataset, it achieves state-of-the-art dense 3D tracking and fast 4D reconstruction.",
-    "zh": "MoGe-4D 用成对 allocentric/egocentric 动态点图的有序查询统一几何与运动预测，以闭式解求相机位姿并支持深度、动态配准与稠密 3D 跟踪；配合 RigIDTrack 合成数据管线（轨迹存储仅约 15% 开销），在多个基准上取得最优稠密 3D 跟踪，重建性能媲美专用 3D 基础模型且速度显著快于以往 4D 方法。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 21,
-   "ax_visits": 251,
-   "heat": 46.1,
-   "orgs": [
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "logo": "data/logos/microsoft.com.png",
-     "name": "Microsoft"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32198.jpg",
-   "thumb_w": 640,
-   "thumb_h": 405,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.32736",
    "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
    "authors": [
@@ -1435,6 +1372,69 @@
    "thumb": "data/thumbs/2611.32736.jpg",
    "thumb_w": 640,
    "thumb_h": 343,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.32198",
+   "title": "MoGe-4D: Efficient, Flexible, and Unified Dense 4D Reconstruction and Tracking",
+   "authors": [
+    "Ruicheng Wang",
+    "Linlin Xin",
+    "Sicheng Xu",
+    "Jianfeng Xiang",
+    "Zelong Lv",
+    "Yu Deng",
+    "Yue Dong",
+    "Guangzhong Sun",
+    "Tong Zhang",
+    "Jiaolong Yang"
+   ],
+   "abstract": "Reconstructing dynamic scenes from RGB video requires reasoning about both 3D geometry and motion across viewpoints, yet existing methods either split reconstruction and tracking into fragmented pipelines or face prohibitive dense spatiotemporal decoding costs. We introduce MoGe-4D, a feed-forward framework that unifies geometry and motion prediction via ordered queries of paired allocentric and egocentric dynamic point maps. Each query maps source pixels to a target time simultaneously in both camera frames, resolving relative camera pose in closed form while flexibly serving depth, dynamic registration, and dense 3D tracking. For efficient dense querying, MoGe-4D decouples scene modeling from query decoding: a high-capacity context encoder caches coarse global spatiotemporal features once, while a lightweight query encoder rapidly decodes dense point maps at flexible resolutions. Furthermore, as supervising dense 4D queries demands continuous 3D correspondences whose raw trajectory storage is prohibitive, we introduce RigIDTrack, a synthetic data pipeline and dataset that compresses surface dynamics into rigidity-regularized affine bodies, recovering exact arbitrary-frame 3D trajectories with $\\sim15\\%$ storage overhead over RGB-D video. Across diverse benchmarks, MoGe-4D achieves state-of-the-art dense 3D tracking, matches dedicated 3D foundation models in reconstruction, and runs substantially faster than prior 4D baselines.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T08:45:41Z",
+   "updated": "2026-11-26T07:42:45Z",
+   "comment": "Project Page: https://microsoft.github.io/MoGe-4D",
+   "tags": [
+    "3D",
+    "world model",
+    "efficiency",
+    "dataset"
+   ],
+   "summary": {
+    "en": "MoGe-4D unifies geometry and motion prediction via ordered queries of paired allocentric and egocentric dynamic point maps, using a cached context encoder and lightweight query decoder; with the RigIDTrack dataset, it achieves state-of-the-art dense 3D tracking and fast 4D reconstruction.",
+    "zh": "MoGe-4D 用成对 allocentric/egocentric 动态点图的有序查询统一几何与运动预测，以闭式解求相机位姿并支持深度、动态配准与稠密 3D 跟踪；配合 RigIDTrack 合成数据管线（轨迹存储仅约 15% 开销），在多个基准上取得最优稠密 3D 跟踪，重建性能媲美专用 3D 基础模型且速度显著快于以往 4D 方法。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 21,
+   "ax_visits": 251,
+   "heat": 46.1,
+   "orgs": [
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "logo": "data/logos/microsoft.com.png",
+     "name": "Microsoft"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32198.jpg",
+   "thumb_w": 640,
+   "thumb_h": 405,
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
@@ -1545,57 +1545,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.31184",
-   "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
-   "authors": [
-    "Boyang Wang",
-    "Kevin Blackburn-Matzen",
-    "Oindrila Saha",
-    "Matheus Gadelha",
-    "Zezhou Cheng"
-   ],
-   "abstract": "Modern visual generative models operate on tokens, and every visual asset they receive, whether an identity, a scribble, a depth map, or a motion video, is tokenized and appended to the input token sequence. Consequently, conditioning quickly dominates the computation cost. Yet most of these tokens carry redundant spatiotemporal information. Our key insight is that identifying what is genuinely new is exactly the problem that classical video codecs have long solved. Thus, we first introduce a codec-based token pruning method that discards redundant tokens. Then, we propose an on-policy self-distillation (OPSD) strategy to train a DiT adapter capable of learning the codec pruning pattern well without quality degradation. Together, they form On-Policy Codec Distillation (CodecOPSD). We scale CodecOPSD to 16 condition modalities on our own video diffusion model, where it prunes 66% of the condition tokens on average with almost no quality drop. Therefore, denoising becomes 2x faster, and the cache memory shrinks by up to 73% in KV cache mode. CodecOPSD also extends to other state-of-the-art pretrained image and video generative models, where its benefit grows further with more conditions, longer frames, and higher resolution.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-23T18:38:20Z",
-   "updated": "2026-11-23T18:38:20Z",
-   "comment": "Project page: https://kiteretsu77.github.io/CodecOPSD_website/",
-   "tags": [
-    "video generation",
-    "efficiency",
-    "multimodal",
-    "diffusion"
-   ],
-   "hf_upvotes": 17,
-   "ax_votes": 9,
-   "ax_visits": 154,
-   "heat": 41.4,
-   "orgs": [
-    {
-     "logo": "data/logos/adobe.com.png",
-     "name": "Adobe"
-    },
-    {
-     "logo": "data/logos/virginia.edu.png",
-     "name": "University of Virginia",
-     "ror": "0153tk833"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31184.jpg",
-   "thumb_w": 395,
-   "thumb_h": 334,
-   "listed": "2026-11-25",
-   "summary": {
-    "en": "CodecOPSD prunes redundant condition tokens via video-codec cues and trains a DiT adapter with on-policy self-distillation, cutting 66% of condition tokens on 16 modalities for 2x faster denoising and up to 73% smaller KV cache.",
-    "zh": "CodecOPSD 用视频编解码思路剪除条件 token 中的冗余时空信息，并以 on-policy 自蒸馏训练 DiT adapter 保持质量，在 16 种条件模态下平均剪掉 66% 条件 token，去噪提速 2 倍，KV cache 内存最多缩小 73%。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.32233",
    "title": "Roboclock: A Unified Benchmark for Time-Aware Robotic Intelligence",
    "authors": [
@@ -1698,6 +1647,57 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.31184",
+   "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
+   "authors": [
+    "Boyang Wang",
+    "Kevin Blackburn-Matzen",
+    "Oindrila Saha",
+    "Matheus Gadelha",
+    "Zezhou Cheng"
+   ],
+   "abstract": "Modern visual generative models operate on tokens, and every visual asset they receive, whether an identity, a scribble, a depth map, or a motion video, is tokenized and appended to the input token sequence. Consequently, conditioning quickly dominates the computation cost. Yet most of these tokens carry redundant spatiotemporal information. Our key insight is that identifying what is genuinely new is exactly the problem that classical video codecs have long solved. Thus, we first introduce a codec-based token pruning method that discards redundant tokens. Then, we propose an on-policy self-distillation (OPSD) strategy to train a DiT adapter capable of learning the codec pruning pattern well without quality degradation. Together, they form On-Policy Codec Distillation (CodecOPSD). We scale CodecOPSD to 16 condition modalities on our own video diffusion model, where it prunes 66% of the condition tokens on average with almost no quality drop. Therefore, denoising becomes 2x faster, and the cache memory shrinks by up to 73% in KV cache mode. CodecOPSD also extends to other state-of-the-art pretrained image and video generative models, where its benefit grows further with more conditions, longer frames, and higher resolution.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T18:38:20Z",
+   "updated": "2026-11-23T18:38:20Z",
+   "comment": "Project page: https://kiteretsu77.github.io/CodecOPSD_website/",
+   "tags": [
+    "video generation",
+    "efficiency",
+    "multimodal",
+    "diffusion"
+   ],
+   "hf_upvotes": 17,
+   "ax_votes": 9,
+   "ax_visits": 154,
+   "heat": 41.4,
+   "orgs": [
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    },
+    {
+     "logo": "data/logos/virginia.edu.png",
+     "name": "University of Virginia",
+     "ror": "0153tk833"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31184.jpg",
+   "thumb_w": 395,
+   "thumb_h": 334,
+   "listed": "2026-11-25",
+   "summary": {
+    "en": "CodecOPSD prunes redundant condition tokens via video-codec cues and trains a DiT adapter with on-policy self-distillation, cutting 66% of condition tokens on 16 modalities for 2x faster denoising and up to 73% smaller KV cache.",
+    "zh": "CodecOPSD 用视频编解码思路剪除条件 token 中的冗余时空信息，并以 on-policy 自蒸馏训练 DiT adapter 保持质量，在 16 种条件模态下平均剪掉 66% 条件 token，去噪提速 2 倍，KV cache 内存最多缩小 73%。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.32057",
    "title": "Generalized Tensor Parallelism: Powering Trillion-Parameter LLM Training at 10+ EFLOP/s",
    "authors": [
@@ -1750,6 +1750,56 @@
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.25946",
+   "title": "Point Dynamics as Proxy for Robotic World Models",
+   "authors": [
+    "Dong An",
+    "Tianyu Liu",
+    "Haoran Ding",
+    "Wen Yang",
+    "Anqing Duan",
+    "Zhengzhong Liu",
+    "Eric P. Xing",
+    "Guangyi Liu"
+   ],
+   "abstract": "Robotic world models predict future video frames from the current observation and a sequence of robot actions. While recent models follow the given actions closely, manipulated objects often collapse or move inconsistently with the action. We attribute this to the conditioning: an action, or a rendering of the robot, specifies where the robot goes but not how the scene responds, leaving a single video model to infer the interaction dynamics implicitly while also rendering appearance. We therefore separate dynamics prediction from visual rendering, with 3D point dynamics as the proxy between them. Specifically, we lift the first frame into 3D points, simulate how they respond to the robot's motion with a learned point dynamics model, and render the simulated points back into pixel-aligned videos that any video model can read. In controlled experiments on the DROID dataset with two video renderers of different architectures, this point dynamics proxy reduces object motion error by 8.6% and 6.2% without degrading image quality, and by 8.1% on a real bimanual robot. Moreover, the video follows the simulation: more accurate dynamics yield more accurate object motion, and editing the points steers the video. This suggests that advances in dynamics modeling can translate into more faithful robotic world models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-19T11:31:42Z",
+   "updated": "2026-11-19T11:31:42Z",
+   "comment": "24 pages, 7 figures, 11 tables. Project page: https://marsaki.github.io/point-dynamics-proxy/",
+   "tags": [
+    "world model",
+    "robotics",
+    "video generation",
+    "3D"
+   ],
+   "summary": {
+    "en": "Lifts the first frame into 3D points, simulates their response to robot actions with a learned point dynamics model, then renders pixel-aligned videos for any video model, cutting object motion error by 8.6%/6.2% on DROID and 8.1% on a real bimanual robot.",
+    "zh": "将首帧提升为3D点，用学习到的点动力学模型模拟机器人动作下点的响应，再渲染成像素对齐视频供视频模型读取；在DROID上搭配两种渲染器使物体运动误差降低8.6%和6.2%，真实双臂机器人上降低8.1%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1,
+   "ax_votes": 4,
+   "ax_visits": 309,
+   "heat": 35.9,
+   "orgs": [
+    {
+     "logo": "data/logos/mbzuai.ac.ae.png",
+     "name": "Mohamed bin Zayed University of Artificial Intelligence",
+     "ror": "0258gkt32"
+    }
+   ],
+   "thumb": "data/thumbs/2611.25946.jpg",
+   "thumb_w": 640,
+   "thumb_h": 243,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "hf"
   },
   {
    "id": "2611.32654",
@@ -1826,6 +1876,72 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.31974",
+   "title": "Coding4Games: Can Modern Coding Agents Play Modern Video Games?",
+   "authors": [
+    "Shifang Zhao",
+    "Haoyu Wang",
+    "Yuyang Yin",
+    "Dong Chen",
+    "Xingyilang Yin",
+    "Yunkang Tao",
+    "Honghao Chen",
+    "Guangzhi Wang",
+    "Yiran Wang",
+    "Junfu Pu",
+    "Cheng Cheng",
+    "Xiaodong Cun",
+    "Ying Shan"
+   ],
+   "abstract": "Games, especially modern AAA games, challenge language models to perceive complex scenes, control actions, and make decisions over long horizons. Existing game benchmarks primarily test language models as computer-use agents that query a language model throughout play, incurring repeated inference cost and, in real-time games, acting while the environment continues to evolve. We ask whether coding agents can learn from game interaction to develop standalone game-playing programs that run without language model inference. We thus introduce Coding4Games, a benchmark for evaluating whether coding agents can develop standalone programs that play modern games through visual observations and standard game inputs. Coding4Games has three defining features: 1) Diverse Modern Games, covering 15 games with diverse visual, strategic, and control demands; 2) Development-Test Separation, in which a coding agent uses a sandbox and the standard player interface to iteratively develop a program, after which the selected program is frozen and independently tested without language-model inference; and 3) Outcome and Process Evaluation, which measures not only game performance and reliability but also how agents use feedback, revise programs, and resolve problems during development. Across 15 games, the best program per game outscores the strongest GUI baseline on 13 and ties it on one. The human player outscores all agents on 10 games. We additionally examine the effects of development budgets. Coding4Games evaluates whether coding agents can turn their understanding of complex interactive environments into programs that work reliably on their own.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-24T05:24:32Z",
+   "updated": "2026-11-24T05:24:32Z",
+   "comment": "Project Page: https://coding4game.github.io/",
+   "tags": [
+    "agents",
+    "code",
+    "benchmark",
+    "reasoning"
+   ],
+   "summary": {
+    "en": "Coding4Games benchmarks whether coding agents can iteratively build standalone programs that play 15 modern games from visual input and standard controls; best per-game programs beat the strongest GUI baseline on 13 and tie on one.",
+    "zh": "Coding4Games 基准测试考察 coding agents 能否通过在沙盒中使用标准玩家接口反复迭代，开发出仅凭视觉观察和标准输入就能自主玩现代游戏的程序；在 15 款游戏中，每款游戏的最佳程序有 13 款得分高于最强的 GUI baseline、1 款持平，人类玩家在 10 款中仍领先。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 15,
+   "ax_votes": 6,
+   "ax_visits": 131,
+   "heat": 34.1,
+   "orgs": [
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    },
+    {
+     "name": "Great Bay University",
+     "ror": "01hdgge16"
+    },
+    {
+     "name": "Beijing Jiaotong University",
+     "ror": "01yj56c84"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31974.jpg",
+   "thumb_w": 640,
+   "thumb_h": 346,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.32649",
    "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
    "authors": [
@@ -1875,72 +1991,6 @@
    "thumb": "data/thumbs/2611.32649.jpg",
    "thumb_w": 640,
    "thumb_h": 342,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31974",
-   "title": "Coding4Games: Can Modern Coding Agents Play Modern Video Games?",
-   "authors": [
-    "Shifang Zhao",
-    "Haoyu Wang",
-    "Yuyang Yin",
-    "Dong Chen",
-    "Xingyilang Yin",
-    "Yunkang Tao",
-    "Honghao Chen",
-    "Guangzhi Wang",
-    "Yiran Wang",
-    "Junfu Pu",
-    "Cheng Cheng",
-    "Xiaodong Cun",
-    "Ying Shan"
-   ],
-   "abstract": "Games, especially modern AAA games, challenge language models to perceive complex scenes, control actions, and make decisions over long horizons. Existing game benchmarks primarily test language models as computer-use agents that query a language model throughout play, incurring repeated inference cost and, in real-time games, acting while the environment continues to evolve. We ask whether coding agents can learn from game interaction to develop standalone game-playing programs that run without language model inference. We thus introduce Coding4Games, a benchmark for evaluating whether coding agents can develop standalone programs that play modern games through visual observations and standard game inputs. Coding4Games has three defining features: 1) Diverse Modern Games, covering 15 games with diverse visual, strategic, and control demands; 2) Development-Test Separation, in which a coding agent uses a sandbox and the standard player interface to iteratively develop a program, after which the selected program is frozen and independently tested without language-model inference; and 3) Outcome and Process Evaluation, which measures not only game performance and reliability but also how agents use feedback, revise programs, and resolve problems during development. Across 15 games, the best program per game outscores the strongest GUI baseline on 13 and ties it on one. The human player outscores all agents on 10 games. We additionally examine the effects of development budgets. Coding4Games evaluates whether coding agents can turn their understanding of complex interactive environments into programs that work reliably on their own.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-24T05:24:32Z",
-   "updated": "2026-11-24T05:24:32Z",
-   "comment": "Project Page: https://coding4game.github.io/",
-   "tags": [
-    "agents",
-    "code",
-    "benchmark",
-    "reasoning"
-   ],
-   "summary": {
-    "en": "Coding4Games benchmarks whether coding agents can iteratively build standalone programs that play 15 modern games from visual input and standard controls; best per-game programs beat the strongest GUI baseline on 13 and tie on one.",
-    "zh": "Coding4Games 基准测试考察 coding agents 能否通过在沙盒中使用标准玩家接口反复迭代，开发出仅凭视觉观察和标准输入就能自主玩现代游戏的程序；在 15 款游戏中，每款游戏的最佳程序有 13 款得分高于最强的 GUI baseline、1 款持平，人类玩家在 10 款中仍领先。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 15,
-   "ax_votes": 5,
-   "ax_visits": 131,
-   "heat": 33.1,
-   "orgs": [
-    {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
-    },
-    {
-     "name": "Great Bay University",
-     "ror": "01hdgge16"
-    },
-    {
-     "name": "Beijing Jiaotong University",
-     "ror": "01yj56c84"
-    },
-    {
-     "name": "Nanjing University",
-     "ror": "01rxvg760"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31974.jpg",
-   "thumb_w": 640,
-   "thumb_h": 346,
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
@@ -2058,54 +2108,51 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.25946",
-   "title": "Point Dynamics as Proxy for Robotic World Models",
+   "id": "2611.32131",
+   "title": "Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?",
    "authors": [
-    "Dong An",
-    "Tianyu Liu",
-    "Haoran Ding",
-    "Wen Yang",
-    "Anqing Duan",
-    "Zhengzhong Liu",
-    "Eric P. Xing",
-    "Guangyi Liu"
+    "Tianliang Lv",
+    "Hao Li",
+    "Xinchao Xu",
+    "Zhengkun Zhang",
+    "Ju Huo"
    ],
-   "abstract": "Robotic world models predict future video frames from the current observation and a sequence of robot actions. While recent models follow the given actions closely, manipulated objects often collapse or move inconsistently with the action. We attribute this to the conditioning: an action, or a rendering of the robot, specifies where the robot goes but not how the scene responds, leaving a single video model to infer the interaction dynamics implicitly while also rendering appearance. We therefore separate dynamics prediction from visual rendering, with 3D point dynamics as the proxy between them. Specifically, we lift the first frame into 3D points, simulate how they respond to the robot's motion with a learned point dynamics model, and render the simulated points back into pixel-aligned videos that any video model can read. In controlled experiments on the DROID dataset with two video renderers of different architectures, this point dynamics proxy reduces object motion error by 8.6% and 6.2% without degrading image quality, and by 8.1% on a real bimanual robot. Moreover, the video follows the simulation: more accurate dynamics yield more accurate object motion, and editing the points steers the video. This suggests that advances in dynamics modeling can translate into more faithful robotic world models.",
-   "primary": "cs.CV",
+   "abstract": "Large language models have shown strong capabilities on complex tasks, yet how to control their reasoning effort remains a significant challenge for practical deployment. This paper provides a systematic investigation of reasoning-effort training, contrasting reinforcement learning (RL) with on-policy distillation (OPD). We find that compressing reasoning and separating effort tiers are governed by different signals. Length-penalized RL reliably compresses a single policy, reducing thinking on AIME25 by 70\\% without accuracy loss, but collapses the tiers when they are trained jointly. Multi-teacher OPD separates them: across 33 benchmarks, low and medium use 58\\% and 43\\% fewer thinking tokens than high, while high improves on the reference policy by 3.1 points. We trace this difference to the training signal. A sequence-level reward cannot tell tier-specific behavior from shared behavior, whereas OPD supplies a tier-specific target at every visited state, including the decision to stop. Building on this analysis, we show that a single token-level KL anchor on the high tier is sufficient to learn separated tiers within one RL stage, and that natural-language effort instructions make this separation emerge from the start of training, yielding a policy competitive with multi-teacher OPD at matched thinking length. Finally, the separation built by dense targets holds only on the states seen in training: it does not carry over to unseen agentic tasks, where effort acts mainly through the number of interaction turns, whereas the compression induced by sequence-level rewards does.",
+   "primary": "cs.LG",
    "categories": [
-    "cs.CV"
+    "cs.LG"
    ],
-   "published": "2026-11-19T11:31:42Z",
-   "updated": "2026-11-19T11:31:42Z",
-   "comment": "24 pages, 7 figures, 11 tables. Project page: https://marsaki.github.io/point-dynamics-proxy/",
+   "published": "2026-11-24T07:45:23Z",
+   "updated": "2026-11-24T07:45:23Z",
+   "comment": "Technical Report",
    "tags": [
-    "world model",
-    "robotics",
-    "video generation",
-    "3D"
+    "LLM",
+    "reasoning",
+    "RL",
+    "efficiency"
    ],
-   "summary": {
-    "en": "Lifts the first frame into 3D points, simulates their response to robot actions with a learned point dynamics model, then renders pixel-aligned videos for any video model, cutting object motion error by 8.6%/6.2% on DROID and 8.1% on a real bimanual robot.",
-    "zh": "将首帧提升为3D点，用学习到的点动力学模型模拟机器人动作下点的响应，再渲染成像素对齐视频供视频模型读取；在DROID上搭配两种渲染器使物体运动误差降低8.6%和6.2%，真实双臂机器人上降低8.1%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1,
-   "ax_votes": 4,
-   "ax_visits": 309,
-   "heat": 35.9,
+   "ax_votes": 13,
+   "ax_visits": 179,
+   "heat": 30.9,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
    "orgs": [
     {
-     "logo": "data/logos/mbzuai.ac.ae.png",
-     "name": "Mohamed bin Zayed University of Artificial Intelligence",
-     "ror": "0258gkt32"
+     "logo": "data/logos/baidu.com.png",
+     "name": "Baidu"
     }
    ],
-   "thumb": "data/thumbs/2611.25946.jpg",
+   "thumb": "data/thumbs/2611.32131.jpg",
    "thumb_w": 640,
-   "thumb_h": 243,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "hf"
+   "thumb_h": 214,
+   "summary": {
+    "en": "Compares RL and on-policy distillation for reasoning-effort training: length-penalized RL cuts AIME25 thinking by 70% without accuracy loss, while multi-teacher OPD separates effort tiers across 33 benchmarks, with high tier gaining 3.1 points.",
+    "zh": "系统对比强化学习与on-policy distillation在推理努力训练上的差异：长度惩罚RL使AIME25思考量减少70%且不掉点，多教师OPD在33个基准上让低/中档分别少用58%和43%思考token，且高档比参考策略高3.1分。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
   },
   {
    "id": "2510.22622",
@@ -2181,48 +2228,53 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.32131",
-   "title": "Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?",
+   "id": "2611.32013",
+   "title": "To Critic Or Not To Critic",
    "authors": [
-    "Tianliang Lv",
-    "Hao Li",
-    "Xinchao Xu",
-    "Zhengkun Zhang",
-    "Ju Huo"
+    "Jason Wei",
+    "George Pu",
+    "Jingxuan Fan",
+    "Yuan Emily Xue",
+    "Yuan Christy Li"
    ],
-   "abstract": "Large language models have shown strong capabilities on complex tasks, yet how to control their reasoning effort remains a significant challenge for practical deployment. This paper provides a systematic investigation of reasoning-effort training, contrasting reinforcement learning (RL) with on-policy distillation (OPD). We find that compressing reasoning and separating effort tiers are governed by different signals. Length-penalized RL reliably compresses a single policy, reducing thinking on AIME25 by 70\\% without accuracy loss, but collapses the tiers when they are trained jointly. Multi-teacher OPD separates them: across 33 benchmarks, low and medium use 58\\% and 43\\% fewer thinking tokens than high, while high improves on the reference policy by 3.1 points. We trace this difference to the training signal. A sequence-level reward cannot tell tier-specific behavior from shared behavior, whereas OPD supplies a tier-specific target at every visited state, including the decision to stop. Building on this analysis, we show that a single token-level KL anchor on the high tier is sufficient to learn separated tiers within one RL stage, and that natural-language effort instructions make this separation emerge from the start of training, yielding a policy competitive with multi-teacher OPD at matched thinking length. Finally, the separation built by dense targets holds only on the states seen in training: it does not carry over to unseen agentic tasks, where effort acts mainly through the number of interaction turns, whereas the compression induced by sequence-level rewards does.",
+   "abstract": "As large language models tackle longer and more complex tasks, understanding when a critic improves the efficiency of reinforcement learning (RL) becomes increasingly important. Proximal Policy Optimization (PPO) trains a critic to reduce variance and provide fine-grained credit assignment, while Group Relative Policy Optimization (GRPO) drops the critic and avoids the bias of bootstrapping from the critic's value estimates. Although recent critic-based methods have reported strong performance relative to GRPO, it remains unclear when each approach is preferable. We argue that there is no universal answer; instead, the choice depends on several interacting factors, including batch size, critic reliance, and task complexity. We study the bias-variance tradeoff in terms of gradient direction, measuring how closely each method's gradient estimates align with the true policy gradient as batch size grows. Under a shared actor objective, we compare GRPO with PPO in control tasks, short-horizon math, and long-horizon terminal agents. Across more than 1,200 training runs, including 96 with LLMs, we find that PPO generally leads at small batch sizes, while GRPO often overtakes heavily bootstrapped PPO and reaches parity with lightly bootstrapped PPO at larger batches. At longer horizons and in more complex domains, GRPO needs larger batches to catch up to PPO's performance. Accounting for training compute, critics pay off at small budgets, but their returns diminish at larger budgets.",
    "primary": "cs.LG",
    "categories": [
-    "cs.LG"
+    "cs.LG",
+    "cs.AI"
    ],
-   "published": "2026-11-24T07:45:23Z",
-   "updated": "2026-11-24T07:45:23Z",
-   "comment": "Technical Report",
+   "published": "2026-11-24T05:58:02Z",
+   "updated": "2026-11-24T05:58:02Z",
+   "comment": "33 pages, 12 figures, 7 tables",
    "tags": [
+    "RL",
     "LLM",
     "reasoning",
-    "RL",
     "efficiency"
    ],
-   "ax_votes": 13,
-   "ax_visits": 179,
-   "heat": 30.9,
+   "ax_votes": 12,
+   "ax_visits": 172,
+   "heat": 29.2,
    "listed": "2026-11-25",
    "sections": [
     "rl"
    ],
    "orgs": [
     {
-     "logo": "data/logos/baidu.com.png",
-     "name": "Baidu"
+     "name": "Scale AI"
+    },
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
     }
    ],
-   "thumb": "data/thumbs/2611.32131.jpg",
-   "thumb_w": 640,
-   "thumb_h": 214,
+   "thumb": "data/thumbs/2611.32013.jpg",
+   "thumb_w": 636,
+   "thumb_h": 440,
    "summary": {
-    "en": "Compares RL and on-policy distillation for reasoning-effort training: length-penalized RL cuts AIME25 thinking by 70% without accuracy loss, while multi-teacher OPD separates effort tiers across 33 benchmarks, with high tier gaining 3.1 points.",
-    "zh": "系统对比强化学习与on-policy distillation在推理努力训练上的差异：长度惩罚RL使AIME25思考量减少70%且不掉点，多教师OPD在33个基准上让低/中档分别少用58%和43%思考token，且高档比参考策略高3.1分。"
+    "en": "Comparing PPO with critic and critic-free GRPO under a shared actor objective across control, short-horizon math, and long-horizon agent tasks; over 1,200 runs show PPO leads at small batch sizes while GRPO catches up at larger batches, with critic returns diminishing at larger budgets.",
+    "zh": "在共享actor目标下，比较PPO（带critic）与GRPO（不带critic）在控制任务、短程数学和长程终端智能体上的梯度偏差-方差权衡；1200余次训练（含96次LLM）显示小batch时PPO领先，大batch时GRPO常超过重度bootstrapping的PPO并与轻度bootstrapping的PPO持平。"
    },
    "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
@@ -2274,60 +2326,6 @@
     "rl"
    ],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.32622",
-   "title": "RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization",
-   "authors": [
-    "Yushi Long",
-    "Juzhan Xu",
-    "Haibin Huang",
-    "Chi Zhang",
-    "Yin Chen",
-    "Sida Peng",
-    "Ruizhen Hu",
-    "Xiaowei Zhou"
-   ],
-   "abstract": "Collecting diverse real-world manipulation demonstrations is costly, motivating the use of simulation to augment existing demonstrations for robot policy learning. When objects, layouts, or robots change, transferring motions from a source demonstration can produce behavior that is semantically implausible or physically infeasible in the new setting. We introduce RoboRecast, an agentic optimization framework that preserves the interactions required by the source task while jointly optimizing the simulated scene and robot motion to make those interactions executable in the target setting. When an interaction fails, the agent uses simulation feedback to diagnose the cause, revise the relevant scene or motion parameters, and test whether the revision resolves the failure. This flexibility allows RoboRecast to generate synthetic data from both human and robot demonstrations and to adapt them to new layouts, objects, and robot embodiments. When target demonstrations are available, adding RoboRecast data improves policy success on both real-world single-arm and simulated bimanual tasks. Even without demonstrations in the target configuration, RoboRecast adapts source demonstrations to support policy learning with new objects or robot embodiments.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-24T13:48:19Z",
-   "updated": "2026-11-24T13:48:19Z",
-   "comment": "18 pages, including supplementary material. Corresponding author: Ruizhen Hu",
-   "tags": [
-    "manipulation",
-    "simulation",
-    "imitation",
-    "sim2real"
-   ],
-   "summary": {
-    "en": "RoboRecast is an agentic optimization framework that preserves task intent while augmenting demonstrations via simulation feedback, improving policy success on single-arm and bimanual tasks.",
-    "zh": "RoboRecast是一个基于智能体优化的演示增强框架，通过诊断仿真反馈来联合优化场景和机器人运动，在保持源任务交互意图的同时生成目标环境下的合成数据，并在真实单臂和模拟双臂任务中提升了策略成功率。"
-   },
-   "summary_source": "gemini-3.5-flash-lite",
-   "ax_votes": 2,
-   "ax_visits": 95,
-   "heat": 27.5,
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "name": "Shenzhen University",
-     "ror": "01vy4gh70"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32622.jpg",
-   "thumb_w": 640,
-   "thumb_h": 328,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv",
-   "hf_upvotes": 16
   },
   {
    "id": "2611.32660",
@@ -2416,6 +2414,109 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.32622",
+   "title": "RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization",
+   "authors": [
+    "Yushi Long",
+    "Juzhan Xu",
+    "Haibin Huang",
+    "Chi Zhang",
+    "Yin Chen",
+    "Sida Peng",
+    "Ruizhen Hu",
+    "Xiaowei Zhou"
+   ],
+   "abstract": "Collecting diverse real-world manipulation demonstrations is costly, motivating the use of simulation to augment existing demonstrations for robot policy learning. When objects, layouts, or robots change, transferring motions from a source demonstration can produce behavior that is semantically implausible or physically infeasible in the new setting. We introduce RoboRecast, an agentic optimization framework that preserves the interactions required by the source task while jointly optimizing the simulated scene and robot motion to make those interactions executable in the target setting. When an interaction fails, the agent uses simulation feedback to diagnose the cause, revise the relevant scene or motion parameters, and test whether the revision resolves the failure. This flexibility allows RoboRecast to generate synthetic data from both human and robot demonstrations and to adapt them to new layouts, objects, and robot embodiments. When target demonstrations are available, adding RoboRecast data improves policy success on both real-world single-arm and simulated bimanual tasks. Even without demonstrations in the target configuration, RoboRecast adapts source demonstrations to support policy learning with new objects or robot embodiments.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-11-24T13:48:19Z",
+   "updated": "2026-11-24T13:48:19Z",
+   "comment": "18 pages, including supplementary material. Corresponding author: Ruizhen Hu",
+   "tags": [
+    "manipulation",
+    "simulation",
+    "imitation",
+    "sim2real"
+   ],
+   "summary": {
+    "en": "RoboRecast is an agentic optimization framework that preserves task intent while augmenting demonstrations via simulation feedback, improving policy success on single-arm and bimanual tasks.",
+    "zh": "RoboRecast是一个基于智能体优化的演示增强框架，通过诊断仿真反馈来联合优化场景和机器人运动，在保持源任务交互意图的同时生成目标环境下的合成数据，并在真实单臂和模拟双臂任务中提升了策略成功率。"
+   },
+   "summary_source": "gemini-3.5-flash-lite",
+   "ax_votes": 2,
+   "ax_visits": 95,
+   "heat": 27.5,
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "name": "Shenzhen University",
+     "ror": "01vy4gh70"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32622.jpg",
+   "thumb_w": 640,
+   "thumb_h": 328,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv",
+   "hf_upvotes": 16
+  },
+  {
+   "id": "2611.33141",
+   "title": "iWAM: Efficient Action Prediction from World Models without Explicit Future Prediction",
+   "authors": [
+    "Vansh Kapoor",
+    "Max Sobol Mark",
+    "Sreyas Venkataraman",
+    "Max Simchowitz",
+    "Aviral Kumar"
+   ],
+   "abstract": "World-action models (WAMs) build policies on pretrained video-generation models, on the premise that predicting how a scene evolves helps determine how to act. However, generating future scenes is expensive for real-time control. This motivates efficient proxies for future imagination, but how to train such proxies without sacrificing action-prediction quality remains unclear. An effective proxy need not generate a high-resolution frame; it only needs to provide enough information to distinguish between possible futures. This leads to the design principle behind iWAM: rather than denoising an entire future frame, can we condition the action policy on intermediate features from a single video-model evaluation? We show that the answer is yes. Exploiting the reversible dynamics of flow-matching models, we invert each training future into the corresponding latent noise vector. However, a single velocity evaluation at this latent does not necessarily yield informative features for action prediction. We therefore learn a bidirectional flow map that amortizes future-generation computation, enabling a single model evaluation to provide effective conditioning features. At inference, we sample a latent noise vector from the prior and condition the policy using just one video-backbone forward pass. Across simulated benchmarks and real robots, iWAM recovers the generalization benefits of WAMs while substantially reducing its inference cost.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-11-24T18:56:04Z",
+   "updated": "2026-11-24T18:56:04Z",
+   "comment": "",
+   "tags": [
+    "world model",
+    "robotics",
+    "efficiency"
+   ],
+   "summary": {
+    "en": "IWAM conditions action policies on features from a single video-backbone forward pass, learning a bidirectional flow map to amortize future generation and substantially reduce inference cost while retaining WAM generalization.",
+    "zh": "iWAM 不生成完整未来帧，而是将训练未来反演为潜噪声，学习双向流映射摊销生成计算，仅用一次视频骨干前向传播为动作策略提供条件；在仿真与真实机器人上保持 WAM 泛化优势并大幅降低推理成本。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 6,
+   "ax_visits": 201,
+   "heat": 26.1,
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2611.33141.jpg",
+   "thumb_w": 640,
+   "thumb_h": 361,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.32539",
    "title": "Avalon-M1: Reinforcement Learning from Collective Rewards",
    "authors": [
@@ -2464,58 +2565,6 @@
    "summary_source": "deepseek-flash",
    "listed_by": "arxiv",
    "hf_upvotes": 1
-  },
-  {
-   "id": "2611.32013",
-   "title": "To Critic Or Not To Critic",
-   "authors": [
-    "Jason Wei",
-    "George Pu",
-    "Jingxuan Fan",
-    "Yuan Emily Xue",
-    "Yuan Christy Li"
-   ],
-   "abstract": "As large language models tackle longer and more complex tasks, understanding when a critic improves the efficiency of reinforcement learning (RL) becomes increasingly important. Proximal Policy Optimization (PPO) trains a critic to reduce variance and provide fine-grained credit assignment, while Group Relative Policy Optimization (GRPO) drops the critic and avoids the bias of bootstrapping from the critic's value estimates. Although recent critic-based methods have reported strong performance relative to GRPO, it remains unclear when each approach is preferable. We argue that there is no universal answer; instead, the choice depends on several interacting factors, including batch size, critic reliance, and task complexity. We study the bias-variance tradeoff in terms of gradient direction, measuring how closely each method's gradient estimates align with the true policy gradient as batch size grows. Under a shared actor objective, we compare GRPO with PPO in control tasks, short-horizon math, and long-horizon terminal agents. Across more than 1,200 training runs, including 96 with LLMs, we find that PPO generally leads at small batch sizes, while GRPO often overtakes heavily bootstrapped PPO and reaches parity with lightly bootstrapped PPO at larger batches. At longer horizons and in more complex domains, GRPO needs larger batches to catch up to PPO's performance. Accounting for training compute, critics pay off at small budgets, but their returns diminish at larger budgets.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-11-24T05:58:02Z",
-   "updated": "2026-11-24T05:58:02Z",
-   "comment": "33 pages, 12 figures, 7 tables",
-   "tags": [
-    "RL",
-    "LLM",
-    "reasoning",
-    "efficiency"
-   ],
-   "ax_votes": 12,
-   "ax_visits": 172,
-   "heat": 29.2,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Scale AI"
-    },
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32013.jpg",
-   "thumb_w": 636,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Comparing PPO with critic and critic-free GRPO under a shared actor objective across control, short-horizon math, and long-horizon agent tasks; over 1,200 runs show PPO leads at small batch sizes while GRPO catches up at larger batches, with critic returns diminishing at larger budgets.",
-    "zh": "在共享actor目标下，比较PPO（带critic）与GRPO（不带critic）在控制任务、短程数学和长程终端智能体上的梯度偏差-方差权衡；1200余次训练（含96次LLM）显示小batch时PPO领先，大batch时GRPO常超过重度bootstrapping的PPO并与轻度bootstrapping的PPO持平。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.25595",
@@ -2614,55 +2663,6 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.33141",
-   "title": "iWAM: Efficient Action Prediction from World Models without Explicit Future Prediction",
-   "authors": [
-    "Vansh Kapoor",
-    "Max Sobol Mark",
-    "Sreyas Venkataraman",
-    "Max Simchowitz",
-    "Aviral Kumar"
-   ],
-   "abstract": "World-action models (WAMs) build policies on pretrained video-generation models, on the premise that predicting how a scene evolves helps determine how to act. However, generating future scenes is expensive for real-time control. This motivates efficient proxies for future imagination, but how to train such proxies without sacrificing action-prediction quality remains unclear. An effective proxy need not generate a high-resolution frame; it only needs to provide enough information to distinguish between possible futures. This leads to the design principle behind iWAM: rather than denoising an entire future frame, can we condition the action policy on intermediate features from a single video-model evaluation? We show that the answer is yes. Exploiting the reversible dynamics of flow-matching models, we invert each training future into the corresponding latent noise vector. However, a single velocity evaluation at this latent does not necessarily yield informative features for action prediction. We therefore learn a bidirectional flow map that amortizes future-generation computation, enabling a single model evaluation to provide effective conditioning features. At inference, we sample a latent noise vector from the prior and condition the policy using just one video-backbone forward pass. Across simulated benchmarks and real robots, iWAM recovers the generalization benefits of WAMs while substantially reducing its inference cost.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-11-24T18:56:04Z",
-   "updated": "2026-11-24T18:56:04Z",
-   "comment": "",
-   "tags": [
-    "world model",
-    "robotics",
-    "efficiency"
-   ],
-   "summary": {
-    "en": "IWAM conditions action policies on features from a single video-backbone forward pass, learning a bidirectional flow map to amortize future generation and substantially reduce inference cost while retaining WAM generalization.",
-    "zh": "iWAM 不生成完整未来帧，而是将训练未来反演为潜噪声，学习双向流映射摊销生成计算，仅用一次视频骨干前向传播为动作策略提供条件；在仿真与真实机器人上保持 WAM 泛化优势并大幅降低推理成本。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 6,
-   "ax_visits": 201,
-   "heat": 26.1,
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2611.33141.jpg",
-   "thumb_w": 640,
-   "thumb_h": 361,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.32445",
@@ -4379,6 +4379,47 @@
    "hf_upvotes": 3
   },
   {
+   "id": "2611.31258",
+   "title": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
+   "authors": [
+    "Yulun Jiang",
+    "Maria Brbic",
+    "Michael Moor"
+   ],
+   "abstract": "Context compaction enables large language model agents to tackle long-horizon tasks within limited context budgets by replacing interaction histories with compressed summaries. However, learning effective compaction jointly with the agent policy remains challenging, as summaries affect task success over many subsequent interactions. We introduce RECAP, a reinforcement learning (RL) framework based on the principle that a summary should preserve the behavior induced by the original interaction history. We formalize this principle with a behavior distortion objective that measures the divergence between the agent's subsequent behavior under compressed and original contexts. We show that the gradient of the distortion objective decomposes into two complementary learning signals: distortion-based reward for summary generation and self-distillation for subsequent actions. Experiments on Qwen3.5-4B show that RECAP consistently outperforms the task-reward-only RL baselines on both environments, leading to an absolute improvement of 4.6% and 4.3% on BrowseComp-plus and SWE-bench Verified, respectively. Ablations further highlight the value of jointly supervising summary generation and post-compaction behavior for RECAP.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-10-19T09:30:37Z",
+   "updated": "2026-10-19T09:30:37Z",
+   "comment": "",
+   "listed": "2026-11-25",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "hf_upvotes": 6,
+   "ax_votes": 0,
+   "ax_visits": 64,
+   "heat": 12.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ethz.ch.png",
+     "name": "ETH Zurich",
+     "ror": "05a28rw58"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31258.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.31969",
    "title": "DexOPD: Dual-Extrapolation On-Policy Distillation for Diffusion Models",
    "authors": [
@@ -5208,6 +5249,63 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.32101",
+   "title": "Ego2Real: Learning Bimanual Dexterous Manipulation from Egocentric Visuo-Tactile Demonstrations",
+   "authors": [
+    "Ange Bao",
+    "Haishan Zhang",
+    "Lingzi Xie",
+    "Shuang Li",
+    "Pei Zhao",
+    "Ling Shi",
+    "Bidan Huang"
+   ],
+   "abstract": "Learning dexterous manipulation from egocentric human demonstrations offers a scalable path toward robot skill acquisition. Vision alone, however, provides limited information about physical contacts and the demonstrator's force intent, leading to ambiguities in interpreting hand-object interactions. Capturing human touch via tactile sensing is therefore crucial for reliable human-to-robot dexterous skill transfer. We present Ego2Real, a framework that leverages egocentric demonstrations and tactile gloves to transfer bimanual dexterous manipulation skills to robotic hands. Ego2Real incorporates tactile supervision at two complementary stages: (1) tactile-guided hand-object interaction reconstruction, which uses measured tactile signals to refine hand poses and contact geometry; and (2) contact-informed reinforcement learning, which translates human contact patterns into robotic contact rewards. By combining refined motion references with physical contact rewards during training, Ego2Real guides anthropomorphic robotic hands to emulate demonstrated contact behaviors while adapting to their own morphology and actuation. Experiments show that incorporating tactile supervision into both reconstruction and policy learning yields higher manipulation success rates, underscoring the importance of enriching egocentric demonstrations with tactile observations to improve their quality and transferability.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-11-24T07:21:29Z",
+   "updated": "2026-11-24T07:21:29Z",
+   "comment": "19 pages, 9 figures",
+   "tags": [
+    "robotics",
+    "manipulation",
+    "multimodal",
+    "RL"
+   ],
+   "summary": {
+    "en": "Ego2Real transfers bimanual dexterous manipulation from egocentric demos and tactile gloves: tactile-guided refinement of hand poses and contacts plus contact-informed RL rewards raise manipulation success rates.",
+    "zh": "Ego2Real 用第一视角演示和触觉手套把双手灵巧操作技能迁移到机器人手：先用触觉信号精修人手的位姿与接触几何，再将人类接触模式转化为强化学习的接触奖励，从而提高操作成功率。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 1,
+   "ax_visits": 88,
+   "heat": 9.8,
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "AGILINK"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32101.jpg",
+   "thumb_w": 640,
+   "thumb_h": 296,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.32241",
    "title": "Motion Chain of Thought: Disentangling Motion Semantics from Visual Appearance for Robotic Manipulation",
    "authors": [
@@ -5919,63 +6017,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.32101",
-   "title": "Ego2Real: Learning Bimanual Dexterous Manipulation from Egocentric Visuo-Tactile Demonstrations",
-   "authors": [
-    "Ange Bao",
-    "Haishan Zhang",
-    "Lingzi Xie",
-    "Shuang Li",
-    "Pei Zhao",
-    "Ling Shi",
-    "Bidan Huang"
-   ],
-   "abstract": "Learning dexterous manipulation from egocentric human demonstrations offers a scalable path toward robot skill acquisition. Vision alone, however, provides limited information about physical contacts and the demonstrator's force intent, leading to ambiguities in interpreting hand-object interactions. Capturing human touch via tactile sensing is therefore crucial for reliable human-to-robot dexterous skill transfer. We present Ego2Real, a framework that leverages egocentric demonstrations and tactile gloves to transfer bimanual dexterous manipulation skills to robotic hands. Ego2Real incorporates tactile supervision at two complementary stages: (1) tactile-guided hand-object interaction reconstruction, which uses measured tactile signals to refine hand poses and contact geometry; and (2) contact-informed reinforcement learning, which translates human contact patterns into robotic contact rewards. By combining refined motion references with physical contact rewards during training, Ego2Real guides anthropomorphic robotic hands to emulate demonstrated contact behaviors while adapting to their own morphology and actuation. Experiments show that incorporating tactile supervision into both reconstruction and policy learning yields higher manipulation success rates, underscoring the importance of enriching egocentric demonstrations with tactile observations to improve their quality and transferability.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-11-24T07:21:29Z",
-   "updated": "2026-11-24T07:21:29Z",
-   "comment": "19 pages, 9 figures",
-   "tags": [
-    "robotics",
-    "manipulation",
-    "multimodal",
-    "RL"
-   ],
-   "summary": {
-    "en": "Ego2Real transfers bimanual dexterous manipulation from egocentric demos and tactile gloves: tactile-guided refinement of hand poses and contacts plus contact-informed RL rewards raise manipulation success rates.",
-    "zh": "Ego2Real 用第一视角演示和触觉手套把双手灵巧操作技能迁移到机器人手：先用触觉信号精修人手的位姿与接触几何，再将人类接触模式转化为强化学习的接触奖励，从而提高操作成功率。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 1,
-   "ax_visits": 88,
-   "heat": 9.8,
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "name": "AGILINK"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32101.jpg",
-   "thumb_w": 640,
-   "thumb_h": 296,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.32255",
    "title": "TimeTravelContainer: A Live Forking Sandbox for Stateful Agent Exploration",
    "authors": [
@@ -6103,47 +6144,6 @@
    "thumb_w": 640,
    "thumb_h": 218,
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31258",
-   "title": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
-   "authors": [
-    "Yulun Jiang",
-    "Maria Brbic",
-    "Michael Moor"
-   ],
-   "abstract": "Context compaction enables large language model agents to tackle long-horizon tasks within limited context budgets by replacing interaction histories with compressed summaries. However, learning effective compaction jointly with the agent policy remains challenging, as summaries affect task success over many subsequent interactions. We introduce RECAP, a reinforcement learning (RL) framework based on the principle that a summary should preserve the behavior induced by the original interaction history. We formalize this principle with a behavior distortion objective that measures the divergence between the agent's subsequent behavior under compressed and original contexts. We show that the gradient of the distortion objective decomposes into two complementary learning signals: distortion-based reward for summary generation and self-distillation for subsequent actions. Experiments on Qwen3.5-4B show that RECAP consistently outperforms the task-reward-only RL baselines on both environments, leading to an absolute improvement of 4.6% and 4.3% on BrowseComp-plus and SWE-bench Verified, respectively. Ablations further highlight the value of jointly supervising summary generation and post-compaction behavior for RECAP.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI"
-   ],
-   "published": "2026-10-19T09:30:37Z",
-   "updated": "2026-10-19T09:30:37Z",
-   "comment": "",
-   "listed": "2026-11-25",
-   "tags": [
-    "RL",
-    "VLM/LLM"
-   ],
-   "hf_upvotes": 6,
-   "ax_votes": 0,
-   "ax_visits": 64,
-   "heat": 12.4,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/ethz.ch.png",
-     "name": "ETH Zurich",
-     "ror": "05a28rw58"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31258.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "listed_by": "hf"
   },
   {
    "id": "2611.31964",
