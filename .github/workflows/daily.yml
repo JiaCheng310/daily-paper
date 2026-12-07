@@ -4,47 +4,26 @@ name: Daily update
 # organizations, write tags + one-line summaries + organizations (Gemini) for each day's top 30,
 # commit (the push redeploys GitHub Pages).
 #
+# Started at 04:30 UTC (12:30 Beijing) by the Cloudflare Worker "daily-paper-scheduler",
+# through the workflow_dispatch API; GitHub's own schedule started runs 9+ hours late and
+# sometimes not at all. Change the time in the Worker's cron trigger.
+#
 # arXiv announces new papers Sunday-Thursday at 20:00 US Eastern, i.e. 08:00-09:00
-# Beijing time Monday-Friday. 04:30 UTC = 12:30 Beijing: after the announcement in summer
-# and winter time, and outside DeepSeek's peak hours (01-04 and 06-10 UTC), when its
-# prices are half. Weekend runs find little new and mostly refresh upvotes.
+# Beijing time Monday-Friday. 04:30 UTC is after the announcement in summer and winter
+# time, and outside DeepSeek's peak hours (01-04 and 06-10 UTC), when its prices are half.
+# Weekend runs find little new and mostly refresh upvotes.
 on:
-  schedule:
-    - cron: "30 4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: read  # the late-run check lists this workflow's runs
 
 concurrency:
   group: data-update
   cancel-in-progress: false
 
 jobs:
-  # GitHub starts scheduled runs late, often by 9+ hours, and sometimes not at all, so the
-  # schedule is a backup for a run started on time from outside (workflow_dispatch). A
-  # scheduled run that finds a successful run from the last 20 hours does nothing. It waits
-  # in the data-update queue first, so a run still going counts once it has finished.
-  late:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    outputs:
-      skip: ${{ steps.check.outputs.skip }}
-    steps:
-      - id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-          n=$(gh run list -R "$GITHUB_REPOSITORY" -w daily.yml -s success --created ">=$since" --json databaseId --jq length)
-          echo "successful daily runs since $since: $n"
-          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
-
   daily:
-    needs: late
-    # Also runs when the check was skipped (not a scheduled run) or failed.
-    if: ${{ !cancelled() && needs.late.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
