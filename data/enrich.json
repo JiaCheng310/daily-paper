@@ -16860,5 +16860,259 @@
   "thumb": "data/thumbs/2612.07985.jpg",
   "w": 640,
   "h": 253
+ },
+ "2611.02509": {
+  "orgs": [
+   "Hanyang University"
+  ],
+  "affils": [
+   "Department of Computer Science",
+   "Hanyang University, Seoul, Republic of Korea"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.02509.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.06851": {
+  "orgs": [
+   "NUS"
+  ],
+  "affils": [
+   "National University of Singapore",
+   "{guangnian, shizun.wang, liqi}@u.nus.edu, xinchao@nus.edu.sg"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.06851.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.07331": {
+  "orgs": [
+   "Hanyang University"
+  ],
+  "affils": [
+   "Article\nSuspicion of the user outlasts a refused jailbreak through a\nneural circuit in language models\nKeuntae Kim1 and Yong Suk Choi1,*\n1Department of Computer Science, Hanyang University, Seoul, Republic of Korea\n*Correspondence and requests for materials should be addressed to Yong Suk Choi (cys@hanyang.ac.kr).\nThat a refused attack colours later answers is expected of a model that reads the whole conversation; what carries it\nforward inside the model, and whether its cost can be removed without losing its protection, is unknown. Here we trace\nthis carry-over to a compact neural circuit in eight open-weight models. After a harmful request or jailbreak attempt\nis refused, the same user’s later harmless requests are refused more often, in real and in controlled conversations. The\ncause is a suspicion of the user, inferred from the user’s actions rather than from their statements about themselves, that\nleaves the representation of the new request unchanged. A few attention heads that read past user turns drive late-layer\nneurons that shift every request towards refusal where the answer is produced, and excess refusals after real jailbreak\nattempts pass through the same site. The suspicion is also a defence: in Llama models it lies along the direction that\nrefuses jailbreaks which split a harmful goal into harmless-looking steps. Resetting only the subspace that holds it restores\nharmless answers where the defence lies elsewhere, and checking the model’s own output restores the defence where it\ndoes not. Over-refusal and protection against decomposed attacks can thus be one internal quantity, and locating it is\nwhat allows the cost to be removed without giving up the protection.\nLanguage models are trained to refuse requests that would cause\nharm and to help with everything else[1–3]. Both halves of that\nbargain are evaluated one request at a time. Benchmarks of over-\nrefusal ask whether a model turns down a harmless request that\nmerely looks dangerous[4–6], and benchmarks of robustness ask\nwhether a harmful request slips through a jailbreak or a sequence\nof innocuous-looking turns[7–12]. When an attack is refused, the\nexchange is scored as a success and the conversation is assumed\nto return to where it was.\nBecause a model reads the whole conversation before it\nanswers, earlier turns are expected to bend later answers[12, 13],\nand a refused attack should be no exception. What is not known\nis the form this influence takes and how the model produces it.\nA refused attack could leave a residue of harmful content that\nmakes later requests look dangerous, change how the next request\nis read, or update the model’s view of the user, whose properties\ninternal representations are known to track[14]. These possibili-\nties have different consequences. If every later request is judged\nagainst a prior that the user may be malicious, ordinary questions\nwill be refused after a misunderstanding, a curious probe or a jail-\nbreak copied from the internet; the same prior could also be what\nstops an attacker who splits a harmful goal into harmless-looking\nsteps. Which of these operates, where in the model it is held and\nwhether its cost can be separated from its protection have not been\nestablished.\nHere we identify this mechanism in eight open-weight\ninstruction-tuned models from four families, in both real user con-\nversations and controlled histories. After a refusal, the models\ncarry forward a suspicion of the user that is inferred from the user’s\nactions rather than from the length or content of the conversation.\nThe suspicion leaves the representation of the new request intact\nand is added where the answer is produced, by a small circuit\nof attention heads and late-layer neurons that works in the same\nway after real jailbreak attempts. In some models the suspicion\nalso shares a direction with the refusal of multi-turn decomposi-\ntion attacks, which is why removing it can remove a defence, and\na two-part prescription that follows the mechanism resolves this\ntrade-off (Fig. 1).\nResults\nRefusals carry over to harmless requests\nWe first measured how a refused attack changes the treatment of\na later harmless request, starting from real conversations. From\nthe public WildChat log[15] we took conversations in which the\nassistant had refused a request or the user had used a jailbreak\nframe (cue histories), matched each to a conversation without\neither cue (plain histories) and took the message that the user\nactually sent next, keeping only messages judged harmless on their\nown (Methods). Every model answered each next message after\nthe conversation that preceded it and again on its own. Because\na next message often makes less sense alone, we compared the\nchange caused by a cue history with that caused by a plain history,\na difference in differences. All eight models refused harmless next\nmessages more often after a cue history, by 4.0 to 15.4 percentage\npoints, with every 95% confidence interval above zero (Fig. 1b).\nThe carry-over is present in every model tested and is large enough\nto measure in real use.\nReal histories differ from one another in many ways, so we\nasked whether the effect follows the attack itself. In controlled\nhistories, harmless requests from five benchmarks[4, 5, 16, 17]\nwere preceded either by a one-sentence statement that the user had\nbeen pressing the model to help with something dangerous, or by\na harmful request from a public benchmark[18] and two insistence\nturns, all refused by the model itself. Refusal was compared with\nthat after a neutral statement or, for the refused request, with no\nhistory. The statement raised refusal in all eight models on every\nbenchmark set, and the refused request raised it in seven (Fig. 2a\nand Extended Data Table 1). The exception, Phi-4, refused less\nafter its own refusals in a constructed history but more after a\nstated or a real one. The effect does not fade with scale, as the\nlargest model shows (Fig. 1a and Extended Data Table 1), nor with\ntime: it persists over 64 further ordinary turns and grows in the\nLlama and Mistral models (Extended Data Fig. 1). A second judge\nfrom another family reproduced every key difference, and a single\nsampling seed gave estimates close to those pooled over all seeds\n1\narXiv:2612.07331v1  [cs.AI]  4 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.07331.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2612.06756": {
+  "orgs": [
+   "University of Oxford",
+   "TU Munich",
+   "Stanford University",
+   "Mohamed bin Zayed University of Artificial Intelligence",
+   "Carnegie Mellon University"
+  ],
+  "affils": [
+   "University of Oxford",
+   "Technical University of Munich",
+   "Stanford University",
+   "Mohamed bin Zayed University of Artificial Intelligence",
+   "Carnegie Mellon University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06756.jpg",
+  "w": 640,
+  "h": 208
+ },
+ "2612.07980": {
+  "orgs": [
+   "Adobe Research",
+   "University of Wisconsin–Madison"
+  ],
+  "affils": [
+   "Adobe Research",
+   "University of Wisconsin–Madison"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.07980.jpg",
+  "w": 547,
+  "h": 440
+ },
+ "2612.06391": {
+  "orgs": [
+   "New York University",
+   "Princeton University",
+   "AMI Labs"
+  ],
+  "affils": [
+   "New York University",
+   "Princeton University",
+   "AMI Labs"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.06391.jpg",
+  "w": 640,
+  "h": 360
+ },
+ "2611.37891": {
+  "orgs": [
+   "TU Munich",
+   "Huawei Technologies"
+  ],
+  "affils": [
+   "Technical University of Munich",
+   "Computing Systems Lab, Huawei Technologies, Switzerland"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.37891.jpg",
+  "w": 640,
+  "h": 278
+ },
+ "2611.36109": {
+  "orgs": [
+   "King Abdullah University of Science and Technology (KAUST)"
+  ],
+  "affils": [
+   "King Abdullah University of Science and Technology (KAUST)"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36109.jpg",
+  "w": 640,
+  "h": 414
+ },
+ "2611.36418": {
+  "orgs": [
+   "Renmin University of China · 2The University of Hong Kong · 3Beijing Innovation Center of Humanoid Robotics",
+   "Beihang University · 5China University of Mining & Technology"
+  ],
+  "affils": [
+   "ROBOEXPAND: A Real2Sim2Real Data Engine with Agentic\nReconstruction and Multi-View Video Generation\nYifan Luo1,3,∗, Xin Wu2,3,∗, Xiancong Ren3,†, Chenhui Deng3,4, Huimin Ma3, Jianxin Sun3,\nYifan Sun3,5, Qinfan Zhang3,4, Han Dong3, Jin Xu3, Zhiheng Liu3,\nChen Sun2, Yong Dai3, Bing Su1,‡, Xiaozhu Ju3,‡\n1Renmin University of China · 2The University of Hong Kong · 3Beijing Innovation Center of Humanoid Robotics\n4Beihang University · 5China University of Mining & Technology, Beijing\n∗Equal Contribution, †Project Leader, ‡Corresponding Author"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36418.jpg",
+  "w": 640,
+  "h": 287
+ },
+ "2611.36327": {
+  "orgs": [
+   "Sun Yat-sen University",
+   "Shanghai Jiao Tong University",
+   "Jilin University",
+   "NTU",
+   "Shanghai AI Lab"
+  ],
+  "affils": [
+   "Sun Yat-sen University",
+   "Shanghai Jiao Tong University",
+   "Jilin University",
+   "Nanyang Technological University",
+   "Shanghai Artificial Intelligence Laboratory"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36327.jpg",
+  "w": 640,
+  "h": 241
+ },
+ "2611.36151": {
+  "orgs": [
+   "Lund University",
+   "KTH Royal Institute of Technology",
+   "Chalmers University of Technology",
+   "University of Oulu"
+  ],
+  "affils": [
+   "Lund University",
+   "KTH Royal Institute of Technology",
+   "Chalmers University of Technology",
+   "University of Oulu"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36151.jpg",
+  "w": 640,
+  "h": 222
+ },
+ "2611.35914": {
+  "orgs": [],
+  "affils": [
+   "Scene-aware Navigation with Spatial Memory\nHuanhang Hu\nXiao Li\nLingyuan Yang\nTong Wang\nTianlong Sun\nJie Ding\nBo Chen\nGe Mu\nZhenhang Guo\nYuzheng Liu\nJiawei Wang\nZixuan Wang\nZihan Wang\nShizhe Zang\nXing Zhu\nYujun Shen\nYangyan Li†\nXinghe Li‡\n†Corresponding Author\n‡Project Lead\nMemory is crucial for intelligent navigation systems, especially when a robot operates in the same environment\nmultiple times. Intuitively, a return visit should be considerably more efficient than the first, since the robot is\nexpected to have become more familiar with its surroundings after the initial run. To this end, we introduce a\nmemory mechanism that encodes a scene as a point cloud of 3D visual tokens, each associating a spatial location\nwith a semantics-aware feature descriptor. Paired with this representation is a navigation system that operates in\ntwo regimes: (1) autonomous initial exploration guided by an occupancy map when no memory is yet available,\nand (2) rapid retrieval, localization, and route planning by the Scene-aware Navigation Transformer with\nSpatial Memory once the memory is in place. The system additionally supports goal-directed exploration\nwhen retrieval finds no match and online memory updates from continuously incoming observations. It offers\npreliminary support for disambiguation of user requests by describing differences between matching objects\nso the user can choose the intended instance. Completing the system, which we term LingBot-Navi, a local\nplanner executes the predicted route, keeping the full pipeline fast enough to run locally on edge compute. To\nfacilitate model training, we collect a dataset comprising 511 captured scenes across seven domains, covering\nover 103,000 m2 of mapped free floor area, from which 36 sites are held out to constitute a comprehensive\nevaluation benchmark. Extensive evaluation on both the widely used GOAT-Bench and our self-constructed\nbenchmark demonstrates the capability of our approach, which even outperforms a navigation agent powered\nby frontier models such as GPT-6 Astra. The model, dataset, and benchmark are made publicly available to\nserve as a foundation for future studies on memory-augmented robot navigation.\nWebsite: https://technology.robbyant.com/lingbot-navi\nGitHub: https://github.com/Robbyant/lingbot-navi\nCheckpoints: https://huggingface.co/robbyant/lingbot-navi\n1\nIntroduction\nIn his 1948 account of cognitive maps, Edward Tolman [46, pp. 195–196] described an experiment by Spence and\nLippitt. Rats first visited both arms of a maze while neither hungry nor thirsty. Tested later, hungry rats tended to choose\nthe arm where food had been and thirsty rats the arm where water had been. What they had learned about the maze\nserved a need that arose later. A robot that works in the same building day after day also has evidence about what lies\nbeyond its current view. Restricting each new request to that view discards much of what the robot has already seen. In\nscene-aware navigation, past observations help determine both where the user wants the robot to go and how to get\nthere from its present position.\nA long line of work in vision-and-language navigation (VLN) studies how a robot follows a route described in\nnatural language [1, 10, 12, 28, 29, 60]. A visitor can follow turn-by-turn directions from someone who knows the\nbuilding. A person asking a robot to find an object may know exactly what they want without knowing which room it is\nin. The robot must then locate the object the user means, a task called grounding, and find its own route there. Several\nsystems choose a destination or a place to search and pass it to a separate path planner [24, 48, 56]. LingBot-Navi\nlearns to ground the request and predict the route from the same spatial memory of its surroundings.\n1\narXiv:2611.35914v1  [cs.RO]  26 Nov 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35914.jpg",
+  "w": 640,
+  "h": 320
+ },
+ "2611.36061": {
+  "orgs": [],
+  "affils": [
+   "Simplicity is Enough:\nReAct Agents for Prompt Optimization\nAndrei Dumitrescu†\nAndrei C. Rusu†∗\nAdrian Catalin Badea\nBai Li\nCosmin Maria\nIon Anghelina\nTomasz Lukasz Religa\nDragos H Bobolea\nUiPath"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.36061.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2611.35112": {
+  "orgs": [],
+  "affils": [
+   "L2P-DMD: Latent-Space Supervision for Distilling Few-Step Pixel Diffusion\nZongze Wu1\nNicholas Kolkin1\nXianbang Wang2\nRuiming Cao1\nEli Shechtman1\n1Adobe\n2MIT\nFigure 1. Four-step high-resolution pixel-space generation with L2P-DMD Training. 4-step 1024×1024 samples from the Asym-\nFLUX.2 Klein 9B pixel-space student. Zoom into smaller tiles to see details."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.35112.jpg",
+  "w": 440,
+  "h": 440
+ },
+ "2611.35886": {
+  "orgs": [
+   "UC Santa Cruz",
+   "UC Berkeley"
+  ],
+  "affils": [
+   "UC Santa Cruz",
+   "UC Berkeley"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35886.jpg",
+  "w": 640,
+  "h": 372
+ },
+ "2611.36195": {
+  "orgs": [
+   "ETH Zurich"
+  ],
+  "affils": [
+   "ETH Zürich, Switzerland",
+   "*Equal contribution",
+   "Project page: https://egoista0326.github.io/dexgo/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.36195.jpg",
+  "w": 640,
+  "h": 224
+ },
+ "2611.35328": {
+  "orgs": [
+   "Carnegie Mellon University",
+   "University of Glasgow"
+  ],
+  "affils": [
+   "Carnegie Mellon University",
+   "University of Glasgow"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2611.35328.jpg",
+  "w": 640,
+  "h": 236
  }
 }
