@@ -249,9 +249,16 @@
     render();
   }
 
+  // The open PDF goes into the address (pdf=<id>, the last one opened last) and the page title,
+  // so an assistant reading the tab (Obsidian Copilot's web tab context) knows which paper is open.
   function syncUrl() {
     const q = new URLSearchParams({ date: state.date, cat: state.cat });
+    const open = [...state.openPdf];
+    if (open.length) q.set('pdf', open.join(','));
     history.replaceState(null, '', `?${q}${location.hash}`);
+    const last = open.at(-1);
+    const paper = last && findPaper(last);
+    document.title = paper ? `📄 ${last} ${paper.title} · Daily Paper` : 'Daily Paper';
   }
 
   // ---------- header / toolbar ----------
@@ -506,12 +513,14 @@
     const btn = $('[data-act="pdf"]', card);
     if (toggle && state.openPdf.has(id)) {
       state.openPdf.delete(id);
+      syncUrl();
       closePdf(id);
       slot.innerHTML = '';
       btn.setAttribute('aria-expanded', 'false');
       return;
     }
     state.openPdf.add(id);
+    syncUrl();
     btn.setAttribute('aria-expanded', 'true');
     const url = `https://arxiv.org/pdf/${encodeURIComponent(id)}`;
     slot.innerHTML = `
