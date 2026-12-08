@@ -29,7 +29,7 @@
       authors: '作者', subject: '分类', submitted: '提交', comment: '备注',
       loading: '正在加载…', loadFail: '数据加载失败：',
       empty: '没有符合条件的论文。',
-      openNew: '新标签打开 ↗', close: '收起', copied: '已复制到剪贴板',
+      openNew: '新标签打开 ↗', close: '收起', copied: '已复制到剪贴板', pdfFail: 'PDF 加载失败，请在新标签打开。',
       copyFail: '复制失败', relDone: (n) => `已按 ${n} 个标签筛选相关论文`, relNone: '这篇没有标签可用于相关推荐',
       starred: '星标', search: '搜索', settings: '设置', top: '顶部',
       include: '包含', exclude: '排除', apply: '搜索', clear: '清空', filter: '只显示匹配',
@@ -49,7 +49,7 @@
       authors: 'Authors', subject: 'Subject', submitted: 'Submitted', comment: 'Comment',
       loading: 'Loading…', loadFail: 'Failed to load data: ',
       empty: 'No papers match the current filters.',
-      openNew: 'Open in new tab ↗', close: 'Close', copied: 'Copied to clipboard',
+      openNew: 'Open in new tab ↗', close: 'Close', copied: 'Copied to clipboard', pdfFail: 'Could not load the PDF. Open it in a new tab.',
       copyFail: 'Copy failed', relDone: (n) => `Filtered by ${n} tag(s)`, relNone: 'No tags to find related papers',
       starred: 'Starred', search: 'Search', settings: 'Settings', top: 'Top',
       include: 'Include', exclude: 'Exclude', apply: 'Search', clear: 'Clear', filter: 'Filter',
@@ -243,6 +243,7 @@
       $('#status').textContent = t('loadFail') + e.message;
       return;
     }
+    state.openPdf.forEach(closePdf);
     state.openPdf.clear();
     state.showAll = false;
     render();
@@ -410,6 +411,94 @@
   }
 
   // ---------- PDF ----------
+  // PDF.js draws the pages on canvases, so the viewer does not depend on the browser's own
+  // PDF viewer, which Obsidian's web viewer and some Edge setups don't show inside a page.
+  // arXiv serves PDFs with Access-Control-Allow-Origin: *.
+  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
+  let pdfjsLib = null;
+  const pdfDocs = new Map();  // id -> promise of the loaded document, kept while the panel is open
+
+  function loadPdf(id, url) {
+    pdfjsLib ??= import(`${PDFJS}build/pdf.min.mjs`).then((lib) => {
+      lib.GlobalWorkerOptions.workerSrc = `${PDFJS}build/pdf.worker.min.mjs`;
+      return lib;
+    }, (e) => {
+      pdfjsLib = null;  // try the CDN again next time
+      throw e;
+    });
+    if (!pdfDocs.has(id)) {
+      pdfDocs.set(id, pdfjsLib.then((lib) => lib.getDocument({
+        url,
+        cMapUrl: `${PDFJS}cmaps/`,
+        standardFontDataUrl: `${PDFJS}standard_fonts/`,
+        wasmUrl: `${PDFJS}wasm/`,
+        iccUrl: `${PDFJS}iccs/`,
+      }).promise.then((doc) => ({ lib, doc }))));
+    }
+    return pdfDocs.get(id);
+  }
+
+  function closePdf(id) {
+    const loaded = pdfDocs.get(id);
+    pdfDocs.delete(id);
+    loaded?.then(({ doc }) => doc.loadingTask.destroy(), () => {});
+  }
+
+  async function showPdf(id, url, box) {
+    let lib, doc, first;
+    try {
+      ({ lib, doc } = await loadPdf(id, url));
+      first = (await doc.getPage(1)).getViewport({ scale: 1 });
+    } catch (e) {
+      pdfDocs.delete(id);
+      box.textContent = t('pdfFail');
+      return;
+    }
+    if (!box.isConnected) return;
+    box.textContent = '';
+    // Only the pages within a panel height of the visible part are drawn; a page that moves
+    // further away is cleared, since every drawn page holds a canvas of several MB.
+    const near = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) {
+          drawPage(lib, doc, target).catch(() => {});
+        } else {
+          target.drawn = (target.drawn || 0) + 1;  // stops a draw still in progress
+          target.replaceChildren();
+        }
+      }
+    }, { root: box, rootMargin: '100% 0px' });
+    for (let n = 1; n <= doc.numPages; n++) {
+      const el = document.createElement('div');
+      el.className = 'pdf-page';
+      el.dataset.page = n;
+      el.style.aspectRatio = `${first.width} / ${first.height}`;
+      box.append(el);
+      near.observe(el);
+    }
+  }
+
+  async function drawPage(lib, doc, el) {
+    if (el.firstChild) return;
+    const turn = el.drawn = (el.drawn || 0) + 1;
+    const page = await doc.getPage(Number(el.dataset.page));
+    if (el.drawn !== turn) return;
+    const scale = el.clientWidth / page.getViewport({ scale: 1 }).width;
+    const viewport = page.getViewport({ scale });
+    const ratio = window.devicePixelRatio || 1;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(viewport.width * ratio);
+    canvas.height = Math.floor(viewport.height * ratio);
+    const text = document.createElement('div');
+    text.className = 'textLayer';  // transparent text over the canvas, so it can be selected and copied
+    el.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+    el.style.setProperty('--total-scale-factor', scale);
+    el.replaceChildren(canvas, text);
+    await page.render({ canvas, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] }).promise;
+    if (el.drawn !== turn) return;
+    await new lib.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport }).render();
+  }
+
   function openPdf(id, toggle = true) {
     const card = document.getElementById(id);
     if (!card) return;
@@ -417,6 +506,7 @@
     const btn = $('[data-act="pdf"]', card);
     if (toggle && state.openPdf.has(id)) {
       state.openPdf.delete(id);
+      closePdf(id);
       slot.innerHTML = '';
       btn.setAttribute('aria-expanded', 'false');
       return;
@@ -429,8 +519,9 @@
   <div class="panel-head"><span>arXiv:${escapeHtml(id)}</span>
     <span class="head-actions"><a href="${url}" target="_blank" rel="noopener">${escapeHtml(t('openNew'))}</a>
     <button type="button" data-act="pdf">${escapeHtml(t('close'))}</button></span></div>
-  <iframe src="${url}" title="PDF ${escapeHtml(id)}" loading="lazy"></iframe>
+  <div class="pdf-pages" role="document" aria-label="PDF ${escapeHtml(id)}">${escapeHtml(t('loading'))}</div>
 </div>`;
+    showPdf(id, url, $('.pdf-pages', slot));
     markVisited(id);
   }
 

@@ -267,7 +267,48 @@ mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2
 }
 .panel-head a, .panel-head button { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; font-size: 13.5px; }
 .panel-head .head-actions { display: flex; gap: 16px; }
-.pdf-panel iframe { display: block; width: 100%; height: 82vh; border: 0; background: #fff; }
+.pdf-pages { height: 82vh; overflow: auto; padding: 12px; background: var(--hover); color: var(--muted); font-size: 13.5px; }
+.pdf-page {
+  position: relative; margin: 0 auto 12px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .2);
+  --scale-round-x: 1px; --scale-round-y: 1px;  /* used by PDF.js to size the text layer */
+}
+.pdf-page:last-child { margin-bottom: 0; }
+.pdf-page canvas { display: block; width: 100%; height: 100%; }
+
+/* PDF.js text layer: transparent text over the canvas for selecting and copying
+   (from pdfjs-dist 6.5.438 web/pdf_viewer.css, without the search highlights) */
+.textLayer {
+  color-scheme: only light;
+  position: absolute; inset: 0; overflow: clip; opacity: 1; z-index: 0;
+  text-align: initial; line-height: 1; letter-spacing: normal; word-spacing: normal;
+  text-size-adjust: none; -webkit-text-size-adjust: none; forced-color-adjust: none;
+  transform-origin: 0 0; caret-color: CanvasText;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  color: transparent; position: absolute; white-space: pre; cursor: text;
+  transform-origin: 0% 0%; user-select: text; -webkit-user-select: text;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent { display: contents; }
+.textLayer span[role="img"] { user-select: none; -webkit-user-select: none; cursor: default; }
+.textLayer ::selection { background: rgba(0 0 255 / 0.25); background: color-mix(in srgb, AccentColor, transparent 50%); color: transparent; }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent {
+  display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default;
+  user-select: none; -webkit-user-select: none;
+}
+.textLayer.selecting .endOfContent { top: 0; }
 
 /* Footer */
 .footer {
@@ -397,7 +438,7 @@ textarea {
   .search-grid { grid-template-columns: 1fr; }
   .bar-btn { padding: 7px 11px; }
   .bar-btn span[data-i18n] { display: none; }
-  .pdf-panel iframe { height: 70vh; }
+  .pdf-pages { height: 70vh; padding: 6px; }
   }
 
 .show-rest { list-style: none; display: flex; justify-content: center; padding: 28px 0 8px; }
