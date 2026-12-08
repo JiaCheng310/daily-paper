@@ -35,10 +35,10 @@
     "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 95,
+   "hf_upvotes": 96,
    "ax_votes": 678,
    "ax_visits": 7124,
-   "heat": 1485.4,
+   "heat": 1486.4,
    "orgs": [
     {
      "name": "Huazhong University of Science & Technology",
@@ -158,9 +158,9 @@
     "zh": "X-Harness 通过策略框架把 VLM 推理与 VLA/WAM 精确控制结合，基于 47 万余次 rollout、8 个仿真基准、6 个 VLM 和 15 个 VLA/WAM 检查点的七项受控实验，揭示框架需适配双方能力，在记忆、推理与域偏移任务上无需权重更新即提升基线最高 42.8 个点。"
    },
    "summary_source": "deepseek-flash",
-   "ax_votes": 82,
+   "ax_votes": 85,
    "ax_visits": 984,
-   "heat": 191.4,
+   "heat": 194.4,
    "orgs": [
     {
      "logo": "data/logos/emory.edu.png",
@@ -281,9 +281,9 @@
     "pretraining"
    ],
    "hf_upvotes": 5,
-   "ax_votes": 71,
+   "ax_votes": 74,
    "ax_visits": 1033,
-   "heat": 179.3,
+   "heat": 182.3,
    "orgs": [
     {
      "logo": "data/logos/epfl.ch.png",
@@ -644,10 +644,10 @@
     "zh": "TT-RSI 是一个无需标签的测试时框架，通过 In-Context RSI 反复参考先前完整解答重解问题、In-Weight RSI 将逐步改进蒸馏进模型权重，实现推理计算累积与纠错；平均准确率较基座模型提升 +13.89%，在同等测试时算力预算下比最强自一致性方法高 +4.79%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 17,
+   "hf_upvotes": 18,
    "ax_votes": 24,
    "ax_visits": 538,
-   "heat": 94.8,
+   "heat": 95.8,
    "orgs": [
     {
      "name": "Shanghai Jiao Tong University",
@@ -1009,9 +1009,9 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 12,
-   "ax_votes": 25,
+   "ax_votes": 26,
    "ax_visits": 285,
-   "heat": 65.5,
+   "heat": 66.5,
    "orgs": [
     {
      "logo": "data/logos/hku.hk.png",
@@ -1847,63 +1847,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.34811",
-   "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
-   "authors": [
-    "Boxuan Dong",
-    "Yupeng Qian",
-    "Ying Wu",
-    "Heshuai Li",
-    "Junhao Tan",
-    "Zhenxiong Tan",
-    "Weijia Wu",
-    "Weihao Yu"
-   ],
-   "abstract": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective to shape the visual representation used for control. The module is used only during training and removed at inference, preserving FastWAM's RGB-to-action architecture. We evaluate four controlled observation corruptions through a visual-corruption extension of RoboTwin, termed RoboTwin-Plus; HOG-WAM achieves the highest success among the compared policies under all four. Mixed-noise success increases from 78.86% to 82.86% relative to FastWAM, with comparable performance on clean scenes. On LIBERO Plus, overall success increases from 74.49% to 75.26%, with the largest gain under sensor noise, from 74.14% to 78.89%. Across four Franka tasks, average success increases from 40% to 59% under clean observations and from 17% to 24% under noisy observations. A representation ablation favors combining RGB observations with auxiliary HOG prediction over replacing RGB with HOG. These findings support future-gradient prediction as complementary supervision for visually robust control, with larger absolute gains on physical tasks than in simulation. Code is available at https://github.com/iPPLab/HOG-WAM.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.RO"
-   ],
-   "published": "2026-11-25T17:59:24Z",
-   "updated": "2026-11-25T17:59:24Z",
-   "comment": "Code: https://github.com/iPPLab/HOG-WAM",
-   "code_url": "https://github.com/iPPLab/HOG-WAM",
-   "tags": [
-    "world model",
-    "robotics",
-    "VLA",
-    "manipulation"
-   ],
-   "summary": {
-    "en": "HOG-WAM adds future HOG structural supervision to FastWAM via a training-only HOG DiT with asymmetric attention; mixed-noise success rises from 78.86% to 82.86% on RoboTwin-Plus and sensor-noise success from 74.14% to 78.89% on LIBERO Plus.",
-    "zh": "HOG-WAM 在 FastWAM 的 RGB-to-action 架构上加入未来 HOG 结构监督，训练时用 HOG DiT 通过非对称注意力读取 RGB 特征、推理时移除该模块；在 RoboTwin-Plus 混合噪声下成功率从 78.86% 提升到 82.86%，LIBERO Plus 传感器噪声下从 74.14% 提升到 78.89%，四个 Franka 任务的干净与含噪平均成功率分别从 40% 升到 59%、从 17% 升到 24%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 22,
-   "ax_votes": 7,
-   "ax_visits": 102,
-   "heat": 39.2,
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34811.jpg",
-   "thumb_w": 640,
-   "thumb_h": 256,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.34750",
    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
    "authors": [
@@ -1953,6 +1896,63 @@
    "thumb": "data/thumbs/2611.34750.jpg",
    "thumb_w": 640,
    "thumb_h": 301,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.34811",
+   "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+   "authors": [
+    "Boxuan Dong",
+    "Yupeng Qian",
+    "Ying Wu",
+    "Heshuai Li",
+    "Junhao Tan",
+    "Zhenxiong Tan",
+    "Weijia Wu",
+    "Weihao Yu"
+   ],
+   "abstract": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective to shape the visual representation used for control. The module is used only during training and removed at inference, preserving FastWAM's RGB-to-action architecture. We evaluate four controlled observation corruptions through a visual-corruption extension of RoboTwin, termed RoboTwin-Plus; HOG-WAM achieves the highest success among the compared policies under all four. Mixed-noise success increases from 78.86% to 82.86% relative to FastWAM, with comparable performance on clean scenes. On LIBERO Plus, overall success increases from 74.49% to 75.26%, with the largest gain under sensor noise, from 74.14% to 78.89%. Across four Franka tasks, average success increases from 40% to 59% under clean observations and from 17% to 24% under noisy observations. A representation ablation favors combining RGB observations with auxiliary HOG prediction over replacing RGB with HOG. These findings support future-gradient prediction as complementary supervision for visually robust control, with larger absolute gains on physical tasks than in simulation. Code is available at https://github.com/iPPLab/HOG-WAM.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-11-25T17:59:24Z",
+   "updated": "2026-11-25T17:59:24Z",
+   "comment": "Code: https://github.com/iPPLab/HOG-WAM",
+   "code_url": "https://github.com/iPPLab/HOG-WAM",
+   "tags": [
+    "world model",
+    "robotics",
+    "VLA",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "HOG-WAM adds future HOG structural supervision to FastWAM via a training-only HOG DiT with asymmetric attention; mixed-noise success rises from 78.86% to 82.86% on RoboTwin-Plus and sensor-noise success from 74.14% to 78.89% on LIBERO Plus.",
+    "zh": "HOG-WAM 在 FastWAM 的 RGB-to-action 架构上加入未来 HOG 结构监督，训练时用 HOG DiT 通过非对称注意力读取 RGB 特征、推理时移除该模块；在 RoboTwin-Plus 混合噪声下成功率从 78.86% 提升到 82.86%，LIBERO Plus 传感器噪声下从 74.14% 提升到 78.89%，四个 Franka 任务的干净与含噪平均成功率分别从 40% 升到 59%、从 17% 升到 24%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 22,
+   "ax_votes": 8,
+   "ax_visits": 102,
+   "heat": 40.2,
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34811.jpg",
+   "thumb_w": 640,
+   "thumb_h": 256,
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
@@ -2806,8 +2806,8 @@
    ],
    "ax_votes": 3,
    "ax_visits": 65,
-   "heat": 21.5,
-   "hf_upvotes": 12,
+   "heat": 22.5,
+   "hf_upvotes": 13,
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
