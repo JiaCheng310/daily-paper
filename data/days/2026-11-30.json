@@ -73,72 +73,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.37952",
-   "title": "Native Position Reindexing for Sparse Attention",
-   "authors": [
-    "Lei Zhu",
-    "Zexuan Qiu",
-    "Zhiwei Li",
-    "Zhongwei Wan",
-    "Tong Che",
-    "Huayang Li",
-    "Tian Liang",
-    "Hao Gu",
-    "Zhijiang Guo",
-    "Irwin King",
-    "Leo Liang"
-   ],
-   "abstract": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points ($74.10 \\to 80.24$) and 4.40 HELMET points ($42.97 \\to 47.37$). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-27T18:59:26Z",
-   "updated": "2026-11-27T18:59:26Z",
-   "comment": "Work in progress",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "efficiency",
-    "LLM",
-    "pretraining"
-   ],
-   "ax_votes": 35,
-   "ax_visits": 464,
-   "heat": 111.4,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37952.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "RiRoPE makes position reindexing native to sparse-attention training, with structure-aware rotation reuse and fused kernels; on OLMo-3-7B it beats a YaRN sparse-attention baseline by 6.14 RULER and 4.40 HELMET points at 64K.",
-    "zh": "RiRoPE 将按查询选择 token 的连续位置重编号内置于稀疏注意力训练，并配合结构感知的旋转复用与融合内核；在 OLMo-3-7B 持续预训练下，64K 的 RULER 比 YaRN 的稀疏注意力基线提升 6.14 分（74.10→80.24），HELMET 提升 4.40 分（42.97→47.37）。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 30
-  },
-  {
    "id": "2611.24578",
    "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
    "authors": [
@@ -214,6 +148,72 @@
    },
    "summary_source": "deepseek-flash",
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.37952",
+   "title": "Native Position Reindexing for Sparse Attention",
+   "authors": [
+    "Lei Zhu",
+    "Zexuan Qiu",
+    "Zhiwei Li",
+    "Zhongwei Wan",
+    "Tong Che",
+    "Huayang Li",
+    "Tian Liang",
+    "Hao Gu",
+    "Zhijiang Guo",
+    "Irwin King",
+    "Leo Liang"
+   ],
+   "abstract": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points ($74.10 \\to 80.24$) and 4.40 HELMET points ($42.97 \\to 47.37$). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-27T18:59:26Z",
+   "updated": "2026-11-27T18:59:26Z",
+   "comment": "Work in progress",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "efficiency",
+    "LLM",
+    "pretraining"
+   ],
+   "ax_votes": 35,
+   "ax_visits": 464,
+   "heat": 111.4,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37952.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "RiRoPE makes position reindexing native to sparse-attention training, with structure-aware rotation reuse and fused kernels; on OLMo-3-7B it beats a YaRN sparse-attention baseline by 6.14 RULER and 4.40 HELMET points at 64K.",
+    "zh": "RiRoPE 将按查询选择 token 的连续位置重编号内置于稀疏注意力训练，并配合结构感知的旋转复用与融合内核；在 OLMo-3-7B 持续预训练下，64K 的 RULER 比 YaRN 的稀疏注意力基线提升 6.14 分（74.10→80.24），HELMET 提升 4.40 分（42.97→47.37）。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 30
   },
   {
    "id": "2611.36564",
@@ -1060,6 +1060,53 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.37943",
+   "title": "Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding",
+   "authors": [
+    "Hai-Long Sun",
+    "Chenglei Wang",
+    "Jingdong Chen",
+    "Han Peng"
+   ],
+   "abstract": "Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verification. Existing methods typically train agents through supervised fine-tuning (SFT) on trajectories selected by final task outcomes, or reinforcement learning (RL) with trajectory-level rewards. However, even successful trajectories can contain redundant actions, regressions, or inadequate verification. Outcome-level supervision provides limited feedback on which intermediate steps to reinforce and which to correct. In this paper, we propose Bowerbird, a framework that combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization. Specifically, step-level evaluation provides dense progress feedback by rewarding newly passed functional and visual checks, penalizing regressions, and accounting for turn and token costs. Using this feedback, strategy evolution develops a self-evolving behavioral playbook without updating model parameters, retaining only revisions that improve validation performance. Strategy internalization supplies the evolved playbook as privileged input during SFT, followed by RL with dense step rewards and no playbook. At inference, the agent requires no additional strategy guidance. Across challenging visual coding tasks, Bowerbird improves the overall score over outcome-based training by 18.8%, while reducing token usage and interaction turns by 31.8% and 32.2%, respectively. It also achieves state-of-the-art results among models below 500B parameters and even matches closed-source models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-27T18:58:37Z",
+   "updated": "2026-11-27T18:58:37Z",
+   "comment": "28 pages, 7 figures, 15 tables. Project page: https://bowerbird-2026.github.io/",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "code",
+    "multimodal",
+    "reasoning"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 54,
+   "heat": 40.4,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 34,
+   "orgs": [
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37943.jpg",
+   "thumb_w": 640,
+   "thumb_h": 247,
+   "summary": {
+    "en": "Bowerbird combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization for long-horizon visual coding agents, improving overall score by 18.8% over outcome-based training while cutting tokens and turns by 31.8% and 32.2%.",
+    "zh": "Bowerbird 通过步骤级评估、反馈引导的策略演化和策略内化，让多模态智能体在长程视觉编码中实现自我进化：策略演化不更新参数，只保留能提升验证表现的修订；策略内化则把演化出的策略作为特权输入用于 SFT 和带密集步骤奖励的 RL。整体分数比基于结果的训练提升 18.8%，token 用量和交互轮数分别减少 31.8% 和 32.2%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.25214",
    "title": "Steering Automated Scientific Discovery via Audited Epistemic Exploration",
    "authors": [
@@ -1120,49 +1167,56 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.37943",
-   "title": "Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding",
+   "id": "2611.37735",
+   "title": "Reinforcement Learning for VLAs Requires Updating Only a Single Layer",
    "authors": [
-    "Hai-Long Sun",
-    "Chenglei Wang",
-    "Jingdong Chen",
-    "Han Peng"
+    "Yueru Jia",
+    "Perry Dong",
+    "Dorsa Sadigh",
+    "Chelsea Finn",
+    "Shanghang Zhang"
    ],
-   "abstract": "Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verification. Existing methods typically train agents through supervised fine-tuning (SFT) on trajectories selected by final task outcomes, or reinforcement learning (RL) with trajectory-level rewards. However, even successful trajectories can contain redundant actions, regressions, or inadequate verification. Outcome-level supervision provides limited feedback on which intermediate steps to reinforce and which to correct. In this paper, we propose Bowerbird, a framework that combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization. Specifically, step-level evaluation provides dense progress feedback by rewarding newly passed functional and visual checks, penalizing regressions, and accounting for turn and token costs. Using this feedback, strategy evolution develops a self-evolving behavioral playbook without updating model parameters, retaining only revisions that improve validation performance. Strategy internalization supplies the evolved playbook as privileged input during SFT, followed by RL with dense step rewards and no playbook. At inference, the agent requires no additional strategy guidance. Across challenging visual coding tasks, Bowerbird improves the overall score over outcome-based training by 18.8%, while reducing token usage and interaction turns by 31.8% and 32.2%, respectively. It also achieves state-of-the-art results among models below 500B parameters and even matches closed-source models.",
-   "primary": "cs.CV",
+   "abstract": "Online reinforcement learning (RL) has shown promise for improving vision-language-action (VLA) models and unlocking new manipulation capabilities. While selective VLA fine-tuning has been studied under supervised learning, the trainable capacity required during online RL remains less understood. Unlike behavior cloning on fixed demonstrations, the action distribution used to train the VLA continually evolves through environment interaction. This raises the question: How much of a pretrained VLA must remain trainable during online RL? To investigate this question, we conduct a systematic layer-wise study in an online RL framework, where the VLA is fine-tuned alongside an edit policy and critic. Across five LIBERO tasks, updating a single action expert layer of $π_{0.5}$ at higher relative depth achieves performance comparable to full VLA transformer-block fine-tuning, with several layers exhibiting competitive results. Further analyses show that individual components within a single layer can support online adaptation, while localized updates induce attention redistribution across downstream frozen layers, revealing changes in network computation beyond the updated layer. We observe similar trends across two additional VLA architectures, MolmoAct2 and GR00T-N1.6. On three real-world precision manipulation tasks, single-layer adaptation achieves 30/30 successful trials per task, matching full VLA fine-tuning under the same online RL framework.",
+   "primary": "cs.RO",
    "categories": [
-    "cs.CV"
+    "cs.RO",
+    "cs.LG"
    ],
-   "published": "2026-11-27T18:58:37Z",
-   "updated": "2026-11-27T18:58:37Z",
-   "comment": "28 pages, 7 figures, 15 tables. Project page: https://bowerbird-2026.github.io/",
+   "published": "2026-11-27T16:48:53Z",
+   "updated": "2026-11-27T16:48:53Z",
+   "comment": "",
    "listed": "2026-11-30",
    "listed_by": "arxiv",
    "tags": [
-    "agents",
-    "code",
-    "multimodal",
-    "reasoning"
+    "VLA",
+    "RL",
+    "robotics",
+    "manipulation"
    ],
-   "ax_votes": 1,
-   "ax_visits": 54,
-   "heat": 40.4,
+   "ax_votes": 21,
+   "ax_visits": 187,
+   "heat": 39.7,
    "sections": [
     "rl"
    ],
-   "hf_upvotes": 34,
    "orgs": [
     {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
     }
    ],
-   "thumb": "data/thumbs/2611.37943.jpg",
-   "thumb_w": 640,
-   "thumb_h": 247,
+   "thumb": "data/thumbs/2611.37735.jpg",
+   "thumb_w": 504,
+   "thumb_h": 440,
    "summary": {
-    "en": "Bowerbird combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization for long-horizon visual coding agents, improving overall score by 18.8% over outcome-based training while cutting tokens and turns by 31.8% and 32.2%.",
-    "zh": "Bowerbird 通过步骤级评估、反馈引导的策略演化和策略内化，让多模态智能体在长程视觉编码中实现自我进化：策略演化不更新参数，只保留能提升验证表现的修订；策略内化则把演化出的策略作为特权输入用于 SFT 和带密集步骤奖励的 RL。整体分数比基于结果的训练提升 18.8%，token 用量和交互轮数分别减少 31.8% 和 32.2%。"
+    "en": "A layer-wise study of online RL for VLAs finds that updating only one action-expert layer of π0.5 matches full fine-tuning on five LIBERO tasks, generalizes to MolmoAct2 and GR00T-N1.6, and reaches 30/30 success per real-world precision manipulation task.",
+    "zh": "系统研究在线强化学习（online RL）中预训练 VLA 需保留多少可训练容量；在 LIBERO 五个任务上，仅更新 π0.5 单个 action expert 层即可达到全 VLA transformer-block 微调水平，并在 MolmoAct2、GR00T-N1.6 上趋势一致；真实精密操作任务中单层适配每任务 30/30 成功。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1237,60 +1291,6 @@
    "summary": {
     "en": "RoboScope Kit unifies model-benchmark integration with autotuned simulator-policy scheduling and runtime skipping of unused simulation and rendering, speeding LIBERO-Long 6.2x and 500 RoboTwin Easy episodes 13.2x on one RTX 4090, and 5,000 episodes in 66 minutes on four GPUs.",
     "zh": "RoboScope Kit 通过统一接口一次性接入各模型与基准，并保留基准原生评测器，结合模拟器与策略副本独立扩容的自动调优调度及跳过无用仿真与渲染的运行时优化，在单张 RTX 4090 上使 LIBERO-Long 提速 6.2 倍、500 条 RoboTwin Easy 回合提速 13.2 倍，四卡上 5000 条回合仅需 66 分钟（15.8 倍），成功率与 StarVLA 相差不超过 0.3 个百分点。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.37735",
-   "title": "Reinforcement Learning for VLAs Requires Updating Only a Single Layer",
-   "authors": [
-    "Yueru Jia",
-    "Perry Dong",
-    "Dorsa Sadigh",
-    "Chelsea Finn",
-    "Shanghang Zhang"
-   ],
-   "abstract": "Online reinforcement learning (RL) has shown promise for improving vision-language-action (VLA) models and unlocking new manipulation capabilities. While selective VLA fine-tuning has been studied under supervised learning, the trainable capacity required during online RL remains less understood. Unlike behavior cloning on fixed demonstrations, the action distribution used to train the VLA continually evolves through environment interaction. This raises the question: How much of a pretrained VLA must remain trainable during online RL? To investigate this question, we conduct a systematic layer-wise study in an online RL framework, where the VLA is fine-tuned alongside an edit policy and critic. Across five LIBERO tasks, updating a single action expert layer of $π_{0.5}$ at higher relative depth achieves performance comparable to full VLA transformer-block fine-tuning, with several layers exhibiting competitive results. Further analyses show that individual components within a single layer can support online adaptation, while localized updates induce attention redistribution across downstream frozen layers, revealing changes in network computation beyond the updated layer. We observe similar trends across two additional VLA architectures, MolmoAct2 and GR00T-N1.6. On three real-world precision manipulation tasks, single-layer adaptation achieves 30/30 successful trials per task, matching full VLA fine-tuning under the same online RL framework.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-11-27T16:48:53Z",
-   "updated": "2026-11-27T16:48:53Z",
-   "comment": "",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLA",
-    "RL",
-    "robotics",
-    "manipulation"
-   ],
-   "ax_votes": 20,
-   "ax_visits": 187,
-   "heat": 38.7,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37735.jpg",
-   "thumb_w": 504,
-   "thumb_h": 440,
-   "summary": {
-    "en": "A layer-wise study of online RL for VLAs finds that updating only one action-expert layer of π0.5 matches full fine-tuning on five LIBERO tasks, generalizes to MolmoAct2 and GR00T-N1.6, and reaches 30/30 success per real-world precision manipulation task.",
-    "zh": "系统研究在线强化学习（online RL）中预训练 VLA 需保留多少可训练容量；在 LIBERO 五个任务上，仅更新 π0.5 单个 action expert 层即可达到全 VLA transformer-block 微调水平，并在 MolmoAct2、GR00T-N1.6 上趋势一致；真实精密操作任务中单层适配每任务 30/30 成功。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2143,9 +2143,9 @@
    "listed": "2026-11-30",
    "listed_by": "arxiv",
    "tags": [],
-   "ax_votes": 8,
+   "ax_votes": 9,
    "ax_visits": 122,
-   "heat": 20.2,
+   "heat": 21.2,
    "sections": [],
    "orgs": [
     {
@@ -2590,6 +2590,85 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.37909",
+   "title": "Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving",
+   "authors": [
+    "Daniel Dauner",
+    "Maximilian Igl",
+    "Peter Karkus",
+    "Kashyap Chitta",
+    "Lan Feng",
+    "Yuxiao Chen",
+    "Alexander Naumann",
+    "Jef Packer",
+    "Andreas Geiger",
+    "Boris Ivanovic",
+    "Marco Pavone"
+   ],
+   "abstract": "End-to-end driving policies that imitate human driving logs are limited by the state coverage of the recordings, which makes these models prone to compounding errors in closed-loop deployment. Addressing this via closed-loop training, such as reinforcement learning (RL), remains challenging. RL for end-to-end driving requires exploration in costly sensor simulations to optimize a reward function that specifies only a subset of the desired qualities of driving behavior. In this work, we propose {Pisco Sour}, a post-training recipe for end-to-end driving models that mixes on-policy distillation of a student policy from a privileged RL teacher (Pisco) with human demonstrations (Sour). The teacher is trained with RL in lightweight simulations of bounding boxes and maps, while our distillation in a sensor simulator uses about $700\\times$ fewer environment interactions than training the teacher. Regularizing the distillation with human demonstrations reduces undesired behaviors that the student would otherwise inherit from the teacher's limited observation space and reward function. In AlpaSim, Pisco Sour raises the distance driven per infraction of a 68M-parameter TransFuser from 1.7 to 3.1 km and of the 10B-parameter vision-language-action model FlashDrive from 0.9 to 5.6 km. Pisco gives most of the score gain, and Sour restores human driving norms at equal or higher score.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-11-27T18:50:21Z",
+   "updated": "2026-11-27T18:50:21Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "driving",
+    "RL",
+    "VLA"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 81,
+   "heat": 15.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    },
+    {
+     "logo": "data/logos/tue.ellis.eu.png",
+     "name": "ELLIS Institute Tübingen",
+     "ror": "036z3g533"
+    },
+    {
+     "logo": "data/logos/epfl.ch.png",
+     "name": "EPFL",
+     "ror": "02s376052"
+    },
+    {
+     "logo": "data/logos/uni-tuebingen.de.png",
+     "name": "University of Tübingen",
+     "ror": "03a1kwz48"
+    },
+    {
+     "logo": "data/logos/tuebingen.ai.png",
+     "name": "Tübingen AI Center",
+     "ror": "0107nyd78"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37909.jpg",
+   "thumb_w": 394,
+   "thumb_h": 211,
+   "summary": {
+    "en": "Pisco Sour post-trains end-to-end driving models by mixing on-policy distillation from a privileged RL teacher with human demonstrations, raising TransFuser's distance per infraction from 1.7 to 3.1 km and FlashDrive's from 0.9 to 5.6 km in AlpaSim.",
+    "zh": "Pisco Sour 用特权强化学习教师模型 Pisco 的在线策略蒸馏，混合人类演示 Sour 进行后训练；在 AlpaSim 中使 68M 参数 TransFuser 每次违规行驶距离从 1.7 km 升至 3.1 km，10B 参数 VLA 模型 FlashDrive 从 0.9 km 升至 5.6 km，交互量比训练教师少约 700 倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2
+  },
+  {
    "id": "2611.37670",
    "title": "SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy",
    "authors": [
@@ -2716,85 +2795,6 @@
    "ax_visits": 71,
    "heat": 14.1,
    "sections": []
-  },
-  {
-   "id": "2611.37909",
-   "title": "Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving",
-   "authors": [
-    "Daniel Dauner",
-    "Maximilian Igl",
-    "Peter Karkus",
-    "Kashyap Chitta",
-    "Lan Feng",
-    "Yuxiao Chen",
-    "Alexander Naumann",
-    "Jef Packer",
-    "Andreas Geiger",
-    "Boris Ivanovic",
-    "Marco Pavone"
-   ],
-   "abstract": "End-to-end driving policies that imitate human driving logs are limited by the state coverage of the recordings, which makes these models prone to compounding errors in closed-loop deployment. Addressing this via closed-loop training, such as reinforcement learning (RL), remains challenging. RL for end-to-end driving requires exploration in costly sensor simulations to optimize a reward function that specifies only a subset of the desired qualities of driving behavior. In this work, we propose {Pisco Sour}, a post-training recipe for end-to-end driving models that mixes on-policy distillation of a student policy from a privileged RL teacher (Pisco) with human demonstrations (Sour). The teacher is trained with RL in lightweight simulations of bounding boxes and maps, while our distillation in a sensor simulator uses about $700\\times$ fewer environment interactions than training the teacher. Regularizing the distillation with human demonstrations reduces undesired behaviors that the student would otherwise inherit from the teacher's limited observation space and reward function. In AlpaSim, Pisco Sour raises the distance driven per infraction of a 68M-parameter TransFuser from 1.7 to 3.1 km and of the 10B-parameter vision-language-action model FlashDrive from 0.9 to 5.6 km. Pisco gives most of the score gain, and Sour restores human driving norms at equal or higher score.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV"
-   ],
-   "published": "2026-11-27T18:50:21Z",
-   "updated": "2026-11-27T18:50:21Z",
-   "comment": "",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "driving",
-    "RL",
-    "VLA"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 81,
-   "heat": 15.1,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    },
-    {
-     "logo": "data/logos/tue.ellis.eu.png",
-     "name": "ELLIS Institute Tübingen",
-     "ror": "036z3g533"
-    },
-    {
-     "logo": "data/logos/epfl.ch.png",
-     "name": "EPFL",
-     "ror": "02s376052"
-    },
-    {
-     "logo": "data/logos/uni-tuebingen.de.png",
-     "name": "University of Tübingen",
-     "ror": "03a1kwz48"
-    },
-    {
-     "logo": "data/logos/tuebingen.ai.png",
-     "name": "Tübingen AI Center",
-     "ror": "0107nyd78"
-    },
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37909.jpg",
-   "thumb_w": 394,
-   "thumb_h": 211,
-   "summary": {
-    "en": "Pisco Sour post-trains end-to-end driving models by mixing on-policy distillation from a privileged RL teacher with human demonstrations, raising TransFuser's distance per infraction from 1.7 to 3.1 km and FlashDrive's from 0.9 to 5.6 km in AlpaSim.",
-    "zh": "Pisco Sour 用特权强化学习教师模型 Pisco 的在线策略蒸馏，混合人类演示 Sour 进行后训练；在 AlpaSim 中使 68M 参数 TransFuser 每次违规行驶距离从 1.7 km 升至 3.1 km，10B 参数 VLA 模型 FlashDrive 从 0.9 km 升至 5.6 km，交互量比训练教师少约 700 倍。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 2
   },
   {
    "id": "2611.26835",

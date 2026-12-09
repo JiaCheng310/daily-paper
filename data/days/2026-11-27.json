@@ -583,9 +583,9 @@
     "reasoning",
     "efficiency"
    ],
-   "ax_votes": 30,
+   "ax_votes": 31,
    "ax_visits": 312,
-   "heat": 61.2,
+   "heat": 62.2,
    "sections": [
     "rl"
    ],
@@ -967,51 +967,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.34693",
-   "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
-   "authors": [
-    "Yiren Song",
-    "Guian Fang",
-    "Mike Zheng Shou"
-   ],
-   "abstract": "Interactive world models must generate video continuously while responding promptly to user actions. Real-time throughput alone leaves input latency unresolved: coarse generation blocks delay action updates, and generation after input adds work to the response path. We introduce ShowNow, a fine-grained speculative streaming framework that uses computation available during playback to prepare action-conditioned futures before input arrives. Single-latent commitment enables frequent decisions, while configurable preparation covers one to eight actions. We construct a matched multi-future dataset to train alternative continuations from a common state; shared-history tree execution and fused commitment make their preparation efficient. On a single H100, our 5B model sustains 480p generation at 16 fps with eight prepared futures. In ViZDoom, the complete ShowNow deployment reduces median input-to-display latency from 620 to 208 ms relative to the native-block SolarWM-FT deployment. Matched-policy experiments reduce restart empty ticks from 1.56% to 0.09% (94%) and improve on-time responses to action changes. These results establish complementary roles for fine-grained commitment and advance preparation, with measured trade-offs in visual fidelity and long-horizon consistency. ShowNow turns playback-time computation into responsive visual interaction. Project: https://github.com/showlab/ShowNow.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T16:52:46Z",
-   "updated": "2026-11-25T16:52:46Z",
-   "comment": "23 pages, including appendix. Video examples provided as ancillary files",
-   "code_url": "https://github.com/showlab/ShowNow",
-   "tags": [
-    "world model",
-    "video generation",
-    "efficiency",
-    "diffusion"
-   ],
-   "summary": {
-    "en": "ShowNow, a fine-grained speculative streaming framework, precomputes 1–8 action-conditioned futures during playback. With single-latent commitment and shared-history tree execution, a 5B model reaches 480p at 16 fps on H100 and cuts ViZDoom median input-to-display latency from 620 to 208 ms.",
-    "zh": "ShowNow 细粒度投机流式框架利用播放期间算力预生成 1–8 个动作条件未来帧，配合单潜变量提交与共享历史树执行；5B 模型在 H100 上达 480p/16fps，ViZDoom 中将输入到显示中位延迟从 620ms 降至 208ms。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 25,
-   "ax_votes": 4,
-   "ax_visits": 99,
-   "heat": 38.9,
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34693.jpg",
-   "thumb_w": 604,
-   "thumb_h": 440,
-   "listed": "2026-11-27",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.35712",
    "title": "Looped Transformers: Architecture, Training, and Inference",
    "authors": [
@@ -1066,6 +1021,51 @@
     "zh": "对 Looped Transformers 从架构、训练、推理三个维度做统一分析，综合理论与实证经验梳理参数共享的收益与权衡，指出循环计算减少未必带来实际效率提升，并提出按应用约束选择与评估的框架。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.34693",
+   "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+   "authors": [
+    "Yiren Song",
+    "Guian Fang",
+    "Mike Zheng Shou"
+   ],
+   "abstract": "Interactive world models must generate video continuously while responding promptly to user actions. Real-time throughput alone leaves input latency unresolved: coarse generation blocks delay action updates, and generation after input adds work to the response path. We introduce ShowNow, a fine-grained speculative streaming framework that uses computation available during playback to prepare action-conditioned futures before input arrives. Single-latent commitment enables frequent decisions, while configurable preparation covers one to eight actions. We construct a matched multi-future dataset to train alternative continuations from a common state; shared-history tree execution and fused commitment make their preparation efficient. On a single H100, our 5B model sustains 480p generation at 16 fps with eight prepared futures. In ViZDoom, the complete ShowNow deployment reduces median input-to-display latency from 620 to 208 ms relative to the native-block SolarWM-FT deployment. Matched-policy experiments reduce restart empty ticks from 1.56% to 0.09% (94%) and improve on-time responses to action changes. These results establish complementary roles for fine-grained commitment and advance preparation, with measured trade-offs in visual fidelity and long-horizon consistency. ShowNow turns playback-time computation into responsive visual interaction. Project: https://github.com/showlab/ShowNow.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T16:52:46Z",
+   "updated": "2026-11-25T16:52:46Z",
+   "comment": "23 pages, including appendix. Video examples provided as ancillary files",
+   "code_url": "https://github.com/showlab/ShowNow",
+   "tags": [
+    "world model",
+    "video generation",
+    "efficiency",
+    "diffusion"
+   ],
+   "summary": {
+    "en": "ShowNow, a fine-grained speculative streaming framework, precomputes 1–8 action-conditioned futures during playback. With single-latent commitment and shared-history tree execution, a 5B model reaches 480p at 16 fps on H100 and cuts ViZDoom median input-to-display latency from 620 to 208 ms.",
+    "zh": "ShowNow 细粒度投机流式框架利用播放期间算力预生成 1–8 个动作条件未来帧，配合单潜变量提交与共享历史树执行；5B 模型在 H100 上达 480p/16fps，ViZDoom 中将输入到显示中位延迟从 620ms 降至 208ms。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 25,
+   "ax_votes": 4,
+   "ax_visits": 99,
+   "heat": 38.9,
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34693.jpg",
+   "thumb_w": 604,
+   "thumb_h": 440,
+   "listed": "2026-11-27",
+   "sections": [],
+   "listed_by": "hf"
   },
   {
    "id": "2611.35226",
@@ -2794,9 +2794,9 @@
     "alignment",
     "interpretability"
    ],
-   "ax_votes": 4,
+   "ax_votes": 5,
    "ax_visits": 53,
-   "heat": 9.3,
+   "heat": 10.3,
    "sections": [
     "rl"
    ],

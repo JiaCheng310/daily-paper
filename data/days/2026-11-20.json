@@ -243,10 +243,10 @@
     "efficiency",
     "interpretability"
    ],
-   "hf_upvotes": 26,
-   "ax_votes": 48,
+   "hf_upvotes": 27,
+   "ax_votes": 49,
    "ax_visits": 1112,
-   "heat": 185.2,
+   "heat": 187.2,
    "orgs": [
     {
      "name": "UIUC"
@@ -530,6 +530,64 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.26627",
+   "title": "RL Post-Training in Diffusion Transformers Is Activation Steering",
+   "authors": [
+    "Tuna Han Salih Meral",
+    "Kaan Oktay",
+    "Alec Helbling",
+    "Atakan Kara",
+    "Duen Horng Chau",
+    "Pinar Yanardag"
+   ],
+   "abstract": "Reinforcement learning (RL) post-training substantially improves the visual quality, text rendering, and compositional accuracy of diffusion transformers. Because capabilities such as rendering requested text or composing multiple objects are inherently prompt-dependent, a natural hypothesis is that improving them requires learning complex, input-dependent transformations. To isolate how much of these gains an input-independent shift explains, we probe each RL-tuned model with a deliberately simple parameterization: a fixed set of steering vectors added to the block outputs of the frozen base model. On SD3.5-M, these vectors hold 65x fewer parameters than the RL-tuned LoRA (0.29M against 18.8M). We fit them to match the velocity predictions of public RL-tuned checkpoints, with no reward in the objective. Although the vectors are identical for every prompt, token, and sampling seed, they recover 90.0-96.3% of the reward gains of six RL-tuned image models, and 89.8% and 111.9% on two RL-tuned video models. Initialized at zero and trained with online RL, the vectors alone exceed the reward gains of weight-based RL on text rendering (OCR) and human preference (PickScore) on SD3.5-M. A constant shift thus suffices for most of the gain of policy-gradient RL post-training: without new input-dependent transformations, it steers the pretrained generator toward what it can already compute.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-11-19T18:59:53Z",
+   "updated": "2026-11-19T18:59:53Z",
+   "comment": "Project page: https://rl-is-steering.github.io",
+   "tags": [
+    "diffusion",
+    "RL",
+    "interpretability",
+    "image generation"
+   ],
+   "summary": {
+    "en": "Fixed steering vectors added to frozen base-model block outputs, 65x smaller than RL-tuned LoRA, recover 90.0-96.3% of reward gains on six RL-tuned image models and 89.8%/111.9% on two video models.",
+    "zh": "用固定的一组 steering vectors 加到冻结基座模型 block 输出上，以 SD3.5-M 上 0.29M 参数（比 RL-tuned LoRA 少 65 倍）复现六个图像 RL 模型 90.0–96.3% 的奖励增益，两个视频模型达 89.8% 和 111.9%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 22,
+   "ax_votes": 19,
+   "ax_visits": 275,
+   "heat": 68.5,
+   "orgs": [
+    {
+     "logo": "data/logos/vt.edu.png",
+     "name": "Virginia Tech",
+     "ror": "02smfhw86"
+    },
+    {
+     "name": "Georgia Tech"
+    },
+    {
+     "logo": "data/logos/ibm.com.png",
+     "name": "IBM"
+    }
+   ],
+   "thumb": "data/thumbs/2611.26627.jpg",
+   "thumb_w": 640,
+   "thumb_h": 322,
+   "listed": "2026-11-20",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.26617",
    "title": "One Prior, Two Dynamics: Repurposing Video Diffusion Transformers for Self-Supervised Latent Action Learning",
    "authors": [
@@ -591,64 +649,6 @@
    "thumb_h": 204,
    "listed": "2026-11-20",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.26627",
-   "title": "RL Post-Training in Diffusion Transformers Is Activation Steering",
-   "authors": [
-    "Tuna Han Salih Meral",
-    "Kaan Oktay",
-    "Alec Helbling",
-    "Atakan Kara",
-    "Duen Horng Chau",
-    "Pinar Yanardag"
-   ],
-   "abstract": "Reinforcement learning (RL) post-training substantially improves the visual quality, text rendering, and compositional accuracy of diffusion transformers. Because capabilities such as rendering requested text or composing multiple objects are inherently prompt-dependent, a natural hypothesis is that improving them requires learning complex, input-dependent transformations. To isolate how much of these gains an input-independent shift explains, we probe each RL-tuned model with a deliberately simple parameterization: a fixed set of steering vectors added to the block outputs of the frozen base model. On SD3.5-M, these vectors hold 65x fewer parameters than the RL-tuned LoRA (0.29M against 18.8M). We fit them to match the velocity predictions of public RL-tuned checkpoints, with no reward in the objective. Although the vectors are identical for every prompt, token, and sampling seed, they recover 90.0-96.3% of the reward gains of six RL-tuned image models, and 89.8% and 111.9% on two RL-tuned video models. Initialized at zero and trained with online RL, the vectors alone exceed the reward gains of weight-based RL on text rendering (OCR) and human preference (PickScore) on SD3.5-M. A constant shift thus suffices for most of the gain of policy-gradient RL post-training: without new input-dependent transformations, it steers the pretrained generator toward what it can already compute.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-11-19T18:59:53Z",
-   "updated": "2026-11-19T18:59:53Z",
-   "comment": "Project page: https://rl-is-steering.github.io",
-   "tags": [
-    "diffusion",
-    "RL",
-    "interpretability",
-    "image generation"
-   ],
-   "summary": {
-    "en": "Fixed steering vectors added to frozen base-model block outputs, 65x smaller than RL-tuned LoRA, recover 90.0-96.3% of reward gains on six RL-tuned image models and 89.8%/111.9% on two video models.",
-    "zh": "用固定的一组 steering vectors 加到冻结基座模型 block 输出上，以 SD3.5-M 上 0.29M 参数（比 RL-tuned LoRA 少 65 倍）复现六个图像 RL 模型 90.0–96.3% 的奖励增益，两个视频模型达 89.8% 和 111.9%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 22,
-   "ax_votes": 19,
-   "ax_visits": 275,
-   "heat": 68.5,
-   "orgs": [
-    {
-     "logo": "data/logos/vt.edu.png",
-     "name": "Virginia Tech",
-     "ror": "02smfhw86"
-    },
-    {
-     "name": "Georgia Tech"
-    },
-    {
-     "logo": "data/logos/ibm.com.png",
-     "name": "IBM"
-    }
-   ],
-   "thumb": "data/thumbs/2611.26627.jpg",
-   "thumb_w": 640,
-   "thumb_h": 322,
-   "listed": "2026-11-20",
-   "sections": [
-    "rl"
-   ],
    "listed_by": "arxiv"
   },
   {
