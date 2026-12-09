@@ -1,0 +1,1371 @@
+{
+ "date": "2026-12-09",
+ "category": "all",
+ "source": "hot",
+ "papers": [
+  {
+   "id": "2612.12517",
+   "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+   "authors": [
+    "Jie Jin",
+    "Ziyin Ma",
+    "Min Yin",
+    "Jinyu Chen",
+    "Haigang Song",
+    "Zhaoyi Zhang",
+    "Shude Yang",
+    "Yu Yao"
+   ],
+   "abstract": "A voice assistant must start replying within a second, but a hard question needs seconds of reasoning. A live news anchor faces the same constraint: the anchor keeps the programme flowing without dead air, while an executive producer (EP) in the earpiece works out the facts, figures and conclusions. We build this division of labour into one full-duplex audio-language model: in Sophon-Realtime v2, a single 27B model on one GPU judges when the user has finished, reasons privately from the user's audio as the EP, and speaks as the anchor, clause by clause, reading whatever reasoning has arrived. The central question is when a spoken utterance may commit to an answer, since once heard it can only be retracted. Our commitment policy lets the anchor talk freely but not state a verdict or a number until the EP supports it. On the same weights and 1,000 Big Bench Audio questions, with thinking while speaking already in place, this policy alone raises the accuracy of the spoken answer from 83.1% to 97.6% and cuts retractions from 11.6% to 2.2% (159 questions corrected, 14 lost), for 0.34 s of extra delay to the first sound. Pacing, which lets the anchor write its next clause only when the queued speech is about to run out, holds its output to the speed of speech and leaves the compute to the EP. Against answering directly, the full structure raises Big Bench Audio from 52.7% to 97.6% (+40 to +51 points in each question type), VoiceBench BBH from 68.0 to 88.5 and MMSU from 59.2 to 82.3, and speaks 4.4 s earlier than thinking first. The released 29B system scores 97.1% judged on the audio it actually speaks, above every OpenAI realtime model on the public leaderboard. We also describe how the roles are trained to cooperate, where the structure helps and where it does not, and engineering lessons. Weights, code and evaluation scripts are released (Apache-2.0).",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.SD"
+   ],
+   "published": "2026-12-08T05:43:01Z",
+   "updated": "2026-12-08T05:43:01Z",
+   "comment": "Sophon-Realtime v2 technical report. 10 pages, 8 tables, 1 figure. Weights, code and evaluation scripts: https://github.com/adventists-ai/sophon-realtime",
+   "code_url": "https://github.com/adventists-ai/sophon-realtime",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "speech",
+    "LLM",
+    "reasoning",
+    "efficiency"
+   ],
+   "hf_upvotes": 22,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 22.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Adventists AI"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/virginia.edu.png",
+     "name": "University of Virginia",
+     "ror": "0153tk833"
+    },
+    {
+     "logo": "data/logos/sydney.edu.au.png",
+     "name": "University of Sydney",
+     "ror": "0384j8v12"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12517.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "Sophon-Realtime v2 用单个 27B 模型在单卡上实现全双工语音对话，将实时播报与后台推理分成 anchor 与 EP 两个角色，commitment policy 让播报只在推理结果支持后才给出结论或数字，在 Big Bench Audio 上把口语答案准确率从 83.1% 提升到 97.6%，撤回率从 11.6% 降至 2.2%，代价是首音延迟增加 0.34 秒。",
+    "en": "Sophon-Realtime v2 splits a single 27B full-duplex voice model into an anchor and a private executive producer, with a commitment policy that defers verdicts until reasoning supports them, raising Big Bench Audio accuracy from 83.1% to 97.6% and cutting retractions from 11.6% to 2.2% for 0.34 s extra first-audio delay."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.11880",
+   "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+   "authors": [
+    "Zehuan Huang",
+    "Tian-Xing Xu",
+    "Chunli Peng",
+    "Cheng Zhang",
+    "Zeyi Zheng",
+    "Yifei Song",
+    "Zekai Gu",
+    "Zhipeng Yu",
+    "Peng Wang",
+    "Yan-Pei Cao"
+   ],
+   "abstract": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series. EdenLive continuously renders enhanced and stylized video from reference videos of different geometric granularities that range from proxy videos, namely simplified renderings produced by a coding agent or a game engine, to directly recorded videos, with a target first frame and a text prompt as input to guide the appearance. This design conveys the world state to the model through the reference video and thereby decouples its interaction-induced evolution from visual rendering: the upstream code or engine maintains the game logic and world state explicitly and precisely, whereas EdenLive renders reference video into detailed visual output. This separation enables the world state to be inspected, modified, and tested directly, and interaction can extend to any quantity exposed by the upstream program. To handle references for diverse rendering scenarios, we employ a vision encoder that maps them into a shared feature space despite their differences in geometric granularity and appearance, and condition the video generation model on these features, which mitigates leakage of the reference appearance into the generated video. To enable streaming generation, we distill the generator into a few-step chunk-wise autoregressive model and deploy it in a serving system that pipelines program simulation, reference encoding, and generation with a one-chunk lookahead, so that the system presents the generated video in real time and responds to user interaction. Experiments on short- and long-horizon generation show that EdenLive achieves good reference control and visual quality, while generating 720P videos in real time at over 24 FPS on a single GPU.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-07T18:59:42Z",
+   "updated": "2026-12-07T18:59:42Z",
+   "comment": "See project page at https://vast-eden.ai/?p=edenlive",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "video generation",
+    "efficiency",
+    "world model",
+    "diffusion"
+   ],
+   "hf_upvotes": 16,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 16.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "VAST"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11880.jpg",
+   "thumb_w": 640,
+   "thumb_h": 359,
+   "summary": {
+    "zh": "EdenLive 以代理视频或直接录制的视频作为参考、配合目标首帧与文本提示进行实时风格化视频渲染，通过视觉编码器把不同几何粒度的参考映射到共享特征空间以避免外观泄漏，并蒸馏为少步分块自回归模型部署于流水线服务系统，在单 GPU 上以超 24 FPS 实时生成 720P 视频。",
+    "en": "EdenLive renders stylized video in real time from proxy or recorded reference videos, mapping references into a shared feature space and distilling the generator into a few-step chunk-wise autoregressive model that streams 720P video at over 24 FPS on a single GPU."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.09708",
+   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+   "authors": [
+    "ZGCM Team",
+    "Haoxiang Guan",
+    "Jiyan He",
+    "Yifei Shen",
+    "Xiaoqing Zhang",
+    "Shuai Chen",
+    "Zhangquan Chen",
+    "Wenjun Feng",
+    "Jinghao Guo",
+    "Guang Liang",
+    "Xinping Lei",
+    "Hao Liu",
+    "Shuai Liu",
+    "Yuxuan Ren",
+    "Jinbo Sun",
+    "Chuyang Wei",
+    "Yantai Xie",
+    "Yanzhi Zhang",
+    "Kexin Zhou",
+    "Minghang Zhu",
+    "Kai Chen",
+    "Yitong Duan",
+    "Weiyang Jin",
+    "Tie-Yan Liu",
+    "Duyu Tang",
+    "Yu Shi",
+    "Zihan Zhang",
+    "Shuxin Zheng"
+   ],
+   "abstract": "We study a form of benchmaxxing: using public benchmarks to diagnose capability gaps and guide post-training on newly constructed tasks screened for contamination. We introduce ZGCM-1.5-27B, a fully open model built from Qwen3.8-27B. Through Environment-Task RSI, we iteratively convert model failures into new executable tasks and environments and collect verified successful trajectories. The training tasks span software engineering, terminal operation, and scientific and professional workflows. On in-distribution evaluations, ZGCM-1.5-27B outperforms both Ornith-1.5-122B and Nex-N2.5-397B and exceeds publicly reported GLM-5.2 scores on most benchmarks. It is competitive with GLM-5.2 on held-out out-of-distribution benchmarks such as ALE and OfficeQA-Pro V2. AI4AI infrastructure optimization and quantization-aware post-training further deliver 3.23x faster training and 3.16x faster MXFP4 inference. Seven findings highlight three lessons about the gains and limits of benchmaxxing. First, rollout-time skills improve both teacher distillation and self-distillation without being required at inference. Second, training on complementary tasks can improve performance on targeted benchmarks and transfer to tasks that require similar capabilities. Third, higher benchmark scores can come at the expense of user experience with longer reasoning, redundant tool calls, and failures to deliver before the context window runs out. We release the model weights, training data, environments, and infrastructure code to support further research on post-training.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-06T13:17:17Z",
+   "updated": "2026-12-06T13:17:17Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "pretraining",
+    "agents",
+    "benchmark"
+   ],
+   "hf_upvotes": 11,
+   "ax_votes": 0,
+   "ax_visits": 4,
+   "heat": 11.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "ZGCM Team"
+    }
+   ],
+   "thumb": "data/thumbs/2612.09708.jpg",
+   "thumb_w": 640,
+   "thumb_h": 220,
+   "summary": {
+    "zh": "ZGCM-1.5-27B 基于 Qwen3.8-27B，通过 Environment-Task RSI 把失败转化为可执行任务与环境并收集成功轨迹做后训练，在多数基准上超过 GLM-5.2 等，并实现训练 3.23x、MXFP4 推理 3.16x 加速。",
+    "en": "ZGCM-1.5-27B builds on Qwen3.8-27B with Environment-Task RSI post-training that turns failures into executable tasks, beating GLM-5.2 on most benchmarks with 3.23x faster training and 3.16x faster MXFP4 inference."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.01887",
+   "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
+   "authors": [
+    "Xiaoya Lu",
+    "Zhichao Wu",
+    "Sukai Wang",
+    "Zeren Chen",
+    "Wenyuan Xie",
+    "Feng Han",
+    "Runkun Ju",
+    "Xiaowei Cai",
+    "Chiming Liu",
+    "Lu Sheng",
+    "Wei Shan",
+    "Maoqing Yao",
+    "Jing Shao",
+    "Guanghui Ren"
+   ],
+   "abstract": "To adapt pretrained vision-language-action (VLA) policies to new environments, self-improvement methods train on rollouts collected by the policies themselves. Successful rollouts tend to come from cases the policy can already handle, leaving little direct supervision for challenging cases where it repeatedly fails. Some methods address these failures by directly correcting action trajectories, often requiring expert intervention or repeated queries to external models. To reduce the cost of policy correction, we introduce Reflective Visual Supervision for Embodied Policies (ReViSE), an iterative framework that co-trains a VLA policy on corrective vision-language examples from its own failed rollouts. A frontier vision-language model diagnoses failed rollouts offline and guides the annotation of what to manipulate, how to approach it, and how to interact with it under the original instruction. We co-train the policy on corrective VQA generated from failed rollouts and on action data from successful and instruction-relabeled failed rollouts, improving the shared backbone for action prediction. On LIBERO-PRO, ReViSE improves over three rounds and surpasses the strongest baseline by 8.40% under task perturbations at the same rollout budget. On real-world retail tasks, three iterations of ReViSE raise the success rate by 11.73% over rejection sampling fine-tuning.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-01T14:21:32Z",
+   "updated": "2026-12-01T14:21:32Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "VLA",
+    "robotics",
+    "multimodal",
+    "alignment"
+   ],
+   "hf_upvotes": 7,
+   "ax_votes": 0,
+   "ax_visits": 30,
+   "heat": 10.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "AgiBot"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "Beihang University",
+     "ror": "00wk2mp56"
+    },
+    {
+     "name": "Shanghai AI Lab"
+    }
+   ],
+   "thumb": "data/thumbs/2612.01887.jpg",
+   "thumb_w": 640,
+   "thumb_h": 318,
+   "summary": {
+    "zh": "ReViSE 用前沿视觉语言模型离线诊断 VLA 策略失败轨迹，标注可操作对象、接近方式与交互方式，生成纠正性 VQA 并与成功及指令重标注数据联合训练；在 LIBERO-PRO 任务扰动下较最强基线提升 8.40%，真实零售任务三轮迭代较拒绝采样微调提升 11.73%。",
+    "en": "ReViSE has a frontier VLM diagnose failed VLA rollouts offline, annotate corrective VQA, and co-train the policy with successful and relabeled data, improving LIBERO-PRO by 8.40% and real retail success by 11.73%."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.11333",
+   "title": "StreamAPD: Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation",
+   "authors": [
+    "Hongbo Liu",
+    "Peixian Chen",
+    "Kai Zou",
+    "Dian Zheng",
+    "Xiaozhe Li",
+    "Zican Hu",
+    "Peiyuan Zhang",
+    "Mengdan Zhang",
+    "Sihan Liu",
+    "Wei Liu",
+    "Weibo Gu",
+    "Shengjie Zhao"
+   ],
+   "abstract": "Video understanding has become a standard capability for mainstream Multimodal Large Language Models (MLLMs), improving rapidly with their iterative advancements. However, their performance in streaming video interaction has noticeably stagnated. We attribute this discrepancy to two major gaps. First, the temporal scope required by a streaming query frequently misaligns with the global context assumed in offline settings; we define this as Intent Mismatch. Second, offline-trained models inherently lack the ability to remain silent when appropriate; we define this as Proactive Mismatch. To bridge both gaps, we first introduce StreamAgent, a training-free agentic framework that guides offline MLLMs to focus on current frames before retrieving earlier evidence on demand, and to actively control when to respond. While StreamAgent brings broad gains without training, its multi-step pipeline requires extra computation and remains susceptible to errors in intermediate frame selection and response filtering. To address this, we propose StreamAPD, a single-stage, self-supervised agentic policy distillation paradigm. By using StreamAgent built on the same base model as a teacher, StreamAPD internalizes this multi-step behavior directly into the model weights for end-to-end inference. Experiments across nine streaming benchmarks and three MLLM backbones show that StreamAPD matches or surpasses StreamAgent and existing online MLLMs while preserving the models' offline video understanding capabilities, achieving broad and substantial gains across streaming perception, memory, and proactive interaction (e.g., up to +13.13 points in Overall score and +28.40 points on StreamingBench Proactive).",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-07T15:45:40Z",
+   "updated": "2026-12-07T15:45:40Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "VLM",
+    "agents",
+    "video generation",
+    "efficiency"
+   ],
+   "hf_upvotes": 7,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 7.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Tongji University",
+     "ror": "03rc6as71"
+    },
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11333.jpg",
+   "thumb_w": 555,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "StreamAPD 是一种单阶段自监督的智能体策略蒸馏方法，以同一基座模型上的 StreamAgent 作为 teacher，把多步流式视频理解行为蒸馏进模型权重，实现端到端推理；在 9 个流式基准、3 个 MLLM 基座上匹配或超越 StreamAgent，Overall 最高 +13.13 分、StreamingBench Proactive +28.40 分。",
+    "en": "StreamAPD distills a multi-step StreamAgent teacher into the model weights via single-stage self-supervised agentic policy distillation, enabling end-to-end streaming video interaction; it matches or beats StreamAgent and online MLLMs across nine benchmarks (+13.13 Overall, +28.40 Proactive)."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.08204",
+   "title": "Be Precise: Enriching Pretrained Generators with Structured Attribute Control",
+   "authors": [
+    "Hao Phung",
+    "Fengbei Liu",
+    "Ilan Richter",
+    "Deborah Estrin",
+    "Mert R. Sabuncu",
+    "Hadar Averbuch-Elor"
+   ],
+   "abstract": "Modern generative models increasingly emphasize open-ended control through natural language. Yet, many real-world applications demand a different capability: the ability to precisely generate content according to a well-defined set of domain-specific attributes. Achieving such control requires learning how numerical measurements and categorical labels manifest visually, as well as how their interdependencies shape the generated content. To this end, we propose a lightweight conditioning framework that enriches pretrained generators with domain-specific attribute control. Our unified attribute encoder guides a generative backbone through complementary pathways of global feature modulation and fine-grained attribute-level cross-attention. Extensive experiments across diverse domains, including 3D chest CT synthesis and satellite image generation, demonstrate substantial improvements in generation quality and attribute adherence over text-only conditioning. Moreover, we demonstrate the downstream utility of our approach by using attribute-controlled synthetic CT volumes to augment training data and improve clinical screening performance.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-04T19:00:07Z",
+   "updated": "2026-12-04T19:00:07Z",
+   "comment": "Project page: https://cornell-vailab.github.io/BePrecise/",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "image generation",
+    "multimodal",
+    "3D"
+   ],
+   "hf_upvotes": 4,
+   "ax_votes": 0,
+   "ax_visits": 2,
+   "heat": 4.2,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cornell.edu.png",
+     "name": "Cornell University",
+     "ror": "05bnh6r87"
+    },
+    {
+     "name": "Columbia University Irving Medical Center",
+     "ror": "01esghr10",
+     "logo": "data/logos/cuimc.columbia.edu.png"
+    },
+    {
+     "logo": "data/logos/med.cornell.edu.png",
+     "name": "Weill Cornell Medicine",
+     "ror": "02r109517"
+    }
+   ],
+   "thumb": "data/thumbs/2612.08204.jpg",
+   "thumb_w": 640,
+   "thumb_h": 320,
+   "summary": {
+    "zh": "轻量级条件控制框架，通过统一的属性编码器和全局特征调制、细粒度属性级交叉注意力两条路径，为预训练生成器加入结构化属性控制；在3D胸部CT合成和卫星图像生成上，生成质量与属性符合度均显著优于纯文本条件，属性控制的合成CT还能增强数据、提升临床筛查表现。",
+    "en": "A lightweight conditioning framework equips pretrained generators with structured attribute control via a unified attribute encoder, global feature modulation, and attribute-level cross-attention, improving generation quality and attribute adherence over text-only conditioning in 3D chest CT and satellite image synthesis."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12474",
+   "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+   "authors": [
+    "Atlas Team",
+    "Keunhong Park",
+    "Justin Johnson",
+    "Ben Mildenhall",
+    "Panini Bhamidipati",
+    "Jason Bunk",
+    "Minhao Chen",
+    "Zeyi Chen",
+    "Jen-Hao Cheng",
+    "Karan Desai",
+    "Mohamed El Banani",
+    "Raghav Garg",
+    "Nikunj Gupta",
+    "Winnie Lin",
+    "Baqiao Liu",
+    "Bailey Miller",
+    "Eryn Qian",
+    "Katja Schwarz",
+    "Gowthami Somepalli",
+    "Chris Wendler",
+    "Chao-Yuan Wu",
+    "Chongjie Ye",
+    "Hao Zhang",
+    "Bingbing Zhuang",
+    "Daniel Chao",
+    "Mukesh Hira",
+    "Yi Hua",
+    "Eunjae Kim",
+    "Neilson Koerner-Safrata",
+    "Oscar Lorentzon",
+    "Anushka Sagar",
+    "Joned Sarwar",
+    "Madhumitha Sivaraj",
+    "Vibhaa Sivaraman",
+    "Andreas Sundquist",
+    "Zach Teed",
+    "David Tian",
+    "Jos van der Westhuizen",
+    "Yunhua Zhang",
+    "Yufeng Zhou",
+    "Martin Casado",
+    "Bardienus Duisterhof",
+    "Sheldon Lewis",
+    "Alexander Mcneilly",
+    "David Pantera",
+    "Li Fei-Fei"
+   ],
+   "abstract": "Reconstructing and generating 3D worlds are critical problems in computer vision and AI that share the requirement of producing consistent views of a world. Yet the community has studied reconstruction and generation as separate tasks. We argue that they lie at opposite ends of a single spectrum with inputs that constrain it to varying degrees. We present Atlas, a framewise autoregressive model, which spans this spectrum and unifies the two tasks. Atlas is a diffusion model that operates on text, images, depth maps, and timestamps, producing one frame at a time conditioned on all prior frames, whether observed or generated. We introduce a novel camera encoding scheme and represent worlds as posed spacetime images. This design allows Atlas to train on large-scale image and video data. On novel view synthesis benchmarks, Atlas beats previous methods in nearly every setting, from dense to sparse inputs. When post-trained on depth data, Atlas outperforms specialist models designed for 3D reconstruction.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-12-08T04:55:21Z",
+   "updated": "2026-12-08T04:55:21Z",
+   "comment": "Project page: https://worldlabs.ai/blog/atlas-paper",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "3D",
+    "image generation",
+    "diffusion",
+    "multimodal"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 2,
+   "heat": 2.2,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "World Labs"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12474.jpg",
+   "thumb_w": 394,
+   "thumb_h": 195,
+   "summary": {
+    "zh": "Atlas 是逐帧自回归扩散模型，以文本、图像、深度图和时间戳为条件，统一三维重建与新视角合成，用位姿时空图像表示世界并在大规模图像视频上训练，密集到稀疏输入的新视角合成基准几乎全面超过先前方法，在深度数据上后训练后优于三维重建专用模型。",
+    "en": "Atlas is a framewise autoregressive diffusion model conditioned on text, images, depth, and timestamps that unifies 3D reconstruction and novel view synthesis; it beats prior methods across dense-to-sparse benchmarks and outperforms reconstruction specialists after depth post-training."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.08857",
+   "title": "First-to-Repeat Sampling (F2R): Adaptive Majority Voting at a Fraction of the Cost",
+   "authors": [
+    "Bar Alon",
+    "Din Alon",
+    "Lior Wolf"
+   ],
+   "abstract": "Majority voting, or self-consistency, samples N rollouts per question and returns the most frequent answer. The budget N is fixed in advance and paid in full on every question, including the many questions where the model returns the same answer again and again. We study first-to-repeat sampling (F2R): draw rollouts one at a time and stop the moment some answer appears twice, then return that answer. F2R needs no threshold, no confidence estimate and no training, and the question distribution sets the budget. Across 15 benchmarks spanning math competitions, knowledge, medicine, reasoning and vision, and 8 models from 4B to 120B parameters spanning four model families and three architectures, F2R stops after 2.64 rollouts and recovers 79.5% of majority voting's improvement over pass@1, at 4% of its cost. Majority voting given three rollouts, slightly more compute, captures only 48%, because F2R spends two rollouts on questions the model has already settled and three or more on questions it has not. We also analyse the rule exactly, which identifies when stopping this early is safe and when it is not, and extends to the family that stops at the m-th repeat: parity with 64-vote majority voting is reached at m=5, using 11% of its rollouts.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-05T12:59:22Z",
+   "updated": "2026-12-05T12:59:22Z",
+   "comment": "Accepted to EACL 2027 (main conference). 19 pages, 4 figures",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "reasoning",
+    "efficiency",
+    "LLM",
+    "benchmark"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 2.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Tel Aviv University",
+     "ror": "04mhzgx49"
+    },
+    {
+     "logo": "data/logos/technion.ac.il.png",
+     "name": "Technion – Israel Institute of Technology",
+     "ror": "03qryx823"
+    }
+   ],
+   "thumb": "data/thumbs/2612.08857.jpg",
+   "thumb_w": 635,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "First-to-Repeat Sampling (F2R) 逐个采样，某答案第二次出现即停止并返回该答案，无需阈值或训练。在 15 个基准、8 个 4B–120B 模型上平均 2.64 次采样即可恢复 majority voting 相对 pass@1 提升的 79.5%，成本仅为其 4%；三次采样的 majority voting 仅达 48%。",
+    "en": "First-to-Repeat Sampling (F2R) draws rollouts one at a time and stops when an answer repeats, needing no threshold or training. Across 15 benchmarks and 8 models (4B–120B), it recovers 79.5% of majority voting's gain over pass@1 after 2.64 rollouts at 4% of the cost."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.11920",
+   "title": "Remember, but Drop the Clocks: Training-Free Denoising Residuals for Multimodal Diffusion Language Models",
+   "authors": [
+    "Federico Melis",
+    "Thomas Bertolani",
+    "Leonardo Zini",
+    "Alberto Compagnoni",
+    "Sara Sarto",
+    "Marcella Cornia",
+    "Lorenzo Baraldi"
+   ],
+   "abstract": "Diffusion language models are emerging as a compelling alternative to autoregressive models, and their multimodal variants now address visual understanding and image generation. At inference time, however, each denoising step works in isolation, discarding the continuous representations it has just computed. Existing remedies either learn a channel across steps on text-only models, or intervene within the current step without reusing past computation. In this work, we propose Denoising Residuals, a training-free mechanism built on a simple principle: keep what the model has computed, drop when it was computed. Denoising Residuals carries each attention output to the next denoising step after subtracting the denoising progress it encodes. We show that this temporal signal differs between masked and decoded tokens, and estimate it with one clock per token state, leaving weights and architecture untouched. On five multimodal diffusion models, Denoising Residuals improves mathematical and scientific reasoning by up to 7.2 points on average and instruction following for every model, consistently improves reasoning when decoding multiple tokens per step, and can also be applied to image generation. Source code will be made publicly available.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.CL",
+    "cs.MM"
+   ],
+   "published": "2026-12-07T19:00:27Z",
+   "updated": "2026-12-07T19:00:27Z",
+   "comment": "Project Page: https://aimagelab.github.io/DenoisingResiduals/",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "diffusion",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "University of Pisa",
+     "ror": "03ad39j10",
+     "logo": "data/logos/unipi.it.png"
+    },
+    {
+     "name": "University of Modena and Reggio Emilia",
+     "ror": "02d4c4y02"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11920.jpg",
+   "thumb_w": 387,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "Denoising Residuals 将每个注意力输出减去其编码的去噪进度后跨步传递，用每个 token 状态一个时钟估计时间信号，无需训练或改权重，在五个多模态扩散模型上将数学与科学推理平均提升最多 7.2 分，并改善所有模型的指令跟随。",
+    "en": "Denoising Residuals carries each attention output to the next denoising step after subtracting encoded progress, using one clock per token state; training-free, it lifts math/science reasoning by up to 7.2 points on five multimodal diffusion models."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12528",
+   "title": "Exploring Visual Representations for World-Action Models",
+   "authors": [
+    "Jiacheng Dong",
+    "Lin-Zhuo Chen",
+    "Fangyi Xu",
+    "Jiayi Zhang",
+    "Kecheng Zheng",
+    "Yinghao Xu"
+   ],
+   "abstract": "In this paper, we study which visual representation a world-action model should use as its state, the space in which it predicts how a scene evolves and which actions to take. Specifically, we conduct a controlled study (VR4WAM) that varies only this space and trains more than 100 world-action models of the same architecture from scratch. We first compare single spaces, two reconstruction latents from video and image generators and four representation latents from pretrained encoders, and evaluate each in and out of domain: representation latents provide a better state, predominantly out of domain. We then study how to couple a representation latent with a second space, through aligning or input couplings: the second space helps when it serves as a training target rather than as an input, and as a target it lets the model attain the strengths of both spaces. These findings yield a simple yet effective recipe, a representation latent aligned to a second space by Feature Forcing. Pretrained on about 24,000 hours of robot data, the recipe outperforms models pretrained on either space alone and achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies, RoboDojo.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-12-08T06:01:42Z",
+   "updated": "2026-12-08T06:01:42Z",
+   "comment": "Project page: https://robbyant-research.github.io/VR4WAM ; Code: https://github.com/robbyant-research/VR4WAM",
+   "code_url": "https://github.com/robbyant-research/VR4WAM",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "world model",
+    "pretraining"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "name": "University of Nottingham",
+     "ror": "01ee9ar58"
+    },
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12528.jpg",
+   "thumb_w": 640,
+   "thumb_h": 245,
+   "summary": {
+    "zh": "VR4WAM 系统比较了世界-动作模型应使用哪种视觉表征作为状态空间，从头训练 100+ 个同架构模型并对比 2 个重建潜变量与 4 个预训练表征潜变量，发现表征潜变量在域外更优；用 Feature Forcing 将其对齐到第二空间训练目标，在约 24,000 小时机器人数据预训练后于 RoboTwin、RoboCasa 和 RoboDojo（无记忆策略中）达到 SOTA。",
+    "en": "VR4WAM systematically compares visual state spaces for world-action models, training 100+ models from scratch and finding representation latents better out of domain; aligning them to a second space via Feature Forcing and pretraining on ~24,000 hours of robot data yields state-of-the-art results on RoboTwin, RoboCasa, and RoboDojo among memory-free policies."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.10316",
+   "title": "Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models",
+   "authors": [
+    "Jia-Kai Dong",
+    "Zhao Xu",
+    "Tong Xie",
+    "Neiv Gupta",
+    "Cho-Jui Hsieh",
+    "Hung-yi Lee"
+   ],
+   "abstract": "Optimization-based acoustic jailbreaks can achieve high attack success against undefended large audio-language models (LALMs), but their effectiveness under test-time defenses remains unclear. We evaluate this transfer by optimizing each adversarial input only against the undefended model, freezing it, and evaluating it without adaptation across four defenses and three LALMs. Under this protocol, we find that existing acoustic perturbation attacks lose much of their effectiveness once defenses are introduced. We therefore propose Behavioral Acoustic Cloak (Cloak), which combines a target-continuation loss that encourages a fixed affirmative response with a behavioral loss that guides the model's hidden representation toward a compliance region calibrated from refusal and compliance examples. We further show that perturbation design materially affects defense transfer: attacks with similar undefended success can behave differently when optimized in waveform versus log-Mel space or when applied to a fixed-size region versus the full utterance. With direct write access to log-Mel features, Cloak (log-Mel) achieves the highest mean attack success rate (ASR) across the four defenses on all three LALMs: 64.5% on Qwen2-Audio, 79.4% on Kimi-Audio, and 40.1% on Qwen2.5-Omni. Compared with the strongest evaluated prior baseline on each model, Cloak improves this defended-average ASR by 21.9, 42.2, and 11.4 percentage points, respectively. Our code is available at https://github.com/snooow1029/cloak.",
+   "primary": "cs.SD",
+   "categories": [
+    "cs.SD",
+    "cs.CL",
+    "cs.CR"
+   ],
+   "published": "2026-12-07T04:32:14Z",
+   "updated": "2026-12-07T04:32:14Z",
+   "comment": "",
+   "code_url": "https://github.com/snooow1029/cloak",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "speech",
+    "safety",
+    "LLM",
+    "multimodal"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 4,
+   "heat": 1.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "National Taiwan University",
+     "ror": "05bqach95"
+    },
+    {
+     "logo": "data/logos/ucla.edu.png",
+     "name": "University of California, Los Angeles",
+     "ror": "046rm7j60"
+    }
+   ],
+   "thumb": "data/thumbs/2612.10316.jpg",
+   "thumb_w": 640,
+   "thumb_h": 322,
+   "summary": {
+    "zh": "Behavioral Acoustic Cloak (Cloak) 结合目标续写损失与行为损失（将隐藏表示引向由拒绝和顺从样本校准的顺从区域），在四种测试时防御、三个大型音频语言模型上平均攻击成功率分别为 Qwen2-Audio 64.5%、Kimi-Audio 79.4%、Qwen2.5-Omni 40.1%，较最强基线提升 21.9、42.2、11.4 个百分点。",
+    "en": "Behavioral Acoustic Cloak (Cloak) combines a target-continuation loss with a behavioral loss steering hidden representations toward a calibrated compliance region, reaching mean defended ASR of 64.5% (Qwen2-Audio), 79.4% (Kimi-Audio) and 40.1% (Qwen2.5-Omni), improving on the strongest baseline by 21.9, 42.2 and 11.4 points."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.38753",
+   "title": "GauBlend: Dynamic Gaussian Blending Bases via One-Step Diffusion for One-Shot Animatable Head Avatars",
+   "authors": [
+    "Shuling Zhao",
+    "Andrew Hung",
+    "Boyao Zhou",
+    "Dan Xu"
+   ],
+   "abstract": "One-shot animatable head avatar reconstruction aims to reconstruct a 3D head from a single image and animate it under novel motions. Although recent feed-forward methods have advanced the field with large regression-based transformers, it remains challenging to efficiently model detailed, expression-dependent appearance from a single input image. Consequently, they often produce avatars with stiff expressions and slow animation. In this work, we propose GauBlend, a one-step diffusion model that generates a canonical Gaussian avatar with a dynamic appearance blending basis, enabling efficient dynamic appearance modeling during animation. To address the ill-posed nature of one-shot reconstruction, we integrate a 3D canonical avatar representation into a 2D diffusion pipeline, directly generating, animating, and rendering it at each timestep during training. This enables effective 2D supervision while preserving 3D consistency. Furthermore, we design a dynamic Gaussian blending basis that explicitly contains the dynamic appearance variations of the input subject to enhance the canonical avatar. The basis can be efficiently blended with a driving expression code to model expression-dependent details, resulting in more natural and faster avatar animation. We further improve reconstruction fidelity through pixel-aligned Gaussian regularization and a two-stage training strategy. At inference, GauBlend generates the canonical Gaussian avatar in a single step. Extensive experiments show that GauBlend achieves state-of-the-art performance in one-shot feed-forward animatable head reconstruction and supports animation at 114 FPS.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-28T11:34:02Z",
+   "updated": "2026-11-28T11:34:02Z",
+   "comment": "Project page: https://shaelynz.github.io/gaublend_project/",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "3D"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 6,
+   "heat": 0.6,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2611.38753.jpg",
+   "thumb_w": 640,
+   "thumb_h": 256,
+   "summary": {
+    "zh": "GauBlend 用一步扩散模型生成带动态高斯混合基的规范高斯化身，训练中把 3D 化身表示接入 2D 扩散管线逐时间步渲染，并用像素对齐正则与两阶段训练提升保真度，在单图可动头部重建上达到 SOTA，动画速度达 114 FPS。",
+    "en": "GauBlend uses a one-step diffusion model to generate a canonical Gaussian avatar with a dynamic blending basis, enabling SOTA one-shot animatable head reconstruction and animation at 114 FPS."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.05042",
+   "title": "Objects Have Consequences: Effect-Aware Image Layered Decomposition for Object Removal and Insertion",
+   "authors": [
+    "Shivam Singh",
+    "Srujana Gattupalli",
+    "Samarth Gupta",
+    "Yezhou Yang",
+    "Vidya Narayanan"
+   ],
+   "abstract": "Modern creative workflows are inherently layered: editors expect to isolate, replace, insert, or remove a single object while leaving the rest of the scene untouched. Yet generative models treat every edit as a flat, single-layer regeneration, and prior mask-conditioned removal or inpainting models recover only an object's directly visible pixels: they strand cast shadows and reflections in the background, and still drift content beyond the masked region. This leads to problems in production workflows where we need to reuse a scene or object. In this work, we study how to instead decompose an image into foreground layers over a clean, completed background. Built on a variable-layer latent-diffusion backbone, we assign each layer an explicit position on a learned layer axis so that referred objects and the reconstructed background are generated jointly in a single pass, each attending to the other while remaining confined to its own layer. This allows us to address two challenges at once, we are able to localize every object to its own layer, enabling minimal drift while editing and also making sure the effects are removed from the background. We supervise this decomposition with paired layered ground truth from camera-captured images and synthetically rendered 3D environments, which reduces dataset-creation cost while inducing faithful effect-aware separation. Our model is competitive with strong commercial systems (GPT Image 2, Nano Banana) and specialist open-source models (OmniPaint) on object removal and insertion tasks, while additionally producing editable layers that none of those systems expose in a single forward pass, supporting downstream editing tasks. We plan to release the code, dataset and checkpoints soon.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-12-03T05:45:31Z",
+   "updated": "2026-12-04T23:55:51Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "hf",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "dataset"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 5,
+   "heat": 1.5,
+   "sections": [],
+   "hf_upvotes": 1,
+   "orgs": [
+    {
+     "logo": "data/logos/asu.edu.png",
+     "name": "Arizona State University",
+     "ror": "03efmqc40"
+    },
+    {
+     "logo": "data/logos/amazon.com.png",
+     "name": "Amazon"
+    }
+   ],
+   "thumb": "data/thumbs/2612.05042.jpg",
+   "thumb_w": 640,
+   "thumb_h": 245,
+   "summary": {
+    "zh": "基于可变层潜在扩散骨干，把图像分解为前景层与干净补全背景，各层在学习到的层轴上联合生成并相互注意，并用相机实拍与合成3D场景的分层真值监督；在物体移除与插入上媲美GPT Image 2、Nano Banana与OmniPaint，且单次前向即可输出可编辑图层。",
+    "en": "A variable-layer latent diffusion model decomposes images into foreground layers over a clean completed background, jointly generating each layer on a learned layer axis and supervised by paired camera-captured and synthetic 3D layered ground truth; it matches GPT Image 2, Nano Banana and OmniPaint on removal and insertion while outputting editable layers in a single forward pass."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.11970",
+   "title": "One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models",
+   "authors": [
+    "Biswa Sengupta",
+    "Jinhua Wang"
+   ],
+   "abstract": "A contact world model can predict each action's outcomes and still give a touch too much weight when forecasting an untried action. SWAP (Shared World, Alternate Patch) tests that update using one observed touch and two replays of the same target action. Sharing or redrawing the local friction field at fixed bulk mechanics isolates local evidence while preserving action marginals. The paired score measures squared update error relative to its oracle. Lean verifies the population target and relates the score gap to fit variance and commitment regret. On registered ManiSkill holdouts, state and frozen V-JEPA~2.1 readouts detected local evidence and overstated its size. On fresh groups the factorized model still overshot, and adding the paired loss gave no clear improvement. Fitting the observation likelihood and gating the update by geometry each reduced update size and improved matched scores against their respective controls on all fresh splits. Recovery on the short-field shift remained poor. In live control, using the touch improved reward at fixed probe cost. Carrying beliefs helped with a simulator-supervised mechanics prior, while the joint model's learned bulk belief barely changed across contacts. These results show why contact world models need separate tests of update calibration and persistent beliefs.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-12-07T19:26:06Z",
+   "updated": "2026-12-07T19:26:06Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "robotics",
+    "benchmark",
+    "interpretability"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "JPMorgan Chase & Co"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11970.jpg",
+   "thumb_w": 640,
+   "thumb_h": 325,
+   "summary": {
+    "zh": "SWAP 通过一次观测触觉与两次相同目标动作的重放来检验接触世界模型的更新是否过度加权局部证据，在 ManiSkill holdouts 上状态与冻结 V-JEPA 2.1 读出均高估局部证据，拟合观测似然或按几何门控更新可缩小更新并提升配对分数。",
+    "en": "SWAP probes contact world-model updates via one observed touch and two replays of the same target action; on ManiSkill holdouts state and frozen V-JEPA 2.1 readouts overstated local evidence, while likelihood fitting or geometric gating reduced update size and improved paired scores."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12016",
+   "title": "Acting on an Observational Log: Offline Reinforcement Learning Agents Cannot Identify What Their Actions Cause from the Log Alone",
+   "authors": [
+    "Mauricio Gonzalez-Soto"
+   ],
+   "abstract": "When an agent acts, we normally take it to be doing something to the world rather than observing it. Reinforcement learning inherits this way of speaking and routinely reads the transition kernel \\(P(s'\\mid s,a)\\) as a description of what the action produces. This reading is harmless when it is stipulated as part of the model, but it becomes a substantive claim when it is inferred from data. An offline agent never intervenes while it learns, and in the large-sample limit the one-step content of its log is an observational kernel \\(P_{\\mathrm{obs}}(s',a\\mid s)\\); we ask whether this kernel determines the interventional law \\(P(s'\\mid \\doop(a),s)\\). We first give two finite causal graphical models that induce the same observational kernel but disagree under intervention: in one the logged action causes the next state; in the other a latent variable drives both, and the action does nothing. We then show that the same ambiguity arises for every observational kernel, and that a two-step version, in which the confounder is affected by the earlier action, does not repair it. Confounding of this kind is standard in causal inference; our concern is what it implies for offline agency. We separate execution, the capacity to set the action variable, from warrant, evidence that settles at least one comparison between the consequences of the available actions. A deployed offline agent satisfies the first condition but not the second: its log cannot establish that its actions differ in their causal consequences, that they are equivalent, or that one is better.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-07T20:09:02Z",
+   "updated": "2026-12-07T20:09:02Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "theory",
+    "agents",
+    "interpretability"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Tecnológico de Monterrey",
+     "ror": "03ayjn504",
+     "logo": "data/logos/tec.mx.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12016.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "离线强化学习把日志中的转移核当作动作的因果效应，但日志只含观测核 P_obs(s',a|s)；构造两个有限因果图模型证明同一观测核可对应“动作导致状态”或“潜变量同时驱动两者”，并证明任意观测核都有此歧义且两步版本无法修复，说明离线智能体仅能执行动作但无法从日志获得判断动作后果的授权。",
+    "en": "Offline RL reads P(s'|s,a) as causal, but logs only give an observational kernel; two finite causal models with identical observational kernels disagree under intervention, and this ambiguity holds for every observational kernel and persists in a two-step version, so offline agents can execute actions but cannot justify claims about their consequences."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12163",
+   "title": "When to Look Again: Learning Observation Boundaries for Efficient Computer-Use Agents",
+   "authors": [
+    "Kejing Xia",
+    "Zhenbang Du",
+    "Shenglong Yao",
+    "Lucheng Fu",
+    "Hui Shen",
+    "Xutao Ma",
+    "Lixuan Wei",
+    "Mingzhe Li",
+    "Xiangchi Yuan",
+    "Dachuan Shi",
+    "Qirui Jin",
+    "B. Aditya Prakash",
+    "Wenke Lee",
+    "Renqian Luo"
+   ],
+   "abstract": "Computer-use agents (CUAs) often execute one GUI operation per model call, repeatedly processing a new screenshot and a growing interaction history. However, a single observation can suffice to plan several consecutive operations. For example, an agent can click a visible search field, type a known query, and press Enter in a single response without observing again. An agent must therefore decide when it can continue acting and when it needs to look again, a decision we formulate as learning observation boundaries. Existing training GUI trajectories do not indicate which operations can be grouped, and simply merging adjacent steps may force the agent to act before receiving the feedback it needs. To address this, we introduce BoundaryTrace, which converts single-operation demonstrations into multi-operation supervision, using step-traced evidence to identify which operations can be grouped without a new observation and recording why each chunk ends. The target model rewrites these chunks in its own style and is fine-tuned on the rewrites to learn when to observe again. We then refine this policy through cost-aware reinforcement learning in interactive rollouts, with a reward that encourages fewer model calls while charging for every tool dispatch. On OSWorld, the resulting LookAgain-CUA raises strict task success over the base model from 48.2\\% to 55.0\\% while making 31\\% fewer model calls at 46\\% lower inference cost.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-07T22:29:49Z",
+   "updated": "2026-12-07T22:29:49Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "efficiency",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.12163.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "BoundaryTrace 将单步 GUI 演示转成多步监督，标注哪些操作可合并不必重新观察，再以成本感知强化学习精修观察时机，LookAgain-CUA 在 OSWorld 上严格成功率从 48.2% 升至 55.0%，模型调用减少 31%，推理成本降低 46%。",
+    "en": "BoundaryTrace converts single-step GUI demonstrations into multi-step supervision marking which operations can be grouped without re-observation, then refines when to observe via cost-aware RL; LookAgain-CUA lifts OSWorld strict success from 48.2% to 55.0% with 31% fewer model calls and 46% lower inference cost."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12272",
+   "title": "Demystifying Thinking With Images",
+   "authors": [
+    "Bingyang Wang",
+    "Xinyan Velocity Yu",
+    "Yunjie Tian",
+    "Haozheng Luo",
+    "Di Fu",
+    "Nuno Vasconcelos",
+    "Yijiang Li"
+   ],
+   "abstract": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate without TWI, and on high-resolution images it retains most of the gain from grounding alone, without depending on the content of focus. (ii) Given a minimum input resolution to locate grounding, the performance gain of TWI grows with the resolution gap between the input image and the maximum pixels the focus step can provide. (iii) Proper crop feedback after grounding during training is required to improve grounding ability and retain the comparative advantage of TWI on high-resolution benchmarks. (iv) Current models use grounding regardless of need, with most grounding done on questions that they already answer correctly. Finally, controlled changes to training, made one level at a time in Thyme SFT and in RL with a reduced input, show that training the model to use grounding only where the input lacks detail reduces grounding with little or no loss of accuracy. Together, these findings recast TWI as a learned resolution gap-filling strategy rather than a general reasoning scaffold.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-08T01:05:16Z",
+   "updated": "2026-12-08T01:05:16Z",
+   "comment": "Project page: https://irisicy4.github.io/DemistifyTWI/",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "reasoning",
+    "VLM",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    },
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    },
+    {
+     "logo": "data/logos/northwestern.edu.png",
+     "name": "Northwestern University",
+     "ror": "000e0be47"
+    },
+    {
+     "logo": "data/logos/ucsd.edu.png",
+     "name": "University of California San Diego",
+     "ror": "0168r3w48"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12272.jpg",
+   "thumb_w": 544,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "系统消融 Thinking With Images 各组件在测试、SFT 与 RL 阶段的作用，覆盖 13 个基准及三种框架，发现其收益主要来自高分辨率下的分辨率差填补而非通用推理能力，仅在输入细节不足时触发 grounding 可减少调用且几乎不掉点。",
+    "en": "Ablating Thinking With Images components across test time, SFT, and RL on 13 benchmarks finds its gains come from filling resolution gaps on high-resolution inputs, not general reasoning; gating grounding on missing detail cuts calls with little accuracy loss."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12357",
+   "title": "One Agent, Many Teams: Learning Pokémon VGC Doubles from Human Replays",
+   "authors": [
+    "Xin Li"
+   ],
+   "abstract": "Competitive Pokémon VGC (doubles) is a two-player, partially observable, simultaneous-move stochastic game in which each player also coordinates two units: each side brings four of six Pokémon, fields two, and picks a joint action for both every turn without seeing the opponent's. An irreversible bring-4/lead-2 preview precedes turn one, so good play depends on the matchup. Prior work established a specialist-generalist trade-off as the training team set grows. We train one policy for many teams by cloning a large human replay corpus and refining it with PPO on a small team pool, and ask which stage accounts for how well the agent plays a given team. The system combines a learned bring-4/lead-2 preview model, behavior cloning from human replays, and PPO against scripted opponents then a mixture that includes frozen self-play snapshots. We evaluate against poke-env's scripted players and in a small human playtest. We find that holding a team out of cloning barely changes how well the agent plays it, whereas the agent plays best on the teams PPO trained on. Teams as popular in the replays as those, but never seen by PPO, land between them and less popular teams. Some of that lead is from PPO, and the rest is from how often the teams appear in the replays.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-08T02:45:26Z",
+   "updated": "2026-12-08T02:45:26Z",
+   "comment": "8 pages, 4 figures, 4 tables",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "imitation"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/google.com.png",
+     "name": "Google"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12357.jpg",
+   "thumb_w": 625,
+   "thumb_h": 440
+  },
+  {
+   "id": "2612.12362",
+   "title": "Adaptive Traffic Signal Control at the Pingit Intersection: A Comparative Study of Deep Q-Network and Deep Deterministic Policy Gradient Methods",
+   "authors": [
+    "Muchammad Daniyal Kautsar",
+    "Ridwan Akmal",
+    "William Hilmy Susatyo",
+    "Putu Annand Kurnia Iswari",
+    "Syukron Abu Ishaq Alfarozi"
+   ],
+   "abstract": "Urban traffic congestion is a common issue that leads to significant economic costs, increased air pollution, and a decline in overall quality of life. Traditional fixed-time traffic signal controllers are often incapable of responding to dynamic traffic flows, further contributing to congestion at key intersections. This paper addresses this challenge by investigating the fundamental policy trade-offs between value-based and policy-based deep reinforcement learning (DRL) at the notoriously congested Pingit Intersection in Yogyakarta, Indonesia. We compare two prominent algorithms: the discrete-action Deep Q-Network (DQN) and the continuous-control Deep Deterministic Policy Gradient (DDPG). A high-fidelity microscopic traffic simulation, calibrated against real-world data collected via CCTV and processed using a fine-tuned YOLOv8 model, serves as the training and evaluation environment. Our findings show that both DRL-based agents outperform the baseline system by a considerable margin, reducing peak-hour mean queue lengths by up to 21\\%. The comparative analysis reveals a critical insight: while the DDPG agent excels at maximizing throughput on high-traffic roads, the DQN agent provides a more balanced performance, resulting in greater fairness across the intersection. This research demonstrates that the choice of DRL architecture is a crucial policy decision, quantifying the trade-off between maximizing throughput and ensuring system-wide fairness.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-08T02:53:50Z",
+   "updated": "2026-12-08T02:53:50Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Universitas Gadjah Mada",
+     "ror": "03ke6d638"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12362.jpg",
+   "thumb_w": 640,
+   "thumb_h": 302,
+   "summary": {
+    "zh": "在印尼日惹Pingit路口，用基于CCTV并用微调YOLOv8处理的真实数据校准的微观交通仿真，对比DQN与DDPG两种深度强化学习信号控制策略；二者均显著优于基线固定配时控制，峰值小时平均排队长度最多降低21%；DDPG更侧重高流量道路吞吐量，DQN在路口整体公平性上更均衡。",
+    "en": "Calibrated on CCTV data processed with fine-tuned YOLOv8, a microscopic simulation of the Pingit intersection compares DQN and DDPG traffic signal control; both beat the baseline, cutting peak-hour queue length by up to 21%, with DDPG favoring throughput and DQN fairness."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12429",
+   "title": "Contact as a Unified World-Model Interface for Humanoid Whole-Body Interaction",
+   "authors": [
+    "Yifei Yang",
+    "Yueyue Hou",
+    "Cheng Xu",
+    "Zhexin Zhang",
+    "Zhixin Wu",
+    "Yangyang Xu",
+    "Jiannan Li",
+    "Shengfeng He"
+   ],
+   "abstract": "World models offer an efficient path to humanoid motion tracking compared to costly model-free reinforcement learning. However, existing humanoid world models observe only the robot state, or add local ground height and clearance, which describe static terrain but not movable objects. We introduce ContactWM, a world model that represents the environment through pairwise contact tokens. Our key insight is that diverse interactions share the same physical mechanism of local body-surface contact, enabling a uniform token representation across scenes and objects. At each imagined state, a differentiable geometry query finds the nearest body-surface pairs among robot links, objects, and the scene, and encodes each pair as a token, including surfaces that are close but not yet touched. The world model can therefore anticipate contact before impact, predict robot and object states from the same tokens, and pass policy gradients through the approaching geometry. We hypothesize that contact tokens serve as a unified world-model interface across terrain, static scenes, and movable objects, while achieving substantially higher training efficiency than model-free reinforcement learning. We train one policy per dataset from scratch, using 2,031 OmniRetarget clips, 3,185 GRAIL clips, and 201 multi-object clips adapted from OmniRetarget. On OmniRetarget platform climbing, tracking success reaches 56.0% with contact tokens, compared with 38.6% with foot and pelvis clearance, 18.4% with a height grid, and 3.5% with geometry omitted from the world-model input. Across the full OmniRetarget training set, ContactWM achieves 80.3% success versus 26.4% for PPO at equal simulator steps.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-08T03:53:12Z",
+   "updated": "2026-12-08T03:53:12Z",
+   "comment": "6 pages, 4 figures, 2 tables",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "humanoid",
+    "world model",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/smu.edu.sg.png",
+     "name": "Singapore Management University",
+     "ror": "050qmg959"
+    },
+    {
+     "name": "Harbin Institute of Technology",
+     "ror": "01yqg2h08"
+    },
+    {
+     "name": "Hangzhou Dianzi University",
+     "ror": "0576gt767"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12429.jpg",
+   "thumb_w": 420,
+   "thumb_h": 226,
+   "summary": {
+    "zh": "ContactWM 用人形机器人连杆、物体和场景间的成对接触 token 表示环境，靠可微几何查询编码最近体表对，从而在碰撞前预判接触，并以比 PPO 少得多的仿真步数实现全身运动跟踪：OmniRetarget 攀爬成功率 56.0%，全训练集 80.3% 对 PPO 的 26.4%。",
+    "en": "ContactWM represents humanoid environments via pairwise contact tokens from differentiable geometry queries, anticipating contact before impact; it reaches 56.0% climbing success and 80.3% overall versus PPO's 26.4% at equal simulator steps."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12430",
+   "title": "Hybrid3D-RL: Hybrid-Space Reinforcement Learning for High-Fidelity 3D Generation",
+   "authors": [
+    "Jiaye Fu",
+    "Youtian Lin",
+    "Shuang Wu",
+    "Jiachen Qian",
+    "Siwei Ma",
+    "Feihu Zhang",
+    "Jiaqi Zhang",
+    "Yao Yao"
+   ],
+   "abstract": "Reinforcement-learning post-training has become a standard approach for improving image and video generation, yet its extension to high-fidelity 3D generation remains challenging. Reward signals computed only from rendered images cannot fully characterize geometric quality, while direct supervision with explicit 3D metrics is ill-posed for single-image generation because unobserved regions have no uniquely determined geometry. We introduce Hybrid3D-RL, a hybrid-space post-training framework for VoxSet-based 3D generation. Its first component, the Implicit Latent Reward Model (I-LRM), reuses the geometric prior of a pre-trained generator to assess mesh quality directly from latent representations. We train this model without human annotation using preference pairs constructed through multi-granularity VAE re-encoding. Its second component, HRPO (Hybrid-space Ranking Preference Optimization), separates online rollout from reward evaluation in a modular training pipeline. HRPO combines an explicit appearance reward measured from a camera-corrected rendering with the implicit latent reward, and optimizes stochastic flow trajectories using relative advantages and reference-policy regularization. Experiments demonstrate reliable latent quality discrimination and consistent improvements in image-to-3D generation across quantitative and qualitative evaluations.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-08T03:54:22Z",
+   "updated": "2026-12-08T03:54:22Z",
+   "comment": "Technical Report",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "3D",
+    "RL",
+    "image generation",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "Envision AI"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    },
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12430.jpg",
+   "thumb_w": 640,
+   "thumb_h": 218,
+   "summary": {
+    "zh": "Hybrid3D-RL 面向 VoxSet 的 3D 生成做混合空间后训练：I-LRM 借助生成器潜表示和多粒度 VAE 重编码偏好对评估网格质量，HRPO 结合相机校正渲染的外观奖励与隐式潜奖励优化流轨迹，显著提升图生 3D 质量。",
+    "en": "Hybrid3D-RL post-trains VoxSet-based 3D generation with an implicit latent reward model trained on multi-granularity VAE re-encoding preferences and HRPO combining camera-corrected rendering rewards with latent rewards, improving image-to-3D quality."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12515",
+   "title": "Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis with Verifiable Preference and Policy Optimization for Complex Japanese Documents",
+   "authors": [
+    "Shi Chen",
+    "Hayato Aida",
+    "Makoto Morinaga",
+    "Kosuke Arima"
+   ],
+   "abstract": "We present Stockmark-OCR, a 0.8B-parameter end-to-end structured OCR model for complex Japanese documents. Mixed vertical and horizontal writing, non-local reading orders induced by multi-column layouts and two-page spreads, a very large mixed character set, and handwriting make Japanese documents a weak spot of existing document parsing models. We address this with two methods. The first is failure-driven render-as-annotation synthesis: a data engine describes pages as code and renders them, so that block classes, bounding boxes, reading order, and text are all taken directly from the rendering process. This natively covers vertical typesetting, tate-chu-yoko, warichu, furigana, two-page spreads, and synthetic handwriting; what to synthesize is decided by the model's failure patterns, and a difficulty grading supports curriculum learning on about 600K synthetic pages. The second is verifiable preference and policy optimization: using the text layer of born-digital PDFs as a verifiable reference, which removes the need for human transcription of real pages, we first perform Verifiable Preference Optimization with DPO on on-policy preference data, correcting the model's greedy decoding path with its own good samples, and then Verifiable Policy Optimization with DAPO, optimizing online a composite verifiable reward that explicitly encodes typical failures of Japanese documents such as missed text, text swallowed into figures, local repetition, and spread-order errors. Stockmark-OCR achieves an Overall score of 93.58 and a text edit distance of 0.0579 on OmniDocBench-JASyn, both the best among all compared models. It obtains the lowest CER (0.0628) on the real vertical-document benchmark VJRODa, and a 1-CER of 0.8849 on JaWildText handwriting OCR, the highest among end-to-end document parsing models with up to 3B parameters.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-08T05:42:10Z",
+   "updated": "2026-12-08T05:42:10Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "multimodal",
+    "dataset",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Stockmark"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12515.jpg",
+   "thumb_w": 640,
+   "thumb_h": 396,
+   "summary": {
+    "zh": "Stockmark-OCR 是 0.8B 参数的日文文档端到端结构化 OCR 模型，用失败驱动的 render-as-annotation 合成约 600K 页面，并结合可验证偏好优化与 DPO/DAPO 策略优化，在 OmniDocBench-JASyn 上取得 93.58 Overall 和 0.0579 文本编辑距离，均为对比模型最优。",
+    "en": "Stockmark-OCR is a 0.8B-parameter end-to-end OCR model for Japanese documents, combining failure-driven render-as-annotation synthesis of ~600K pages with verifiable preference and DPO/DAPO policy optimization; it scores 93.58 Overall on OmniDocBench-JASyn."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12580",
+   "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents",
+   "authors": [
+    "Zheng Jia",
+    "Mengke Chen",
+    "Kangliang Liu",
+    "Yuhan Ye",
+    "Chen Liu",
+    "Xiaohong Weng",
+    "Xinran He",
+    "Huanmin Xu",
+    "Qiutong Pan",
+    "Haiwei Wang",
+    "Min Zhong",
+    "Xianwei Xue"
+   ],
+   "abstract": "Self-evolving agents learn continually by updating persistent memory without changing model weights, yet flawed edits remain trusted across turns and compound into memory self-pollution. Existing systems rely on coarse CRUD overwrites over fixed or heuristic schemas, leaving edits irreversible and untraceable. We propose SOMem, a unified framework that guards memory validity by jointly maintaining schemas and versioned content under a single policy so both layers mutually verify and repair each other. SOMem structures memory as a three-tier hierarchy updated via a three-stage pipeline that adapts schemas and content versions incrementally while consolidating redundant structure periodically. To train this policy, we introduce Schema-Conditioned Policy Optimization (SCOPO), which evaluates intermediate memory states for semantic validity and schema health, penalizing error persistence beyond sparse terminal outcomes. On long-term memory benchmarks, SOMem surpasses competing baselines overall, with strong gains on contradiction resolution, summarization, and selective memory access. Resources will be available upon acceptance.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-08T06:56:29Z",
+   "updated": "2026-12-08T06:56:29Z",
+   "comment": "19 pages (8 pages main text), 3 figures",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "RL",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "logo": "data/logos/baidu.com.png",
+     "name": "Baidu"
+    },
+    {
+     "name": "Renmin University of China",
+     "ror": "041pakw92"
+    },
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12580.jpg",
+   "thumb_w": 526,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "SOMem 用单一策略联合维护三层记忆的 schema 与版本化内容，并配合 Schema-Conditioned Policy Optimization 评估中间记忆状态的语义有效性与 schema 健康度，在长期记忆基准上整体超过基线，矛盾消解、摘要和选择性访问提升明显。",
+    "en": "SOMem jointly maintains schemas and versioned content of three-tier agent memory under one policy, trained with Schema-Conditioned Policy Optimization that scores intermediate memory validity; it outperforms baselines on long-term memory benchmarks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12801",
+   "title": "IGAS: Imagination-Guided Automated Attack Search for World Models",
+   "authors": [
+    "Junjian Zhang",
+    "Hao Tan",
+    "Ruonan Li",
+    "Zhiyang Cui",
+    "Dong Zhu",
+    "Aiping Li",
+    "Zhaoquan Gu"
+   ],
+   "abstract": "World-model agents have achieved strong performance across a broad range of control tasks, yet their adversarial robustness remains underexplored. Compared with conventional policy models, their more complex architectures expose a broader attack surface, offering more candidate targets while making effective targets harder to identify. Moreover, attack configurations selected solely through evaluations in the actual environment can miss stronger alternatives, leaving room to improve attack strength. To address these challenges, we introduce Imagination-Guided Automated Attack Search (IGAS). Its World-Model Attack Configuration Library (WACL) systematically enumerates attackable targets across the world-model pipeline and organizes them with standard attacks and parameter domains into a comprehensive configuration library. Quota-Balanced Adaptive Search (QBAS) combines Imagination-Guided Candidate Screening (IGCS) with real-environment evaluation to identify more efficient and stronger attack configurations under a finite evaluation budget. We evaluate IGAS by attacking four world-model agents on tasks from the DeepMind Control Suite (DMC) and MetaWorld. IGAS improves mean Utility over the automated attack-search baseline by 24.2% on DMC and 26.4% on MetaWorld. It also improves aggregate DMC reward drop and all reported MetaWorld attack-effect measures. Objective-selection and search-efficiency results show how architecture-aware targets and imagination support finite-budget robustness evaluation.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-08T09:26:36Z",
+   "updated": "2026-12-08T09:26:36Z",
+   "comment": "21 pages, 3 figures. Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). Extended version with appendices",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "safety",
+    "agents",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "National University of Defense Technology",
+     "ror": "05d2yfz11"
+    },
+    {
+     "name": "Harbin Institute of Technology",
+     "ror": "01yqg2h08"
+    },
+    {
+     "name": "Peng Cheng Laboratory",
+     "ror": "03qdqbt06"
+    },
+    {
+     "name": "National Key Laboratory of Advanced Communication Networks"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12801.jpg",
+   "thumb_w": 640,
+   "thumb_h": 346,
+   "summary": {
+    "zh": "IGAS 通过世界模型攻击配置库 WACL 系统枚举可攻击目标，并用 Quota-Balanced Adaptive Search 结合想象引导筛选与真实环境评估搜索攻击配置；在 DMC 和 MetaWorld 上攻击四个世界模型智能体，平均 Utility 相比自动攻击搜索基线分别提升 24.2% 和 26.4%。",
+    "en": "IGAS builds an attack configuration library over world-model pipelines and uses quota-balanced adaptive search with imagination-guided screening to find stronger attacks, raising mean Utility by 24.2% on DMC and 26.4% on MetaWorld over an automated attack-search baseline."
+   },
+   "summary_source": "deepseek-flash"
+  }
+ ]
+}
