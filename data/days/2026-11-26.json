@@ -35,10 +35,10 @@
     "zh": "Mixture-of-Loops Transformer 用 Mixture-of-Loops Attention 把 KV 当作跨深度和循环复用记忆，其 U-MoLT 变体在 400B token 预训练中于 700M 模型上比 OLMo3 达到 1.7 倍的验证交叉熵 token 效率，3B MoE 困惑度降低 0.75、10 项任务准确率提升 2.1 个百分点。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 96,
+   "hf_upvotes": 97,
    "ax_votes": 678,
    "ax_visits": 7124,
-   "heat": 1486.4,
+   "heat": 1487.4,
    "orgs": [
     {
      "name": "Huazhong University of Science & Technology",
@@ -204,59 +204,6 @@
    "hf_upvotes": 11
   },
   {
-   "id": "2611.34821",
-   "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
-   "authors": [
-    "Zichen Tian",
-    "Yudong Lu",
-    "Xuansheng Wu",
-    "Na Zou",
-    "Xia Hu",
-    "Guanchu Wang",
-    "Qianru Sun"
-   ],
-   "abstract": "Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-25T18:04:31Z",
-   "updated": "2026-11-25T18:04:31Z",
-   "comment": "45 pages. Phase 1 technical report. Project page: https://datamllab.github.io/LoopTitan/ ; code: https://github.com/datamllab/LoopTitan ; models: https://huggingface.co/NaturalScale",
-   "code_url": "https://github.com/datamllab/LoopTitan",
-   "tags": [
-    "LLM",
-    "pretraining",
-    "efficiency",
-    "interpretability"
-   ],
-   "summary": {
-    "en": "Matched non-revisit controls show parameter revisit in looped MoE buys almost nothing; gains come from network shape and residual scale (a lower learning rate on revisited layers under AdamW). LoopTitan-Base, a non-revisit baseline under Muon, matches the strongest looped recipe, with 17 pretrained models released.",
-    "zh": "用匹配预算的非重访对照组拆解 looped MoE，发现参数重访本身几乎没有收益，增益主要来自网络形状与残差缩放（相当于对重访层降低学习率），在 Muon 下残差缩放收益消失；据此提出无重访的 LoopTitan-Base，在 Muon 下匹配最强循环方案，并开源 17 个预训练模型。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 113,
-   "ax_votes": 28,
-   "ax_visits": 388,
-   "heat": 179.8,
-   "orgs": [
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "logo": "data/logos/smu.edu.sg.png",
-     "name": "Singapore Management University",
-     "ror": "050qmg959"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34821.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.33896",
    "title": "Looped Models are Fast Multi-Token Predictors",
    "authors": [
@@ -308,6 +255,59 @@
     "zh": "Floodgates 是面向循环语言模型的自投机解码方法：在序列尾部附加掩码 token 块，用低秩适配让浅层循环并行草拟多个未来 token、深层循环验证，在七个模型、五个基准上多数情况取得无损解码最快速度，最高加速 7.5 倍。"
    },
    "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.34821",
+   "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+   "authors": [
+    "Zichen Tian",
+    "Yudong Lu",
+    "Xuansheng Wu",
+    "Na Zou",
+    "Xia Hu",
+    "Guanchu Wang",
+    "Qianru Sun"
+   ],
+   "abstract": "Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-25T18:04:31Z",
+   "updated": "2026-11-25T18:04:31Z",
+   "comment": "45 pages. Phase 1 technical report. Project page: https://datamllab.github.io/LoopTitan/ ; code: https://github.com/datamllab/LoopTitan ; models: https://huggingface.co/NaturalScale",
+   "code_url": "https://github.com/datamllab/LoopTitan",
+   "tags": [
+    "LLM",
+    "pretraining",
+    "efficiency",
+    "interpretability"
+   ],
+   "summary": {
+    "en": "Matched non-revisit controls show parameter revisit in looped MoE buys almost nothing; gains come from network shape and residual scale (a lower learning rate on revisited layers under AdamW). LoopTitan-Base, a non-revisit baseline under Muon, matches the strongest looped recipe, with 17 pretrained models released.",
+    "zh": "用匹配预算的非重访对照组拆解 looped MoE，发现参数重访本身几乎没有收益，增益主要来自网络形状与残差缩放（相当于对重访层降低学习率），在 Muon 下残差缩放收益消失；据此提出无重访的 LoopTitan-Base，在 Muon 下匹配最强循环方案，并开源 17 个预训练模型。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 113,
+   "ax_votes": 28,
+   "ax_visits": 388,
+   "heat": 179.8,
+   "orgs": [
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "logo": "data/logos/smu.edu.sg.png",
+     "name": "Singapore Management University",
+     "ror": "050qmg959"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34821.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
   },
@@ -1794,6 +1794,63 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34811",
+   "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+   "authors": [
+    "Boxuan Dong",
+    "Yupeng Qian",
+    "Ying Wu",
+    "Heshuai Li",
+    "Junhao Tan",
+    "Zhenxiong Tan",
+    "Weijia Wu",
+    "Weihao Yu"
+   ],
+   "abstract": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective to shape the visual representation used for control. The module is used only during training and removed at inference, preserving FastWAM's RGB-to-action architecture. We evaluate four controlled observation corruptions through a visual-corruption extension of RoboTwin, termed RoboTwin-Plus; HOG-WAM achieves the highest success among the compared policies under all four. Mixed-noise success increases from 78.86% to 82.86% relative to FastWAM, with comparable performance on clean scenes. On LIBERO Plus, overall success increases from 74.49% to 75.26%, with the largest gain under sensor noise, from 74.14% to 78.89%. Across four Franka tasks, average success increases from 40% to 59% under clean observations and from 17% to 24% under noisy observations. A representation ablation favors combining RGB observations with auxiliary HOG prediction over replacing RGB with HOG. These findings support future-gradient prediction as complementary supervision for visually robust control, with larger absolute gains on physical tasks than in simulation. Code is available at https://github.com/iPPLab/HOG-WAM.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-11-25T17:59:24Z",
+   "updated": "2026-11-25T17:59:24Z",
+   "comment": "Code: https://github.com/iPPLab/HOG-WAM",
+   "code_url": "https://github.com/iPPLab/HOG-WAM",
+   "tags": [
+    "world model",
+    "robotics",
+    "VLA",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "HOG-WAM adds future HOG structural supervision to FastWAM via a training-only HOG DiT with asymmetric attention; mixed-noise success rises from 78.86% to 82.86% on RoboTwin-Plus and sensor-noise success from 74.14% to 78.89% on LIBERO Plus.",
+    "zh": "HOG-WAM 在 FastWAM 的 RGB-to-action 架构上加入未来 HOG 结构监督，训练时用 HOG DiT 通过非对称注意力读取 RGB 特征、推理时移除该模块；在 RoboTwin-Plus 混合噪声下成功率从 78.86% 提升到 82.86%，LIBERO Plus 传感器噪声下从 74.14% 提升到 78.89%，四个 Franka 任务的干净与含噪平均成功率分别从 40% 升到 59%、从 17% 升到 24%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 22,
+   "ax_votes": 8,
+   "ax_visits": 102,
+   "heat": 40.2,
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34811.jpg",
+   "thumb_w": 640,
+   "thumb_h": 256,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.34776",
    "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
    "authors": [
@@ -1896,63 +1953,6 @@
    "thumb": "data/thumbs/2611.34750.jpg",
    "thumb_w": 640,
    "thumb_h": 301,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.34811",
-   "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
-   "authors": [
-    "Boxuan Dong",
-    "Yupeng Qian",
-    "Ying Wu",
-    "Heshuai Li",
-    "Junhao Tan",
-    "Zhenxiong Tan",
-    "Weijia Wu",
-    "Weihao Yu"
-   ],
-   "abstract": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective to shape the visual representation used for control. The module is used only during training and removed at inference, preserving FastWAM's RGB-to-action architecture. We evaluate four controlled observation corruptions through a visual-corruption extension of RoboTwin, termed RoboTwin-Plus; HOG-WAM achieves the highest success among the compared policies under all four. Mixed-noise success increases from 78.86% to 82.86% relative to FastWAM, with comparable performance on clean scenes. On LIBERO Plus, overall success increases from 74.49% to 75.26%, with the largest gain under sensor noise, from 74.14% to 78.89%. Across four Franka tasks, average success increases from 40% to 59% under clean observations and from 17% to 24% under noisy observations. A representation ablation favors combining RGB observations with auxiliary HOG prediction over replacing RGB with HOG. These findings support future-gradient prediction as complementary supervision for visually robust control, with larger absolute gains on physical tasks than in simulation. Code is available at https://github.com/iPPLab/HOG-WAM.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.RO"
-   ],
-   "published": "2026-11-25T17:59:24Z",
-   "updated": "2026-11-25T17:59:24Z",
-   "comment": "Code: https://github.com/iPPLab/HOG-WAM",
-   "code_url": "https://github.com/iPPLab/HOG-WAM",
-   "tags": [
-    "world model",
-    "robotics",
-    "VLA",
-    "manipulation"
-   ],
-   "summary": {
-    "en": "HOG-WAM adds future HOG structural supervision to FastWAM via a training-only HOG DiT with asymmetric attention; mixed-noise success rises from 78.86% to 82.86% on RoboTwin-Plus and sensor-noise success from 74.14% to 78.89% on LIBERO Plus.",
-    "zh": "HOG-WAM 在 FastWAM 的 RGB-to-action 架构上加入未来 HOG 结构监督，训练时用 HOG DiT 通过非对称注意力读取 RGB 特征、推理时移除该模块；在 RoboTwin-Plus 混合噪声下成功率从 78.86% 提升到 82.86%，LIBERO Plus 传感器噪声下从 74.14% 提升到 78.89%，四个 Franka 任务的干净与含噪平均成功率分别从 40% 升到 59%、从 17% 升到 24%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 22,
-   "ax_votes": 8,
-   "ax_visits": 102,
-   "heat": 40.2,
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34811.jpg",
-   "thumb_w": 640,
-   "thumb_h": 256,
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"

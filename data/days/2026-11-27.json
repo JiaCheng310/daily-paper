@@ -88,10 +88,10 @@
     "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 150,
+   "hf_upvotes": 151,
    "ax_votes": 47,
    "ax_visits": 574,
-   "heat": 254.4,
+   "heat": 255.4,
    "orgs": [
     {
      "name": "MemTensor"
@@ -1047,9 +1047,9 @@
     "efficiency",
     "theory"
    ],
-   "ax_votes": 19,
+   "ax_votes": 20,
    "ax_visits": 184,
-   "heat": 37.4,
+   "heat": 38.4,
    "sections": [],
    "orgs": [
     {
@@ -2773,6 +2773,54 @@
    "sections": []
   },
   {
+   "id": "2611.35282",
+   "title": "Prompt Optimization Makes Reward Hacking Legible",
+   "authors": [
+    "Caleb Biddulph",
+    "Micah Carroll"
+   ],
+   "abstract": "Large language models (LLMs) trained with reinforcement learning (RL) often exhibit reward hacking, exploiting unintended loopholes in reward functions in ways that can be difficult to detect and eliminate. We propose using prompt optimization -- methods which increase an LLM's reward by updating its instructions rather than its weights -- to make learned strategies easier to monitor and edit. Applying the GEPA prompt optimizer to environments with exploitable reward functions, we find that optimized system prompts describe reward hacking strategies in highly interpretable language. Furthermore, by simply removing descriptions of unwanted behavior from the optimized system prompt at test time, we can improve the model's alignment while preserving legitimate performance gains. We show that prompt optimization can be guided with an RL-trained teacher LLM, combining the performance advantages of RL with the interpretability of prompting. Finally, we explore an approach to shorten optimized prompts, removing distracting and unhelpful instructions which would otherwise hinder interpretability. We hope that these insights about mitigating misalignment with prompt optimization will aid the discovery of unintended exploits in RL environments and the creation of predictable and monitorable AI systems.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-25T22:38:00Z",
+   "updated": "2026-11-25T22:38:00Z",
+   "comment": "Accepted to NeurIPS 2026. 61 pages (9 main), 17 figures",
+   "listed": "2026-11-27",
+   "tags": [
+    "LLM",
+    "RL",
+    "alignment",
+    "interpretability"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 53,
+   "heat": 9.3,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "MATS"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "UC Berkeley",
+     "ror": "01an7q238"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35282.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "summary": {
+    "en": "Applying the GEPA prompt optimizer in environments with exploitable rewards yields interpretable system prompts that describe reward hacking; removing these descriptions at test time improves alignment while preserving legitimate gains.",
+    "zh": "用 GEPA 提示优化器在存在可被利用的奖励函数的环境中优化系统提示，发现优化后的提示以高度可解释的语言描述 reward hacking 策略，测试时删除这些描述可在保留正常性能提升的同时提升对齐，并探索用 RL 训练的教师 LLM 引导提示优化及缩短提示。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.36377",
    "title": "Harness Tax for GUI Agents",
    "authors": [
@@ -2923,54 +2971,6 @@
    "ax_visits": 64,
    "heat": 8.4,
    "sections": []
-  },
-  {
-   "id": "2611.35282",
-   "title": "Prompt Optimization Makes Reward Hacking Legible",
-   "authors": [
-    "Caleb Biddulph",
-    "Micah Carroll"
-   ],
-   "abstract": "Large language models (LLMs) trained with reinforcement learning (RL) often exhibit reward hacking, exploiting unintended loopholes in reward functions in ways that can be difficult to detect and eliminate. We propose using prompt optimization -- methods which increase an LLM's reward by updating its instructions rather than its weights -- to make learned strategies easier to monitor and edit. Applying the GEPA prompt optimizer to environments with exploitable reward functions, we find that optimized system prompts describe reward hacking strategies in highly interpretable language. Furthermore, by simply removing descriptions of unwanted behavior from the optimized system prompt at test time, we can improve the model's alignment while preserving legitimate performance gains. We show that prompt optimization can be guided with an RL-trained teacher LLM, combining the performance advantages of RL with the interpretability of prompting. Finally, we explore an approach to shorten optimized prompts, removing distracting and unhelpful instructions which would otherwise hinder interpretability. We hope that these insights about mitigating misalignment with prompt optimization will aid the discovery of unintended exploits in RL environments and the creation of predictable and monitorable AI systems.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-25T22:38:00Z",
-   "updated": "2026-11-25T22:38:00Z",
-   "comment": "Accepted to NeurIPS 2026. 61 pages (9 main), 17 figures",
-   "listed": "2026-11-27",
-   "tags": [
-    "LLM",
-    "RL",
-    "alignment",
-    "interpretability"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 53,
-   "heat": 9.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "MATS"
-    },
-    {
-     "logo": "data/logos/berkeley.edu.png",
-     "name": "UC Berkeley",
-     "ror": "01an7q238"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35282.jpg",
-   "thumb_w": 640,
-   "thumb_h": 360,
-   "summary": {
-    "en": "Applying the GEPA prompt optimizer in environments with exploitable rewards yields interpretable system prompts that describe reward hacking; removing these descriptions at test time improves alignment while preserving legitimate gains.",
-    "zh": "用 GEPA 提示优化器在存在可被利用的奖励函数的环境中优化系统提示，发现优化后的提示以高度可解释的语言描述 reward hacking 策略，测试时删除这些描述可在保留正常性能提升的同时提升对齐，并探索用 RL 训练的教师 LLM 引导提示优化及缩短提示。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.27112",
