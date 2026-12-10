@@ -1650,54 +1650,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.27962",
-   "title": "Model Carving: Training Transformers That Optimize Their Own Topology",
-   "authors": [
-    "Kaden Zheng",
-    "Pratyusha Sharma"
-   ],
-   "abstract": "Machine learning has largely kept separate the choice of architecture and the process of training. A classic Transformer, for instance, trains a fixed set of attention and MLP sublayers at every layer, in the same order, and optimizes the weights within. This uniformity is a convention rather than a principled design choice, and it is likely suboptimal: the best architecture for a given task may be smaller, more efficient, and far from uniform. We believe that, ideally, training itself should shape the model's topology. To this end, we introduce Model Carving, which learns both a Transformer's weights and its architecture in a single run. By applying learnable, scalar gates to each sublayer, we allow the training loss to remove the model's own components during training -- freeing a smaller heterogeneous network inside. We evaluate Model Carving by pre-training standard Transformers from 140M to 2.7B parameters and looped Transformers from 140M to 1.3B. At equal training compute, carved models reach a lower validation loss than dense models trained with up to 1.7 times more compute. Furthermore, carved models also outperform size-matched models produced by pruning or distillation, suggesting that the best way to obtain small models for edge devices is to carve them during training, not to compress a large one afterwards. This advantage both grows with scale and carries over to downstream tasks such as few-shot evaluation and generation. Because the removed sublayers no longer run, carved models also cost up to 34% fewer FLOPs per token and decode up to 1.6 times faster without cost in quality. Our results show that architecture, like weights, should be learned and not fixed in advance, and that inside every large transformer is a smaller, faster, stronger one waiting to be carved out.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-11-20T18:41:39Z",
-   "updated": "2026-11-20T18:41:39Z",
-   "comment": "38 pages, 15 figures, 19 tables. Under review at ICLR 2027. Project page: https://kadenzheng.com/model-carving/",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "Model Carving learns scalar gates to prune Transformer sublayers during pretraining, jointly learning weights and topology; carved models beat dense models trained with up to 1.7x more compute, cutting FLOPs up to 34% and decoding 1.6x faster.",
-    "zh": "Model Carving 用可学习标量门在预训练中剪除 Transformer 子层，从而在单次训练里同时学权重与架构；从 140M 到 2.7B 参数预训练，同等算力下验证损失低于最多多用 1.7 倍算力的稠密模型，每 token FLOPs 最多降 34%，解码快 1.6 倍。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 5,
-   "ax_votes": 15,
-   "ax_visits": 225,
-   "heat": 42.5,
-   "orgs": [
-    {
-     "logo": "data/logos/harvard.edu.png",
-     "name": "Harvard University",
-     "ror": "03vek6s52"
-    },
-    {
-     "name": "New York University",
-     "ror": "0190ak572"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27962.jpg",
-   "thumb_w": 640,
-   "thumb_h": 202,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.31397",
    "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
    "authors": [
@@ -1749,6 +1701,54 @@
     "zh": "CoRe 用同一套从零训练的上下文表示同时支撑理解与生成：每个表示既被读取用于理解，又作为另一模态的条件，并以从高斯噪声出发的连续流在该空间内生成；383M 参数在 CC12M 上训练、推理不用预训练语言模型/文本编码器/VAE，COCO-30K 上 FID 达 10.10，理解性能追平同数据对比学习基线。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.27962",
+   "title": "Model Carving: Training Transformers That Optimize Their Own Topology",
+   "authors": [
+    "Kaden Zheng",
+    "Pratyusha Sharma"
+   ],
+   "abstract": "Machine learning has largely kept separate the choice of architecture and the process of training. A classic Transformer, for instance, trains a fixed set of attention and MLP sublayers at every layer, in the same order, and optimizes the weights within. This uniformity is a convention rather than a principled design choice, and it is likely suboptimal: the best architecture for a given task may be smaller, more efficient, and far from uniform. We believe that, ideally, training itself should shape the model's topology. To this end, we introduce Model Carving, which learns both a Transformer's weights and its architecture in a single run. By applying learnable, scalar gates to each sublayer, we allow the training loss to remove the model's own components during training -- freeing a smaller heterogeneous network inside. We evaluate Model Carving by pre-training standard Transformers from 140M to 2.7B parameters and looped Transformers from 140M to 1.3B. At equal training compute, carved models reach a lower validation loss than dense models trained with up to 1.7 times more compute. Furthermore, carved models also outperform size-matched models produced by pruning or distillation, suggesting that the best way to obtain small models for edge devices is to carve them during training, not to compress a large one afterwards. This advantage both grows with scale and carries over to downstream tasks such as few-shot evaluation and generation. Because the removed sublayers no longer run, carved models also cost up to 34% fewer FLOPs per token and decode up to 1.6 times faster without cost in quality. Our results show that architecture, like weights, should be learned and not fixed in advance, and that inside every large transformer is a smaller, faster, stronger one waiting to be carved out.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-11-20T18:41:39Z",
+   "updated": "2026-11-20T18:41:39Z",
+   "comment": "38 pages, 15 figures, 19 tables. Under review at ICLR 2027. Project page: https://kadenzheng.com/model-carving/",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "Model Carving learns scalar gates to prune Transformer sublayers during pretraining, jointly learning weights and topology; carved models beat dense models trained with up to 1.7x more compute, cutting FLOPs up to 34% and decoding 1.6x faster.",
+    "zh": "Model Carving 用可学习标量门在预训练中剪除 Transformer 子层，从而在单次训练里同时学权重与架构；从 140M 到 2.7B 参数预训练，同等算力下验证损失低于最多多用 1.7 倍算力的稠密模型，每 token FLOPs 最多降 34%，解码快 1.6 倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 5,
+   "ax_votes": 15,
+   "ax_visits": 225,
+   "heat": 42.5,
+   "orgs": [
+    {
+     "logo": "data/logos/harvard.edu.png",
+     "name": "Harvard University",
+     "ror": "03vek6s52"
+    },
+    {
+     "name": "New York University",
+     "ror": "0190ak572"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27962.jpg",
+   "thumb_w": 640,
+   "thumb_h": 202,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "hf"
   },
   {
    "id": "2611.32057",
