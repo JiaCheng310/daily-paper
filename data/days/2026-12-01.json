@@ -29,9 +29,9 @@
     "LLM",
     "efficiency"
    ],
-   "ax_votes": 566,
+   "ax_votes": 571,
    "ax_visits": 9955,
-   "heat": 1561.5,
+   "heat": 1566.5,
    "sections": [],
    "orgs": [
     {
@@ -869,6 +869,81 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.39694",
+   "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+   "authors": [
+    "Dehong Zheng",
+    "Tong Zhu",
+    "Yunkai Chai",
+    "Xiaoyang Chen",
+    "Zefeng He",
+    "Zhe Xu",
+    "Xuyang Hu",
+    "Xinyu Zhang",
+    "Zongliang Wu",
+    "Zhongzhi Zhang",
+    "Yun Luo",
+    "Yafu Li",
+    "Yu Cheng"
+   ],
+   "abstract": "Looped Transformers increase computational depth at a fixed parameter count, but their key--value (KV) cache grows linearly with recursion depth. To investigate what can be shared, we learn to combine KV histories across recursions during pretraining. Under simulated storage pressure, later recursions favor early histories while retaining intermediate ones, motivating a shared base latent with compact stage-specific latents. Surprisingly, extending base sharing across physical layers improves quality while reducing KV storage; deriving the base directly from token embeddings works best. Our key insight is that KV representations can share token-dependent features across layers and recursions, freeing stage-specific capacity for contextual refinement. We introduce Token-Anchored Latent Attention (TALA), which shares one token-derived base latent across all layers and recursions. Each layer execution derives a compact stage latent from the current hidden state; layer-specific projections of the base and stage are summed to form keys and values. With $12\\times$ KV cache compression, TALA surpasses vanilla looped Transformers in language modeling and downstream performance. Compute-optimal scaling experiments show lower validation loss than all three baselines across all four compute budgets and along fitted scaling curves. These gains persist in 100B-token pretraining of 1.2B-parameter models: TALA reaches the same training loss with 46.7% fewer FLOPs than looped Transformers with multi-head latent attention at matched KV budgets, while achieving lower final validation loss and stronger commonsense and RULER results. Its advantages hold across recursion depths, grow under tighter KV budgets, and extend to conventional Transformers.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-29T14:18:28Z",
+   "updated": "2026-12-10T09:16:27Z",
+   "comment": "29 pages. v2 adds 1.2B-parameter pretraining on 100B tokens, practical training and inference efficiency benchmarks, and expanded analyses. Code: https://github.com/ddshif/TALA",
+   "listed": "2026-12-01",
+   "listed_by": "hf",
+   "tags": [
+    "efficiency",
+    "LLM",
+    "pretraining",
+    "interpretability"
+   ],
+   "hf_upvotes": 15,
+   "ax_votes": 33,
+   "ax_visits": 624,
+   "heat": 110.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2611.39694.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Token-Anchored Latent Attention (TALA) splits each token's KV into a shared base latent and compact stage latents, achieving ~12x KV cache compression and 28.4% fewer training FLOPs while beating vanilla looped Transformers on validation NLL and benchmarks.",
+    "zh": "Token-Anchored Latent Attention (TALA) 将每个 token 的 KV 拆成跨层跨递归共享的 base latent 与紧凑的 stage latent，实现约 12 倍 KV cache 压缩、训练 FLOPs 减少 28.4%，并在验证 NLL 与常识、RULER-NIAH 上优于 vanilla looped Transformer。"
+   },
+   "summary_source": "deepseek-flash",
+   "code_url": "https://github.com/ddshif/TALA"
+  },
+  {
    "id": "2611.38132",
    "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
    "authors": [
@@ -922,81 +997,6 @@
     "zh": "Skill-Venus 让智能体通过 skill-search meta-skill 在执行中自主构造查询、检查并加载候选技能，并用约 10 万条可执行任务轨迹构建掩码对比训练数据；在三个智能体模型上端到端任务均分提升 6.3%，技能搜索调用减少 26.4%。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.39694",
-   "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
-   "authors": [
-    "Dehong Zheng",
-    "Tong Zhu",
-    "Yunkai Chai",
-    "Xiaoyang Chen",
-    "Zefeng He",
-    "Zhe Xu",
-    "Xuyang Hu",
-    "Xinyu Zhang",
-    "Zongliang Wu",
-    "Zhongzhi Zhang",
-    "Yun Luo",
-    "Yafu Li",
-    "Yu Cheng"
-   ],
-   "abstract": "Looped Transformers increase computational depth at a fixed parameter count, but their key--value (KV) cache grows linearly with recursion depth. To investigate what can be shared, we learn to combine KV histories across recursions during pretraining. Under simulated storage pressure, later recursions favor early histories while retaining intermediate ones, motivating a shared base latent with compact stage-specific latents. Surprisingly, extending base sharing across physical layers improves quality while reducing KV storage; deriving the base directly from token embeddings works best. Our key insight is that KV representations can share token-dependent features across layers and recursions, freeing stage-specific capacity for contextual refinement. We introduce Token-Anchored Latent Attention (TALA), which shares one token-derived base latent across all layers and recursions. Each layer execution derives a compact stage latent from the current hidden state; layer-specific projections of the base and stage are summed to form keys and values. With $12\\times$ KV cache compression, TALA surpasses vanilla looped Transformers in language modeling and downstream performance. Compute-optimal scaling experiments show lower validation loss than all three baselines across all four compute budgets and along fitted scaling curves. These gains persist in 100B-token pretraining of 1.2B-parameter models: TALA reaches the same training loss with 46.7% fewer FLOPs than looped Transformers with multi-head latent attention at matched KV budgets, while achieving lower final validation loss and stronger commonsense and RULER results. Its advantages hold across recursion depths, grow under tighter KV budgets, and extend to conventional Transformers.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-11-29T14:18:28Z",
-   "updated": "2026-12-10T09:16:27Z",
-   "comment": "29 pages. v2 adds 1.2B-parameter pretraining on 100B tokens, practical training and inference efficiency benchmarks, and expanded analyses. Code: https://github.com/ddshif/TALA",
-   "listed": "2026-12-01",
-   "listed_by": "hf",
-   "tags": [
-    "efficiency",
-    "LLM",
-    "pretraining",
-    "interpretability"
-   ],
-   "hf_upvotes": 15,
-   "ax_votes": 32,
-   "ax_visits": 624,
-   "heat": 109.4,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2611.39694.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Token-Anchored Latent Attention (TALA) splits each token's KV into a shared base latent and compact stage latents, achieving ~12x KV cache compression and 28.4% fewer training FLOPs while beating vanilla looped Transformers on validation NLL and benchmarks.",
-    "zh": "Token-Anchored Latent Attention (TALA) 将每个 token 的 KV 拆成跨层跨递归共享的 base latent 与紧凑的 stage latent，实现约 12 倍 KV cache 压缩、训练 FLOPs 减少 28.4%，并在验证 NLL 与常识、RULER-NIAH 上优于 vanilla looped Transformer。"
-   },
-   "summary_source": "deepseek-flash",
-   "code_url": "https://github.com/ddshif/TALA"
   },
   {
    "id": "2611.41797",
@@ -1073,9 +1073,9 @@
     "efficiency",
     "VLM"
    ],
-   "ax_votes": 47,
+   "ax_votes": 48,
    "ax_visits": 556,
-   "heat": 102.6,
+   "heat": 103.6,
    "sections": [],
    "orgs": [
     {
@@ -2609,9 +2609,9 @@
     "efficiency",
     "robotics"
    ],
-   "ax_votes": 20,
+   "ax_votes": 21,
    "ax_visits": 238,
-   "heat": 43.8,
+   "heat": 44.8,
    "sections": [
     "rl"
    ],
@@ -3358,6 +3358,41 @@
    "sections": []
   },
   {
+   "id": "2611.41908",
+   "title": "RoboPSer: Reliable and Diverse Robotic Pen Spinning via Guided Model-to-Policy Refinement",
+   "authors": [
+    "Xueyi Liu",
+    "Haozhe Cui",
+    "Xizhe Feng",
+    "He Wang",
+    "Li Yi"
+   ],
+   "abstract": "Simulation-trained policies can fail entirely on real robots when dexterous manipulation requires precisely timed forces and contact transitions, even after actuator, delay, and contact calibration. We present a three-stage framework that advances such policies from zero success to reliable execution across ten pen-spinning tasks spanning rapid motion, changing frictional contacts, and geometrically constrained finger gaiting. The framework uses real-world experience to improve both the training simulator and the deployed controller. Offline human guidance and coarse-physics-guided analysis identify targeted corrections, which we optimize through physical trials to establish initial success. The resulting trajectories support learning a hybrid simulator with shared per-contact neural compensation, reducing contact-model mismatch and enabling policy refinement in simulation. The refined controller provides a stronger high-frequency feedback base, while its rollouts define a structured action representation for learning coordinated residual sequences through real-world reinforcement learning. This enables direct real-world optimization without further dynamics-model refinement. Across six dynamic and four slower tasks on two hand embodiments, mean success rises from 0% to 98% over 50 trials per task (all $\\geq 90\\%$, nine $\\geq 96\\%$, six 100%). Sustained rotation exceeds 20 minutes on selected tasks and 30 minutes ($268π$ radians) beyond pen spinning. Selected policies partially generalize zero-shot to new objects; 250-500 additional real-world rollouts yield 96-100% success on seven variants and 16+ minutes of continuous rotation on an eighth. These results suggest a practical sim-to-real path from zero success under direct transfer to reliable real-world execution of challenging, dynamic, contact-sensitive dexterous skills.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-11-30T18:59:48Z",
+   "updated": "2026-12-01T11:46:31Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "dexterous",
+    "manipulation",
+    "sim2real",
+    "RL"
+   ],
+   "ax_votes": 12,
+   "ax_visits": 192,
+   "heat": 31.2,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2611.37432",
    "title": "Native Scalable Memory Models with Transformers",
    "authors": [
@@ -3406,41 +3441,6 @@
     "zh": "Memory Transformer (MeT) 通过分层记忆将循环状态嵌入视觉 Transformer 的表示层级，记忆容量与骨干宽度解耦；在 THUMOS14 与 SSv2 上，MeT-Large 相比同尺寸 ViT 分别提升 mAP 6.69、Top-1 26.91，持久状态比 TRecViT-Large 少 92.7%。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.41908",
-   "title": "RoboPSer: Reliable and Diverse Robotic Pen Spinning via Guided Model-to-Policy Refinement",
-   "authors": [
-    "Xueyi Liu",
-    "Haozhe Cui",
-    "Xizhe Feng",
-    "He Wang",
-    "Li Yi"
-   ],
-   "abstract": "Simulation-trained policies can fail entirely on real robots when dexterous manipulation requires precisely timed forces and contact transitions, even after actuator, delay, and contact calibration. We present a three-stage framework that advances such policies from zero success to reliable execution across ten pen-spinning tasks spanning rapid motion, changing frictional contacts, and geometrically constrained finger gaiting. The framework uses real-world experience to improve both the training simulator and the deployed controller. Offline human guidance and coarse-physics-guided analysis identify targeted corrections, which we optimize through physical trials to establish initial success. The resulting trajectories support learning a hybrid simulator with shared per-contact neural compensation, reducing contact-model mismatch and enabling policy refinement in simulation. The refined controller provides a stronger high-frequency feedback base, while its rollouts define a structured action representation for learning coordinated residual sequences through real-world reinforcement learning. This enables direct real-world optimization without further dynamics-model refinement. Across six dynamic and four slower tasks on two hand embodiments, mean success rises from 0% to 98% over 50 trials per task (all $\\geq 90\\%$, nine $\\geq 96\\%$, six 100%). Sustained rotation exceeds 20 minutes on selected tasks and 30 minutes ($268π$ radians) beyond pen spinning. Selected policies partially generalize zero-shot to new objects; 250-500 additional real-world rollouts yield 96-100% success on seven variants and 16+ minutes of continuous rotation on an eighth. These results suggest a practical sim-to-real path from zero success under direct transfer to reliable real-world execution of challenging, dynamic, contact-sensitive dexterous skills.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.CV"
-   ],
-   "published": "2026-11-30T18:59:48Z",
-   "updated": "2026-12-01T11:46:31Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "dexterous",
-    "manipulation",
-    "sim2real",
-    "RL"
-   ],
-   "ax_votes": 12,
-   "ax_visits": 192,
-   "heat": 31.2,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.38050",
@@ -4965,6 +4965,41 @@
    "thumb_h": 320
   },
   {
+   "id": "2611.38931",
+   "title": "Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning",
+   "authors": [
+    "Kien Do",
+    "Tu Nguyen",
+    "Vu-An Hoang",
+    "Cuong Pham",
+    "Trung Le",
+    "Khoat Than",
+    "Dieu Hoang Vu",
+    "Tuc Nguyen"
+   ],
+   "abstract": "Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on surrogate objectives and approximate advantage estimators, token-level optimization that overlooks trajectory-level dependencies, and predominantly on-policy training that restricts the utilization of offline data. We introduce \\textbf{Advantage Matching}, a general framework for KL-regularized RL that leverages the principled relationship between the policy ratio and the soft advantage to learn the optimal policy by aligning the two quantities. Our formulation yields a family of stable and flexible objectives that support critic-free optimization, trajectory-level reasoning, and seamless integration of off-policy and offline data. Empirical results on diverse mathematical reasoning and code generation benchmarks and model families show improvements in performance of our method compared to existing baselines.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-28T15:59:19Z",
+   "updated": "2026-11-28T15:59:19Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 9,
+   "ax_visits": 93,
+   "heat": 18.3,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2611.41415",
    "title": "StreamTAP3D: Streaming 3D Point Tracking with Hybrid Memory",
    "authors": [
@@ -5143,41 +5178,6 @@
     "zh": "IrisMix 用带双 LoRA 的 diffusion transformer 将参考妆容分解为裸脸、颜色与覆盖层，在源脸上组合后渲染为可编辑层，支持眼镜摘除与还原；在三个迁移基准上身份保持最佳，全妆分解渲染耗时不到 4 秒，反复编辑时未编辑区域漂移更小。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.38931",
-   "title": "Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning",
-   "authors": [
-    "Kien Do",
-    "Tu Nguyen",
-    "Vu-An Hoang",
-    "Cuong Pham",
-    "Trung Le",
-    "Khoat Than",
-    "Dieu Hoang Vu",
-    "Tuc Nguyen"
-   ],
-   "abstract": "Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on surrogate objectives and approximate advantage estimators, token-level optimization that overlooks trajectory-level dependencies, and predominantly on-policy training that restricts the utilization of offline data. We introduce \\textbf{Advantage Matching}, a general framework for KL-regularized RL that leverages the principled relationship between the policy ratio and the soft advantage to learn the optimal policy by aligning the two quantities. Our formulation yields a family of stable and flexible objectives that support critic-free optimization, trajectory-level reasoning, and seamless integration of off-policy and offline data. Empirical results on diverse mathematical reasoning and code generation benchmarks and model families show improvements in performance of our method compared to existing baselines.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-28T15:59:19Z",
-   "updated": "2026-11-28T15:59:19Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 9,
-   "ax_visits": 93,
-   "heat": 18.3,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.41757",
@@ -6403,6 +6403,99 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.40844",
+   "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+   "authors": [
+    "Weizhi Zhang",
+    "Wei-Chieh Huang",
+    "Yueqing Liang",
+    "Liwei Jiang",
+    "Zhengxiang Wang",
+    "Liangwei Yang",
+    "Zechen Li",
+    "Yuchen Wu",
+    "Haozhen Zhang",
+    "Yu Wang",
+    "Yuanchen Bei",
+    "Yue Zhou",
+    "Siqi Zhu",
+    "Henry Peng Zou",
+    "Jiahong Liu",
+    "Xinni Zhang",
+    "Paul Martin",
+    "Joseph Marvin Imperial",
+    "Yuyang Luo",
+    "Xiongxiao Xu",
+    "Baixiang Huang",
+    "Shanglin Wu",
+    "Lucas Resck",
+    "Yibo Wang",
+    "Yuqing Liu",
+    "Langzhou He",
+    "Chengze Li",
+    "Yuxin Tian",
+    "Kening Zheng",
+    "Enze Ma",
+    "Boi Huynh",
+    "Zheng Hui",
+    "Rui Yang",
+    "Tao Feng",
+    "Jie Yang",
+    "Shanghao Li",
+    "Haoran Wang",
+    "Wooseong Yang",
+    "Hanrong Zhang",
+    "Huanhuan Ma",
+    "Daye Yoon",
+    "Yaozu Wu",
+    "Shikan Lian",
+    "Xiaoqian Ruan",
+    "Fangxin Wang",
+    "Hyeonjeong Park",
+    "Hins Hu",
+    "Wenzhe Fan",
+    "Chen Wang",
+    "Yifan Wang",
+    "Jintao Huang",
+    "Yijun Wang",
+    "Haixin Wang",
+    "Yating Wu",
+    "Cheng Qian",
+    "Yifan Gu",
+    "Dongyuan Li",
+    "Song Wang",
+    "Aylin Caliskan",
+    "Jindong Wang",
+    "Xiao Luo",
+    "Yankai Chen",
+    "Kai Shu",
+    "Xue Liu",
+    "Yuexing Hao",
+    "Xiaomin Li",
+    "Philip S. Yu"
+   ],
+   "abstract": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchmarks for LLM personalization lack real user data spanning extended periods across various domains in real-world agentic settings, and typically reduce personalization to simplified tasks such as recommendation and fact retrieval. We introduce JARVIS-Bench, a new benchmark for evaluating personal intelligence agents, curated from real users' daily traces and augmented with synthetic trajectory expansions grounded in implicit-preference insights from surveys and structured personas. Specifically, JARVIS-Bench is built from participants who contributed 28 to 44 days of multimodal self-tracking logs, structured personas, and a 100-question implicit-preference survey spanning eight domains. JARVIS-Bench supports four downstream task surfaces: Implicit Preference Reasoning, Proactive Help Prediction, Emotion-Aware Modeling, and Cross-Domain Transfer, all consumed through a single uniform event iterator and evaluation pipeline with long-horizon user memory. We benchmark 54 LLMs from 11 model families (e.g., GPT, Claude, Gemini, Qwen, Grok) across a five-condition input ladder, ranging from no memory to lifelong memory. Results show that memory and model scaling improve personalization, yet current frontier models remain far from robust personal intelligence within the population covered by our dataset.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-11-30T10:11:31Z",
+   "updated": "2026-11-30T10:11:31Z",
+   "comment": "Published in NeurIPS 2026",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 45,
+   "heat": 11.5,
+   "sections": [],
+   "hf_upvotes": 4
+  },
+  {
    "id": "2611.39100",
    "title": "VideoVera: Verifiable Process Reward for Video Reasoning",
    "authors": [
@@ -6488,6 +6581,40 @@
     "zh": "FoundationCov 为前馈几何基础模型加入协方差预测，联合估计逐像素深度不确定性、完整 6-DoF 相对位姿协方差与相机内参协方差，在未校准的新数据集上协方差与观测误差一致，并提升不确定性感知的多视角重建和视觉惯性估计性能。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.38678",
+   "title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation",
+   "authors": [
+    "Jingyang Ou",
+    "Ziheng Chen",
+    "Hongzhou Zhu",
+    "Liangyu Yuan",
+    "Yicheng Ji",
+    "Wenbo Su",
+    "Bo Zheng",
+    "Chongxuan Li"
+   ],
+   "abstract": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-28T09:20:41Z",
+   "updated": "2026-11-28T09:20:41Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 56,
+   "heat": 10.6,
+   "sections": [],
+   "hf_upvotes": 2
   },
   {
    "id": "2611.39699",
@@ -7030,6 +7157,42 @@
    "sections": []
   },
   {
+   "id": "2611.40627",
+   "title": "Palimpsest: Spatial Belief Improvement through Self-Evolving Agents",
+   "authors": [
+    "Tianjun Gu",
+    "Shao Zeng",
+    "Ruixin Zhang",
+    "Chenghua Gong",
+    "Haoran Li",
+    "Haonan Wang",
+    "Yuan Xie",
+    "Jingyu Gong",
+    "Jingyun Zhang",
+    "Jun Wang",
+    "Rizen Guo",
+    "Lizhuang Ma",
+    "Shouhong Ding",
+    "Xin Tan"
+   ],
+   "abstract": "Spatial reasoning from video requires integrating partial observations across time and viewpoints. Missing objects and incorrect labels in the initial world can affect multiple answers about the same scene. We introduce Palimpsest, an agent that builds an executable spatial world before receiving any questions. The world links entity names and geometry to their supporting video observations. When an entity has weak support or a question exposes an unresolved reference, the agent revisits relevant views and writes accepted revisions back to the world. Spatial programs then compute answers from the revised records. Across 380 ReVSI scenes, Palimpsest scores 67.2, a gain of 19.9 points over direct video answering with the same model backbone. In a separate test of missing-object recovery, revisions triggered only by other questions improve the score by 7.21 points over the world before recovery. This amounts to 87% of the gain obtained when all questions are allowed to trigger recovery.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-30T07:55:22Z",
+   "updated": "2026-11-30T07:55:22Z",
+   "comment": "18 pages, including supplementary material",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 1,
+   "ax_visits": 42,
+   "heat": 9.2,
+   "sections": [],
+   "hf_upvotes": 4
+  },
+  {
    "id": "2611.41251",
    "title": "CoAgent3D: Relation-Guided Cooperative Repair for Agentic 3D Scene Reconstruction",
    "authors": [
@@ -7366,39 +7529,6 @@
    "hf_upvotes": 1
   },
   {
-   "id": "2611.38678",
-   "title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation",
-   "authors": [
-    "Jingyang Ou",
-    "Ziheng Chen",
-    "Hongzhou Zhu",
-    "Liangyu Yuan",
-    "Yicheng Ji",
-    "Wenbo Su",
-    "Bo Zheng",
-    "Chongxuan Li"
-   ],
-   "abstract": "Current few-step autoregressive video world models are predominantly distilled with Distribution Matching Distillation (DMD) from bidirectional teachers, which are architecturally mismatched with their causal students. Causal teachers avoid this mismatch, yet they have so far yielded weaker students. This gap is commonly attributed to the teacher's own poor sampling: errors accumulate over multi-step autoregressive generation and are thought to propagate from the teacher to the student. We challenge this belief with a simple observation: in DMD, the causal teacher never generates videos itself; it only scores student rollouts. Whereas sampling on clean context accumulates errors, scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring student rollouts under a clean yet drifted context. Motivated by this insight, we propose Causal Self Forcing (CSF), which lets a Diffusion-Forcing (DF) teacher score on-policy student rollouts under a heavily noised history context, where rollout errors are largely masked rather than propagated. Built on Wan2.2-5B, our few-step CSF student outperforms strictly matched distillation baselines with either bidirectional or causal teachers, and surpasses its own multi-step teacher. In minute-long generation, its advantage widens further, and it even matches or exceeds substantially larger world models.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-11-28T09:20:41Z",
-   "updated": "2026-11-28T09:20:41Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "world model"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 56,
-   "heat": 8.6,
-   "sections": []
-  },
-  {
    "id": "2611.33368",
    "title": "Searching Ultra-Long Videos with Decision Models",
    "authors": [
@@ -7631,42 +7761,6 @@
    "ax_visits": 42,
    "heat": 8.2,
    "sections": []
-  },
-  {
-   "id": "2611.40627",
-   "title": "Palimpsest: Spatial Belief Improvement through Self-Evolving Agents",
-   "authors": [
-    "Tianjun Gu",
-    "Shao Zeng",
-    "Ruixin Zhang",
-    "Chenghua Gong",
-    "Haoran Li",
-    "Haonan Wang",
-    "Yuan Xie",
-    "Jingyu Gong",
-    "Jingyun Zhang",
-    "Jun Wang",
-    "Rizen Guo",
-    "Lizhuang Ma",
-    "Shouhong Ding",
-    "Xin Tan"
-   ],
-   "abstract": "Spatial reasoning from video requires integrating partial observations across time and viewpoints. Missing objects and incorrect labels in the initial world can affect multiple answers about the same scene. We introduce Palimpsest, an agent that builds an executable spatial world before receiving any questions. The world links entity names and geometry to their supporting video observations. When an entity has weak support or a question exposes an unresolved reference, the agent revisits relevant views and writes accepted revisions back to the world. Spatial programs then compute answers from the revised records. Across 380 ReVSI scenes, Palimpsest scores 67.2, a gain of 19.9 points over direct video answering with the same model backbone. In a separate test of missing-object recovery, revisions triggered only by other questions improve the score by 7.21 points over the world before recovery. This amounts to 87% of the gain obtained when all questions are allowed to trigger recovery.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-30T07:55:22Z",
-   "updated": "2026-11-30T07:55:22Z",
-   "comment": "18 pages, including supplementary material",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 1,
-   "ax_visits": 42,
-   "heat": 8.2,
-   "sections": [],
-   "hf_upvotes": 3
   },
   {
    "id": "2611.41137",
@@ -8106,98 +8200,6 @@
    "tags": [],
    "ax_votes": 2,
    "ax_visits": 55,
-   "heat": 7.5,
-   "sections": []
-  },
-  {
-   "id": "2611.40844",
-   "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
-   "authors": [
-    "Weizhi Zhang",
-    "Wei-Chieh Huang",
-    "Yueqing Liang",
-    "Liwei Jiang",
-    "Zhengxiang Wang",
-    "Liangwei Yang",
-    "Zechen Li",
-    "Yuchen Wu",
-    "Haozhen Zhang",
-    "Yu Wang",
-    "Yuanchen Bei",
-    "Yue Zhou",
-    "Siqi Zhu",
-    "Henry Peng Zou",
-    "Jiahong Liu",
-    "Xinni Zhang",
-    "Paul Martin",
-    "Joseph Marvin Imperial",
-    "Yuyang Luo",
-    "Xiongxiao Xu",
-    "Baixiang Huang",
-    "Shanglin Wu",
-    "Lucas Resck",
-    "Yibo Wang",
-    "Yuqing Liu",
-    "Langzhou He",
-    "Chengze Li",
-    "Yuxin Tian",
-    "Kening Zheng",
-    "Enze Ma",
-    "Boi Huynh",
-    "Zheng Hui",
-    "Rui Yang",
-    "Tao Feng",
-    "Jie Yang",
-    "Shanghao Li",
-    "Haoran Wang",
-    "Wooseong Yang",
-    "Hanrong Zhang",
-    "Huanhuan Ma",
-    "Daye Yoon",
-    "Yaozu Wu",
-    "Shikan Lian",
-    "Xiaoqian Ruan",
-    "Fangxin Wang",
-    "Hyeonjeong Park",
-    "Hins Hu",
-    "Wenzhe Fan",
-    "Chen Wang",
-    "Yifan Wang",
-    "Jintao Huang",
-    "Yijun Wang",
-    "Haixin Wang",
-    "Yating Wu",
-    "Cheng Qian",
-    "Yifan Gu",
-    "Dongyuan Li",
-    "Song Wang",
-    "Aylin Caliskan",
-    "Jindong Wang",
-    "Xiao Luo",
-    "Yankai Chen",
-    "Kai Shu",
-    "Xue Liu",
-    "Yuexing Hao",
-    "Xiaomin Li",
-    "Philip S. Yu"
-   ],
-   "abstract": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchmarks for LLM personalization lack real user data spanning extended periods across various domains in real-world agentic settings, and typically reduce personalization to simplified tasks such as recommendation and fact retrieval. We introduce JARVIS-Bench, a new benchmark for evaluating personal intelligence agents, curated from real users' daily traces and augmented with synthetic trajectory expansions grounded in implicit-preference insights from surveys and structured personas. Specifically, JARVIS-Bench is built from participants who contributed 28 to 44 days of multimodal self-tracking logs, structured personas, and a 100-question implicit-preference survey spanning eight domains. JARVIS-Bench supports four downstream task surfaces: Implicit Preference Reasoning, Proactive Help Prediction, Emotion-Aware Modeling, and Cross-Domain Transfer, all consumed through a single uniform event iterator and evaluation pipeline with long-horizon user memory. We benchmark 54 LLMs from 11 model families (e.g., GPT, Claude, Gemini, Qwen, Grok) across a five-condition input ladder, ranging from no memory to lifelong memory. Results show that memory and model scaling improve personalization, yet current frontier models remain far from robust personal intelligence within the population covered by our dataset.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI"
-   ],
-   "published": "2026-11-30T10:11:31Z",
-   "updated": "2026-11-30T10:11:31Z",
-   "comment": "Published in NeurIPS 2026",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 45,
    "heat": 7.5,
    "sections": []
   },

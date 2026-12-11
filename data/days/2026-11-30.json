@@ -649,9 +649,9 @@
     "agents",
     "RL"
    ],
-   "ax_votes": 12,
+   "ax_votes": 13,
    "ax_visits": 218,
-   "heat": 73.8,
+   "heat": 74.8,
    "sections": [
     "rl"
    ],
@@ -954,60 +954,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.37735",
-   "title": "Reinforcement Learning for VLAs Requires Updating Only a Single Layer",
-   "authors": [
-    "Yueru Jia",
-    "Perry Dong",
-    "Dorsa Sadigh",
-    "Chelsea Finn",
-    "Shanghang Zhang"
-   ],
-   "abstract": "Online reinforcement learning (RL) has shown promise for improving vision-language-action (VLA) models and unlocking new manipulation capabilities. While selective VLA fine-tuning has been studied under supervised learning, the trainable capacity required during online RL remains less understood. Unlike behavior cloning on fixed demonstrations, the action distribution used to train the VLA continually evolves through environment interaction. This raises the question: How much of a pretrained VLA must remain trainable during online RL? To investigate this question, we conduct a systematic layer-wise study in an online RL framework, where the VLA is fine-tuned alongside an edit policy and critic. Across five LIBERO tasks, updating a single action expert layer of $π_{0.5}$ at higher relative depth achieves performance comparable to full VLA transformer-block fine-tuning, with several layers exhibiting competitive results. Further analyses show that individual components within a single layer can support online adaptation, while localized updates induce attention redistribution across downstream frozen layers, revealing changes in network computation beyond the updated layer. We observe similar trends across two additional VLA architectures, MolmoAct2 and GR00T-N1.6. On three real-world precision manipulation tasks, single-layer adaptation achieves 30/30 successful trials per task, matching full VLA fine-tuning under the same online RL framework.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-11-27T16:48:53Z",
-   "updated": "2026-11-27T16:48:53Z",
-   "comment": "",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLA",
-    "RL",
-    "robotics",
-    "manipulation"
-   ],
-   "ax_votes": 22,
-   "ax_visits": 187,
-   "heat": 40.7,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37735.jpg",
-   "thumb_w": 504,
-   "thumb_h": 440,
-   "summary": {
-    "en": "A layer-wise study of online RL for VLAs finds that updating only one action-expert layer of π0.5 matches full fine-tuning on five LIBERO tasks, generalizes to MolmoAct2 and GR00T-N1.6, and reaches 30/30 success per real-world precision manipulation task.",
-    "zh": "系统研究在线强化学习（online RL）中预训练 VLA 需保留多少可训练容量；在 LIBERO 五个任务上，仅更新 π0.5 单个 action expert 层即可达到全 VLA transformer-block 微调水平，并在 MolmoAct2、GR00T-N1.6 上趋势一致；真实精密操作任务中单层适配每任务 30/30 成功。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.36545",
    "title": "KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment",
    "authors": [
@@ -1060,6 +1006,120 @@
    "summary": {
     "en": "KVAE-3.0 offers audio/image/video tokenizers with diffusion-friendly latent spaces: the 48 kHz stereo VAE exceeds 70% win-rate over Stable Audio 3 and LTX-2.5; KVAE-2D-3.0 matches FLUX.2-VAE latent size with higher PSNR/SSIM; KVAE-3D-3.0 beats MiniMax-H3 in human preference.",
     "zh": "KVAE-3.0 是一组面向音频、图像、视频的 tokenizer，其潜空间便于后续扩散与流匹配去噪：48 kHz 立体声 VAE 以 50 Hz 潜频率在生成质量对比中对 Stable Audio 3 和 LTX-2.5 取得超过 70% 胜率；图像模型 KVAE-2D-3.0 与 FLUX.2-VAE 潜空间大小相当，但重建 PSNR 与 SSIM 更高、FID 收敛更快；视频模型 KVAE-3D-3.0 在空间上压缩 32 倍、时间上压缩 4 倍，并在人类偏好测试中优于 MiniMax-H3。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.25214",
+   "title": "Steering Automated Scientific Discovery via Audited Epistemic Exploration",
+   "authors": [
+    "Fangxu Yu",
+    "Tao Feng",
+    "Xuying Ning",
+    "Haolin Yang",
+    "Jiaxuan You",
+    "Tianyi Zhou"
+   ],
+   "abstract": "Scientific discovery requires revisiting the hypotheses in light of new evidence and identifying promising directions beyond those already explored. However, research agents often make claims that are not supported by their observations, explore a narrow hypothesis space, and retain beliefs despite recognizing conflicting evidence. These failures motivate the search for an explicit epistemic state that captures both beliefs about existing hypotheses and directions for further exploration. To this end, we propose Epistemic Compass (EpiCompass), a plug-and-play scaffold that maintains this state through an epistemic tree linking hypotheses, evidence, beliefs, and revisions. As an investigation progresses, EpiCompass reassesses the hypotheses explored against accumulated evidence and uses unresolved conflicts and unexplored directions to guide hypothesis generation. It selects candidates by anticipated epistemic gain, accounting for both refinement of existing hypotheses and expansion of the hypothesis space, and verifies the final conclusion against the accumulated evidence. Experimental results across three scientific discovery benchmarks and three LLM backbones demonstrate that EpiCompass consistently outperforms baselines, with further analyses showing reductions in errors of unsupported claims and failures to revise beliefs. Our code is available at https://github.com/tianyi-lab/EpiCompass.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-18T21:39:05Z",
+   "updated": "2026-11-22T05:39:28Z",
+   "comment": "Technical Report",
+   "code_url": "https://github.com/tianyi-lab/EpiCompass",
+   "listed": "2026-11-30",
+   "tags": [
+    "agents",
+    "reasoning",
+    "LLM",
+    "benchmark"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 14,
+   "ax_visits": 239,
+   "heat": 40.9,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/umd.edu.png",
+     "name": "University of Maryland, College Park",
+     "ror": "047s2c258"
+    },
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    },
+    {
+     "logo": "data/logos/mbzuai.ac.ae.png",
+     "name": "Mohamed bin Zayed University of Artificial Intelligence",
+     "ror": "0258gkt32"
+    }
+   ],
+   "thumb": "data/thumbs/2611.25214.jpg",
+   "thumb_w": 640,
+   "thumb_h": 349,
+   "summary": {
+    "en": "EpiCompass is a plug-and-play scaffold that maintains an epistemic tree of hypotheses, evidence, beliefs, and revisions, selecting candidates by anticipated epistemic gain; it outperforms baselines on three scientific discovery benchmarks with three LLM backbones.",
+    "zh": "EpiCompass 是可插拔脚手架，用认知树维护假说、证据、信念与修订，按预期认知增益挑选候选并核验结论；在 3 个科学发现基准、3 个 LLM 主干上均优于基线，并减少无依据断言与未修正信念的错误。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
+  },
+  {
+   "id": "2611.37735",
+   "title": "Reinforcement Learning for VLAs Requires Updating Only a Single Layer",
+   "authors": [
+    "Yueru Jia",
+    "Perry Dong",
+    "Dorsa Sadigh",
+    "Chelsea Finn",
+    "Shanghang Zhang"
+   ],
+   "abstract": "Online reinforcement learning (RL) has shown promise for improving vision-language-action (VLA) models and unlocking new manipulation capabilities. While selective VLA fine-tuning has been studied under supervised learning, the trainable capacity required during online RL remains less understood. Unlike behavior cloning on fixed demonstrations, the action distribution used to train the VLA continually evolves through environment interaction. This raises the question: How much of a pretrained VLA must remain trainable during online RL? To investigate this question, we conduct a systematic layer-wise study in an online RL framework, where the VLA is fine-tuned alongside an edit policy and critic. Across five LIBERO tasks, updating a single action expert layer of $π_{0.5}$ at higher relative depth achieves performance comparable to full VLA transformer-block fine-tuning, with several layers exhibiting competitive results. Further analyses show that individual components within a single layer can support online adaptation, while localized updates induce attention redistribution across downstream frozen layers, revealing changes in network computation beyond the updated layer. We observe similar trends across two additional VLA architectures, MolmoAct2 and GR00T-N1.6. On three real-world precision manipulation tasks, single-layer adaptation achieves 30/30 successful trials per task, matching full VLA fine-tuning under the same online RL framework.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-11-27T16:48:53Z",
+   "updated": "2026-11-27T16:48:53Z",
+   "comment": "",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLA",
+    "RL",
+    "robotics",
+    "manipulation"
+   ],
+   "ax_votes": 23,
+   "ax_visits": 187,
+   "heat": 41.7,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37735.jpg",
+   "thumb_w": 504,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A layer-wise study of online RL for VLAs finds that updating only one action-expert layer of π0.5 matches full fine-tuning on five LIBERO tasks, generalizes to MolmoAct2 and GR00T-N1.6, and reaches 30/30 success per real-world precision manipulation task.",
+    "zh": "系统研究在线强化学习（online RL）中预训练 VLA 需保留多少可训练容量；在 LIBERO 五个任务上，仅更新 π0.5 单个 action expert 层即可达到全 VLA transformer-block 微调水平，并在 MolmoAct2、GR00T-N1.6 上趋势一致；真实精密操作任务中单层适配每任务 30/30 成功。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1159,66 +1219,6 @@
     "zh": "Bowerbird 通过步骤级评估、反馈引导的策略演化和策略内化，让多模态智能体在长程视觉编码中实现自我进化：策略演化不更新参数，只保留能提升验证表现的修订；策略内化则把演化出的策略作为特权输入用于 SFT 和带密集步骤奖励的 RL。整体分数比基于结果的训练提升 18.8%，token 用量和交互轮数分别减少 31.8% 和 32.2%。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.25214",
-   "title": "Steering Automated Scientific Discovery via Audited Epistemic Exploration",
-   "authors": [
-    "Fangxu Yu",
-    "Tao Feng",
-    "Xuying Ning",
-    "Haolin Yang",
-    "Jiaxuan You",
-    "Tianyi Zhou"
-   ],
-   "abstract": "Scientific discovery requires revisiting the hypotheses in light of new evidence and identifying promising directions beyond those already explored. However, research agents often make claims that are not supported by their observations, explore a narrow hypothesis space, and retain beliefs despite recognizing conflicting evidence. These failures motivate the search for an explicit epistemic state that captures both beliefs about existing hypotheses and directions for further exploration. To this end, we propose Epistemic Compass (EpiCompass), a plug-and-play scaffold that maintains this state through an epistemic tree linking hypotheses, evidence, beliefs, and revisions. As an investigation progresses, EpiCompass reassesses the hypotheses explored against accumulated evidence and uses unresolved conflicts and unexplored directions to guide hypothesis generation. It selects candidates by anticipated epistemic gain, accounting for both refinement of existing hypotheses and expansion of the hypothesis space, and verifies the final conclusion against the accumulated evidence. Experimental results across three scientific discovery benchmarks and three LLM backbones demonstrate that EpiCompass consistently outperforms baselines, with further analyses showing reductions in errors of unsupported claims and failures to revise beliefs. Our code is available at https://github.com/tianyi-lab/EpiCompass.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-18T21:39:05Z",
-   "updated": "2026-11-22T05:39:28Z",
-   "comment": "Technical Report",
-   "code_url": "https://github.com/tianyi-lab/EpiCompass",
-   "listed": "2026-11-30",
-   "tags": [
-    "agents",
-    "reasoning",
-    "LLM",
-    "benchmark"
-   ],
-   "hf_upvotes": 3,
-   "ax_votes": 14,
-   "ax_visits": 239,
-   "heat": 40.9,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/umd.edu.png",
-     "name": "University of Maryland, College Park",
-     "ror": "047s2c258"
-    },
-    {
-     "logo": "data/logos/illinois.edu.png",
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28"
-    },
-    {
-     "logo": "data/logos/mbzuai.ac.ae.png",
-     "name": "Mohamed bin Zayed University of Artificial Intelligence",
-     "ror": "0258gkt32"
-    }
-   ],
-   "thumb": "data/thumbs/2611.25214.jpg",
-   "thumb_w": 640,
-   "thumb_h": 349,
-   "summary": {
-    "en": "EpiCompass is a plug-and-play scaffold that maintains an epistemic tree of hypotheses, evidence, beliefs, and revisions, selecting candidates by anticipated epistemic gain; it outperforms baselines on three scientific discovery benchmarks with three LLM backbones.",
-    "zh": "EpiCompass 是可插拔脚手架，用认知树维护假说、证据、信念与修订，按预期认知增益挑选候选并核验结论；在 3 个科学发现基准、3 个 LLM 主干上均优于基线，并减少无依据断言与未修正信念的错误。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "hf"
   },
   {
    "id": "2611.03850",
@@ -1340,71 +1340,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.37359",
-   "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
-   "authors": [
-    "Ming Lin",
-    "Li Yin",
-    "Zehuan Huang",
-    "Yuzhen Wang",
-    "Yang-Tian Sun",
-    "Haoran Feng",
-    "Jianyi Zhang",
-    "Zhenghao Song",
-    "Hongxing Fan",
-    "Yan-Pei Cao",
-    "Lu Sheng"
-   ],
-   "abstract": "Code-driven world models use coding agents and engines to control world evolution, while video models synthesize appearance. However, persistent world state alone does not ensure consistent appearance beyond a streaming renderer's recent context. We present MemoRenderer, a generative world renderer with geometry-aligned visual memory. Engine-provided normal and instance maps constrain scene structure, while world coordinate maps (WCMs) and instance-level canonical coordinate maps (CCMs) establish surface correspondences across viewpoints and object motion. Code-driven retrieval uses these correspondences to select historical patches as memory context, achieving better appearance consistency than learnable memory baselines under the same conditioning. To avoid searching an ever-growing history, a persistent, instance-based memory bank deduplicates historical observations and stores key-value entries from completed chunks. Subsequent chunks search only this bank, reducing retrieval overhead during inference. We introduce CodeMemBench to evaluate visual memory in static scenes and dynamic code-driven worlds. Experiments show improved contextual appearance consistency over recent generative renderers.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-27T12:33:53Z",
-   "updated": "2026-11-27T12:33:53Z",
-   "comment": "18 pages, including supplementary material. Ming Lin and Li Yin contributed equally. Project page: https://dantargaryen.github.io/memorenderer-project-page/",
-   "listed": "2026-11-30",
-   "listed_by": "hf",
-   "tags": [
-    "world model",
-    "image generation",
-    "retrieval",
-    "code"
-   ],
-   "hf_upvotes": 19,
-   "ax_votes": 2,
-   "ax_visits": 104,
-   "heat": 31.4,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Beihang University",
-     "ror": "00wk2mp56"
-    },
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    },
-    {
-     "name": "Central University of Finance and Economics",
-     "ror": "008e3hf02"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37359.jpg",
-   "thumb_w": 640,
-   "thumb_h": 417,
-   "summary": {
-    "en": "MemoRenderer constrains scene structure with engine-provided normal and instance maps, aligns surfaces via world and instance canonical coordinate maps, and retrieves historical patches from a persistent instance-based memory bank, improving appearance consistency over recent generative renderers on CodeMemBench.",
-    "zh": "MemoRenderer 借助引擎提供的法线与实例图约束场景结构，用世界坐标图与实例级规范坐标图建立跨视角与物体运动的表面对应，并结合代码驱动的检索从实例化持久记忆库选取历史 patch 作为视觉记忆，在 CodeMemBench 上相比近期生成渲染器提升了外观一致性。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.35765",
    "title": "Agent Learning from Single-Feedback Deployment Experience",
    "authors": [
@@ -1484,6 +1419,71 @@
    },
    "summary_source": "deepseek-flash",
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.37359",
+   "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+   "authors": [
+    "Ming Lin",
+    "Li Yin",
+    "Zehuan Huang",
+    "Yuzhen Wang",
+    "Yang-Tian Sun",
+    "Haoran Feng",
+    "Jianyi Zhang",
+    "Zhenghao Song",
+    "Hongxing Fan",
+    "Yan-Pei Cao",
+    "Lu Sheng"
+   ],
+   "abstract": "Code-driven world models use coding agents and engines to control world evolution, while video models synthesize appearance. However, persistent world state alone does not ensure consistent appearance beyond a streaming renderer's recent context. We present MemoRenderer, a generative world renderer with geometry-aligned visual memory. Engine-provided normal and instance maps constrain scene structure, while world coordinate maps (WCMs) and instance-level canonical coordinate maps (CCMs) establish surface correspondences across viewpoints and object motion. Code-driven retrieval uses these correspondences to select historical patches as memory context, achieving better appearance consistency than learnable memory baselines under the same conditioning. To avoid searching an ever-growing history, a persistent, instance-based memory bank deduplicates historical observations and stores key-value entries from completed chunks. Subsequent chunks search only this bank, reducing retrieval overhead during inference. We introduce CodeMemBench to evaluate visual memory in static scenes and dynamic code-driven worlds. Experiments show improved contextual appearance consistency over recent generative renderers.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-27T12:33:53Z",
+   "updated": "2026-11-27T12:33:53Z",
+   "comment": "18 pages, including supplementary material. Ming Lin and Li Yin contributed equally. Project page: https://dantargaryen.github.io/memorenderer-project-page/",
+   "listed": "2026-11-30",
+   "listed_by": "hf",
+   "tags": [
+    "world model",
+    "image generation",
+    "retrieval",
+    "code"
+   ],
+   "hf_upvotes": 19,
+   "ax_votes": 2,
+   "ax_visits": 104,
+   "heat": 31.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Beihang University",
+     "ror": "00wk2mp56"
+    },
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "name": "Central University of Finance and Economics",
+     "ror": "008e3hf02"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37359.jpg",
+   "thumb_w": 640,
+   "thumb_h": 417,
+   "summary": {
+    "en": "MemoRenderer constrains scene structure with engine-provided normal and instance maps, aligns surfaces via world and instance canonical coordinate maps, and retrieves historical patches from a persistent instance-based memory bank, improving appearance consistency over recent generative renderers on CodeMemBench.",
+    "zh": "MemoRenderer 借助引擎提供的法线与实例图约束场景结构，用世界坐标图与实例级规范坐标图建立跨视角与物体运动的表面对应，并结合代码驱动的检索从实例化持久记忆库选取历史 patch 作为视觉记忆，在 CodeMemBench 上相比近期生成渲染器提升了外观一致性。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.37854",
@@ -2366,31 +2366,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.37474",
-   "title": "JAMS: Optimizing Training-Free Decision Models with Judge-Gated Agentic Middleware Search",
-   "authors": [
-    "Hu Tu",
-    "Zhen Zhao",
-    "Linjian Meng",
-    "Yuqi Fang"
-   ],
-   "abstract": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release of Jev has drawn wide attention to this model class. Training-free methods build such models directly from off-the-shelf language models, so that practitioners can use increasingly capable base models immediately, without collecting data or training. Existing training-free methods, however, only adapt the base model to the decision format through a fixed, hand-designed procedure and leave the procedure itself unoptimized, although this choice alone substantially changes decision quality and cost. We propose Judge-gated Agentic Middleware Search (JAMS), which treats the decision procedure as the object of optimization: a coding agent iteratively proposes and refines candidate procedures, an independent judge admits only candidates that genuinely rely on the model rather than on task-specific rules, and the search retains the candidates with the best quality-efficiency trade-offs. A single procedure discovered on one model transfers unchanged to five open models and six unseen tasks, raising the average score from 51.9% for LLM2Jev to 60.0% while running 5.3 times faster, and attains the highest average score among all evaluated training-free methods on every model.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-11-27T13:53:34Z",
-   "updated": "2026-11-27T13:53:34Z",
-   "comment": "19 pages",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 7,
-   "ax_visits": 101,
-   "heat": 17.1,
-   "sections": []
-  },
-  {
    "id": "2611.36888",
    "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
    "authors": [
@@ -2437,6 +2412,31 @@
     "zh": "DSArena 是评估 LLM 作为数据科学 agent 的在线平台，用户提交任务和数据集，在随机 A/B 匿名位置上比较两个完整分析并投票；用 Bradley–Terry 模型对 779 名用户、12 个 LLM 的 2038 次投票建模，Claude Opus 5 排名第一，其后是 GPT-5.6 Sol 和 DeepSeek V4.1 Flash。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.37474",
+   "title": "JAMS: Optimizing Training-Free Decision Models with Judge-Gated Agentic Middleware Search",
+   "authors": [
+    "Hu Tu",
+    "Zhen Zhao",
+    "Linjian Meng",
+    "Yuqi Fang"
+   ],
+   "abstract": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release of Jev has drawn wide attention to this model class. Training-free methods build such models directly from off-the-shelf language models, so that practitioners can use increasingly capable base models immediately, without collecting data or training. Existing training-free methods, however, only adapt the base model to the decision format through a fixed, hand-designed procedure and leave the procedure itself unoptimized, although this choice alone substantially changes decision quality and cost. We propose Judge-gated Agentic Middleware Search (JAMS), which treats the decision procedure as the object of optimization: a coding agent iteratively proposes and refines candidate procedures, an independent judge admits only candidates that genuinely rely on the model rather than on task-specific rules, and the search retains the candidates with the best quality-efficiency trade-offs. A single procedure discovered on one model transfers unchanged to five open models and six unseen tasks, raising the average score from 51.9% for LLM2Jev to 60.0% while running 5.3 times faster, and attains the highest average score among all evaluated training-free methods on every model.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-27T13:53:34Z",
+   "updated": "2026-11-27T13:53:34Z",
+   "comment": "19 pages",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 7,
+   "ax_visits": 101,
+   "heat": 17.1,
+   "sections": []
   },
   {
    "id": "2611.37142",
