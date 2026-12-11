@@ -163,9 +163,9 @@
     "zh": "研究RL后训练产生的rollout中保留多少知识，发现直接用最大似然拟合归档rollout（maximum likelihood replay），不区分对错、按生成顺序回放，即可复现在线RL的性能，单次更新即可追踪完整学习曲线。"
    },
    "summary_source": "deepseek-flash",
-   "ax_votes": 156,
+   "ax_votes": 157,
    "ax_visits": 1742,
-   "heat": 330.2,
+   "heat": 331.2,
    "orgs": [
     {
      "name": "Tufa Labs"
@@ -365,6 +365,56 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.32067",
+   "title": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
+   "authors": [
+    "Sirui Liang",
+    "Xuanlong Yu",
+    "Longfei Liu",
+    "Xiaodong Cun",
+    "Xi Shen"
+   ],
+   "abstract": "We propose LoopDVR, a framework for converting pretrained Transformer-based dense visual recognition models into parameter-efficient looped networks. Rather than reducing the network width or depth directly, LoopDVR reuses Transformer blocks across layers in both the ViT backbone and Transformer decoder, reducing the number of parameters while retaining the original computational structure. However, naively sharing parameters can disrupt the distinct transformations learned at different depths. To address this challenge, we identify suitable sharing groups based on inter-layer representation dissimilarity and keep the final backbone block independent for multi-scale feature construction. We then initialize each shared backbone block with the pretrained weights of its group's terminal layer to better preserve the learned representations. An independent Loop Adapter at each layer further helps retain depth-specific transformations within shared blocks. Subsequently, we distill visual representations into the looped backbone and integrate it with a looped decoder for task-specific training. Experiments demonstrate that LoopDVR achieves the best accuracy--parameter trade-offs across dense recognition tasks. Compared with the reference models, it reduces parameters by approximately 28% while maintaining competitive accuracy. Notably, LoopDet-S achieves 50.9 box AP with only 7.0M parameters, highlighting its effectiveness in compact models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T06:55:42Z",
+   "updated": "2026-11-24T06:55:42Z",
+   "comment": "Project page: https://siruuui.github.io/LoopDVR/ ; Github Repo: https://github.com/Intellindust-AI-Lab/LoopDVR",
+   "code_url": "https://github.com/Intellindust-AI-Lab/LoopDVR",
+   "tags": [
+    "efficiency",
+    "detection",
+    "segmentation",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "LoopDVR reuses Transformer blocks across ViT backbone and decoder layers via representation-dissimilarity-based sharing groups, terminal-layer initialization, and per-layer Loop Adapters; it cuts parameters ~28% at comparable accuracy, with LoopDet-S reaching 50.9 box AP using 7.0M parameters.",
+    "zh": "LoopDVR 按层间表示差异划分共享组，将 ViT 骨干与 Transformer 解码器中的块跨层复用，并以组末层预训练权重初始化、配合逐层 Loop Adapter 保留深度特有变换，再经表示蒸馏训练；参数减少约 28% 且精度相当，LoopDet-S 以 7.0M 参数取得 50.9 box AP。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 11,
+   "ax_votes": 38,
+   "ax_visits": 439,
+   "heat": 92.9,
+   "orgs": [
+    {
+     "name": "Great Bay University",
+     "ror": "01hdgge16"
+    },
+    {
+     "name": "Intellindust AI Lab"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32067.jpg",
+   "thumb_w": 640,
+   "thumb_h": 292,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.28947",
    "title": "Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
    "authors": [
@@ -422,56 +472,6 @@
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.32067",
-   "title": "LoopDVR: Looped Transformer for Efficient Dense Visual Recognition",
-   "authors": [
-    "Sirui Liang",
-    "Xuanlong Yu",
-    "Longfei Liu",
-    "Xiaodong Cun",
-    "Xi Shen"
-   ],
-   "abstract": "We propose LoopDVR, a framework for converting pretrained Transformer-based dense visual recognition models into parameter-efficient looped networks. Rather than reducing the network width or depth directly, LoopDVR reuses Transformer blocks across layers in both the ViT backbone and Transformer decoder, reducing the number of parameters while retaining the original computational structure. However, naively sharing parameters can disrupt the distinct transformations learned at different depths. To address this challenge, we identify suitable sharing groups based on inter-layer representation dissimilarity and keep the final backbone block independent for multi-scale feature construction. We then initialize each shared backbone block with the pretrained weights of its group's terminal layer to better preserve the learned representations. An independent Loop Adapter at each layer further helps retain depth-specific transformations within shared blocks. Subsequently, we distill visual representations into the looped backbone and integrate it with a looped decoder for task-specific training. Experiments demonstrate that LoopDVR achieves the best accuracy--parameter trade-offs across dense recognition tasks. Compared with the reference models, it reduces parameters by approximately 28% while maintaining competitive accuracy. Notably, LoopDet-S achieves 50.9 box AP with only 7.0M parameters, highlighting its effectiveness in compact models.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T06:55:42Z",
-   "updated": "2026-11-24T06:55:42Z",
-   "comment": "Project page: https://siruuui.github.io/LoopDVR/ ; Github Repo: https://github.com/Intellindust-AI-Lab/LoopDVR",
-   "code_url": "https://github.com/Intellindust-AI-Lab/LoopDVR",
-   "tags": [
-    "efficiency",
-    "detection",
-    "segmentation",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "LoopDVR reuses Transformer blocks across ViT backbone and decoder layers via representation-dissimilarity-based sharing groups, terminal-layer initialization, and per-layer Loop Adapters; it cuts parameters ~28% at comparable accuracy, with LoopDet-S reaching 50.9 box AP using 7.0M parameters.",
-    "zh": "LoopDVR 按层间表示差异划分共享组，将 ViT 骨干与 Transformer 解码器中的块跨层复用，并以组末层预训练权重初始化、配合逐层 Loop Adapter 保留深度特有变换，再经表示蒸馏训练；参数减少约 28% 且精度相当，LoopDet-S 以 7.0M 参数取得 50.9 box AP。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 11,
-   "ax_votes": 38,
-   "ax_visits": 439,
-   "heat": 92.9,
-   "orgs": [
-    {
-     "name": "Great Bay University",
-     "ror": "01hdgge16"
-    },
-    {
-     "name": "Intellindust AI Lab"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32067.jpg",
-   "thumb_w": 640,
-   "thumb_h": 292,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
   },
   {
    "id": "2611.32884",
@@ -1622,10 +1622,10 @@
     "multimodal",
     "diffusion"
    ],
-   "hf_upvotes": 17,
+   "hf_upvotes": 18,
    "ax_votes": 11,
    "ax_visits": 154,
-   "heat": 43.4,
+   "heat": 44.4,
    "orgs": [
     {
      "logo": "data/logos/adobe.com.png",
