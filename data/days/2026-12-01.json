@@ -29,9 +29,9 @@
     "LLM",
     "efficiency"
    ],
-   "ax_votes": 563,
+   "ax_votes": 564,
    "ax_visits": 9955,
-   "heat": 1558.5,
+   "heat": 1559.5,
    "sections": [],
    "orgs": [
     {
@@ -513,6 +513,54 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.41582",
+   "title": "Mixture of Looped Modalities",
+   "authors": [
+    "Pedro M. P. Curvo",
+    "Mohammad Mahdi Derakhshani",
+    "Gertjan J. Burghouts",
+    "Jan-Willem van de Meent",
+    "Cees G. M. Snoek"
+   ],
+   "abstract": "Multimodal transformers usually pass every token through the same blocks the same number of times. Mixture-of-Transformers relaxes this by giving each modality its own weights, yet all modalities still share one depth. Looped transformers make that depth adjustable at inference by reusing their blocks, but a looped multimodal core still advances every modality together. Combining the two, we introduce Mixture of Looped Modalities (MoLo), a generative transformer that unties depth across modalities by reusing each modality's core weights on its own depth grid, while joint attention lets an advancing modality read the others' latest state. Because training samples the grids independently and supervises every pass of the generated modality toward its own target, one checkpoint runs any number of loops per modality without retraining. We train one model with 188M trainable parameters for text-to-image and image-to-text generation with continuous flows and ask where depth helps. In both directions, the generated modality improves with more loops, whereas the conditioning modality needs at most one. On five prompt-following benchmarks, MoLo, which also performs image-to-text generation, has a higher average than 13 of 15 published text-to-image generators, including all four above 6B parameters, while using under 3% of their parameters.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-30T16:38:30Z",
+   "updated": "2026-11-30T16:38:30Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "efficiency",
+    "image generation",
+    "LLM"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 87,
+   "ax_visits": 895,
+   "heat": 178.5,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "University of Amsterdam"
+    },
+    {
+     "name": "TNO"
+    }
+   ],
+   "thumb": "data/thumbs/2611.41582.jpg",
+   "thumb_w": 640,
+   "thumb_h": 396,
+   "summary": {
+    "en": "MoLo reuses each modality's core weights on its own depth grid with joint attention; a 188M-parameter model beats 13 of 15 published text-to-image generators, including all four 6B+ models, using under 3% of their parameters.",
+    "zh": "MoLo 让每个模态在各自的深度网格上复用核心权重，并通过联合注意力读取其他模态的最新状态；188M 参数模型在五个提示跟随基准上平均得分超过 15 个已发表文生图生成器中的 13 个（含全部 4 个 6B+ 模型），参数量不足其 3%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.41659",
    "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
    "authors": [
@@ -577,54 +625,6 @@
    "summary": {
     "en": "ScreenSpot-Efficiency (SS-E) benchmarks GUI grounding efficiency with 9,160 real screen-recording tasks annotated with human expert times, plus the H-GATE accuracy-latency metric; evaluating 38 models shows agents lag humans on small targets and complex interfaces, and extended reasoning and zooming usually hurt efficiency.",
     "zh": "构建 ScreenSpot-Efficiency（SS-E）基准，含 9,160 个来自真实屏幕录制的 GUI grounding 任务，并为每个任务标注人类专家完成时间，同时提出 H-GATE 指标联合衡量准确率与延迟；在 38 个模型、87 种推理配置上评估发现，现有 agent 在简单任务上接近人类，但在小目标、复杂界面和严格时限任务上明显落后，扩展推理与缩放通常降低效率。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.41582",
-   "title": "Mixture of Looped Modalities",
-   "authors": [
-    "Pedro M. P. Curvo",
-    "Mohammad Mahdi Derakhshani",
-    "Gertjan J. Burghouts",
-    "Jan-Willem van de Meent",
-    "Cees G. M. Snoek"
-   ],
-   "abstract": "Multimodal transformers usually pass every token through the same blocks the same number of times. Mixture-of-Transformers relaxes this by giving each modality its own weights, yet all modalities still share one depth. Looped transformers make that depth adjustable at inference by reusing their blocks, but a looped multimodal core still advances every modality together. Combining the two, we introduce Mixture of Looped Modalities (MoLo), a generative transformer that unties depth across modalities by reusing each modality's core weights on its own depth grid, while joint attention lets an advancing modality read the others' latest state. Because training samples the grids independently and supervises every pass of the generated modality toward its own target, one checkpoint runs any number of loops per modality without retraining. We train one model with 188M trainable parameters for text-to-image and image-to-text generation with continuous flows and ask where depth helps. In both directions, the generated modality improves with more loops, whereas the conditioning modality needs at most one. On five prompt-following benchmarks, MoLo, which also performs image-to-text generation, has a higher average than 13 of 15 published text-to-image generators, including all four above 6B parameters, while using under 3% of their parameters.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-30T16:38:30Z",
-   "updated": "2026-11-30T16:38:30Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "hf",
-   "tags": [
-    "multimodal",
-    "efficiency",
-    "image generation",
-    "LLM"
-   ],
-   "hf_upvotes": 2,
-   "ax_votes": 87,
-   "ax_visits": 895,
-   "heat": 178.5,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "University of Amsterdam"
-    },
-    {
-     "name": "TNO"
-    }
-   ],
-   "thumb": "data/thumbs/2611.41582.jpg",
-   "thumb_w": 640,
-   "thumb_h": 396,
-   "summary": {
-    "en": "MoLo reuses each modality's core weights on its own depth grid with joint attention; a 188M-parameter model beats 13 of 15 published text-to-image generators, including all four 6B+ models, using under 3% of their parameters.",
-    "zh": "MoLo 让每个模态在各自的深度网格上复用核心权重，并通过联合注意力读取其他模态的最新状态；188M 参数模型在五个提示跟随基准上平均得分超过 15 个已发表文生图生成器中的 13 个（含全部 4 个 6B+ 模型），参数量不足其 3%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -937,17 +937,18 @@
     "Xinyu Zhang",
     "Zongliang Wu",
     "Zhongzhi Zhang",
+    "Yun Luo",
     "Yafu Li",
     "Yu Cheng"
    ],
-   "abstract": "Looped Transformers scale computational depth at a fixed parameter count, yet their key--value (KV) cache grows linearly with recursion depth under standard attention. Because recursions process the same sequence, their KV representations may encode shared and recursion-specific information. By learning memory-sharing policies during pretraining, we find that under simulated storage pressure, early KV representations are broadly reused while intermediate representations remain useful. This motivates separating KV representations into a shared base and compact stage-specific latents. Extending base sharing across physical layers improves model quality while reducing KV storage. We propose Token-Anchored Latent Attention (TALA), which derives a single base latent from each token's initial representation, shares it across all layers and recursions, and complements it with compact stage latents. Each physical layer decodes the base and current stage into keys and values and adds them before attention. Compared with vanilla looped Transformers in equal-token pretraining, TALA achieves approximately $12\\times$ KV cache compression and uses 28.4% fewer training FLOPs, while attaining lower validation NLL and higher mean scores on commonsense and RULER-NIAH benchmarks. Our IsoFLOPs scaling experiments demonstrate consistent superiority over all three baselines across budgets, with no predicted crossover in fitted compute-optimal frontiers. Training trajectories show that TALA achieves $1.92\\times$ the training compute efficiency of vanilla looped Transformers at a matched training NLL. Its advantages grow under aggressive KV compression and extend to conventional Transformers. Our mechanistic analyses suggest that shared token latents absorb reusable token-specific matching functions, reducing representational redundancy and freeing stage latent capacity for contextual information.",
+   "abstract": "Looped Transformers increase computational depth at a fixed parameter count, but their key--value (KV) cache grows linearly with recursion depth. To investigate what can be shared, we learn to combine KV histories across recursions during pretraining. Under simulated storage pressure, later recursions favor early histories while retaining intermediate ones, motivating a shared base latent with compact stage-specific latents. Surprisingly, extending base sharing across physical layers improves quality while reducing KV storage; deriving the base directly from token embeddings works best. Our key insight is that KV representations can share token-dependent features across layers and recursions, freeing stage-specific capacity for contextual refinement. We introduce Token-Anchored Latent Attention (TALA), which shares one token-derived base latent across all layers and recursions. Each layer execution derives a compact stage latent from the current hidden state; layer-specific projections of the base and stage are summed to form keys and values. With $12\\times$ KV cache compression, TALA surpasses vanilla looped Transformers in language modeling and downstream performance. Compute-optimal scaling experiments show lower validation loss than all three baselines across all four compute budgets and along fitted scaling curves. These gains persist in 100B-token pretraining of 1.2B-parameter models: TALA reaches the same training loss with 46.7% fewer FLOPs than looped Transformers with multi-head latent attention at matched KV budgets, while achieving lower final validation loss and stronger commonsense and RULER results. Its advantages hold across recursion depths, grow under tighter KV budgets, and extend to conventional Transformers.",
    "primary": "cs.CL",
    "categories": [
     "cs.CL"
    ],
    "published": "2026-11-29T14:18:28Z",
-   "updated": "2026-11-29T14:18:28Z",
-   "comment": "",
+   "updated": "2026-12-10T09:16:27Z",
+   "comment": "29 pages. v2 adds 1.2B-parameter pretraining on 100B tokens, practical training and inference efficiency benchmarks, and expanded analyses. Code: https://github.com/ddshif/TALA",
    "listed": "2026-12-01",
    "listed_by": "hf",
    "tags": [
@@ -994,7 +995,8 @@
     "en": "Token-Anchored Latent Attention (TALA) splits each token's KV into a shared base latent and compact stage latents, achieving ~12x KV cache compression and 28.4% fewer training FLOPs while beating vanilla looped Transformers on validation NLL and benchmarks.",
     "zh": "Token-Anchored Latent Attention (TALA) 将每个 token 的 KV 拆成跨层跨递归共享的 base latent 与紧凑的 stage latent，实现约 12 倍 KV cache 压缩、训练 FLOPs 减少 28.4%，并在验证 NLL 与常识、RULER-NIAH 上优于 vanilla looped Transformer。"
    },
-   "summary_source": "deepseek-flash"
+   "summary_source": "deepseek-flash",
+   "code_url": "https://github.com/ddshif/TALA"
   },
   {
    "id": "2611.41797",
@@ -1422,74 +1424,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.41901",
-   "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
-   "authors": [
-    "Zisu Huang",
-    "Zicong Zhang",
-    "Jingwen Xu",
-    "Rui Wang",
-    "Yifan Yang",
-    "Muzhao Tian",
-    "Xuemei Gao",
-    "Qi Dai",
-    "Bei Liu",
-    "Kai Qiu",
-    "Dongdong Chen",
-    "Xiaoqing Zheng",
-    "Chong Luo"
-   ],
-   "abstract": "Data-centric recursive self-improvement (RSI) seeks to improve a model by repeatedly turning its evolving behavior into new training data. For tool-using agents, sustaining this process is more difficult because the data are executable environments: each round must preserve a coherent and tight connection from observed behavior to training intent, executable realization, and realized learning outcomes. Our analysis finds that even a capable agent frequently loses this connection, showing an incomplete understanding of model behavior, unfaithful implementation of intended environments, and ineffective use of feedback across iterations. To address these challenges, we introduce \\method{}, a framework that organizes environment evolution around traceable training targets. It combines a traceable behavioral map to expose recurring patterns, iterative environment construction to faithfully realize training targets as executable environments, and target-conditioned context refinement to facilitate accumulated feedback utilization. This turns environment generation from a sequence of isolated attempts into a closed-loop data improvement process that adapts as the target model changes. Extensive experiments on $τ^2$-Bench, BFCL-v4, and AppWorld show that \\method{} yields substantial improvements in the target model's performance, while the vanilla agent baseline shows no consistent improvement trend.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-30T18:59:23Z",
-   "updated": "2026-12-03T02:41:00Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "agents",
-    "RL",
-    "benchmark"
-   ],
-   "ax_votes": 6,
-   "ax_visits": 234,
-   "heat": 76.4,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 47,
-   "orgs": [
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "logo": "data/logos/microsoft.com.png",
-     "name": "Microsoft"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "logo": "data/logos/harvard.edu.png",
-     "name": "Harvard University",
-     "ror": "03vek6s52"
-    }
-   ],
-   "thumb": "data/thumbs/2611.41901.jpg",
-   "thumb_w": 640,
-   "thumb_h": 384,
-   "summary": {
-    "en": "EnvOpt turns agent environment generation into a closed-loop process via a traceable behavioral map, iterative environment construction, and target-conditioned context refinement, substantially improving target models on τ²-Bench, BFCL-v4, and AppWorld while the vanilla baseline shows no consistent gains.",
-    "zh": "EnvOpt 将工具智能体训练中的环境生成组织为闭环流程，结合可追踪行为图谱、迭代式环境构建与目标条件上下文精炼；在 τ²-Bench、BFCL-v4 和 AppWorld 上，该方法使目标模型性能大幅提升，而普通智能体基线没有稳定的提升趋势。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.41846",
    "title": "Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
    "authors": [
@@ -1569,6 +1503,74 @@
    "summary": {
     "en": "Harness$^2$ uses a coding agent to build VLMs' deployment harness, training RL-expert visuomotor skills and visual localizers per stage; it raises average success on eight RoboDojo tasks from 38.5% to 69.0% and beats a VLA trained on 100 real demos per task on dual-arm insertion without real-robot demonstrations.",
     "zh": "Harness$^2$ 让编码智能体自动为 VLM 机器人搭建执行框架：对 VLM 难以控制的阶段训练基于 RL 专家的视觉运动技能，对难以精确感知的阶段训练视觉定位器；在 8 个 RoboDojo 精细任务上平均成功率从 38.5% 提升到 69.0%，真实双臂机器人上无需真机示范即超过每任务 100 条真机示教学的 VLA。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.41901",
+   "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+   "authors": [
+    "Zisu Huang",
+    "Zicong Zhang",
+    "Jingwen Xu",
+    "Rui Wang",
+    "Yifan Yang",
+    "Muzhao Tian",
+    "Xuemei Gao",
+    "Qi Dai",
+    "Bei Liu",
+    "Kai Qiu",
+    "Dongdong Chen",
+    "Xiaoqing Zheng",
+    "Chong Luo"
+   ],
+   "abstract": "Data-centric recursive self-improvement (RSI) seeks to improve a model by repeatedly turning its evolving behavior into new training data. For tool-using agents, sustaining this process is more difficult because the data are executable environments: each round must preserve a coherent and tight connection from observed behavior to training intent, executable realization, and realized learning outcomes. Our analysis finds that even a capable agent frequently loses this connection, showing an incomplete understanding of model behavior, unfaithful implementation of intended environments, and ineffective use of feedback across iterations. To address these challenges, we introduce \\method{}, a framework that organizes environment evolution around traceable training targets. It combines a traceable behavioral map to expose recurring patterns, iterative environment construction to faithfully realize training targets as executable environments, and target-conditioned context refinement to facilitate accumulated feedback utilization. This turns environment generation from a sequence of isolated attempts into a closed-loop data improvement process that adapts as the target model changes. Extensive experiments on $τ^2$-Bench, BFCL-v4, and AppWorld show that \\method{} yields substantial improvements in the target model's performance, while the vanilla agent baseline shows no consistent improvement trend.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-30T18:59:23Z",
+   "updated": "2026-12-03T02:41:00Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 6,
+   "ax_visits": 234,
+   "heat": 76.4,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 47,
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "logo": "data/logos/microsoft.com.png",
+     "name": "Microsoft"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "logo": "data/logos/harvard.edu.png",
+     "name": "Harvard University",
+     "ror": "03vek6s52"
+    }
+   ],
+   "thumb": "data/thumbs/2611.41901.jpg",
+   "thumb_w": 640,
+   "thumb_h": 384,
+   "summary": {
+    "en": "EnvOpt turns agent environment generation into a closed-loop process via a traceable behavioral map, iterative environment construction, and target-conditioned context refinement, substantially improving target models on τ²-Bench, BFCL-v4, and AppWorld while the vanilla baseline shows no consistent gains.",
+    "zh": "EnvOpt 将工具智能体训练中的环境生成组织为闭环流程，结合可追踪行为图谱、迭代式环境构建与目标条件上下文精炼；在 τ²-Bench、BFCL-v4 和 AppWorld 上，该方法使目标模型性能大幅提升，而普通智能体基线没有稳定的提升趋势。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2689,68 +2691,6 @@
    "thumb_h": 293
   },
   {
-   "id": "2611.40699",
-   "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
-   "authors": [
-    "Guanzhou Lan",
-    "Xukun Qin",
-    "Pingrui Zhang",
-    "Yuqi Yang",
-    "Zhigang Wang",
-    "Bin Zhao"
-   ],
-   "abstract": "Photography represents one of the largest consumer markets worldwide. However, capturing compelling photographs has long relied on human judgment to actively adjust 3D viewpoints and framing, giving rise to professional photographers. We introduce Embodied Photography, which delegates this decision-making processtoAI:anagentobservesego-centricRGBviewsandexecutescontinuous6-DoFactionsin3Dspacetoseek stronger compositions. Lacking interactive testbeds and aligned trajectory data, prior work relies on 2D edits, open-loop generation, or per-scene search rather than generalizable 3D policies. We build EZCAM: (1) Data: Automated curation and graph search across Internet videos, game engines, and 3D Gaussian Splatting (3DGS) yield 443,811 score-ascending records (347,111 Internet clips, 61,000 game, and 35,700 3DGS trajectories) pairing RGB streams with 6-DoF motions. (2) Benchmark: A 49-scene 3DGS interactive benchmark enables free 6-DoF capture under continuous-path 3D collision checking and unified step budgets. (3) Policy and Insights: We train EZCAM-Policy, a flow-matching Diffusion Transformer with an aesthetic-pretrained encoder and score conditioning that predicts 32-step 6-DoF action chunks for closed-loop control with dynamic onboard top-K shutter selection. Its design reflects two insights: (i) intermediate transitions have locally non-monotonic aesthetics, making long-horizon chunk prediction essential; and (ii) aesthetic pretraining and score features supply compositional priors absent in navigation backbones. EZCAM-Policy outperforms baselines across unseen aesthetic scorers on our benchmark, wins 93.8% of 1,590 blinded human preferences (N= 106) over per-scene best baselines, and transfers zero-shot to live game engines and a DJI Matrice 30T drone with NVIDIA Orin NX.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-30T08:45:26Z",
-   "updated": "2026-11-30T08:45:26Z",
-   "comment": "40 pages, 13 figures",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM",
-    "robotics",
-    "dataset",
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 67,
-   "heat": 34.7,
-   "sections": [],
-   "hf_upvotes": 27,
-   "orgs": [
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "name": "Northwestern Polytechnical University",
-     "ror": "01y0j0j86"
-    },
-    {
-     "name": "Ocean University of China",
-     "ror": "04rdtx186"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "China Unidata Logistics Information"
-    }
-   ],
-   "thumb": "data/thumbs/2611.40699.jpg",
-   "thumb_w": 640,
-   "thumb_h": 360,
-   "summary": {
-    "en": "EZCAM frames 3D composition as embodied photography, curating 443,811 score-ascending 6-DoF trajectories and a 49-scene 3DGS benchmark, and trains EZCAM-Policy, a flow-matching Diffusion Transformer that beats baselines, wins 93.8% of human preferences, and transfers zero-shot to game engines and a DJI drone.",
-    "zh": "EZCAM 将 3D 构图取景建模为具身摄影任务，构建 443,811 条按美学分数递增的 6-DoF 轨迹数据与 49 个 3DGS 交互基准，并训练 flow-matching Diffusion Transformer 策略 EZCAM-Policy；在未见美学评分器上超越基线，1,590 次盲测人类偏好中胜出 93.8%，并零样本迁移至游戏引擎与 DJI Matrice 30T 无人机。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.39519",
    "title": "Omni-modal Compression can be Surprisingly Simple",
    "authors": [
@@ -2774,10 +2714,10 @@
    "listed": "2026-12-01",
    "listed_by": "hf",
    "tags": [],
-   "hf_upvotes": 30,
+   "hf_upvotes": 31,
    "ax_votes": 1,
    "ax_visits": 66,
-   "heat": 37.6,
+   "heat": 38.6,
    "sections": [],
    "orgs": [
     {
@@ -2899,6 +2839,68 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.40699",
+   "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
+   "authors": [
+    "Guanzhou Lan",
+    "Xukun Qin",
+    "Pingrui Zhang",
+    "Yuqi Yang",
+    "Zhigang Wang",
+    "Bin Zhao"
+   ],
+   "abstract": "Photography represents one of the largest consumer markets worldwide. However, capturing compelling photographs has long relied on human judgment to actively adjust 3D viewpoints and framing, giving rise to professional photographers. We introduce Embodied Photography, which delegates this decision-making processtoAI:anagentobservesego-centricRGBviewsandexecutescontinuous6-DoFactionsin3Dspacetoseek stronger compositions. Lacking interactive testbeds and aligned trajectory data, prior work relies on 2D edits, open-loop generation, or per-scene search rather than generalizable 3D policies. We build EZCAM: (1) Data: Automated curation and graph search across Internet videos, game engines, and 3D Gaussian Splatting (3DGS) yield 443,811 score-ascending records (347,111 Internet clips, 61,000 game, and 35,700 3DGS trajectories) pairing RGB streams with 6-DoF motions. (2) Benchmark: A 49-scene 3DGS interactive benchmark enables free 6-DoF capture under continuous-path 3D collision checking and unified step budgets. (3) Policy and Insights: We train EZCAM-Policy, a flow-matching Diffusion Transformer with an aesthetic-pretrained encoder and score conditioning that predicts 32-step 6-DoF action chunks for closed-loop control with dynamic onboard top-K shutter selection. Its design reflects two insights: (i) intermediate transitions have locally non-monotonic aesthetics, making long-horizon chunk prediction essential; and (ii) aesthetic pretraining and score features supply compositional priors absent in navigation backbones. EZCAM-Policy outperforms baselines across unseen aesthetic scorers on our benchmark, wins 93.8% of 1,590 blinded human preferences (N= 106) over per-scene best baselines, and transfers zero-shot to live game engines and a DJI Matrice 30T drone with NVIDIA Orin NX.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-30T08:45:26Z",
+   "updated": "2026-11-30T08:45:26Z",
+   "comment": "40 pages, 13 figures",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM",
+    "robotics",
+    "dataset",
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 67,
+   "heat": 34.7,
+   "sections": [],
+   "hf_upvotes": 27,
+   "orgs": [
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Northwestern Polytechnical University",
+     "ror": "01y0j0j86"
+    },
+    {
+     "name": "Ocean University of China",
+     "ror": "04rdtx186"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "China Unidata Logistics Information"
+    }
+   ],
+   "thumb": "data/thumbs/2611.40699.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "summary": {
+    "en": "EZCAM frames 3D composition as embodied photography, curating 443,811 score-ascending 6-DoF trajectories and a 49-scene 3DGS benchmark, and trains EZCAM-Policy, a flow-matching Diffusion Transformer that beats baselines, wins 93.8% of human preferences, and transfers zero-shot to game engines and a DJI drone.",
+    "zh": "EZCAM 将 3D 构图取景建模为具身摄影任务，构建 443,811 条按美学分数递增的 6-DoF 轨迹数据与 49 个 3DGS 交互基准，并训练 flow-matching Diffusion Transformer 策略 EZCAM-Policy；在未见美学评分器上超越基线，1,590 次盲测人类偏好中胜出 93.8%，并零样本迁移至游戏引擎与 DJI Matrice 30T 无人机。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.39795",
    "title": "RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning",
    "authors": [
@@ -3009,43 +3011,36 @@
    "thumb_h": 188
   },
   {
-   "id": "2611.40610",
-   "title": "VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training",
+   "id": "2611.41771",
+   "title": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
    "authors": [
-    "Hanzhong Guo",
-    "Jie Wu",
-    "Shen Nie",
-    "Zilyu Ye",
-    "Jiahang Cao",
-    "Zhe Zhang",
-    "Qinghao Ye",
-    "Jie Liu",
-    "Yu Gao",
-    "Xionghui Wang",
-    "Jean Ponce",
-    "Yizhou Yu"
+    "Matthias Heyrman",
+    "Marco Hutter"
    ],
-   "abstract": "Group-wise post-training is widely used to align diffusion models, yet treating rewards purely as scalar weights without differentiating through the sampler makes optimization indirect and sample-inefficient. Direct reward-gradient methods such as ReFL, DRaFT-LV, DRTune, and LeapAlign improve efficiency by backpropagating differentiable rewards, but rely on truncated or partially detached surrogate paths that deviate from multi-step inference; consequently, increasing reward along the surrogate path does not guarantee higher quality on full inference rollouts. We propose Value-assisted Reinforcement Learning (VaRL), an on-policy endpoint-distillation framework that learns a differentiable approximation to the current policy's remaining denoising trajectory. In each round, a frozen snapshot of the current policy generates complete trajectories, from which a student velocity model learns scheduler-consistent endpoint predictions at intermediate states. The policy is then updated through a single local denoising step composed with the student endpoint map and a differentiable reward model, keeping the backward path short while anchoring supervision to recent full rollouts. Under local endpoint-accuracy and smoothness conditions, we bound the discrepancy between the student-induced adjoint and the full-rollout reward gradient. On FLUX.1-dev, VaRL achieves 0.4229 on HPSv2.1 and 78.58 on GenEval while maintaining stable reward growth over more than 10,000 updates. On Wanx-T2V-14B, our 20-step model achieves aesthetic and motion GSB gains of 44.33\\% and 33.33\\% over the pretrained model and consistently outperforms a ReFL-style baseline. Finally, simply averaging the trained teacher and student weights yields competitive 4-step and 8-step generators without extra distillation.",
-   "primary": "cs.CV",
+   "abstract": "Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagination, and cutting the gradient at terrain edges reduces falls. Compared to training in simulation with proximal policy optimization (PPO), TGI policies match or exceed its success rate, with more falls for the humanoid. Training for the same number of iterations takes 6.1x less time for humanoid locomotion on 2.5D terrain and 4.9x less time for contact-rich quadruped locomotion, for which PPO uses default settings.",
+   "primary": "cs.RO",
    "categories": [
-    "cs.CV",
+    "cs.RO",
     "cs.LG"
    ],
-   "published": "2026-11-30T07:40:03Z",
-   "updated": "2026-11-30T07:40:03Z",
-   "comment": "",
+   "published": "2026-11-30T18:09:18Z",
+   "updated": "2026-11-30T18:09:18Z",
+   "comment": "8 pages, 5 figures, 7 tables, Project page: https://github.com/leggedrobotics/terrain-grounded-imagination",
+   "code_url": "https://github.com/leggedrobotics/terrain-grounded-imagination",
    "listed": "2026-12-01",
-   "listed_by": "arxiv",
+   "listed_by": "hf",
    "tags": [
+    "world model",
+    "humanoid",
+    "locomotion",
     "RL"
    ],
-   "ax_votes": 5,
-   "ax_visits": 94,
-   "heat": 31.4,
+   "ax_votes": 6,
+   "ax_visits": 268,
+   "heat": 32.8,
    "sections": [
     "rl"
-   ],
-   "hf_upvotes": 17
+   ]
   },
   {
    "id": "2611.37727",
@@ -3108,38 +3103,6 @@
     "zh": "Granite Docling V2 包含 500M 和 2B 两个紧凑视觉语言模型，把页面图像直接转成结构化标记语言 DocLang（元素带类型、位置与阅读顺序，坐标映射为单 token）。经四阶段训练（对齐、文档预训练、SFT、可验证奖励 RL），2B 由 Granite 4.0 1B 剪枝蒸馏而来。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.41771",
-   "title": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
-   "authors": [
-    "Matthias Heyrman",
-    "Marco Hutter"
-   ],
-   "abstract": "Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagination, and cutting the gradient at terrain edges reduces falls. Compared to training in simulation with proximal policy optimization (PPO), TGI policies match or exceed its success rate, with more falls for the humanoid. Training for the same number of iterations takes 6.1x less time for humanoid locomotion on 2.5D terrain and 4.9x less time for contact-rich quadruped locomotion, for which PPO uses default settings.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-11-30T18:09:18Z",
-   "updated": "2026-11-30T18:09:18Z",
-   "comment": "8 pages, 5 figures, 7 tables, Project page: https://github.com/leggedrobotics/terrain-grounded-imagination",
-   "code_url": "https://github.com/leggedrobotics/terrain-grounded-imagination",
-   "listed": "2026-12-01",
-   "listed_by": "hf",
-   "tags": [
-    "world model",
-    "humanoid",
-    "locomotion",
-    "RL"
-   ],
-   "ax_votes": 6,
-   "ax_visits": 268,
-   "heat": 32.8,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.38972",
@@ -3205,6 +3168,45 @@
    "thumb": "data/thumbs/2611.38972.jpg",
    "thumb_w": 640,
    "thumb_h": 266
+  },
+  {
+   "id": "2611.40610",
+   "title": "VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training",
+   "authors": [
+    "Hanzhong Guo",
+    "Jie Wu",
+    "Shen Nie",
+    "Zilyu Ye",
+    "Jiahang Cao",
+    "Zhe Zhang",
+    "Qinghao Ye",
+    "Jie Liu",
+    "Yu Gao",
+    "Xionghui Wang",
+    "Jean Ponce",
+    "Yizhou Yu"
+   ],
+   "abstract": "Group-wise post-training is widely used to align diffusion models, yet treating rewards purely as scalar weights without differentiating through the sampler makes optimization indirect and sample-inefficient. Direct reward-gradient methods such as ReFL, DRaFT-LV, DRTune, and LeapAlign improve efficiency by backpropagating differentiable rewards, but rely on truncated or partially detached surrogate paths that deviate from multi-step inference; consequently, increasing reward along the surrogate path does not guarantee higher quality on full inference rollouts. We propose Value-assisted Reinforcement Learning (VaRL), an on-policy endpoint-distillation framework that learns a differentiable approximation to the current policy's remaining denoising trajectory. In each round, a frozen snapshot of the current policy generates complete trajectories, from which a student velocity model learns scheduler-consistent endpoint predictions at intermediate states. The policy is then updated through a single local denoising step composed with the student endpoint map and a differentiable reward model, keeping the backward path short while anchoring supervision to recent full rollouts. Under local endpoint-accuracy and smoothness conditions, we bound the discrepancy between the student-induced adjoint and the full-rollout reward gradient. On FLUX.1-dev, VaRL achieves 0.4229 on HPSv2.1 and 78.58 on GenEval while maintaining stable reward growth over more than 10,000 updates. On Wanx-T2V-14B, our 20-step model achieves aesthetic and motion GSB gains of 44.33\\% and 33.33\\% over the pretrained model and consistently outperforms a ReFL-style baseline. Finally, simply averaging the trained teacher and student weights yields competitive 4-step and 8-step generators without extra distillation.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-11-30T07:40:03Z",
+   "updated": "2026-11-30T07:40:03Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 94,
+   "heat": 31.4,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 17
   },
   {
    "id": "2611.36487",
@@ -3441,6 +3443,42 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.41408",
+   "title": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
+   "authors": [
+    "Xuanming Shang",
+    "Yuhang Han",
+    "Yan Shu",
+    "Dingning Liu",
+    "Li Ding",
+    "Tao Qiang",
+    "Zhiqi Shao",
+    "Zequn Yang",
+    "Yanfeng Wang"
+   ],
+   "abstract": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any question arrives, they consolidate the video into compressed memory banks or structured graphs and lose details that later questions need. We instead defer this decision to read time. Programmatic Multimodal Memory (PMM) writes a multi-scale temporal memory of timestamped captions and transcripts once, without consolidation, and keeps it aligned with the raw video. Single-round retrieval misses much of the evidence, so a Root model reads this memory with code over multiple turns in a persistent Python REPL. Its programs filter records across days, query a frozen submodel in batches, and inspect raw frames on demand. The Root now decides what matters, yet small open-weight models struggle zero-shot to coordinate code search and frame inspection. We therefore train Qwen3.5-9B as the Root in this REPL with evidence-grounded supervised fine-tuning and outcome-reward reinforcement learning. The resulting PMM-9B gains 12.1 points over its zero-shot version and outperforms every open-source model and agent baseline on all five personal-memory and long-video benchmarks. It also beats standalone GPT-5 and Gemini 2.5 Pro on average, and by nearly 20 points on week-long EgoLifeQA. Open-source baselines that use more input tokens per question than PMM-9B are all less accurate, and those that use fewer score at least 16.6 points lower. Project page: https://shadow-weave.github.io/PMM/.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-30T15:32:38Z",
+   "updated": "2026-11-30T15:32:38Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 109,
+   "heat": 28.9,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 16
+  },
+  {
    "id": "2611.38281",
    "title": "Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions",
    "authors": [
@@ -3482,6 +3520,7 @@
     "Jiarui Liu",
     "Jingzhe Ding",
     "Qingcheng Zeng",
+    "Kefan Yu",
     "Weijia Zhang",
     "Yunze Xiao",
     "Yuchen Wu",
@@ -3493,7 +3532,7 @@
     "Mona Diab",
     "Weihao Xuan"
    ],
-   "abstract": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requirements. As these repositories grow to the size of a production library, benchmarks face two challenges: specifying requirements that depend on one another, and measuring how much of a delivery works, which a whole-task verdict misses and a test pass rate can overstate. We present NL2Repo-Pro, a benchmark of 150 tasks built from real libraries with a median of 74 thousand lines of code, spanning five programming languages and 14 project types. Each task specifies a library through an overview document, which arranges its features in dependency layers, and a specification for each feature. From these documents, the agent builds the library from scratch, without network access and without seeing the original repository's tests. These tests then grade the delivery feature by feature: a feature is accepted when every test that directly calls its code passes, and the main score, the Feature Acceptance Rate (FAR), is the share of features accepted. Of the four frontier systems we evaluate, Claude Opus 5.5 is the strongest. It passes 87.2% of the tests but has a FAR of 61.7%, and only 7 of its 150 libraries have every feature accepted. The other three systems reach a FAR of 22.5% to 47.1%. The ranking does not rest on recall: it holds on the 44 repositories created in 2026, where no system writes even 1% of the hidden test names. FAR also separates systems with nearly equal test pass rates: on the 32 tasks where Claude Opus 5.5 and GPT-6.1 Sol both pass at least 95% of the tests, their test pass rates differ by 1.7 points and their FAR by 16.2. Even the strongest system builds most of a production library but rarely a complete one, and getting every feature fully right remains an open challenge for coding agents.",
+   "abstract": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requirements. As these repositories grow to the size of a production library, benchmarks face two challenges: specifying requirements that depend on one another, and measuring how much of a delivery works, which a whole-task verdict misses and a test pass rate can overstate. We present NL2Repo-Pro, a benchmark of 150 tasks built from real libraries with a median of 74 thousand lines of code, spanning five programming languages and 14 project types. Each task specifies a library through an overview document, which arranges its features in dependency layers, and a specification for each feature. From these documents, the agent builds the library from scratch, without network access and without seeing the original repository's tests. These tests then grade the delivery feature by feature: a feature is accepted when every test that directly calls its code passes, and the main score, the Feature Acceptance Rate (FAR), is the share of features accepted. Of eight frontier systems, Claude Opus 5.5 is the strongest. It passes 87.2% of the tests but has a FAR of 61.7%, and only 7 of its 150 libraries have every feature accepted. The other seven reach a FAR of 22.5% to 47.1%. This lead does not rest on recall: Claude Opus 5.5 also ranks first on the 44 repositories created in 2026, where it never writes even 1% of the hidden test names. FAR also separates systems with nearly equal test pass rates: on the 32 tasks where Claude Opus 5.5 and GPT-6.1 Sol both pass at least 95% of the tests, their test pass rates differ by 1.7 points and their FAR by 16.2. Even the strongest system builds most of a production library but rarely a complete one, and getting every feature fully right remains an open challenge for coding agents.",
    "primary": "cs.CL",
    "categories": [
     "cs.CL",
@@ -3502,8 +3541,8 @@
     "cs.SE"
    ],
    "published": "2026-11-25T15:30:52Z",
-   "updated": "2026-12-01T03:14:05Z",
-   "comment": "25 pages, 6 figures, 12 tables. Project page: https://tokenwave-ai.github.io/NL2Repo-Pro/ Code: https://github.com/TokenWave-AI/NL2Repo-Pro Data: https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro. v2: corrected the project page address and added the code link on the first page",
+   "updated": "2026-12-10T07:49:55Z",
+   "comment": "25 pages, 6 figures, 12 tables. Project page: https://tokenwave-ai.github.io/NL2Repo-Pro/ Code: https://github.com/TokenWave-AI/NL2Repo-Pro Data: https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro. v3: evaluates four more systems (MiniMax M4, Kimi K3.1 Pro, Hy4-preview, GLM-5.3)",
    "code_url": "https://github.com/TokenWave-AI/NL2Repo-Pro",
    "listed": "2026-12-01",
    "listed_by": "hf",
@@ -3579,6 +3618,42 @@
    "hf_upvotes": 21
   },
   {
+   "id": "2611.40556",
+   "title": "DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes",
+   "authors": [
+    "Jiayi Xu",
+    "Zekai Gu",
+    "Yingshuang Zou",
+    "Jiahao Lu",
+    "Ziang Li",
+    "Tianyu Liu",
+    "Haiping Wang",
+    "Wei Wu",
+    "Sai-Kit Yeung",
+    "Maosheng Ye",
+    "Tongyi Cao",
+    "Yuan Liu"
+   ],
+   "abstract": "Novel-view synthesis (NVS) empowers realistic simulation along alternative camera trajectories in autonomous driving. However, 3DGS approaches continue to struggle with per-scene parameter estimation and restricted visibility under large viewpoint variations. While video diffusion priors offer a promising alternative, the iterative denoising incurs substantial computational costs, and autoregressive generation can lead to accumulating appearance drift over long sequences. In this paper, we present DriveRender, a geometry-grounded generative rendering framework for efficient and continuous driving NVS. Our core insight is that explicit geometric conditioning from point-cloud projections strictly constrains scene structure, allowing aggressive denoising step reduction without sacrificing fidelity. Built upon a coverage-aware warping strategy and a staged distillation pipeline, our framework preserves long-horizon temporal coherence with minimal inference steps. Extensive experiments on diverse driving datasets demonstrate that DriveRender achieves high-quality, temporally consistent novel-trajectory synthesis in only 1--4 denoising steps, unlocking efficient data generation for autonomous driving simulation.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-30T06:35:14Z",
+   "updated": "2026-12-02T16:47:03Z",
+   "comment": "Project page: https://xujiayi777.github.io/DriveRender/",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "driving"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 61,
+   "heat": 28.1,
+   "sections": [],
+   "hf_upvotes": 22
+  },
+  {
    "id": "2611.37349",
    "title": "Kiln: Asynchronous Flow for Artist Mesh Generation, Editing, and Refinement",
    "authors": [
@@ -3646,42 +3721,6 @@
     "zh": "Kiln 用空间可寻址的 mesh VAE 把顶点 latent 绑定到 3D anchor，配合异步 flow matching 只更新目标状态，实现三角与四边形网格的局部编辑、拓扑细化和顶点数显式控制，在几何保真度上具备竞争力、拓扑质量更优。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.41408",
-   "title": "Programmatic Multimodal Memory: Learning to Read Long Videos with Code",
-   "authors": [
-    "Xuanming Shang",
-    "Yuhang Han",
-    "Yan Shu",
-    "Dingning Liu",
-    "Li Ding",
-    "Tao Qiang",
-    "Zhiqi Shao",
-    "Zequn Yang",
-    "Yanfeng Wang"
-   ],
-   "abstract": "Answering questions about hours- or days-long videos requires finding a few seconds of evidence in recordings far longer than any model can read at once. Most memory systems decide what matters at write time. Before any question arrives, they consolidate the video into compressed memory banks or structured graphs and lose details that later questions need. We instead defer this decision to read time. Programmatic Multimodal Memory (PMM) writes a multi-scale temporal memory of timestamped captions and transcripts once, without consolidation, and keeps it aligned with the raw video. Single-round retrieval misses much of the evidence, so a Root model reads this memory with code over multiple turns in a persistent Python REPL. Its programs filter records across days, query a frozen submodel in batches, and inspect raw frames on demand. The Root now decides what matters, yet small open-weight models struggle zero-shot to coordinate code search and frame inspection. We therefore train Qwen3.5-9B as the Root in this REPL with evidence-grounded supervised fine-tuning and outcome-reward reinforcement learning. The resulting PMM-9B gains 12.1 points over its zero-shot version and outperforms every open-source model and agent baseline on all five personal-memory and long-video benchmarks. It also beats standalone GPT-5 and Gemini 2.5 Pro on average, and by nearly 20 points on week-long EgoLifeQA. Open-source baselines that use more input tokens per question than PMM-9B are all less accurate, and those that use fewer score at least 16.6 points lower. Project page: https://shadow-weave.github.io/PMM/.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-30T15:32:38Z",
-   "updated": "2026-11-30T15:32:38Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 109,
-   "heat": 27.9,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 15
   },
   {
    "id": "2611.38504",
@@ -3936,42 +3975,6 @@
    "heat": 27.2,
    "sections": [],
    "hf_upvotes": 14
-  },
-  {
-   "id": "2611.40556",
-   "title": "DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes",
-   "authors": [
-    "Jiayi Xu",
-    "Zekai Gu",
-    "Yingshuang Zou",
-    "Jiahao Lu",
-    "Ziang Li",
-    "Tianyu Liu",
-    "Haiping Wang",
-    "Wei Wu",
-    "Sai-Kit Yeung",
-    "Maosheng Ye",
-    "Tongyi Cao",
-    "Yuan Liu"
-   ],
-   "abstract": "Novel-view synthesis (NVS) empowers realistic simulation along alternative camera trajectories in autonomous driving. However, 3DGS approaches continue to struggle with per-scene parameter estimation and restricted visibility under large viewpoint variations. While video diffusion priors offer a promising alternative, the iterative denoising incurs substantial computational costs, and autoregressive generation can lead to accumulating appearance drift over long sequences. In this paper, we present DriveRender, a geometry-grounded generative rendering framework for efficient and continuous driving NVS. Our core insight is that explicit geometric conditioning from point-cloud projections strictly constrains scene structure, allowing aggressive denoising step reduction without sacrificing fidelity. Built upon a coverage-aware warping strategy and a staged distillation pipeline, our framework preserves long-horizon temporal coherence with minimal inference steps. Extensive experiments on diverse driving datasets demonstrate that DriveRender achieves high-quality, temporally consistent novel-trajectory synthesis in only 1--4 denoising steps, unlocking efficient data generation for autonomous driving simulation.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-30T06:35:14Z",
-   "updated": "2026-12-02T16:47:03Z",
-   "comment": "Project page: https://xujiayi777.github.io/DriveRender/",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "driving"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 61,
-   "heat": 27.1,
-   "sections": [],
-   "hf_upvotes": 21
   },
   {
    "id": "2611.41056",
@@ -5144,6 +5147,39 @@
    ]
   },
   {
+   "id": "2611.41415",
+   "title": "StreamTAP3D: Streaming 3D Point Tracking with Hybrid Memory",
+   "authors": [
+    "Zhuoyuan Li",
+    "Jiahao Lu",
+    "Andrea Emir Sevincel",
+    "Yanzhe Liang",
+    "Chengfeng Zhao",
+    "Haiping Wang",
+    "Yu Lu",
+    "Zijiao Zeng",
+    "Yuan Liu",
+    "Bing Wang"
+   ],
+   "abstract": "Perceiving 3D motion in live video calls for point tracking that responds to each frame as it arrives, without waiting for future observations. Many existing methods rely on offline full-video processing or multi-frame sliding windows, incurring lookahead latency or memory costs that grow with video length. We present StreamTAP3D, a streaming framework that tracks 3D query points from monocular RGB video strictly causally under a bounded memory budget. To capture temporal context, we introduce a hybrid long-short-term streaming memory that compresses long-term trajectory history into constant-size states while retaining fine-grained short-term motion context. To stabilize 3D refinement under noisy online geometry, we design a coupled 2D-3D streaming architecture that uses geometry-independent 2D predictions to guide 3D iterative refinement and promote 2D-3D consistency, while letting the 3D branch benefit from abundant 2D tracking data. Given 384x512 video streams, StreamTAP3D tracks 256 points at 17 FPS under 10 GB of VRAM, including the cost of streaming reconstruction. Extensive experiments across four 3D tracking datasets demonstrate that StreamTAP3D, with zero lookahead latency, remains competitive with offline and sliding-window methods that access future frames.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-30T15:35:07Z",
+   "updated": "2026-11-30T15:35:07Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 4,
+   "ax_visits": 73,
+   "heat": 17.3,
+   "sections": [],
+   "hf_upvotes": 6
+  },
+  {
    "id": "2611.41757",
    "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
    "authors": [
@@ -5205,39 +5241,6 @@
    "ax_visits": 107,
    "heat": 16.7,
    "sections": []
-  },
-  {
-   "id": "2611.41415",
-   "title": "StreamTAP3D: Streaming 3D Point Tracking with Hybrid Memory",
-   "authors": [
-    "Zhuoyuan Li",
-    "Jiahao Lu",
-    "Andrea Emir Sevincel",
-    "Yanzhe Liang",
-    "Chengfeng Zhao",
-    "Haiping Wang",
-    "Yu Lu",
-    "Zijiao Zeng",
-    "Yuan Liu",
-    "Bing Wang"
-   ],
-   "abstract": "Perceiving 3D motion in live video calls for point tracking that responds to each frame as it arrives, without waiting for future observations. Many existing methods rely on offline full-video processing or multi-frame sliding windows, incurring lookahead latency or memory costs that grow with video length. We present StreamTAP3D, a streaming framework that tracks 3D query points from monocular RGB video strictly causally under a bounded memory budget. To capture temporal context, we introduce a hybrid long-short-term streaming memory that compresses long-term trajectory history into constant-size states while retaining fine-grained short-term motion context. To stabilize 3D refinement under noisy online geometry, we design a coupled 2D-3D streaming architecture that uses geometry-independent 2D predictions to guide 3D iterative refinement and promote 2D-3D consistency, while letting the 3D branch benefit from abundant 2D tracking data. Given 384x512 video streams, StreamTAP3D tracks 256 points at 17 FPS under 10 GB of VRAM, including the cost of streaming reconstruction. Extensive experiments across four 3D tracking datasets demonstrate that StreamTAP3D, with zero lookahead latency, remains competitive with offline and sliding-window methods that access future frames.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-30T15:35:07Z",
-   "updated": "2026-11-30T15:35:07Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 4,
-   "ax_visits": 73,
-   "heat": 16.3,
-   "sections": [],
-   "hf_upvotes": 5
   },
   {
    "id": "2611.39572",

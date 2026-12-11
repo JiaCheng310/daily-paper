@@ -557,10 +557,10 @@
     "zh": "Nemotron-Labs-VisualCreation 以 Pixel as Code 为框架，用离散视觉 token 表示栅格图像、用显式程序表示结构化产物，并统一生成与渲染接口；配套 tokenizer 在约178K图像上把重建 PSNR 从 Emu3.5 IBQ 的 26.08 提升至 29.57 dB，编码快 7.13 倍、解码快 10.93 倍，GenEval2 Soft-TIFA GM 从 31.71 升至 52.56。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 58,
+   "hf_upvotes": 56,
    "ax_votes": 5,
    "ax_visits": 206,
-   "heat": 83.6,
+   "heat": 81.6,
    "orgs": [
     {
      "logo": "data/logos/nvidia.com.png",
@@ -621,10 +621,10 @@
     "zh": "Antom 3-in-1 Transformer 是约 7B 参数的支付基础模型，融合序列、表格与图表示做支付风险检测，预训练使跨业务迁移目标指标较同架构从零训练提升 34.5%，仅用 25% 标签即在 AP 与 Recall@0.5% 上超过全标签基线，线上四个月实验相对 XGB-Online 降低整体损失率 37.88%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 66,
+   "hf_upvotes": 65,
    "ax_votes": 2,
    "ax_visits": 115,
-   "heat": 79.5,
+   "heat": 78.5,
    "orgs": [
     {
      "name": "Ant International"
@@ -681,10 +681,10 @@
     "zh": "OWE-Bench 汇集软件、物理、机器学习与科学计算领域的 26 个长周期工程任务，按速度、成本与准确率在公开及隐藏用例上评分；最强模型 Claude Fable 5.2 得 54.6%，每题平均耗 211M tokens，隐藏用例分数平均低 18 分（部署差距），模型自身高估该差距 21 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 5,
+   "hf_upvotes": 6,
    "ax_votes": 32,
    "ax_visits": 383,
-   "heat": 75.3,
+   "heat": 76.3,
    "orgs": [
     {
      "name": "Mercor"
@@ -942,9 +942,9 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 43,
-   "ax_votes": 4,
+   "ax_votes": 5,
    "ax_visits": 130,
-   "heat": 60.0,
+   "heat": 61.0,
    "orgs": [
     {
      "logo": "data/logos/hkust.edu.hk.png",
@@ -1440,6 +1440,57 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.31184",
+   "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
+   "authors": [
+    "Boyang Wang",
+    "Kevin Blackburn-Matzen",
+    "Oindrila Saha",
+    "Matheus Gadelha",
+    "Zezhou Cheng"
+   ],
+   "abstract": "Modern visual generative models operate on tokens, and every visual asset they receive, whether an identity, a scribble, a depth map, or a motion video, is tokenized and appended to the input token sequence. Consequently, conditioning quickly dominates the computation cost. Yet most of these tokens carry redundant spatiotemporal information. Our key insight is that identifying what is genuinely new is exactly the problem that classical video codecs have long solved. Thus, we first introduce a codec-based token pruning method that discards redundant tokens. Then, we propose an on-policy self-distillation (OPSD) strategy to train a DiT adapter capable of learning the codec pruning pattern well without quality degradation. Together, they form On-Policy Codec Distillation (CodecOPSD). We scale CodecOPSD to 16 condition modalities on our own video diffusion model, where it prunes 66% of the condition tokens on average with almost no quality drop. Therefore, denoising becomes 2x faster, and the cache memory shrinks by up to 73% in KV cache mode. CodecOPSD also extends to other state-of-the-art pretrained image and video generative models, where its benefit grows further with more conditions, longer frames, and higher resolution.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T18:38:20Z",
+   "updated": "2026-11-23T18:38:20Z",
+   "comment": "Project page: https://kiteretsu77.github.io/CodecOPSD_website/",
+   "tags": [
+    "video generation",
+    "efficiency",
+    "multimodal",
+    "diffusion"
+   ],
+   "hf_upvotes": 18,
+   "ax_votes": 11,
+   "ax_visits": 154,
+   "heat": 44.4,
+   "orgs": [
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    },
+    {
+     "logo": "data/logos/virginia.edu.png",
+     "name": "University of Virginia",
+     "ror": "0153tk833"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31184.jpg",
+   "thumb_w": 395,
+   "thumb_h": 334,
+   "listed": "2026-11-25",
+   "summary": {
+    "en": "CodecOPSD prunes redundant condition tokens via video-codec cues and trains a DiT adapter with on-policy self-distillation, cutting 66% of condition tokens on 16 modalities for 2x faster denoising and up to 73% smaller KV cache.",
+    "zh": "CodecOPSD 用视频编解码思路剪除条件 token 中的冗余时空信息，并以 on-policy 自蒸馏训练 DiT adapter 保持质量，在 16 种条件模态下平均剪掉 66% 条件 token，去噪提速 2 倍，KV cache 内存最多缩小 73%。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.31822",
    "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
    "authors": [
@@ -1586,66 +1637,15 @@
     "zh": "LingSante MedGuard 将医疗护栏教师模型与六个医疗能力专家（规则理解、数值推理、多模态幻觉检测、agent 安全验证等）统一，经离线 SFT 与多教师 on-policy 蒸馏训练；在 11 个子集的 MedGuardBench 上，4B/9B/27B 平均 F1 分别达 82.3%/82.4%/87.4%，4B 在 MedHallu 与 MedHALT-NOTA 上平均准确率 73.9%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 32,
+   "hf_upvotes": 31,
    "ax_votes": 2,
    "ax_visits": 99,
-   "heat": 43.9,
+   "heat": 42.9,
    "orgs": [],
    "thumb": "data/thumbs/2611.25509.jpg",
    "thumb_w": 424,
    "thumb_h": 245,
    "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
-   "id": "2611.31184",
-   "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
-   "authors": [
-    "Boyang Wang",
-    "Kevin Blackburn-Matzen",
-    "Oindrila Saha",
-    "Matheus Gadelha",
-    "Zezhou Cheng"
-   ],
-   "abstract": "Modern visual generative models operate on tokens, and every visual asset they receive, whether an identity, a scribble, a depth map, or a motion video, is tokenized and appended to the input token sequence. Consequently, conditioning quickly dominates the computation cost. Yet most of these tokens carry redundant spatiotemporal information. Our key insight is that identifying what is genuinely new is exactly the problem that classical video codecs have long solved. Thus, we first introduce a codec-based token pruning method that discards redundant tokens. Then, we propose an on-policy self-distillation (OPSD) strategy to train a DiT adapter capable of learning the codec pruning pattern well without quality degradation. Together, they form On-Policy Codec Distillation (CodecOPSD). We scale CodecOPSD to 16 condition modalities on our own video diffusion model, where it prunes 66% of the condition tokens on average with almost no quality drop. Therefore, denoising becomes 2x faster, and the cache memory shrinks by up to 73% in KV cache mode. CodecOPSD also extends to other state-of-the-art pretrained image and video generative models, where its benefit grows further with more conditions, longer frames, and higher resolution.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-23T18:38:20Z",
-   "updated": "2026-11-23T18:38:20Z",
-   "comment": "Project page: https://kiteretsu77.github.io/CodecOPSD_website/",
-   "tags": [
-    "video generation",
-    "efficiency",
-    "multimodal",
-    "diffusion"
-   ],
-   "hf_upvotes": 18,
-   "ax_votes": 11,
-   "ax_visits": 154,
-   "heat": 44.4,
-   "orgs": [
-    {
-     "logo": "data/logos/adobe.com.png",
-     "name": "Adobe"
-    },
-    {
-     "logo": "data/logos/virginia.edu.png",
-     "name": "University of Virginia",
-     "ror": "0153tk833"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31184.jpg",
-   "thumb_w": 395,
-   "thumb_h": 334,
-   "listed": "2026-11-25",
-   "summary": {
-    "en": "CodecOPSD prunes redundant condition tokens via video-codec cues and trains a DiT adapter with on-policy self-distillation, cutting 66% of condition tokens on 16 modalities for 2x faster denoising and up to 73% smaller KV cache.",
-    "zh": "CodecOPSD 用视频编解码思路剪除条件 token 中的冗余时空信息，并以 on-policy 自蒸馏训练 DiT adapter 保持质量，在 16 种条件模态下平均剪掉 66% 条件 token，去噪提速 2 倍，KV cache 内存最多缩小 73%。"
-   },
-   "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
   },

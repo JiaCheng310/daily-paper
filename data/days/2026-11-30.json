@@ -73,6 +73,72 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.37952",
+   "title": "Native Position Reindexing for Sparse Attention",
+   "authors": [
+    "Lei Zhu",
+    "Zexuan Qiu",
+    "Zhiwei Li",
+    "Zhongwei Wan",
+    "Tong Che",
+    "Huayang Li",
+    "Tian Liang",
+    "Hao Gu",
+    "Zhijiang Guo",
+    "Irwin King",
+    "Leo Liang"
+   ],
+   "abstract": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points ($74.10 \\to 80.24$) and 4.40 HELMET points ($42.97 \\to 47.37$). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-27T18:59:26Z",
+   "updated": "2026-11-27T18:59:26Z",
+   "comment": "Work in progress",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "efficiency",
+    "LLM",
+    "pretraining"
+   ],
+   "ax_votes": 36,
+   "ax_visits": 464,
+   "heat": 112.4,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37952.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "RiRoPE makes position reindexing native to sparse-attention training, with structure-aware rotation reuse and fused kernels; on OLMo-3-7B it beats a YaRN sparse-attention baseline by 6.14 RULER and 4.40 HELMET points at 64K.",
+    "zh": "RiRoPE 将按查询选择 token 的连续位置重编号内置于稀疏注意力训练，并配合结构感知的旋转复用与融合内核；在 OLMo-3-7B 持续预训练下，64K 的 RULER 比 YaRN 的稀疏注意力基线提升 6.14 分（74.10→80.24），HELMET 提升 4.40 分（42.97→47.37）。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 30
+  },
+  {
    "id": "2611.24578",
    "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
    "authors": [
@@ -148,72 +214,6 @@
    },
    "summary_source": "deepseek-flash",
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.37952",
-   "title": "Native Position Reindexing for Sparse Attention",
-   "authors": [
-    "Lei Zhu",
-    "Zexuan Qiu",
-    "Zhiwei Li",
-    "Zhongwei Wan",
-    "Tong Che",
-    "Huayang Li",
-    "Tian Liang",
-    "Hao Gu",
-    "Zhijiang Guo",
-    "Irwin King",
-    "Leo Liang"
-   ],
-   "abstract": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points ($74.10 \\to 80.24$) and 4.40 HELMET points ($42.97 \\to 47.37$). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-27T18:59:26Z",
-   "updated": "2026-11-27T18:59:26Z",
-   "comment": "Work in progress",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "efficiency",
-    "LLM",
-    "pretraining"
-   ],
-   "ax_votes": 36,
-   "ax_visits": 464,
-   "heat": 112.4,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37952.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "RiRoPE makes position reindexing native to sparse-attention training, with structure-aware rotation reuse and fused kernels; on OLMo-3-7B it beats a YaRN sparse-attention baseline by 6.14 RULER and 4.40 HELMET points at 64K.",
-    "zh": "RiRoPE 将按查询选择 token 的连续位置重编号内置于稀疏注意力训练，并配合结构感知的旋转复用与融合内核；在 OLMo-3-7B 持续预训练下，64K 的 RULER 比 YaRN 的稀疏注意力基线提升 6.14 分（74.10→80.24），HELMET 提升 4.40 分（42.97→47.37）。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 30
   },
   {
    "id": "2611.36564",
@@ -391,56 +391,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.37452",
-   "title": "When Does Temporal Grounding Help Video Reasoning?",
-   "authors": [
-    "Yan Shu",
-    "Thomas De Min",
-    "Moreno D'Incà",
-    "Massimiliano Mancini",
-    "Paolo Rota"
-   ],
-   "abstract": "Temporally Grounded Reasoning (TGR) models first predict the video spans that support their answer, and then answer the question. Whether the answer actually depends on these spans is still unclear, and existing benchmarks were not designed to measure this dependence, which we call grounding reliance. We study this by introducing ReliaNeedle, a controlled needle-in-a-haystack benchmark whose answers require the visual evidence inside the annotated span. To measure reliance without ground-truth span annotations, we introduce ReGAP, which compares the confidence change after deleting the predicted span with that after deleting equally long random segments, and validate it on ReliaNeedle. Despite strong results on standard metrics, most TGR models rely on their predicted spans less than their pretrained backbones do. We trace this weakness to training data and recipes. For the data, we introduce RelyGen to annotate VideoQA pairs with correctly located, necessary evidence spans; training on just 20k such samples more than doubles ReGAP. Our training analysis shows that supervised initialization is needed to couple answering with localization. Subsequent reinforcement learning with a grounding-only reward improves both reliance and accuracy, whereas rewarding answers erodes reliance. Finally, better temporal grounding improves accuracy only for high-reliance models, showing that temporal grounding helps video reasoning only when the answer relies on it.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-27T13:39:32Z",
-   "updated": "2026-11-27T13:39:32Z",
-   "comment": "29 pages. Project page: https://shuyansy.github.io/TGR-Reliance/",
-   "listed": "2026-11-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM",
-    "reasoning",
-    "benchmark",
-    "RL"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 62,
-   "heat": 76.2,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 69,
-   "orgs": [
-    {
-     "logo": "data/logos/unitn.it.png",
-     "name": "University of Trento",
-     "ror": "05trd4x28"
-    }
-   ],
-   "thumb": "data/thumbs/2611.37452.jpg",
-   "thumb_w": 640,
-   "thumb_h": 237,
-   "summary": {
-    "en": "ReliaNeedle and ReGAP to measure grounding reliance, showing most TGR models rely less on predicted spans than backbones; training on 20k RelyGen-annotated samples doubles ReGAP, and grounding improves accuracy only for high-reliance models.",
-    "zh": " ReliaNeedle 基准与 ReGAP 指标衡量时序定位依赖，发现多数 TGR 模型对预测片段的依赖低于骨干网络；用 RelyGen 生成 20k 必要证据标注训练使 ReGAP 翻倍，仅对高依赖模型提升准确率。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.37375",
    "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
    "authors": [
@@ -562,6 +512,56 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.37452",
+   "title": "When Does Temporal Grounding Help Video Reasoning?",
+   "authors": [
+    "Yan Shu",
+    "Thomas De Min",
+    "Moreno D'Incà",
+    "Massimiliano Mancini",
+    "Paolo Rota"
+   ],
+   "abstract": "Temporally Grounded Reasoning (TGR) models first predict the video spans that support their answer, and then answer the question. Whether the answer actually depends on these spans is still unclear, and existing benchmarks were not designed to measure this dependence, which we call grounding reliance. We study this by introducing ReliaNeedle, a controlled needle-in-a-haystack benchmark whose answers require the visual evidence inside the annotated span. To measure reliance without ground-truth span annotations, we introduce ReGAP, which compares the confidence change after deleting the predicted span with that after deleting equally long random segments, and validate it on ReliaNeedle. Despite strong results on standard metrics, most TGR models rely on their predicted spans less than their pretrained backbones do. We trace this weakness to training data and recipes. For the data, we introduce RelyGen to annotate VideoQA pairs with correctly located, necessary evidence spans; training on just 20k such samples more than doubles ReGAP. Our training analysis shows that supervised initialization is needed to couple answering with localization. Subsequent reinforcement learning with a grounding-only reward improves both reliance and accuracy, whereas rewarding answers erodes reliance. Finally, better temporal grounding improves accuracy only for high-reliance models, showing that temporal grounding helps video reasoning only when the answer relies on it.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-27T13:39:32Z",
+   "updated": "2026-11-27T13:39:32Z",
+   "comment": "29 pages. Project page: https://shuyansy.github.io/TGR-Reliance/",
+   "listed": "2026-11-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM",
+    "reasoning",
+    "benchmark",
+    "RL"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 62,
+   "heat": 76.2,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 69,
+   "orgs": [
+    {
+     "logo": "data/logos/unitn.it.png",
+     "name": "University of Trento",
+     "ror": "05trd4x28"
+    }
+   ],
+   "thumb": "data/thumbs/2611.37452.jpg",
+   "thumb_w": 640,
+   "thumb_h": 237,
+   "summary": {
+    "en": "ReliaNeedle and ReGAP to measure grounding reliance, showing most TGR models rely less on predicted spans than backbones; training on 20k RelyGen-annotated samples doubles ReGAP, and grounding improves accuracy only for high-reliance models.",
+    "zh": " ReliaNeedle 基准与 ReGAP 指标衡量时序定位依赖，发现多数 TGR 模型对预测片段的依赖低于骨干网络；用 RelyGen 生成 20k 必要证据标注训练使 ReGAP 翻倍，仅对高依赖模型提升准确率。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.37942",
    "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
    "authors": [
@@ -649,7 +649,7 @@
     "agents",
     "RL"
    ],
-   "ax_votes": 11,
+   "ax_votes": 12,
    "ax_visits": 218,
    "heat": 72.8,
    "sections": [
@@ -688,7 +688,7 @@
     "zh": "MemRSI 通过递归式 policy-harness 演化让记忆管理器自我诊断失败并改写 harness，结合 SFT 与 State-Conditioned GRPO 训练，在三个多模态长程对话记忆基准上平均 judge 分数比最强受控基线高 8.6 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 40,
+   "hf_upvotes": 39,
    "code_url": "https://github.com/Litong-Liu/MemRSI"
   },
   {
@@ -725,10 +725,10 @@
     "video generation",
     "agents"
    ],
-   "hf_upvotes": 63,
+   "hf_upvotes": 61,
    "ax_votes": 2,
    "ax_visits": 46,
-   "heat": 69.6,
+   "heat": 67.6,
    "sections": [],
    "orgs": [
     {
@@ -1140,11 +1140,11 @@
    ],
    "ax_votes": 1,
    "ax_visits": 54,
-   "heat": 40.4,
+   "heat": 39.4,
    "sections": [
     "rl"
    ],
-   "hf_upvotes": 34,
+   "hf_upvotes": 33,
    "orgs": [
     {
      "name": "Ant Group",
@@ -1628,10 +1628,10 @@
     "diffusion",
     "efficiency"
    ],
-   "hf_upvotes": 15,
+   "hf_upvotes": 14,
    "ax_votes": 6,
    "ax_visits": 76,
-   "heat": 28.6,
+   "heat": 27.6,
    "sections": [],
    "orgs": [
     {

@@ -1,64 +1,11 @@
 {
- "updated_at": "2026-12-11T01:27:27+00:00",
- "newest": "2026-12-10",
+ "updated_at": "2026-12-11T04:33:54+00:00",
+ "newest": "2026-12-11",
  "periods": {
   "7": {
-   "from": "2026-12-04",
+   "from": "2026-12-05",
    "days": 5,
    "papers": [
-    {
-     "id": "2612.06223",
-     "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
-     "authors": [
-      "Andy Zeyi Liu",
-      "Haoran Sun",
-      "Yagiz Devre",
-      "Lukas Kuhn",
-      "Michael Li",
-      "Lucas Maes",
-      "Lucas Baker",
-      "Randall Balestriero",
-      "John Sous"
-     ],
-     "abstract": "The Joint-Embedding Predictive Architecture (JEPA) is a new paradigm of machine learning that learns and predicts in representation space rather than input space, and has thus received wide interest due to its promise in vision and robotics. However, until now, there has been no systematic study of how JEPA pretraining scales. In this work, we study a video JEPA model, LeVJEPA, and derive its scaling laws for encoders of 5.5M-1.01B parameters pretrained on approximately 170,000 hours of video data. We establish an empirical scaling law for training to convergence, a protocol that reflects the current practice of training for more than one pass over data mixtures due to the limited amount of available data. We show that the test loss correlates strongly with downstream performance on tasks across image recognition, video understanding, and robotic manipulation as a function of scale, indicating that the reduction in test loss predicted by our scaling law translates into improved capabilities. We further study the limit of fresh data by fitting a scaling law over one nominal pass, composed mostly of fresh data, and make contact with scaling laws found in the prior literature. Both scaling laws show that LeVJEPA is data efficient, more so on fresh data, and that its compute-optimal allocation assigns a larger share of additional compute to model size than to data. On fresh data, the compute-optimal data size grows nearly as the square root of the model size, suggesting that training on fresh data at larger scales may be possible with aggressive scaling of model parameters, which becomes more useful as fresh data become harder to obtain.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CV",
-      "stat.ML"
-     ],
-     "published": "2026-12-03T18:29:31Z",
-     "updated": "2026-12-04T18:07:42Z",
-     "comment": "50 pages, 16 figures. Updated an author affiliation. No changes to the technical content",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "world model",
-      "pretraining",
-      "efficiency",
-      "video generation"
-     ],
-     "ax_votes": 289,
-     "ax_visits": 3285,
-     "heat": 617.5,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/brown.edu.png",
-       "name": "Brown University",
-       "ror": "05gq02987"
-      }
-     ],
-     "thumb": "data/thumbs/2612.06223.jpg",
-     "thumb_w": 640,
-     "thumb_h": 230,
-     "summary": {
-      "en": "Pretraining video JEPA model LeVJEPA (5.5M-1.01B params) on ~170k hours of video, we derive empirical scaling laws showing test loss correlates with downstream performance and compute-optimal allocation favors model size, with optimal fresh-data size growing as the square root of model size.",
-      "zh": "在约17万小时视频上预训练5.5M–1.01B参数的视频JEPA模型LeVJEPA，推导出收敛训练下的经验缩放律，发现测试损失随规模下降且与图像识别、视频理解和机器人操作性能强相关，算力最优分配更偏向增大模型，新数据上最优数据量约随模型规模平方根增长。"
-     },
-     "summary_source": "deepseek-flash"
-    },
     {
      "id": "2612.10354",
      "title": "Nanolize Code with Agents",
@@ -97,8 +44,8 @@
      ],
      "hf_upvotes": 23,
      "ax_votes": 161,
-     "ax_visits": 1667,
-     "heat": 350.7,
+     "ax_visits": 1769,
+     "heat": 360.9,
      "sections": [],
      "orgs": [
       {
@@ -114,65 +61,6 @@
       "zh": "nanolize 将软件仓库重写为行为保持的紧凑实现，并将重写与验证分离：先把原仓库测试与基线输出冻结为行为检查，再让 agent 依据行为规格重写代码。在包括 Detectron2 的 9 个仓库上 token 数平均减少 45.3%，通过全部 715 项检查；另 14 个跨 7 种语言的仓库减少 58.8%，通过 603 项检查；Detectron2 理解任务中 agent 少用 36.5% token。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.06021",
-     "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
-     "authors": [
-      "Yanjiang Guo",
-      "Haodong Yan",
-      "Zhide Zhong",
-      "Tun Ban",
-      "Jingyue Gao",
-      "Xiang Ji",
-      "Chenxin Liu",
-      "Yichen Liu",
-      "Qingzhou Lu",
-      "Yibo Ma",
-      "Chengming Shi",
-      "Qingyuan Yang",
-      "Puzhen Yuan",
-      "Shunkai Zhou",
-      "Xiang Zhu",
-      "Haoang Li",
-      "Jianyu Chen"
-     ],
-     "abstract": "Robot-use agents (RUAs) have demonstrated strong capabilities in robotic manipulation, yet two major barriers hinder their practical deployment: strong performance often relies on frontier proprietary models, and high inference latency can stretch the completion time of a single task to tens of minutes. As an initial effort toward locally deployable, real-time robot-use agents, we introduce Fast-RUA, an agent based on an open-source model. Our approach makes two key design choices. First, we observe that frontier models often perform extensive spatial reasoning and computation, including calculations involving camera intrinsics, extrinsics, and geometric relationships. We enable the model to directly invoke dedicated 3D perception tools to reduce this burden. Second, while reasoning is critical for strong performance, lengthy reasoning traces introduce substantial latency. We train a Qwen model to reason concisely through supervised fine-tuning (SFT) on expert traces with concise reasoning, followed by reinforcement learning (RL) in simulated environments. Together, the tool harness and concise expert traces shorten rollouts, accelerating RL training, and enable the agent to make tool calls in less than one second. On LIBERO, the Fast-RUA learning curve reaches 88.76\\% after 30 RL updates in about 10 hours, above GPT-6 Astra's 80.6\\% reference. On the held-out RoboLab benchmark, the base model achieves 20.0\\%, and LIBERO RL improves paired zero-shot success from 42.1\\% after SFT to 50.8\\%. Fast-RUA also operates zero-shot in real time on long-horizon, real-world tasks.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO"
-     ],
-     "published": "2026-12-03T16:30:21Z",
-     "updated": "2026-12-09T14:24:04Z",
-     "comment": "",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "robotics",
-      "agents",
-      "RL",
-      "efficiency"
-     ],
-     "ax_votes": 129,
-     "ax_visits": 1548,
-     "heat": 287.8,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "name": "RobotEra"
-      }
-     ],
-     "thumb": "data/thumbs/2612.06021.jpg",
-     "thumb_w": 640,
-     "thumb_h": 211,
-     "summary": {
-      "en": "Fast-RUA post-trains an open-source Qwen agent with a 3D perception tool harness and concise-reasoning SFT plus simulated RL, reaching 88.76% on LIBERO versus GPT-6 Astra's 80.6% and lifting RoboLab zero-shot success from 42.1% to 50.8%.",
-      "zh": "Fast-RUA 基于开源 Qwen 模型，让模型直接调用 3D 感知工具以减少空间计算，并用简洁专家轨迹做 SFT 后再在仿真中 RL，在 LIBERO 上 30 次更新约 10 小时达 88.76%，超过 GPT-6 Astra 的 80.6%，RoboLab 零样本成功率从 42.1% 升至 50.8%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 4
     },
     {
      "id": "2612.12474",
@@ -242,9 +130,9 @@
       "diffusion",
       "multimodal"
      ],
-     "ax_votes": 134,
-     "ax_visits": 1344,
-     "heat": 268.4,
+     "ax_votes": 140,
+     "ax_visits": 1551,
+     "heat": 295.1,
      "sections": [],
      "orgs": [
       {
@@ -259,237 +147,6 @@
       "zh": "Atlas 是逐帧自回归扩散模型，以文本、图像、深度图和时间戳为条件，统一三维重建与新视角合成，用位姿时空图像表示世界并在大规模图像视频上训练，密集到稀疏输入的新视角合成基准几乎全面超过先前方法，在深度数据上后训练后优于三维重建专用模型。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.05429",
-     "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
-     "authors": [
-      "Jintao Zhang",
-      "Kai Jiang",
-      "Jintao Chen",
-      "Deyuan Liu",
-      "Yaole Wang",
-      "Xu Wang",
-      "Jungang Li",
-      "Zinan Guo",
-      "Qi Jia",
-      "Kunyan Dai",
-      "Xiaohang Wang",
-      "Yangshuai Liu",
-      "Haopeng Jin",
-      "Jingjiang Zhou",
-      "Zikun Dai",
-      "Zhanqiang Zhang",
-      "Huimei Wu",
-      "Shuyue Xiong",
-      "Baijun Song",
-      "Xuanyi Liu",
-      "Siyu Tao",
-      "Haoxu Wang",
-      "Ran Li",
-      "Dechuang Chen",
-      "Yuji Wang",
-      "Mang Ning",
-      "Chengyang Ye",
-      "Lei Zhao",
-      "Min Zhao",
-      "Hongzhou Zhu",
-      "Hengkai Tan",
-      "Zeyuan Wang",
-      "Chendong Xiang",
-      "Kaiwen Zheng",
-      "Zhijie Deng",
-      "Fan Bao",
-      "Jianfei Chen",
-      "Jun Zhu"
-     ],
-     "abstract": "We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming. Each uses a large mixture-of-experts backbone and outputs 1080p video in real time on consumer GPUs. Vidu S3-Avatar generates character videos from speech, text instructions, and visual references. Users can ask characters to move, handle objects, or change clothes and backgrounds during a stream. Vidu S3-Editing edits incoming video streams, covering clothing changes, style transfer, background replacement, subject replacement, local editing, and visual effects. Vidu S3-Game turns game descriptions into playable worlds: agents write and update the game code, while a streaming video model renders low-fidelity RGB gameplay in a chosen visual style. All three models support synchronized left- and right-eye views for spatial interaction. Starting December 7, 2026, the model weights will be available on Hugging Face (https://huggingface.co/GensPI/Vidu-S3) and the code on GitHub (https://github.com/shengshu-ai/Vidu-S3).",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-03T10:30:09Z",
-     "updated": "2026-12-09T13:18:57Z",
-     "comment": "",
-     "code_url": "https://github.com/shengshu-ai/Vidu-S3",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "video generation",
-      "image generation",
-      "agents",
-      "efficiency"
-     ],
-     "ax_votes": 25,
-     "ax_visits": 415,
-     "heat": 260.5,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Tsinghua University",
-       "ror": "03cve4549"
-      },
-      {
-       "name": "Shengshu Technology"
-      }
-     ],
-     "thumb": "data/thumbs/2612.05429.jpg",
-     "thumb_w": 640,
-     "thumb_h": 246,
-     "hf_upvotes": 194,
-     "summary": {
-      "en": "Vidu S3 uses large mixture-of-experts backbones to generate 1080p video in real time on consumer GPUs, covering speech-driven character interaction, streaming video editing, and code-driven playable games with synchronized stereo views.",
-      "zh": "Vidu S3 系列基于大规模 MoE 骨干，可在消费级 GPU 上实时输出 1080p 视频，含语音驱动的角色交互、流式视频编辑与代码驱动游戏三款模型，均支持左右眼同步视角。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.06322",
-     "title": "Agentic Geometric Perception",
-     "authors": [
-      "Seokju Cho",
-      "Chan Hee Song",
-      "Abhishek Badki",
-      "Hang Su",
-      "Bowen Wen",
-      "Ryo Hachiuma",
-      "Byung-Kwan Lee",
-      "Siyi Chen",
-      "Valts Blukis",
-      "Chiao-An Yang",
-      "Sifei Liu",
-      "Stan Birchfield",
-      "Jan Kautz",
-      "Seungryong Kim",
-      "Yu-Chiang Frank Wang",
-      "Min-Hung Chen"
-     ],
-     "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV",
-      "cs.AI"
-     ],
-     "published": "2026-12-03T18:59:57Z",
-     "updated": "2026-12-03T18:59:57Z",
-     "comment": "Project page: https://agentic-geometric-perception.github.io",
-     "listed": "2026-12-04",
-     "listed_by": "hf",
-     "tags": [
-      "3D",
-      "agents",
-      "reasoning"
-     ],
-     "hf_upvotes": 93,
-     "ax_votes": 68,
-     "ax_visits": 756,
-     "heat": 236.6,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      },
-      {
-       "logo": "data/logos/umich.edu.png",
-       "name": "University of Michigan",
-       "ror": "00jmfr291"
-      },
-      {
-       "name": "Purdue University"
-      },
-      {
-       "logo": "data/logos/kaist.ac.kr.png",
-       "name": "KAIST",
-       "ror": "05apxxy63"
-      }
-     ],
-     "thumb": "data/thumbs/2612.06322.jpg",
-     "thumb_w": 609,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Agentic Geometric Perception uses an off-the-shelf coding agent to write and run per-sample programs at test time, composing existing methods as tools; it beats the strongest baseline in 15 of 16 settings across 12 geometric perception tasks, with up to 5.8x accuracy gains and no task-specific training.",
-      "zh": "Agentic Geometric Perception 让现成编码智能体在测试时为每个样本自动编写并执行程序，组合现有方法作为工具，完成相机与物体位姿估计、点跟踪和视角合成等 12 项任务，在 16 个基准设置中的 15 个超过最强现有方法，精度最高提升 5.8 倍，且无需任务特定训练。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.06207",
-     "title": "Diffusion-Based View Synthesis Revisited",
-     "authors": [
-      "Jian Zhang",
-      "Bangya Liu",
-      "Nuo Chen",
-      "Hao Wang",
-      "Sisong Bei",
-      "Xinyu Gong",
-      "Gordon Wetzstein",
-      "Yipeng Wang",
-      "Zhiwen Fan"
-     ],
-     "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV",
-      "cs.GR",
-      "cs.LG",
-      "cs.RO"
-     ],
-     "published": "2026-12-03T18:18:46Z",
-     "updated": "2026-12-03T18:18:46Z",
-     "comment": "Project page: https://phai-lab.github.io/ViewNext/",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "video generation",
-      "diffusion",
-      "3D",
-      "efficiency"
-     ],
-     "ax_votes": 102,
-     "ax_visits": 1079,
-     "heat": 217.9,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/tamu.edu.png",
-       "name": "Texas A&M University",
-       "ror": "01f5ytq51"
-      },
-      {
-       "name": "AI"
-      },
-      {
-       "name": "University of Wisconsin–Madison",
-       "ror": "01y2jtd41"
-      },
-      {
-       "logo": "data/logos/deepmind.google.png",
-       "name": "Google DeepMind"
-      },
-      {
-       "logo": "data/logos/amazon.com.png",
-       "name": "Amazon"
-      },
-      {
-       "logo": "data/logos/adobe.com.png",
-       "name": "Adobe"
-      },
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      }
-     ],
-     "thumb": "data/thumbs/2612.06207.jpg",
-     "thumb_w": 582,
-     "thumb_h": 440,
-     "summary": {
-      "en": "ViewNeXt keeps a frozen video diffusion backbone and trains only a module that routes camera conditioning to target frames, unifying sparse-view and continuous-trajectory novel view synthesis with best perceptual quality and more accurate camera control than geometry-conditioned methods at 650 GPU hours.",
-      "zh": "ViewNeXt 沿用冻结视频扩散主干，只训练将相机条件精确路由到目标帧的模块，统一稀疏视角与连续轨迹新视角合成，在多项基准上取得最佳感知质量，相机控制优于几何条件方法，训练仅耗 650 GPU 小时。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 8
     },
     {
      "id": "2612.13385",
@@ -519,9 +176,9 @@
       "pretraining",
       "agents"
      ],
-     "ax_votes": 100,
-     "ax_visits": 1035,
-     "heat": 206.5,
+     "ax_votes": 101,
+     "ax_visits": 1123,
+     "heat": 216.3,
      "sections": [],
      "orgs": [
       {
@@ -543,58 +200,96 @@
      "hf_upvotes": 3
     },
     {
-     "id": "2612.06252",
-     "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+     "id": "2612.11844",
+     "title": "Coding2Anything: Code as an Interface for Generation",
      "authors": [
-      "Xinyue Zhu",
-      "Shuangyu Xie",
-      "Kaiyuan Chen",
-      "Uksang Yoo",
-      "Yuke Zhu",
-      "Linxi Fan",
-      "Spencer Huang",
-      "Ken Goldberg"
+      "Ke Wang",
+      "Jingtong Tan",
+      "Chengyu Shen",
+      "Zhen Hao Wong",
+      "Runming He",
+      "Haoyuan Liang",
+      "Xi Chen",
+      "Dave Christian Thio",
+      "Yunpu Xu",
+      "Guowen Li",
+      "Qiuyan Sun",
+      "Zhen Huang",
+      "Yizhi Gao",
+      "Yukang Huo",
+      "Fanyu Lin",
+      "Xinyu Liu",
+      "Bohan Zeng",
+      "Zhou Liu",
+      "Hongcheng Gao",
+      "Shipeng Luo",
+      "Guanting Dong",
+      "Gangtao Xin",
+      "Chong Chen",
+      "Zhenyu Liu",
+      "Wentao Zhang"
      ],
-     "abstract": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm that uses coding agents to iteratively write code that generates demonstrations, trains policies, evaluates and analyzes their failures and refines the code, the data and the training recipe to maximize policy success. The agents autonomously discover and fix subtle data flaws such as long pauses, ambiguous strategies and error-prone motions. Across 25 tasks on nine benchmarks, with policies from state-based BC-RNN to the vision-language-action models SmolVLA and $π_{0.5}$, average robot policy success on the eleven single tasks reaches 98.0% with Agentic Data Curation, compared with 39.7% with the benchmarks' published data and training recipes on the nine tasks that provide them, and some policies trained in simulation can transfer to real robots zero-shot. All code, data and policy checkpoints are open-sourced at https://xinyuezhu.com/agentic-data-curation/",
-     "primary": "cs.RO",
+     "abstract": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions. We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated. Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions. By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations.",
+     "primary": "cs.CL",
      "categories": [
-      "cs.RO"
+      "cs.CL",
+      "cs.SE"
      ],
-     "published": "2026-12-03T18:43:37Z",
-     "updated": "2026-12-07T18:57:35Z",
+     "published": "2026-12-06T15:49:13Z",
+     "updated": "2026-12-10T03:49:36Z",
      "comment": "",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
+     "listed": "2026-12-10",
+     "listed_by": "hf",
      "tags": [
-      "robotics",
-      "agents",
       "code",
-      "manipulation"
+      "agents",
+      "LLM",
+      "world model"
      ],
-     "ax_votes": 91,
-     "ax_visits": 925,
-     "heat": 187.5,
+     "hf_upvotes": 185,
+     "ax_votes": 1,
+     "ax_visits": 74,
+     "heat": 193.4,
      "sections": [],
      "orgs": [
       {
-       "logo": "data/logos/berkeley.edu.png",
-       "name": "UC Berkeley",
-       "ror": "01an7q238"
+       "name": "Tsinghua University",
+       "ror": "03cve4549"
       },
       {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
+       "name": "Renmin University of China",
+       "ror": "041pakw92"
+      },
+      {
+       "logo": "data/logos/pku.edu.cn.png",
+       "name": "Peking University",
+       "ror": "02v51f717"
+      },
+      {
+       "name": "Fudan University",
+       "ror": "013q1eq08"
+      },
+      {
+       "name": "University of Electronic Science and Technology of China",
+       "ror": "04qr3zq92"
+      },
+      {
+       "name": "Zhongguancun Academy"
+      },
+      {
+       "logo": "data/logos/cas.cn.png",
+       "name": "Chinese Academy of Sciences",
+       "ror": "034t30j35"
       }
      ],
-     "thumb": "data/thumbs/2612.06252.jpg",
-     "thumb_w": 390,
-     "thumb_h": 320,
+     "thumb": "data/thumbs/2612.11844.jpg",
+     "thumb_w": 625,
+     "thumb_h": 440,
      "summary": {
-      "en": "Agentic Data Curation uses coding agents to iteratively write demonstration code, train and diagnose policies; average single-task success rises from 34.5% to 98.0% across 25 tasks, with some simulated policies transferring zero-shot to real robots.",
-      "zh": "Agentic Data Curation 让编码智能体自动迭代生成示范代码、训练策略并分析失败原因，在 9 个基准的 25 个任务上把单任务平均成功率从已发布配方下的 34.5% 提升到 98.0%，部分仿真策略还能零样本迁移到真实机器人。"
+      "en": "Coding2Anything frames code as a unified interface for generation and control, reviewing coding-agent systems, methods, and benchmarks across seven domains and distinguishing successful execution from task completion and requirement preservation across revisions.",
+      "zh": "Coding2Anything 把代码视为生成与控制的统一接口，系统梳理七个领域中具有代表性的 coding agent 系统、方法与 benchmark，分析生成代码所控制的对象和执行方式、评估方式，并区分执行成功与任务完成，同时考察多轮修订中需求的保持情况。"
      },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 4
+     "summary_source": "deepseek-flash"
     },
     {
      "id": "2612.07395",
@@ -643,8 +338,8 @@
      ],
      "hf_upvotes": 60,
      "ax_votes": 52,
-     "ax_visits": 700,
-     "heat": 182.0,
+     "ax_visits": 714,
+     "heat": 183.4,
      "sections": [],
      "orgs": [
       {
@@ -679,155 +374,6 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.11844",
-     "title": "Coding2Anything",
-     "authors": [
-      "Ke Wang",
-      "Jingtong Tan",
-      "Chengyu Shen",
-      "Zhen Hao Wong",
-      "Runming He",
-      "Haoyuan Liang",
-      "Xi Chen",
-      "Dave Christian Thio",
-      "Yunpu Xu",
-      "Guowen Li",
-      "Qiuyan Sun",
-      "Zhen Huang",
-      "Yizhi Gao",
-      "Yukang Huo",
-      "Fanyu Lin",
-      "Xinyu Liu",
-      "Bohan Zeng",
-      "Zhou Liu",
-      "Hongcheng Gao",
-      "Shipeng Luo",
-      "Guanting Dong",
-      "Gangtao Xin",
-      "Chong Chen",
-      "Zhenyu Liu",
-      "Wentao Zhang"
-     ],
-     "abstract": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions. We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated. Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions. By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL",
-      "cs.SE"
-     ],
-     "published": "2026-12-06T15:49:13Z",
-     "updated": "2026-12-06T15:49:13Z",
-     "comment": "",
-     "listed": "2026-12-10",
-     "listed_by": "hf",
-     "tags": [
-      "code",
-      "agents",
-      "LLM",
-      "world model"
-     ],
-     "hf_upvotes": 165,
-     "ax_votes": 1,
-     "ax_visits": 68,
-     "heat": 172.8,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Tsinghua University",
-       "ror": "03cve4549"
-      },
-      {
-       "name": "Renmin University of China",
-       "ror": "041pakw92"
-      },
-      {
-       "logo": "data/logos/pku.edu.cn.png",
-       "name": "Peking University",
-       "ror": "02v51f717"
-      },
-      {
-       "name": "Fudan University",
-       "ror": "013q1eq08"
-      },
-      {
-       "name": "University of Electronic Science and Technology of China",
-       "ror": "04qr3zq92"
-      },
-      {
-       "name": "Zhongguancun Academy"
-      },
-      {
-       "logo": "data/logos/cas.cn.png",
-       "name": "Chinese Academy of Sciences",
-       "ror": "034t30j35"
-      }
-     ],
-     "thumb": "data/thumbs/2612.11844.jpg",
-     "thumb_w": 625,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Coding2Anything frames code as a unified interface for generation and control, reviewing coding-agent systems, methods, and benchmarks across seven domains and distinguishing successful execution from task completion and requirement preservation across revisions.",
-      "zh": "Coding2Anything 把代码视为生成与控制的统一接口，系统梳理七个领域中具有代表性的 coding agent 系统、方法与 benchmark，分析生成代码所控制的对象和执行方式、评估方式，并区分执行成功与任务完成，同时考察多轮修订中需求的保持情况。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.06391",
-     "title": "DOLA: Latent Action Representation Learning from Delta Observations",
-     "authors": [
-      "Zichen Jeff Cui",
-      "Gaoyue Zhou",
-      "Pierrick Rugery",
-      "Hengkai Pan",
-      "Bowen Tan",
-      "Yann LeCun",
-      "Lerrel Pinto"
-     ],
-     "abstract": "Latent action models aim to learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations. Since actions cause state changes, their representations should reflect the visual changes they produce. We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and action grounding shaping the representation. We then evaluate latent action models as action representation learners using two standard measures: linear probing of frozen representations, and downstream task performance of policies trained in latent action space. On simulated benchmarks, DOLA achieves the lowest linear probe error on three manipulation benchmarks, and strong downstream policy performance across all four environments, using less than 7% of the parameters of the strongest baseline. Trained on unpaired demonstrations from two robot embodiments, DOLA learns shared action structure that supports cross-embodiment transfer. On a real Franka arm, a single model trained on random task-agnostic calibration data enables zero-shot execution of generated video plans across diverse manipulation tasks, including language-conditioned object pickup in clutter. Videos are available at https://dola-ssl.github.io",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO",
-      "cs.CV",
-      "cs.LG"
-     ],
-     "published": "2026-12-03T18:59:00Z",
-     "updated": "2026-12-03T18:59:00Z",
-     "comment": "",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "robotics",
-      "VLA",
-      "pretraining",
-      "manipulation"
-     ],
-     "ax_votes": 84,
-     "ax_visits": 862,
-     "heat": 170.2,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "New York University",
-       "ror": "0190ak572"
-      },
-      {
-       "logo": "data/logos/princeton.edu.png",
-       "name": "Princeton University",
-       "ror": "00hx57361"
-      },
-      {
-       "name": "AMI Labs"
-      }
-     ],
-     "thumb": "data/thumbs/2612.06391.jpg",
-     "thumb_w": 640,
-     "thumb_h": 360,
-     "summary": {
-      "en": "DOLA represents latent actions as differences between consecutive observation embeddings within a jointly learned visual encoder and inverse dynamics model, adding autoregressive forward prediction and action grounding. It achieves the lowest linear probe error on three manipulation benchmarks and strong policy performance across four environments with under 7% of the strongest baseline's parameters, and enables zero-shot execution of generated video plans on a real Franka arm.",
-      "zh": "DOLA 将隐含动作表述为连续观测嵌入的差，并在联合学习的视觉编码器与逆动力学模型中加入自回归前向预测和动作接地；在三个操作基准上取得最低线性探针误差，四个环境下策略表现强劲，参数量不足最强基线 7%。在真实 Franka 机械臂上，用随机任务无关标定数据训练的单模型可零样本执行生成的视频计划。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
      "id": "2612.11222",
      "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
      "authors": [
@@ -857,10 +403,10 @@
       "agents",
       "driving"
      ],
-     "hf_upvotes": 116,
+     "hf_upvotes": 117,
      "ax_votes": 26,
-     "ax_visits": 270,
-     "heat": 169.0,
+     "ax_visits": 273,
+     "heat": 170.3,
      "sections": [],
      "orgs": [
       {
@@ -955,10 +501,10 @@
       "multimodal"
      ],
      "ax_votes": 2,
-     "ax_visits": 63,
-     "heat": 161.3,
+     "ax_visits": 73,
+     "heat": 166.3,
      "sections": [],
-     "hf_upvotes": 153,
+     "hf_upvotes": 157,
      "orgs": [
       {
        "name": "KlingAI Research"
@@ -970,179 +516,6 @@
      "summary": {
       "en": "CausalViT pairs a 3:1 hybrid spatiotemporal backbone with Kimi Delta Attention and Mixture-of-Time Attention, scaling to millions of visual tokens at constant memory; image understanding rises 3.40 on average, and PatchSelector cuts 60%-75% of tokens for a 2.23x LLM prefill speedup at 256K context.",
       "zh": "CausalViT 采用 3:1 混合时空骨干，结合 KDA 与 MoTA，以恒定历史内存扩展到百万级视觉 token；图像理解平均提升 3.40，PatchSelector 削减 60%-75% token 且近乎无损，256K 上下文下 LLM 预填充加速 2.23x。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.05524",
-     "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
-     "authors": [
-      "Yuchao Gu",
-      "Guian Fang",
-      "Yiren Song",
-      "Junyi Wu",
-      "Lan Chen",
-      "Jingyu Xin",
-      "Yuxin Jiang",
-      "Guanqi Zhan",
-      "Liming Lu",
-      "Junyu Chen",
-      "Wenhang Ge",
-      "Qi Mao",
-      "Yixuan Ye",
-      "Dongyue Lu",
-      "Junchao Huang",
-      "Mike Zheng Shou",
-      "Song Han",
-      "Han Cai"
-     ],
-     "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-03T11:44:42Z",
-     "updated": "2026-12-03T11:44:42Z",
-     "comment": "Project page at https://nvlabs.github.io/AnyFlow/2.0",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "diffusion",
-      "video generation",
-      "efficiency",
-      "image generation"
-     ],
-     "ax_votes": 50,
-     "ax_visits": 498,
-     "heat": 151.8,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2612.05524.jpg",
-     "thumb_w": 640,
-     "thumb_h": 304,
-     "summary": {
-      "en": "AnyFlow 2.0 is a single-stage diffusion distillation framework with distributional trajectory regression that jointly supervises the same on-policy intermediate states, using a parameterized fake score to reduce distribution mixing and achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models from 5.6B to 33B parameters.",
-      "zh": "AnyFlow 2.0 是单阶段扩散蒸馏框架，采用分布轨迹回归（DTR），在同一 on-policy 学生状态的连续轨迹上联合施加轨迹与分布监督，并引入参数化 fake score 减少分布混合；在 5.6B–33B 的文生图、文生视频和全模态扩散模型上取得无数据蒸馏 SOTA。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 52
-    },
-    {
-     "id": "2612.05086",
-     "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
-     "authors": [
-      "Geon Yeong Park",
-      "Gayoung Lee",
-      "Jungho Lee",
-      "Minhyeok Heo",
-      "Minkyung Kwon",
-      "Hyunwook Choi",
-      "Junho Kim",
-      "Jong Chul Ye",
-      "Sujung Kim",
-      "Jin-Hwa Kim"
-     ],
-     "abstract": "Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree falling onto a street, from the ground. A recent real-city world model, Seoul World Model (SWM1), renders long-range videos across Seoul from retrieved street-view images, but it leaves these decisions to user-specified text prompts and camera paths, and it observes the city only from street level. To mitigate these limitations, we present Seoul World Model 2 (SWM2), an agentic world simulator that makes these decisions from a natural-language query and observes the city from street level to aerial views. Its agentic workflow derives scenario constraints from terrain, building, and other geospatial records, and plans a camera route at the altitude the scenario calls for. It then edits the retrieved references into a simulation draft that shows the scenario's extent and progression while preserving the surrounding cityscape, and the world model synthesizes the dynamics between these states. To observe the city from above, we synthesize flight videos from sparse aerial panoramas. The world model is trained jointly on aerial and street-level videos, with camera motion normalized to a shared scale so that the same camera control applies at both altitudes. SWM2 reduces street-level FVD by 27.3% and aerial camera error by 65.9% relative to SWM1. It also achieves the best simulation performance among the evaluated video world models and video editing models.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV",
-      "cs.LG"
-     ],
-     "published": "2026-12-03T06:39:10Z",
-     "updated": "2026-12-03T06:39:10Z",
-     "comment": "Project page: https://seoul-world-model-2.github.io/",
-     "listed": "2026-12-04",
-     "listed_by": "hf",
-     "tags": [
-      "world model",
-      "agents",
-      "video generation",
-      "multimodal"
-     ],
-     "hf_upvotes": 119,
-     "ax_votes": 9,
-     "ax_visits": 159,
-     "heat": 143.9,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "KAIST AI"
-      },
-      {
-       "logo": "data/logos/navercloudcorp.com.png",
-       "name": "NAVER Cloud",
-       "ror": "041051y78"
-      },
-      {
-       "name": "NAVER LABS"
-      },
-      {
-       "logo": "data/logos/snu.ac.kr.png",
-       "name": "Seoul National University",
-       "ror": "04h9pn542"
-      }
-     ],
-     "thumb": "data/thumbs/2612.05086.jpg",
-     "thumb_w": 640,
-     "thumb_h": 310,
-     "summary": {
-      "en": "SWM2, an agentic world simulator, infers scenario constraints from natural-language queries, plans camera routes at the required altitude, and jointly trains on aerial and street-level videos, cutting street-level FVD by 27.3% and aerial camera error by 65.9% versus SWM1.",
-      "zh": "SWM2 是一个代理式世界模拟器，能从自然语言查询推导场景约束，规划对应高度的相机路线，并在合成飞行视频上联合训练空中与街景视频，相比 SWM1 将街景 FVD 降低 27.3%、空中相机误差降低 65.9%。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.05657",
-     "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
-     "authors": [
-      "Melissa Z. Pan",
-      "Shuo Yang",
-      "Negar Arabzadeh",
-      "Wei-Lin Chiang",
-      "Ion Stoica",
-      "Matei Zaharia"
-     ],
-     "abstract": "Every coding agent runs a model inside a $\\mathit{harness}$, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs $2.1\\times$ as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools the model never calls. Success rates rarely differ significantly across harnesses. When they do, part of the gap comes from system-level features such as handling large image inputs. We also modify five components one at a time to isolate the effects of harness design choices. Enabling subagents in Codex, for instance, increases the cost by $3.0\\times$ on Terminal-Bench 2.0 without improving the success rate. HarnessTax is a step toward understanding how each harness component affects cost and success rate, and we hope it guides future research on what matters in a coding-agent harness.",
-     "primary": "cs.AI",
-     "categories": [
-      "cs.AI",
-      "cs.LG",
-      "cs.SE"
-     ],
-     "published": "2026-12-03T13:15:15Z",
-     "updated": "2026-12-03T13:15:15Z",
-     "comment": "",
-     "listed": "2026-12-04",
-     "listed_by": "arxiv",
-     "tags": [
-      "code",
-      "agents",
-      "LLM",
-      "efficiency"
-     ],
-     "ax_votes": 20,
-     "ax_visits": 378,
-     "heat": 121.8,
-     "sections": [],
-     "hf_upvotes": 64,
-     "orgs": [
-      {
-       "logo": "data/logos/berkeley.edu.png",
-       "name": "UC Berkeley",
-       "ror": "01an7q238"
-      }
-     ],
-     "thumb": "data/thumbs/2612.05657.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Evaluating 8 models across Claude Code, Codex and Pi on four coding benchmarks shows harnesses barely move success rates but greatly raise cost, e.g. Claude Code costs 2.1x Pi for Claude Fable 5 on Terminal-Bench 4.0 with no detectable success gap; subagents in Codex triple cost without gains.",
-      "zh": "系统评测 8 个模型在 Claude Code、Codex、Pi 三个 coding agent harness 上于 SWE-bench Lite、Terminal-Bench 2.0/4.0/Science 0.1 的表现，发现固定模型时 harness 对成功率影响很小、但显著抬高成本（harness tax），如 Claude Fable 5 在 Terminal-Bench 4.0 上 Claude Code 成本为 Pi 的 2.1 倍而成功率无显著差异；额外成本多来自系统提示、工具定义与累积上下文，Codex 启用 subagents 使 Terminal-Bench 2.0 成本增至 3.0 倍且成功率未提升。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -1529,8 +902,8 @@
       "RL"
      ],
      "ax_votes": 52,
-     "ax_visits": 520,
-     "heat": 120.0,
+     "ax_visits": 553,
+     "heat": 123.3,
      "sections": [
       "rl"
      ],
@@ -1583,8 +956,8 @@
      ],
      "hf_upvotes": 116,
      "ax_votes": 0,
-     "ax_visits": 4,
-     "heat": 116.4,
+     "ax_visits": 6,
+     "heat": 116.6,
      "sections": [],
      "orgs": [
       {
@@ -1601,142 +974,738 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.05701",
-     "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+     "id": "2612.11205",
+     "title": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
      "authors": [
-      "Shiyu Huang",
-      "Junjie He",
-      "Lianrui Fan",
-      "Qize Yu",
-      "Zetian Song",
-      "Wenxuan Song",
-      "Ieng Hou U",
-      "Peiyan Li",
-      "Yifan Xie",
-      "Jinkun Liu",
-      "Wen-Tse Chen",
-      "Ji Xie",
-      "Yue Chen",
-      "Yuran Wang",
-      "Kaixuan Wang",
-      "Hongming Chen",
-      "Jiadi You",
-      "Yiming Qin",
-      "Bowen Ping",
-      "Qiao Sun",
-      "Weijie Wang",
-      "Wenbo Zhang",
-      "Feng Chen",
-      "Akide Liu",
-      "Biao Wu",
-      "Haoxiao Wang",
-      "Chenyangguang Zhang",
-      "Feng Tian",
-      "Huichi Zhou",
-      "Yuxuan Huang",
-      "Lihui Niu",
-      "Jiangyou Zhu",
-      "Junjia Xu",
-      "Shuai Chen",
-      "Hanwu Liu",
-      "Jiaqi Zhang",
-      "Zeyu Zhang",
-      "Chang Liu",
-      "Zexi Li",
-      "Yifei Sun",
-      "Zizhe Xu",
-      "Jie Hu",
-      "Donny Y. Chen",
-      "Jiawang Bian",
-      "Chenjia Bai",
-      "Mengdi Xu",
-      "Yan Huang",
-      "Bin Fang",
-      "Yao Mu",
-      "Zhongyu Li",
-      "Xinhu Zheng",
-      "Haoang Li",
-      "Hongsheng Li",
-      "Jeff Schneider",
-      "Wenbo Ding",
-      "Ping Luo",
-      "Baoqiu Cui"
+      "Junyi Wu",
+      "Yuchao Gu",
+      "Junyu Chen",
+      "Wenhang Ge",
+      "Song Han",
+      "Han Cai"
      ],
-     "abstract": "We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy. Operating experience can change policies, executable skills, or persistent memory. A retained skill can improve later behavior even when the underlying model weights stay fixed. Our evaluation protocol measures gains on tasks held out from practice across operating periods, using a matched control with the updated weights, skills, or memory held fixed to estimate the effect of the update. A reporting template traces each retained update to its source and records the human effort involved in practice, resets, and approval. We audited public evidence for 24 selected systems. The reports document different parts of the learning cycle, from months of experience collection to skill gains within individual sessions. No system in the sample had public evidence that met the full criteria for sustained autonomous improvement, mainly because physical runs were short or lacked matched controls. The roadmap proposes experiments to compare learning in service with further offline training, test retention of earlier skills through self-initiated learning cycles, and assess revised learning procedures on fresh learners facing unfamiliar tasks. The comparisons account for computation, robot time, and human assistance.",
-     "primary": "cs.RO",
+     "abstract": "Diffusion reinforcement learning (RL) improves image generation during post-training by using reward feedback to correct generation errors and enhance visual quality. Prior work has largely focused on reward models and optimization algorithms, while often relying on fixed, handcrafted training prompts and scoring criteria. Static supervision falls behind when training tasks no longer expose the model's errors or rubrics fail to distinguish them. To bridge this gap, we introduce SAIL-RL, a training-time harness for diffusion RL that uses rollout feedback to adapt training prompts and rubrics to the model's evolving weaknesses. To achieve this, SAIL-RL co-evolves Prompt Skills and Rubric Skills, reusable strategies for task construction and evaluation. The agent reviews groups of generated images alongside their question-level scores to decide which requirements future prompts should emphasize and which errors their rubrics should penalize. Experiments on FLUX.2 and Z-Image show that SAIL-RL consistently outperforms RL with fixed, handcrafted prompts and rubrics throughout training. With the same RL optimization algorithm, SAIL-RL achieves higher final scores on FLUX.2 than fixed supervision on both CVTG word accuracy (59.53 vs. 41.73) and GenEval2 GM (39.92 vs. 36.10), highlighting the potential of incorporating agents into the RL post-training loop.",
+     "primary": "cs.CV",
      "categories": [
-      "cs.RO",
-      "cs.AI"
+      "cs.CV"
      ],
-     "published": "2026-12-03T13:44:12Z",
-     "updated": "2026-12-04T07:45:06Z",
-     "comment": "47 pages, 8 figures, 15 tables. Project lead: Shiyu Huang. Corresponding author: Baoqiu Cui. Project page: https://roban-ai.github.io/blog/levels-of-embodied-intelligence Companion repository: https://github.com/Roban-AI/levels-of-embodied-intelligence",
-     "code_url": "https://github.com/Roban-AI/levels-of-embodied-intelligence",
-     "listed": "2026-12-04",
+     "published": "2026-12-07T14:40:35Z",
+     "updated": "2026-12-07T14:40:35Z",
+     "comment": "Project page at https://nvlabs.github.io/AnyFlow/sail-rl/",
+     "listed": "2026-12-08",
      "listed_by": "arxiv",
      "tags": [
-      "robotics",
-      "benchmark",
-      "world model"
+      "image generation",
+      "RL",
+      "agents"
      ],
-     "ax_votes": 5,
-     "ax_visits": 188,
-     "heat": 107.8,
-     "sections": [],
-     "hf_upvotes": 84,
+     "ax_votes": 53,
+     "ax_visits": 570,
+     "heat": 110.0,
+     "sections": [
+      "rl"
+     ],
      "orgs": [
       {
-       "name": "Roban AI"
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.11205.jpg",
+     "thumb_w": 640,
+     "thumb_h": 332,
+     "summary": {
+      "en": "SAIL-RL co-evolves prompt and rubric skills via rollout feedback to adapt diffusion RL training prompts and scoring criteria, beating fixed supervision on FLUX.2 (CVTG 59.53 vs 41.73; GenEval2 GM 39.92 vs 36.10).",
+      "zh": "SAIL-RL 用 rollout 反馈让 agent 联合演化 Prompt Skills 与 Rubric Skills，动态调整扩散 RL 的训练提示与评分标准；在 FLUX.2 上 CVTG 词准确率 59.53 高于固定监督的 41.73，GenEval2 GM 39.92 高于 36.10。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.11702",
+     "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+     "authors": [
+      "Chaofan Luo",
+      "Zihao Yang",
+      "Wangbo Yu",
+      "Wenbo Hu",
+      "Xiao-Lei Li",
+      "Yiran Wang",
+      "Zhihang Zhong",
+      "Shaofeng Zhang",
+      "Ying Shan",
+      "Yanyong Zhang"
+     ],
+     "abstract": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models. Scaling this paradigm requires models to handle diverse proxy types and varying levels of detail while maintaining consistent appearance across long trajectories and repeated visits. However, existing datasets are limited in scale and cover a narrow range of proxy fidelities and modalities, with short trajectories that lack sufficient loop closures for learning long-term consistency. To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling. It pairs RGB videos with colored and white-box proxies at three levels of detail, covering diverse local revisits and long traversals in both first- and third-person views. Each sequence also includes aligned ground-truth depth, normals, optical flow, and material buffers. To improve long-horizon consistency, we also develop a geometry-guided memory mechanism that retrieves complementary historical views as references for subsequent generation. Trained on WorldRender, the resulting model produces high-quality videos and surpasses state-of-the-art closed-source models in revisit consistency. Finally, we introduce a benchmark to evaluate appearance memory across scenes and revisit intervals, enabling systematic comparisons of how well models retain generated content under proxy control.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-07T18:57:21Z",
+     "updated": "2026-12-07T18:57:21Z",
+     "comment": "22 pages, 12 figures, including supplementary material",
+     "listed": "2026-12-08",
+     "listed_by": "hf",
+     "tags": [
+      "world model",
+      "video generation",
+      "dataset",
+      "benchmark"
+     ],
+     "hf_upvotes": 85,
+     "ax_votes": 7,
+     "ax_visits": 146,
+     "heat": 106.6,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/tencent.com.png",
+       "name": "Tencent"
       },
       {
        "name": "Tsinghua University",
        "ror": "03cve4549"
       },
       {
-       "logo": "data/logos/pku.edu.cn.png",
-       "name": "Peking University",
-       "ror": "02v51f717"
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      }
+     ],
+     "thumb": "data/thumbs/2612.11702.jpg",
+     "thumb_w": 640,
+     "thumb_h": 263,
+     "summary": {
+      "en": "WorldRender pairs RGB videos with colored and white-box proxies at three detail levels, covering revisits and long traversals in first- and third-person views, with aligned depth, normals, optical flow, and materials; a geometry-guided memory mechanism surpasses closed-source state of the art in revisit consistency, plus a new benchmark.",
+      "zh": "WorldRender 数据集把 RGB 视频与三种细节层级的彩色和 white-box 代理配对，覆盖第一/第三人称视角的局部重访与长距离漫游，并提供对齐的深度、法向、光流和材质缓冲；配以几何引导的记忆机制检索历史视角，在重访一致性上超过闭源 SOTA，并建立评估外观记忆的基准。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.12838",
+     "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+     "authors": [
+      "Xinyu Ye",
+      "Kaiwen Xiong",
+      "Haoqin Tu",
+      "Siwei Han",
+      "Haonian Ji",
+      "Junlin Chen",
+      "Meng Chen",
+      "Jianwen Chen",
+      "Shi Qiu",
+      "Wenhao Zheng",
+      "Zhaoyang Wang",
+      "Huichi Zhou",
+      "Sicong Jiang",
+      "Haoting Zhang",
+      "Jiaqi Liu",
+      "Xingbo Du",
+      "Yanqing Liu",
+      "Nuo Yi",
+      "Peng Xia",
+      "Xiaoke Huang",
+      "Lei Cai",
+      "Fang Wu",
+      "Zijun Wang",
+      "Juncheng Wu",
+      "Siyu Lin",
+      "Yixuan Wang",
+      "Yiyang Zhou",
+      "Brian R. Bartoldson",
+      "Mingyu Chen",
+      "Sasha Cui",
+      "Haoyue Dai",
+      "Daize Dong",
+      "Jiawen Du",
+      "Zhenbang Du",
+      "Ansel Kaplan Erol",
+      "Shicheng Fan",
+      "Yangzhenyu Gao",
+      "Yifeng Guan",
+      "Qijun Han",
+      "Yuwei Han",
+      "Jinghai He",
+      "Thorben Jansen",
+      "Nanshan Jia",
+      "Yingxin Jia",
+      "Yanqiong Jiang",
+      "Bhavya Kailkhura",
+      "Chenxin Li",
+      "Hangqi Li",
+      "Jiahan Li",
+      "Kaican Li",
+      "Shangzhe Li",
+      "Yiyao Li",
+      "Yuchen Li",
+      "Zhi Li",
+      "Zhixu Li",
+      "Zhongzhi Li",
+      "Zongxia Li",
+      "Yuanze Lin",
+      "Yue Liu",
+      "Zhiwei Liu",
+      "Mengyao Lu",
+      "Yifan Lu",
+      "Nanqing Luo",
+      "Satya Sai Srinath Namburi GNVV",
+      "Junzhi Ning",
+      "Peizhi Niu",
+      "Mika Okamoto",
+      "Shu Pu",
+      "Tianhao Qi",
+      "Sucheng Ren",
+      "Chandan Singh",
+      "Haoran Sun",
+      "Jiankai Sun",
+      "Yehui Tang",
+      "Bo Wang",
+      "Chao Wang",
+      "Feng Wang",
+      "Jiayu Wang",
+      "Kangrui Wang",
+      "Tianfu Wang",
+      "Yuhan Wang",
+      "Dongxia Wu",
+      "Huaijin Wu",
+      "Xiyang Wu",
+      "Renqiu Xia",
+      "Zhiqiu Xia",
+      "Weihang Xiao",
+      "Hao Xiong",
+      "Xinyu Yang",
+      "Yaolong Yu",
+      "Long Yuan",
+      "Kaide Zeng",
+      "Congyu Zhang",
+      "Rongzhi Zhang",
+      "Tiezheng Zhang",
+      "Yuhui Zhang",
+      "Zhixian Zhang",
+      "Zongzheng Zhang",
+      "Bingchen Zhao",
+      "Haoyu Zhao",
+      "Yusheng Zhao",
+      "Jie Zhu",
+      "Rojin Ziaei",
+      "Meng Fang",
+      "Jingshen Wang",
+      "Zilong Zheng",
+      "Yu An",
+      "Hector Liu",
+      "Jiawei Zhou",
+      "Yuejiang Liu",
+      "Weitong Zhang",
+      "Xiao Wang",
+      "Ying Wei",
+      "Yao Lu",
+      "Tong Xie",
+      "Sheng Wang",
+      "Dongruo Zhou",
+      "Ningyu Zhang",
+      "Jiaheng Zhang",
+      "Manling Li",
+      "Linjie Li",
+      "Zhen-Yu Zhang",
+      "Calvin Xiao",
+      "Huan-ang Gao",
+      "Patrick Diamond",
+      "Jianqing Fan",
+      "Peter Glynn",
+      "Yun Li",
+      "Tengyu Ma",
+      "Yejin Choi",
+      "David Pennock",
+      "Jun Wang",
+      "Lei Xing",
+      "Alan Yuille",
+      "James Zou",
+      "Chaithanya Bandi",
+      "Vincent Sunn Chen",
+      "Steven Dillmann",
+      "Zhen Dong",
+      "Yuyin Zhou",
+      "Junchi Yan",
+      "Hongyi Wang",
+      "Linjun Zhang",
+      "Zeyu Zheng",
+      "Cihang Xie",
+      "Huaxiu Yao"
+     ],
+     "abstract": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement generalizes. The tasks are contributed by more than 130 domain experts from 50 institutions, and each task passes four stages of review before it is admitted. Scores are reported on a common scale on which the starter scores 0, a measured reference solution scores 60, and a justified ceiling scores 100. Among the 19 model-harness systems that we evaluate, the strongest system, GPT-6.2 Astra with Codex, obtains a mean score of 48.7 out of 100, which leaves substantial room for improvement. Every system scores lower on the hidden inputs than on the visible ones, and the decrease is smallest for the Claude models. Stronger systems still improve many tasks even when starting from the strongest available submission, whereas a weaker system rarely does. Code, public tasks, and the leaderboard are available at https://rsi-exam.ai.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-08T09:56:35Z",
+     "updated": "2026-12-08T09:56:35Z",
+     "comment": "36 pages. Project page: https://rsi-exam.ai",
+     "listed": "2026-12-09",
+     "listed_by": "hf",
+     "tags": [
+      "benchmark",
+      "agents",
+      "LLM",
+      "reasoning"
+     ],
+     "hf_upvotes": 77,
+     "ax_votes": 9,
+     "ax_visits": 123,
+     "heat": 98.3,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/huggingface.co.png",
+       "name": "Hugging Face",
+       "ror": "02grspc61"
+      }
+     ],
+     "thumb": "data/thumbs/2612.12838.jpg",
+     "thumb_w": 640,
+     "thumb_h": 255,
+     "summary": {
+      "en": "RSI-Exam 1.0 benchmarks whether LLM agents can improve working research methods that generalize to hidden inputs across 80 tasks; the best system, GPT-6.2 Astra with Codex, scores 48.7/100, with every system dropping on hidden inputs.",
+      "zh": "RSI-Exam 1.0 是含 80 个研究任务（35 个公开、45 个私有）的基准，考察代理能否在 12 小时内改进可用方法，并只在隐藏输入上执行一次验证来评估提升的泛化性；最强系统 GPT-6.2 Astra 搭配 Codex 平均得分 48.7/100，所有系统在隐藏输入上均低于可见输入。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.11533",
+     "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+     "authors": [
+      "Haiquan Lu",
+      "Zigeng Chen",
+      "Xinchao Wang"
+     ],
+     "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-07T17:23:36Z",
+     "updated": "2026-12-07T17:23:36Z",
+     "comment": "",
+     "listed": "2026-12-08",
+     "listed_by": "hf",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "reasoning"
+     ],
+     "hf_upvotes": 70,
+     "ax_votes": 10,
+     "ax_visits": 104,
+     "heat": 90.4,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      }
+     ],
+     "thumb": "data/thumbs/2612.11533.jpg",
+     "thumb_w": 640,
+     "thumb_h": 213,
+     "summary": {
+      "en": "LoopMax reuses the target model's pretrained weights and final-loop prefix KV cache to draft tokens at shallow depth and verifies them across recurrent depths, accelerating looped Transformer decoding 9.9x on average, 1.9x over DFlash and 2.8x over LoopSpec, with mean acceptance length above 16 tokens.",
+      "zh": "LoopMax 针对 looped Transformer 的循环解码延迟，复用目标模型预训练权重与最后一轮 prefix KV cache，在浅层并行草拟多个 token，并跨循环深度做投机验证；在 3 个模型、7 个基准上平均加速自回归解码 9.9x，为 DFlash 的 1.9x、LoopSpec 的 2.8x，平均接受长度超过 16 个 token。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.07853",
+     "title": "Unifying Reasoning and Planning through Energy Minimization",
+     "authors": [
+      "Adrian Rodriguez",
+      "Angelica Kim",
+      "Yunhui Guo",
+      "Yilun Du"
+     ],
+     "abstract": "Neural networks often struggle to solve reasoning and planning problems more complex than those encountered during training. Energy-based models offer a natural approach to this challenge by learning objectives that can be optimized with additional computation. However, existing methods rely on specialized training and inference procedures, from differentiating through iterative optimization to annealing across noise-dependent energy landscapes. We introduce Energy Minimization Search (EMS), a unified framework for reasoning and planning through a shared training objective and time-invariant energy minimization. EMS combines Equilibrium Matching with optional contrastive supervision to learn an energy function for each task, using the energy values to evaluate candidates and energy gradients to guide refinement. At inference time, we search on this fixed landscape, allocating additional computation to more refinement steps or candidate solutions. Across reasoning and planning tasks, EMS achieves competitive solution quality, with substantially fewer function evaluations and 33-40% fewer parameters than diffusion-based EBM baselines on the four reasoning tasks.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI"
+     ],
+     "published": "2026-12-04T17:32:43Z",
+     "updated": "2026-12-04T17:32:43Z",
+     "comment": "Accepted at NeurIPS 2026. 33 pages. Project page: https://energy-based-model.github.io/ems/",
+     "listed": "2026-12-07",
+     "listed_by": "arxiv",
+     "tags": [
+      "reasoning",
+      "theory",
+      "efficiency"
+     ],
+     "ax_votes": 43,
+     "ax_visits": 472,
+     "heat": 90.2,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "University of Texas at Dallas"
       },
       {
-       "logo": "data/logos/cmu.edu.png",
-       "name": "Carnegie Mellon University",
-       "ror": "05x2bcf33"
+       "logo": "data/logos/harvard.edu.png",
+       "name": "Harvard University",
+       "ror": "03vek6s52"
+      }
+     ],
+     "thumb": "data/thumbs/2612.07853.jpg",
+     "thumb_w": 640,
+     "thumb_h": 242,
+     "summary": {
+      "en": "Energy Minimization Search (EMS) unifies reasoning and planning via Equilibrium Matching with optional contrastive supervision, using energy values to score candidates and gradients to refine them, matching baselines with 33-40% fewer parameters.",
+      "zh": "Energy Minimization Search (EMS) 以共享训练目标和时不变能量最小化为统一框架，结合 Equilibrium Matching 与可选对比监督学习能量函数，推理时用能量值筛选候选、用梯度精修，在四项推理任务上以少 33-40% 参数量和更少函数评估达到有竞争力的解质量。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.09708",
+     "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+     "authors": [
+      "ZGCM Team",
+      "Haoxiang Guan",
+      "Jiyan He",
+      "Yifei Shen",
+      "Xiaoqing Zhang",
+      "Shuai Chen",
+      "Zhangquan Chen",
+      "Wenjun Feng",
+      "Jinghao Guo",
+      "Guang Liang",
+      "Xinping Lei",
+      "Hao Liu",
+      "Shuai Liu",
+      "Yuxuan Ren",
+      "Jinbo Sun",
+      "Chuyang Wei",
+      "Yantai Xie",
+      "Yanzhi Zhang",
+      "Kexin Zhou",
+      "Minghang Zhu",
+      "Kai Chen",
+      "Yitong Duan",
+      "Weiyang Jin",
+      "Tie-Yan Liu",
+      "Duyu Tang",
+      "Yu Shi",
+      "Zihan Zhang",
+      "Shuxin Zheng"
+     ],
+     "abstract": "We study a form of benchmaxxing: using public benchmarks to diagnose capability gaps and guide post-training on newly constructed tasks screened for contamination. We introduce ZGCM-1.5-27B, a fully open model built from Qwen3.8-27B. Through Environment-Task RSI, we iteratively convert model failures into new executable tasks and environments and collect verified successful trajectories. The training tasks span software engineering, terminal operation, and scientific and professional workflows. On in-distribution evaluations, ZGCM-1.5-27B outperforms both Ornith-1.5-122B and Nex-N2.5-397B and exceeds publicly reported GLM-5.2 scores on most benchmarks. It is competitive with GLM-5.2 on held-out out-of-distribution benchmarks such as ALE and OfficeQA-Pro V2. AI4AI infrastructure optimization and quantization-aware post-training further deliver 3.23x faster training and 3.16x faster MXFP4 inference. Seven findings highlight three lessons about the gains and limits of benchmaxxing. First, rollout-time skills improve both teacher distillation and self-distillation without being required at inference. Second, training on complementary tasks can improve performance on targeted benchmarks and transfer to tasks that require similar capabilities. Third, higher benchmark scores can come at the expense of user experience with longer reasoning, redundant tool calls, and failures to deliver before the context window runs out. We release the model weights, training data, environments, and infrastructure code to support further research on post-training.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-06T13:17:17Z",
+     "updated": "2026-12-06T13:17:17Z",
+     "comment": "",
+     "listed": "2026-12-09",
+     "listed_by": "hf",
+     "tags": [
+      "LLM",
+      "pretraining",
+      "agents",
+      "benchmark"
+     ],
+     "hf_upvotes": 79,
+     "ax_votes": 2,
+     "ax_visits": 87,
+     "heat": 89.7,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "ZGCM Team"
+      }
+     ],
+     "thumb": "data/thumbs/2612.09708.jpg",
+     "thumb_w": 640,
+     "thumb_h": 220,
+     "summary": {
+      "en": "ZGCM-1.5-27B builds on Qwen3.8-27B with Environment-Task RSI post-training that turns failures into executable tasks, beating GLM-5.2 on most benchmarks with 3.23x faster training and 3.16x faster MXFP4 inference.",
+      "zh": "ZGCM-1.5-27B 基于 Qwen3.8-27B，通过 Environment-Task RSI 把失败转化为可执行任务与环境并收集成功轨迹做后训练，在多数基准上超过 GLM-5.2 等，并实现训练 3.23x、MXFP4 推理 3.16x 加速。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.09310",
+     "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+     "authors": [
+      "Chengxiang Huang",
+      "Haopeng Zhang",
+      "Rui Dai",
+      "Kaikui Liu",
+      "Xiangxiang Chu",
+      "Piotr Koniusz"
+     ],
+     "abstract": "On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing more discriminative targets that can improve student learning. However, we observe that training with extrapolated targets can be highly unstable across random seeds, with some runs collapsing within only a few training steps. Further analysis reveals a consistent signature of these failures: the entropy of the student's generation drops abruptly, sampling becomes nearly deterministic, and the model produces short, degenerate outputs. To mitigate this instability, we introduce \\textbf{E}xploration-\\textbf{C}alibrated \\textbf{O}n-policy \\textbf{S}elf-distillation (ECOS). ECOS estimates each extrapolated target's effect on generation entropy, preserves targets whose entropy reduction remains consistent with the teacher, and recalibrates those that would reduce entropy too aggressively. Experiments across fifteen task--scale settings show that ECOS achieves superior task performance with improved cross-seed stability.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI"
+     ],
+     "published": "2026-12-06T02:11:37Z",
+     "updated": "2026-12-06T02:11:37Z",
+     "comment": "",
+     "listed": "2026-12-08",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "RL",
+      "reasoning",
+      "efficiency"
+     ],
+     "ax_votes": 1,
+     "ax_visits": 27,
+     "heat": 89.7,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/alibaba.com.png",
+       "name": "Alibaba"
+      }
+     ],
+     "thumb": "data/thumbs/2612.09310.jpg",
+     "thumb_w": 408,
+     "thumb_h": 222,
+     "hf_upvotes": 86,
+     "summary": {
+      "en": "ECOS calibrates reward-extrapolated targets in on-policy self-distillation by estimating their effect on generation entropy, preserving teacher-consistent targets and recalibrating overly entropic ones, improving task performance and cross-seed stability across 15 settings.",
+      "zh": "ECOS 在校内自蒸馏中对奖励外推目标进行熵影响校准，保留与教师熵衰减一致的目标、修正过度降低熵的目标，在十五个任务-规模设置上提升任务表现与跨随机种子稳定性。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.11567",
+     "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+     "authors": [
+      "Xingyu Yi",
+      "Chen Zhao",
+      "Yunshen Zhou",
+      "Xin Guo"
+     ],
+     "abstract": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs. We introduce Armil, a system for verifiable recursive self-improvement (VRSI). In Armil, a self-hosted optimizer improves its own execution stack and continues on each promoted version only after independent operator verification by Aritheia and promotion by Armil's automated controller. In serving, DeepSeek V4.1 Flash ran on and autonomously improved its own eight-GPU stack across 11 promoted versions while preserving a 1M-token context. Throughput rose 10.17x under adaptive trial lengths (75.40 to 766.51 correct answers per minute at concurrency 128), and replay time across 128 of the optimizer's own tasks fell by 88.5% (493.3 to 56.7 s, 8.70x). In training, Claude Fable 5.1 accelerated two of four TPU workloads by 1.61x to 1.64x while passing gradient and validation-loss checks. On VRSI-Bench, four controlled faulty candidates passed replay or output tolerances but failed Aritheia, while both accepted the valid fusion. Across three generations, replay screening promoted a faulty backward kernel and its compiled form, then rejected the correct repair at 0.96x speed, raising final validation loss by 9.1-9.5%, whereas Aritheia rejected the fault in generation 1 and matched baseline loss. Together, these results show that pairing closed-loop self-hosted optimization with independent verification and automated promotion enables an optimizer to safely compound its own execution speed across generations.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI",
+      "cs.DC",
+      "cs.LG"
+     ],
+     "published": "2026-12-07T17:48:31Z",
+     "updated": "2026-12-07T17:48:31Z",
+     "comment": "33 pages, 7 figures, 26 tables, including supplementary material",
+     "listed": "2026-12-08",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "alignment"
+     ],
+     "ax_votes": 2,
+     "ax_visits": 66,
+     "heat": 82.6,
+     "sections": [],
+     "hf_upvotes": 74,
+     "orgs": [
+      {
+       "name": "INTOSYN AI Labs"
+      },
+      {
+       "logo": "data/logos/ubc.ca.png",
+       "name": "University of British Columbia",
+       "ror": "03rmrcq20"
+      },
+      {
+       "logo": "data/logos/microsoft.com.png",
+       "name": "Microsoft"
+      },
+      {
+       "logo": "data/logos/utoronto.ca.png",
+       "name": "University of Toronto",
+       "ror": "03dbr7087"
+      }
+     ],
+     "thumb": "data/thumbs/2612.11567.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "Armil enables verifiable recursive self-improvement: a self-hosted optimizer upgrades its own stack, and each version proceeds only after independent Aritheia verification and automated promotion; DeepSeek V4.1 Flash gained 10.17x throughput and 88.5% lower replay time over 11 versions.",
+      "zh": "Armil 是面向可验证递归自我改进（VRSI）的系统：自托管优化器改进自身执行栈，每版由 Aritheia 独立验证并经自动控制器晋升后才继续。DeepSeek V4.1 Flash 在其八卡栈上晋升 11 版并保持 1M token 上下文，吞吐提升 10.17x（128 并发下 75.40 至 766.51 正确答案/分钟），自身 128 个任务的重放时间下降 88.5%（8.70x）。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.11715",
+     "title": "LoopViM: Looped Visual Memory Transformer",
+     "authors": [
+      "Xingyu Chen",
+      "Yue Chen",
+      "Huachen Gao",
+      "Baorui Ma",
+      "Andreas Geiger",
+      "Anpei Chen"
+     ],
+     "abstract": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact working memory while retaining dense features for fine-grained prediction. Initialized from sampled input features, the memory persists across recurrent iterations and is updated jointly with the dense features. At each iteration, it gathers evidence from the dense context and redistributes the resulting information to guide subsequent feature updates. Training a single model across memory capacities and recurrent depths enables both quantities to be adjusted at inference time. Experiments on multi-view 3D reconstruction show comparable quality to the full-attention recurrent baseline (DVLT) with 4.7x less computation, or a 37.8% higher mean task score at comparable compute. Runtime profiling at 1,000 views across five presets shows approximately 3x-12x speedups. These results position compact working memory as a practical interface for efficient iterative spatial reasoning.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-07T18:59:47Z",
+     "updated": "2026-12-08T14:42:16Z",
+     "comment": "Project page: https://rover-xingyu.github.io/LoopViM Code: https://github.com/Inception3D/LoopViM",
+     "code_url": "https://github.com/Inception3D/LoopViM",
+     "listed": "2026-12-08",
+     "listed_by": "arxiv",
+     "tags": [
+      "efficiency",
+      "3D",
+      "reasoning"
+     ],
+     "ax_votes": 39,
+     "ax_visits": 420,
+     "heat": 82.0,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Westlake University",
+       "ror": "05hfa4n20"
+      },
+      {
+       "name": "Scalabot"
+      },
+      {
+       "logo": "data/logos/uni-tuebingen.de.png",
+       "name": "University of Tübingen",
+       "ror": "03a1kwz48"
+      }
+     ],
+     "thumb": "data/thumbs/2612.11715.jpg",
+     "thumb_w": 640,
+     "thumb_h": 213,
+     "summary": {
+      "en": "LoopViM is a looped visual memory transformer that jointly updates compact working memory with dense features, matching DVLT on multi-view 3D reconstruction with 4.7x less compute and 3-12x runtime speedups.",
+      "zh": "LoopViM 将稀疏工作记忆引入循环式视觉Transformer，与密集特征联合迭代更新，在多视角三维重建上以4.7倍更少计算达到与DVLT相当的效果，或在相同计算下平均任务分数提升37.8%，1000视图推理提速约3至12倍。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 1
+    },
+    {
+     "id": "2612.10550",
+     "title": "Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove",
+     "authors": [
+      "Alvin Zhu",
+      "Mengda Xu",
+      "Yifan Hou",
+      "Shenli Yuan",
+      "Ken Goldberg",
+      "Pieter Abbeel",
+      "Linxi \"Jim\" Fan",
+      "Yuke Zhu"
+     ],
+     "abstract": "Human-in-the-loop DAgger improves a robot policy by training on human corrections of its failures. Correcting a dexterous hand requires feedback of the policy's intended action and of the hand's contact with the object. A takeover replaces the policy's command with the human's and conveys nothing about the policy's intention. The command can then jump and disturb a grasped object, and the human can introduce large motion strategy changes. We present Dex-DAgger, a remote compliant DAgger system for long-horizon, contact-rich dexterous hand tasks such as tool use and in-hand rotation. Dex-DAgger leverages compliance control to render policy-intention and environment-contact feedback through an active glove. The human can thus correct the hand while the policy keeps running, and return toward it before hand-back. The 16-degree-of-freedom glove is kinematically matched to joints of the target robot hand and synchronized to the running policy. With one round of 20 corrective episodes per task, Dex-DAgger raises the average end-to-end success of a post-trained GR00T 2 world-action model on six real-robot tasks from 0.29 to 0.69. The same number of additional demonstrations reaches 0.30, and takeover DAgger on the same synchronized glove reaches 0.48. These results show that remote compliant correction and kinematically matched hardware together enable learning for highly dexterous manipulation. Videos are available at: https://research.nvidia.com/labs/gear/dex-dagger/",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO"
+     ],
+     "published": "2026-12-07T07:52:36Z",
+     "updated": "2026-12-07T07:52:36Z",
+     "comment": "Project page: https://research.nvidia.com/labs/gear/dex-dagger/",
+     "listed": "2026-12-08",
+     "listed_by": "arxiv",
+     "tags": [
+      "robotics",
+      "manipulation",
+      "VLA",
+      "agents"
+     ],
+     "ax_votes": 39,
+     "ax_visits": 424,
+     "heat": 81.4,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
       },
       {
        "logo": "data/logos/berkeley.edu.png",
-       "name": "University of California, Berkeley",
+       "name": "UC Berkeley",
        "ror": "01an7q238"
       },
       {
-       "logo": "data/logos/hku.hk.png",
-       "name": "HKU",
-       "ror": "02zhqgq86"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      },
-      {
-       "logo": "data/logos/hkust.edu.hk.png",
-       "name": "HKUST",
-       "ror": "00q4vv597"
+       "logo": "data/logos/utexas.edu.png",
+       "name": "UT Austin",
+       "ror": "00hj54h04"
       }
      ],
-     "thumb": "data/thumbs/2612.05701.jpg",
-     "thumb_w": 444,
-     "thumb_h": 440,
+     "thumb": "data/thumbs/2612.10550.jpg",
+     "thumb_w": 640,
+     "thumb_h": 249,
      "summary": {
-      "en": "LoEI, a six-level embodied intelligence framework with a matched-control evaluation protocol and reporting template; auditing 24 public systems found none meeting full criteria for sustained autonomous improvement, mainly due to short physical runs or missing controls.",
-      "zh": "六级的具身智能分级框架 LoEI，从预设程序控制到学习过程本身的改进，并配套带匹配对照的评测协议与报告模板；审计 24 个公开系统后未发现满足持续自主改进全部标准的证据，主因是物理运行时间短或缺少匹配对照。"
+      "en": "Dex-DAgger uses a 16-DoF kinematically matched active glove for remote compliant DAgger correction of dexterous hand policies; 20 corrective episodes per task raise post-trained GR00T 2 success from 0.29 to 0.69 across six real-robot tasks, versus 0.30 for extra demonstrations and 0.48 for takeover DAgger.",
+      "zh": "Dex-DAgger 用与目标机械手关节运动学匹配的 16 自由度主动手套做遥操作顺从式 DAgger 纠正，让人在策略持续运行时纠正接触密集的灵巧手任务；每任务 20 个纠正回合后，后训练 GR00T 2 世界-动作模型在六个真实任务上的端到端平均成功率由 0.29 升至 0.69，高于补充示范的 0.30 与接管式 DAgger 的 0.48。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.07890",
+     "title": "CodeV: Taming Video Generation via Agentic Coding",
+     "authors": [
+      "Longbin Ji",
+      "Wenxue Li",
+      "Kaifei Wang",
+      "Yujia Zhang",
+      "Jiaqi Xu",
+      "Songlian Li",
+      "Xiaodi Li",
+      "Le Wang",
+      "Quande Liu",
+      "Xi Chen"
+     ],
+     "abstract": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in achieving fine-grained intent alignment, accurate and expressive motion dynamics, and persistent scene--state consistency across shots and viewpoints. To address these challenges, we propose CodeV, a framework that couples code-driven spatiotemporal proxy generation with diffusion-based photorealistic video synthesis. To construct accurate proxies under intricate constraints, we develop Hierarchical Agent Orchestration for coordinated constraint interpretation, spatiotemporal planning, adaptive motion modeling, and code generation, together with Constraint-Aware Adaptive Refinement for execution-based verification and targeted iterative correction. We further introduce a Generalized Proxy Renderer that combines Cross-Granularity Proxy Training with proxy-prompt alignment, enabling precise spatiotemporal control and robust generalization across proxies of varying geometric complexity. Its versatility extends beyond agentic coding to broader 3D content creation and animation workflows. Furthermore, we introduce CodeVid-Bench, a comprehensive benchmark featuring intertwined action, camera, and scene-state constraints. Extensive experiments on CodeVid-Bench and a public benchmark demonstrate that CodeV substantially outperforms state-of-the-art open-source video generation models and achieves performance comparable to leading closed-source models in constraint satisfaction, motion quality, and scene-state consistency.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-04T17:58:05Z",
+     "updated": "2026-12-04T17:58:05Z",
+     "comment": "",
+     "listed": "2026-12-07",
+     "listed_by": "hf",
+     "tags": [
+      "video generation",
+      "agents",
+      "code",
+      "diffusion"
+     ],
+     "hf_upvotes": 41,
+     "ax_votes": 18,
+     "ax_visits": 213,
+     "heat": 80.3,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/tencent.com.png",
+       "name": "Tencent"
+      }
+     ],
+     "thumb": "data/thumbs/2612.07890.jpg",
+     "thumb_w": 640,
+     "thumb_h": 413,
+     "summary": {
+      "en": "CodeV couples code-driven spatiotemporal proxy generation with diffusion-based video synthesis via hierarchical agent orchestration and constraint-aware refinement, introducing CodeVid-Bench and outperforming open-source video models on constraint satisfaction and scene-state consistency.",
+      "zh": "CodeV 将代码驱动的时空代理生成与扩散式真实感视频合成耦合，用分层 agent 编排和约束感知自适应精修把复杂组合约束转成可执行代码，并引入 CodeVid-Bench，在约束满足与场景状态一致性上优于开源模型、接近闭源模型。"
      },
      "summary_source": "deepseek-flash"
     }
    ]
   },
   "30": {
-   "from": "2026-11-11",
-   "days": 16,
+   "from": "2026-11-12",
+   "days": 17,
    "papers": [
     {
      "id": "2611.28298",
@@ -1810,9 +1779,9 @@
       "LLM",
       "efficiency"
      ],
-     "ax_votes": 563,
+     "ax_votes": 564,
      "ax_visits": 9955,
-     "heat": 1558.5,
+     "heat": 1559.5,
      "sections": [],
      "orgs": [
       {
@@ -2439,59 +2408,6 @@
      "hf_upvotes": 1
     },
     {
-     "id": "2611.30325",
-     "title": "Verifiable On-Policy Distillation",
-     "authors": [
-      "Juntong Shi",
-      "Stefano Ermon",
-      "Jure Leskovec",
-      "Minkai Xu"
-     ],
-     "abstract": "Reinforcement learning with verifiable rewards (RLVR) has become a powerful approach for improving language-model reasoning, but its supervision is inherently sparse: a sequence-level verifier reward is propagated only through sampled trajectories and provides no direct signal for alternative actions. On-policy distillation (OPD) offers a complementary form of supervision by providing dense teacher feedback over the full next-token distribution, but this signal is not grounded in verified task outcomes. Simply co-optimizing the two objectives does not couple these signals: verifier feedback remains sparse and does not inform the dense teacher supervision. We introduce Verifiable On-Policy Distillation (VOPD), which transfers sparse verifier feedback into dense, verifier-grounded supervision. Our key observation is that the implicit-reward view of OPD places teacher supervision and verifier feedback in a common reward space while retaining a reward signal available for every next-token action. Under this view, VOPD projects verifier preference onto the teacher's implicit-reward direction and Rao--Blackwellizes the resulting signal over the full vocabulary, propagating verifier-grounded supervision to actions that were never sampled. The resulting objective can also be interpreted as adaptively extrapolating the distillation target according to teacher--verifier agreement. Across two teacher--student configurations and eight mathematical reasoning benchmarks, VOPD consistently improves both final performance and learning efficiency over vanilla OPD and other on-policy distillation baselines. Our code is available at https://github.com/juntongshi48/VOPD.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.CL"
-     ],
-     "published": "2026-11-23T09:04:36Z",
-     "updated": "2026-11-23T09:04:36Z",
-     "comment": "15 pages, 4 figures",
-     "code_url": "https://github.com/juntongshi48/VOPD",
-     "tags": [
-      "LLM",
-      "reasoning",
-      "RL",
-      "alignment"
-     ],
-     "summary": {
-      "en": "VOPD projects sparse verifier preferences onto the teacher's implicit-reward direction and Rao-Blackwellizes them over the vocabulary for dense verifier-grounded supervision, improving final performance and learning efficiency over vanilla OPD and other on-policy distillation baselines on eight math reasoning benchmarks.",
-      "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
-     },
-     "summary_source": "deepseek-flash",
-     "ax_votes": 303,
-     "ax_visits": 3152,
-     "heat": 618.2,
-     "orgs": [
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      },
-      {
-       "logo": "data/logos/deepmind.google.png",
-       "name": "Google DeepMind"
-      }
-     ],
-     "thumb": "data/thumbs/2611.30325.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-24",
-     "sections": [
-      "rl"
-     ],
-     "listed_by": "arxiv"
-    },
-    {
      "id": "2612.06223",
      "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
      "authors": [
@@ -2525,8 +2441,8 @@
       "video generation"
      ],
      "ax_votes": 289,
-     "ax_visits": 3285,
-     "heat": 617.5,
+     "ax_visits": 3380,
+     "heat": 627.0,
      "sections": [],
      "orgs": [
       {
@@ -2543,6 +2459,59 @@
       "zh": "在约17万小时视频上预训练5.5M–1.01B参数的视频JEPA模型LeVJEPA，推导出收敛训练下的经验缩放律，发现测试损失随规模下降且与图像识别、视频理解和机器人操作性能强相关，算力最优分配更偏向增大模型，新数据上最优数据量约随模型规模平方根增长。"
      },
      "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2611.30325",
+     "title": "Verifiable On-Policy Distillation",
+     "authors": [
+      "Juntong Shi",
+      "Stefano Ermon",
+      "Jure Leskovec",
+      "Minkai Xu"
+     ],
+     "abstract": "Reinforcement learning with verifiable rewards (RLVR) has become a powerful approach for improving language-model reasoning, but its supervision is inherently sparse: a sequence-level verifier reward is propagated only through sampled trajectories and provides no direct signal for alternative actions. On-policy distillation (OPD) offers a complementary form of supervision by providing dense teacher feedback over the full next-token distribution, but this signal is not grounded in verified task outcomes. Simply co-optimizing the two objectives does not couple these signals: verifier feedback remains sparse and does not inform the dense teacher supervision. We introduce Verifiable On-Policy Distillation (VOPD), which transfers sparse verifier feedback into dense, verifier-grounded supervision. Our key observation is that the implicit-reward view of OPD places teacher supervision and verifier feedback in a common reward space while retaining a reward signal available for every next-token action. Under this view, VOPD projects verifier preference onto the teacher's implicit-reward direction and Rao--Blackwellizes the resulting signal over the full vocabulary, propagating verifier-grounded supervision to actions that were never sampled. The resulting objective can also be interpreted as adaptively extrapolating the distillation target according to teacher--verifier agreement. Across two teacher--student configurations and eight mathematical reasoning benchmarks, VOPD consistently improves both final performance and learning efficiency over vanilla OPD and other on-policy distillation baselines. Our code is available at https://github.com/juntongshi48/VOPD.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-11-23T09:04:36Z",
+     "updated": "2026-11-23T09:04:36Z",
+     "comment": "15 pages, 4 figures",
+     "code_url": "https://github.com/juntongshi48/VOPD",
+     "tags": [
+      "LLM",
+      "reasoning",
+      "RL",
+      "alignment"
+     ],
+     "summary": {
+      "en": "VOPD projects sparse verifier preferences onto the teacher's implicit-reward direction and Rao-Blackwellizes them over the vocabulary for dense verifier-grounded supervision, improving final performance and learning efficiency over vanilla OPD and other on-policy distillation baselines on eight math reasoning benchmarks.",
+      "zh": "VOPD 将稀疏的验证器奖励投影到教师的隐式奖励方向上，并在整个词表上做 Rao-Blackwell 化，得到稠密的、基于验证器的监督信号，在八项数学推理基准上相比 vanilla OPD 与其他 on-policy distillation 基线同时提升最终性能与学习效率。"
+     },
+     "summary_source": "deepseek-flash",
+     "ax_votes": 304,
+     "ax_visits": 3152,
+     "heat": 619.2,
+     "orgs": [
+      {
+       "logo": "data/logos/stanford.edu.png",
+       "name": "Stanford University",
+       "ror": "00f54p054"
+      },
+      {
+       "logo": "data/logos/deepmind.google.png",
+       "name": "Google DeepMind"
+      }
+     ],
+     "thumb": "data/thumbs/2611.30325.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
+     "listed": "2026-11-24",
+     "sections": [
+      "rl"
+     ],
+     "listed_by": "arxiv"
     },
     {
      "id": "2612.02442",
@@ -2584,9 +2553,9 @@
       "benchmark"
      ],
      "hf_upvotes": 116,
-     "ax_votes": 185,
-     "ax_visits": 2702,
-     "heat": 571.2,
+     "ax_votes": 186,
+     "ax_visits": 2793,
+     "heat": 581.3,
      "sections": [],
      "orgs": [
       {
@@ -2711,9 +2680,9 @@
       "agents",
       "reasoning"
      ],
-     "ax_votes": 239,
-     "ax_visits": 2416,
-     "heat": 510.6,
+     "ax_votes": 240,
+     "ax_visits": 2493,
+     "heat": 519.3,
      "sections": [],
      "orgs": [
       {
@@ -2906,8 +2875,8 @@
      ],
      "hf_upvotes": 23,
      "ax_votes": 161,
-     "ax_visits": 1667,
-     "heat": 350.7,
+     "ax_visits": 1769,
+     "heat": 360.9,
      "sections": [],
      "orgs": [
       {
@@ -3122,44 +3091,88 @@
      "listed_by": "arxiv"
     },
     {
-     "id": "2611.39988",
-     "title": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+     "id": "2612.12474",
+     "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
      "authors": [
-      "FrontierVideo Bench Team"
+      "Atlas Team",
+      "Keunhong Park",
+      "Justin Johnson",
+      "Ben Mildenhall",
+      "Panini Bhamidipati",
+      "Jason Bunk",
+      "Minhao Chen",
+      "Zeyi Chen",
+      "Jen-Hao Cheng",
+      "Karan Desai",
+      "Mohamed El Banani",
+      "Raghav Garg",
+      "Nikunj Gupta",
+      "Winnie Lin",
+      "Baqiao Liu",
+      "Bailey Miller",
+      "Eryn Qian",
+      "Katja Schwarz",
+      "Gowthami Somepalli",
+      "Chris Wendler",
+      "Chao-Yuan Wu",
+      "Chongjie Ye",
+      "Hao Zhang",
+      "Bingbing Zhuang",
+      "Daniel Chao",
+      "Mukesh Hira",
+      "Yi Hua",
+      "Eunjae Kim",
+      "Neilson Koerner-Safrata",
+      "Oscar Lorentzon",
+      "Anushka Sagar",
+      "Joned Sarwar",
+      "Madhumitha Sivaraj",
+      "Vibhaa Sivaraman",
+      "Andreas Sundquist",
+      "Zach Teed",
+      "David Tian",
+      "Jos van der Westhuizen",
+      "Yunhua Zhang",
+      "Yufeng Zhou",
+      "Martin Casado",
+      "Bardienus Duisterhof",
+      "Sheldon Lewis",
+      "Alexander Mcneilly",
+      "David Pantera",
+      "Li Fei-Fei"
      ],
-     "abstract": "Coding agents are extending digital artifact creation from documents and websites to video. Professional video production requires precise control over appearance, layout, timing and motion, yet existing benchmarks struggle to verify these fine-grained requirements reliably. We introduceFrontierVideo, a benchmark of 100 tasks across five production categories, with 20 in each. Each task requires an editable source project and the video it renders, and FrontierVideo grounds its evaluation in the objects that the task specifies. The Reconstruction track covers Visual Recreation, Footage Editing, Motion Fusion and 3D Camerawork. FrontierVideo executes each submitted project and uses a public object contract to verify object-level properties against a reference. The Creationtrack comprises Script Realization tasks, in which a vision-language model (VLM) judge answers screenplay-derived questions about the objects in each shot while design choices remain open. A five-stage pipeline authors each task, fixes its scoring plan before any agent is evaluated and validates it with controls. We evaluate seven agent systems powered by frontier models, each given six hours per task. The strongest system reaches 60.9/100 overall, and none exceeds 26.4 on Motion Fusion. Object-level scores show where systems lose credit, from missing targets in Footage Editing and Motion Fusion to camera framing in 3D Camerawork, and the two tracks rank systems differently.",
+     "abstract": "Reconstructing and generating 3D worlds are critical problems in computer vision and AI that share the requirement of producing consistent views of a world. Yet the community has studied reconstruction and generation as separate tasks. We argue that they lie at opposite ends of a single spectrum with inputs that constrain it to varying degrees. We present Atlas, a framewise autoregressive model, which spans this spectrum and unifies the two tasks. Atlas is a diffusion model that operates on text, images, depth maps, and timestamps, producing one frame at a time conditioned on all prior frames, whether observed or generated. We introduce a novel camera encoding scheme and represent worlds as posed spacetime images. This design allows Atlas to train on large-scale image and video data. On novel view synthesis benchmarks, Atlas beats previous methods in nearly every setting, from dense to sparse inputs. When post-trained on depth data, Atlas outperforms specialist models designed for 3D reconstruction.",
      "primary": "cs.CV",
      "categories": [
       "cs.CV",
-      "cs.MM"
+      "cs.AI"
      ],
-     "published": "2026-11-29T19:07:56Z",
-     "updated": "2026-11-29T19:07:56Z",
-     "comment": "",
-     "listed": "2026-12-01",
-     "listed_by": "hf",
+     "published": "2026-12-08T04:55:21Z",
+     "updated": "2026-12-08T04:55:21Z",
+     "comment": "Project page: https://worldlabs.ai/blog/atlas-paper",
+     "listed": "2026-12-09",
+     "listed_by": "arxiv",
      "tags": [
-      "benchmark",
-      "agents",
-      "video generation",
+      "3D",
+      "image generation",
+      "diffusion",
       "multimodal"
      ],
-     "hf_upvotes": 22,
-     "ax_votes": 117,
-     "ax_visits": 1530,
-     "heat": 292.0,
+     "ax_votes": 140,
+     "ax_visits": 1551,
+     "heat": 295.1,
      "sections": [],
      "orgs": [
       {
-       "name": "FrontierVideo Bench Team"
+       "name": "World Labs"
       }
      ],
-     "thumb": "data/thumbs/2611.39988.jpg",
-     "thumb_w": 440,
-     "thumb_h": 440,
+     "thumb": "data/thumbs/2612.12474.jpg",
+     "thumb_w": 394,
+     "thumb_h": 195,
      "summary": {
-      "en": "FrontierVideo benchmarks coding agents on 100 professional video tasks via executable, object-level scoring; the best system scores 60.9/100, with none above 26.4 on Motion Fusion.",
-      "zh": "FrontierVideo 基准包含 100 个专业视频制作任务，分重建与创作两类，通过执行项目并依对象级约定评分，最强系统总分 60.9/100，Motion Fusion 均未超 26.4。"
+      "en": "Atlas is a framewise autoregressive diffusion model conditioned on text, images, depth, and timestamps that unifies 3D reconstruction and novel view synthesis; it beats prior methods across dense-to-sparse benchmarks and outperforms reconstruction specialists after depth post-training.",
+      "zh": "Atlas 是逐帧自回归扩散模型，以文本、图像、深度图和时间戳为条件，统一三维重建与新视角合成，用位姿时空图像表示世界并在大规模图像视频上训练，密集到稀疏输入的新视角合成基准几乎全面超过先前方法，在深度数据上后训练后优于三维重建专用模型。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -3202,8 +3215,8 @@
       "efficiency"
      ],
      "ax_votes": 129,
-     "ax_visits": 1548,
-     "heat": 287.8,
+     "ax_visits": 1599,
+     "heat": 292.9,
      "sections": [
       "rl"
      ],
@@ -3221,6 +3234,48 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 4
+    },
+    {
+     "id": "2611.39988",
+     "title": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+     "authors": [
+      "FrontierVideo Bench Team"
+     ],
+     "abstract": "Coding agents are extending digital artifact creation from documents and websites to video. Professional video production requires precise control over appearance, layout, timing and motion, yet existing benchmarks struggle to verify these fine-grained requirements reliably. We introduceFrontierVideo, a benchmark of 100 tasks across five production categories, with 20 in each. Each task requires an editable source project and the video it renders, and FrontierVideo grounds its evaluation in the objects that the task specifies. The Reconstruction track covers Visual Recreation, Footage Editing, Motion Fusion and 3D Camerawork. FrontierVideo executes each submitted project and uses a public object contract to verify object-level properties against a reference. The Creationtrack comprises Script Realization tasks, in which a vision-language model (VLM) judge answers screenplay-derived questions about the objects in each shot while design choices remain open. A five-stage pipeline authors each task, fixes its scoring plan before any agent is evaluated and validates it with controls. We evaluate seven agent systems powered by frontier models, each given six hours per task. The strongest system reaches 60.9/100 overall, and none exceeds 26.4 on Motion Fusion. Object-level scores show where systems lose credit, from missing targets in Footage Editing and Motion Fusion to camera framing in 3D Camerawork, and the two tracks rank systems differently.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV",
+      "cs.MM"
+     ],
+     "published": "2026-11-29T19:07:56Z",
+     "updated": "2026-11-29T19:07:56Z",
+     "comment": "",
+     "listed": "2026-12-01",
+     "listed_by": "hf",
+     "tags": [
+      "benchmark",
+      "agents",
+      "video generation",
+      "multimodal"
+     ],
+     "hf_upvotes": 22,
+     "ax_votes": 117,
+     "ax_visits": 1530,
+     "heat": 292.0,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "FrontierVideo Bench Team"
+      }
+     ],
+     "thumb": "data/thumbs/2611.39988.jpg",
+     "thumb_w": 440,
+     "thumb_h": 440,
+     "summary": {
+      "en": "FrontierVideo benchmarks coding agents on 100 professional video tasks via executable, object-level scoring; the best system scores 60.9/100, with none above 26.4 on Motion Fusion.",
+      "zh": "FrontierVideo 基准包含 100 个专业视频制作任务，分重建与创作两类，通过执行项目并依对象级约定评分，最强系统总分 60.9/100，Motion Fusion 均未超 26.4。"
+     },
+     "summary_source": "deepseek-flash"
     },
     {
      "id": "2612.04362",
@@ -3300,8 +3355,8 @@
      ],
      "hf_upvotes": 126,
      "ax_votes": 75,
-     "ax_visits": 761,
-     "heat": 277.1,
+     "ax_visits": 766,
+     "heat": 277.6,
      "sections": [],
      "orgs": [
       {
@@ -3350,92 +3405,6 @@
      "summary": {
       "en": "EmbodiVerse is a large-scale benchmark of 1,000 tasks across 143 embodiments built via a real-to-sim pipeline, adding missing-configuration, sensor, and actuator faults; frontier models show emerging embodiment awareness but still struggle with precise contact control and dynamic stabilization.",
       "zh": "EmbodiVerse 是首个面向开放世界具身与任务场景的大规模基准，包含 143 种具身形态的 1000 个任务，通过 real-to-sim 流程构建，并加入缺失配置、传感器与执行器故障等扰动；实验显示前沿基础模型涌现出具身感知与在线辨识能力，但精准接触控制与连续动态稳定仍难。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.12474",
-     "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
-     "authors": [
-      "Atlas Team",
-      "Keunhong Park",
-      "Justin Johnson",
-      "Ben Mildenhall",
-      "Panini Bhamidipati",
-      "Jason Bunk",
-      "Minhao Chen",
-      "Zeyi Chen",
-      "Jen-Hao Cheng",
-      "Karan Desai",
-      "Mohamed El Banani",
-      "Raghav Garg",
-      "Nikunj Gupta",
-      "Winnie Lin",
-      "Baqiao Liu",
-      "Bailey Miller",
-      "Eryn Qian",
-      "Katja Schwarz",
-      "Gowthami Somepalli",
-      "Chris Wendler",
-      "Chao-Yuan Wu",
-      "Chongjie Ye",
-      "Hao Zhang",
-      "Bingbing Zhuang",
-      "Daniel Chao",
-      "Mukesh Hira",
-      "Yi Hua",
-      "Eunjae Kim",
-      "Neilson Koerner-Safrata",
-      "Oscar Lorentzon",
-      "Anushka Sagar",
-      "Joned Sarwar",
-      "Madhumitha Sivaraj",
-      "Vibhaa Sivaraman",
-      "Andreas Sundquist",
-      "Zach Teed",
-      "David Tian",
-      "Jos van der Westhuizen",
-      "Yunhua Zhang",
-      "Yufeng Zhou",
-      "Martin Casado",
-      "Bardienus Duisterhof",
-      "Sheldon Lewis",
-      "Alexander Mcneilly",
-      "David Pantera",
-      "Li Fei-Fei"
-     ],
-     "abstract": "Reconstructing and generating 3D worlds are critical problems in computer vision and AI that share the requirement of producing consistent views of a world. Yet the community has studied reconstruction and generation as separate tasks. We argue that they lie at opposite ends of a single spectrum with inputs that constrain it to varying degrees. We present Atlas, a framewise autoregressive model, which spans this spectrum and unifies the two tasks. Atlas is a diffusion model that operates on text, images, depth maps, and timestamps, producing one frame at a time conditioned on all prior frames, whether observed or generated. We introduce a novel camera encoding scheme and represent worlds as posed spacetime images. This design allows Atlas to train on large-scale image and video data. On novel view synthesis benchmarks, Atlas beats previous methods in nearly every setting, from dense to sparse inputs. When post-trained on depth data, Atlas outperforms specialist models designed for 3D reconstruction.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV",
-      "cs.AI"
-     ],
-     "published": "2026-12-08T04:55:21Z",
-     "updated": "2026-12-08T04:55:21Z",
-     "comment": "Project page: https://worldlabs.ai/blog/atlas-paper",
-     "listed": "2026-12-09",
-     "listed_by": "arxiv",
-     "tags": [
-      "3D",
-      "image generation",
-      "diffusion",
-      "multimodal"
-     ],
-     "ax_votes": 134,
-     "ax_visits": 1344,
-     "heat": 268.4,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "World Labs"
-      }
-     ],
-     "thumb": "data/thumbs/2612.12474.jpg",
-     "thumb_w": 394,
-     "thumb_h": 195,
-     "summary": {
-      "en": "Atlas is a framewise autoregressive diffusion model conditioned on text, images, depth, and timestamps that unifies 3D reconstruction and novel view synthesis; it beats prior methods across dense-to-sparse benchmarks and outperforms reconstruction specialists after depth post-training.",
-      "zh": "Atlas 是逐帧自回归扩散模型，以文本、图像、深度图和时间戳为条件，统一三维重建与新视角合成，用位姿时空图像表示世界并在大规模图像视频上训练，密集到稀疏输入的新视角合成基准几乎全面超过先前方法，在深度数据上后训练后优于三维重建专用模型。"
      },
      "summary_source": "deepseek-flash"
     }
