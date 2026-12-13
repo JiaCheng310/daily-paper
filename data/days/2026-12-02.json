@@ -1072,66 +1072,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.00577",
-   "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
-   "authors": [
-    "Jiashuo Sun",
-    "Xueqiang Xu",
-    "Hao Zhang",
-    "Chengsong Huang",
-    "Shaokun Zhang",
-    "Yixuan Xie",
-    "Heng Wang",
-    "Pengcheng Jiang",
-    "Tao Feng",
-    "Jiaxuan You",
-    "Jiaxin Huang",
-    "Shaowen Wang",
-    "Jiawei Han"
-   ],
-   "abstract": "On-policy self-distillation (OPSD) pairs training problems with privileged information to supervise a model's own rollouts. The learning value of each pair depends on the current model, making effective pairs difficult to curate. We introduce On-Policy Self-Evolution (OPSE), a zero-data method in which the model acts as a synthesizer, writing problems around strategies it might overlook as a solver. It expresses each strategy in a hint that only the teacher sees. The synthesizer's GRPO reward scales with hint-induced teacher-student divergence only when the hint preserves the model's majority answer (the most frequent sampled answer) and increases its share of completed responses. Each training round distills the student on generated problem-hint pairs with the lowest divergence early in student responses. The updated student initializes the next round. Across three model families and four competition math benchmarks, one round improves average accuracy by 1.5-3.3 points, versus at most 0.7 for zero-data baselines and 0.3 for OPSD and GRPO on curated data. Qwen3-4B rises from 55.7% before training to 59.0% after one round and 62.6% after three. Code is available at https://github.com/GasolSun36/OPSE.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL",
-    "cs.LG"
-   ],
-   "published": "2026-11-30T23:58:17Z",
-   "updated": "2026-11-30T23:58:17Z",
-   "comment": "24 pages, 9 figures, 7 tables",
-   "code_url": "https://github.com/GasolSun36/OPSE",
-   "listed": "2026-12-02",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "reasoning",
-    "RL",
-    "math"
-   ],
-   "hf_upvotes": 26,
-   "ax_votes": 13,
-   "ax_visits": 169,
-   "heat": 55.9,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/illinois.edu.png",
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28"
-    }
-   ],
-   "thumb": "data/thumbs/2612.00577.jpg",
-   "thumb_w": 640,
-   "thumb_h": 424,
-   "summary": {
-    "en": "OPSE lets a model synthesize problems around overlooked strategies as teacher-only hints, rewards hint-induced divergence with GRPO, then distills its own rollouts; it gains 1.5-3.3 points across four math benchmarks, lifting Qwen3-4B from 55.7% to 62.6%.",
-    "zh": "OPSE 让模型自己出题：围绕可能被忽略的解题策略写成只给教师看的 hint，并用 GRPO 奖励筛选既能保持多数答案、又能提高完成率的问题-hint 对，再蒸馏自身 rollout；在四个数学竞赛基准、三个模型族上单轮平均提升 1.5–3.3 分，Qwen3-4B 在三个轮次后从 55.7% 升至 62.6%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.00978",
    "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
    "authors": [
@@ -1195,6 +1135,66 @@
    "summary": {
     "en": "Kairos 3.2 is a steerability-centric world-action model pretrained on 200K hours of egocentric video using hierarchical instruction trees, latent and OmniUAS actions, Latent2Real transfer, and nested MoT; real-robot few-shot success rises from 46.4% to 75.0%, reaching 96.5% on LIBERO-Plus and 84.2% on RoboCasa50.",
     "zh": "Kairos 3.2 是面向可操控性的世界-动作基础模型，ego 视频预训练扩展至 20 万小时，结合分层指令树、32 维 latent action 与 256 维 OmniUAS 动作、Latent2Real 跨具身迁移及嵌套 MoT 架构；预训练从 5 万增至 20 万小时后，真机少样本成功率由 46.4% 升至 75.0%，在 LIBERO-Plus 达 96.5%、RoboCasa50 达 84.2%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.00577",
+   "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+   "authors": [
+    "Jiashuo Sun",
+    "Xueqiang Xu",
+    "Hao Zhang",
+    "Chengsong Huang",
+    "Shaokun Zhang",
+    "Yixuan Xie",
+    "Heng Wang",
+    "Pengcheng Jiang",
+    "Tao Feng",
+    "Jiaxuan You",
+    "Jiaxin Huang",
+    "Shaowen Wang",
+    "Jiawei Han"
+   ],
+   "abstract": "On-policy self-distillation (OPSD) pairs training problems with privileged information to supervise a model's own rollouts. The learning value of each pair depends on the current model, making effective pairs difficult to curate. We introduce On-Policy Self-Evolution (OPSE), a zero-data method in which the model acts as a synthesizer, writing problems around strategies it might overlook as a solver. It expresses each strategy in a hint that only the teacher sees. The synthesizer's GRPO reward scales with hint-induced teacher-student divergence only when the hint preserves the model's majority answer (the most frequent sampled answer) and increases its share of completed responses. Each training round distills the student on generated problem-hint pairs with the lowest divergence early in student responses. The updated student initializes the next round. Across three model families and four competition math benchmarks, one round improves average accuracy by 1.5-3.3 points, versus at most 0.7 for zero-data baselines and 0.3 for OPSD and GRPO on curated data. Qwen3-4B rises from 55.7% before training to 59.0% after one round and 62.6% after three. Code is available at https://github.com/GasolSun36/OPSE.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-11-30T23:58:17Z",
+   "updated": "2026-11-30T23:58:17Z",
+   "comment": "24 pages, 9 figures, 7 tables",
+   "code_url": "https://github.com/GasolSun36/OPSE",
+   "listed": "2026-12-02",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "RL",
+    "math"
+   ],
+   "hf_upvotes": 26,
+   "ax_votes": 13,
+   "ax_visits": 169,
+   "heat": 55.9,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    }
+   ],
+   "thumb": "data/thumbs/2612.00577.jpg",
+   "thumb_w": 640,
+   "thumb_h": 424,
+   "summary": {
+    "en": "OPSE lets a model synthesize problems around overlooked strategies as teacher-only hints, rewards hint-induced divergence with GRPO, then distills its own rollouts; it gains 1.5-3.3 points across four math benchmarks, lifting Qwen3-4B from 55.7% to 62.6%.",
+    "zh": "OPSE 让模型自己出题：围绕可能被忽略的解题策略写成只给教师看的 hint，并用 GRPO 奖励筛选既能保持多数答案、又能提高完成率的问题-hint 对，再蒸馏自身 rollout；在四个数学竞赛基准、三个模型族上单轮平均提升 1.5–3.3 分，Qwen3-4B 在三个轮次后从 55.7% 升至 62.6%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -4877,6 +4877,38 @@
    "hf_upvotes": 7
   },
   {
+   "id": "2612.02434",
+   "title": "Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards",
+   "authors": [
+    "Nicole Wang",
+    "Zhanhao Liang",
+    "Xingjian Leng",
+    "Liang Zheng"
+   ],
+   "abstract": "Recent improvements in the coding ability of language models have made code an emerging paradigm for image generation: the model writes a program, and a renderer turns it into an image. We benchmark frontier and open-weight LLMs on code-based image generation (CIG) and ask two further questions: 1) can open-source LLMs learn this capability from stronger models through post-training, and 2) does having a program enable a better reward for training? To answer them, we post-train open-source LLMs in two stages: distillation with supervised fine-tuning from a mixture of stronger teachers, then reinforcement learning with GRPO. We compare rewards that differ only by what the judge is shown: the image, the program, or both. We find that 1) after post-training, our model, Pictor-27B, matches or beats its teacher mix on GenEval2 and PRISM-Bench. 2) The program does enable a better reward: the model trained with the judge shown both image and program gains 18.0 GenEval2 GM points over its base model, against 15.5 for the program alone and 14.3 for the image alone. People also prefer its images to those of the image-only model. We analyse why. The image alone does not show what a shape is meant to be, and the program alone does not show whether it is visible in the render. Shown both, the judge can verify the intent of the program against the rendered image. Code, data and models are available at https://codeimagegen.github.io.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-01T18:58:35Z",
+   "updated": "2026-12-01T18:58:35Z",
+   "comment": "Project page: https://codeimagegen.github.io",
+   "listed": "2026-12-02",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 84,
+   "heat": 10.4,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.00753",
    "title": "Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views",
    "authors": [
@@ -5422,38 +5454,6 @@
    "ax_visits": 64,
    "heat": 9.4,
    "sections": []
-  },
-  {
-   "id": "2612.02434",
-   "title": "Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards",
-   "authors": [
-    "Nicole Wang",
-    "Zhanhao Liang",
-    "Xingjian Leng",
-    "Liang Zheng"
-   ],
-   "abstract": "Recent improvements in the coding ability of language models have made code an emerging paradigm for image generation: the model writes a program, and a renderer turns it into an image. We benchmark frontier and open-weight LLMs on code-based image generation (CIG) and ask two further questions: 1) can open-source LLMs learn this capability from stronger models through post-training, and 2) does having a program enable a better reward for training? To answer them, we post-train open-source LLMs in two stages: distillation with supervised fine-tuning from a mixture of stronger teachers, then reinforcement learning with GRPO. We compare rewards that differ only by what the judge is shown: the image, the program, or both. We find that 1) after post-training, our model, Pictor-27B, matches or beats its teacher mix on GenEval2 and PRISM-Bench. 2) The program does enable a better reward: the model trained with the judge shown both image and program gains 18.0 GenEval2 GM points over its base model, against 15.5 for the program alone and 14.3 for the image alone. People also prefer its images to those of the image-only model. We analyse why. The image alone does not show what a shape is meant to be, and the program alone does not show whether it is visible in the render. Shown both, the judge can verify the intent of the program against the rendered image. Code, data and models are available at https://codeimagegen.github.io.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-01T18:58:35Z",
-   "updated": "2026-12-01T18:58:35Z",
-   "comment": "Project page: https://codeimagegen.github.io",
-   "listed": "2026-12-02",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 84,
-   "heat": 10.4,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 1
   },
   {
    "id": "2611.41237",
