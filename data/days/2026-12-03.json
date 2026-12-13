@@ -101,7 +101,7 @@
    ],
    "ax_votes": 260,
    "ax_visits": 2662,
-   "heat": 557.2,
+   "heat": 558.2,
    "sections": [],
    "orgs": [
     {
@@ -150,7 +150,7 @@
     "zh": "FantasticML 是一个由领域专家验证的 ML 研究基准，包含 48 个 2026 年各子领域前沿任务，并复现当前最优方法作为起点。评测显示前沿 LLM 智能体在几乎每个任务上都能提出超越人类 SOTA 的方法，但多数改进广度有余而深度不足，各任务仍留有充足提升空间。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 31
+   "hf_upvotes": 32
   },
   {
    "id": "2612.04362",
@@ -1678,6 +1678,71 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.04174",
+   "title": "Fast and Adaptive Visual Memory for Video and World Models",
+   "authors": [
+    "Liyuan Zhu",
+    "Chao Liu",
+    "Julius Berner",
+    "Tao Sun",
+    "Ying Shen",
+    "Shengyu Huang",
+    "Tianye Li",
+    "Amrita Mazumdar",
+    "Rafał Karp",
+    "Enting Liu",
+    "Haithem Turki",
+    "Gordon Wetzstein",
+    "Iro Armeni",
+    "Shalini De Mello",
+    "Alex Trevithick"
+   ],
+   "abstract": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18$\\times$ fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-12-02T17:02:56Z",
+   "updated": "2026-12-02T17:02:56Z",
+   "comment": "Project Page: https://research.nvidia.com/labs/amri/projects/codecmem/",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "video generation",
+    "world model",
+    "efficiency",
+    "multimodal"
+   ],
+   "ax_votes": 19,
+   "ax_visits": 208,
+   "heat": 46.8,
+   "sections": [],
+   "hf_upvotes": 7,
+   "orgs": [
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
+    },
+    {
+     "name": "UIUC"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04174.jpg",
+   "thumb_w": 640,
+   "thumb_h": 239,
+   "summary": {
+    "en": "CodecMem is a motion-compensated tubelet codec that warps the previous reconstruction by estimated flow and stores multi-scale tubelets only where warping fails, replacing dense token attention with compressed history memory for video and world models; it ranks first among 12 compressed-memory baselines with 18× fewer inference FLOPs and learns the best long-context policy on RoboMME.",
+    "zh": "CodecMem 是一种运动补偿 tubelet 编解码器，用估计光流扭曲上一帧重建，仅在失效处存多尺度 tubelet，以压缩历史记忆替代逐 token 密集注意力；在 60 s 检索/跟踪/空间记忆基准上优于 12 个压缩记忆基线，推理 FLOPs 少 18×，并在 RoboMME 上学到最佳长上下文策略。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.03734",
    "title": "Splagent: 3DGS-Guided Agentic Discovery and Reconstruction of Compositional Indoor Scenes",
    "authors": [
@@ -1746,71 +1811,6 @@
    "summary": {
     "en": "Splagent uses a shared 3DGS scene and vision-language agents to detect objects across calibrated views, reconcile them with a layout inventory, and guide mesh generation with verification loops, outperforming multi-view baselines on ScanNet++ and captured indoor scenes.",
     "zh": "Splagent 用共享 3DGS 场景和视觉语言智能体在标定图像中搜索物体，结合几何跨视图关联与场景布局清单，指导程序化建模与网格生成并在验证失败时回看调整；在 ScanNet++ 与自采室内场景上，整体及小物体恢复优于所评估的多视图基线，重建几何更准确。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.04174",
-   "title": "Fast and Adaptive Visual Memory for Video and World Models",
-   "authors": [
-    "Liyuan Zhu",
-    "Chao Liu",
-    "Julius Berner",
-    "Tao Sun",
-    "Ying Shen",
-    "Shengyu Huang",
-    "Tianye Li",
-    "Amrita Mazumdar",
-    "Rafał Karp",
-    "Enting Liu",
-    "Haithem Turki",
-    "Gordon Wetzstein",
-    "Iro Armeni",
-    "Shalini De Mello",
-    "Alex Trevithick"
-   ],
-   "abstract": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18$\\times$ fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-12-02T17:02:56Z",
-   "updated": "2026-12-02T17:02:56Z",
-   "comment": "Project Page: https://research.nvidia.com/labs/amri/projects/codecmem/",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "video generation",
-    "world model",
-    "efficiency",
-    "multimodal"
-   ],
-   "ax_votes": 19,
-   "ax_visits": 208,
-   "heat": 46.8,
-   "sections": [],
-   "hf_upvotes": 7,
-   "orgs": [
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    },
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    },
-    {
-     "name": "UIUC"
-    }
-   ],
-   "thumb": "data/thumbs/2612.04174.jpg",
-   "thumb_w": 640,
-   "thumb_h": 239,
-   "summary": {
-    "en": "CodecMem is a motion-compensated tubelet codec that warps the previous reconstruction by estimated flow and stores multi-scale tubelets only where warping fails, replacing dense token attention with compressed history memory for video and world models; it ranks first among 12 compressed-memory baselines with 18× fewer inference FLOPs and learns the best long-context policy on RoboMME.",
-    "zh": "CodecMem 是一种运动补偿 tubelet 编解码器，用估计光流扭曲上一帧重建，仅在失效处存多尺度 tubelet，以压缩历史记忆替代逐 token 密集注意力；在 60 s 检索/跟踪/空间记忆基准上优于 12 个压缩记忆基线，推理 FLOPs 少 18×，并在 RoboMME 上学到最佳长上下文策略。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2708,6 +2708,63 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.04354",
+   "title": "Rover: Interaction-Preserving Video Reshooting",
+   "authors": [
+    "Chaoyue Song",
+    "Tianshi Cao",
+    "Kangxue Yin",
+    "Shengyu Huang",
+    "Tianchang Shen",
+    "Zan Gojcic",
+    "Fayao Liu",
+    "Guosheng Lin",
+    "Jiawei Ren"
+   ],
+   "abstract": "Extending video reshooting from general scenes to object interactions requires preserving contact, motion, and object state across viewpoints. However, existing synchronized multi-view datasets offer limited coverage of interaction dynamics under diverse camera trajectories. We present Rover for interaction-preserving video reshooting. Our approach distills interaction and dynamics priors from a pretrained video generator through ObjAlive, a collection of 13.5K filtered videos produced via image-to-video generation. The collection covers contact-rich manipulation, fluid motion, deformation, topology changes, articulation, and appearance changes. We combine it with synchronized multi-view and real single-view videos to fine-tune a video diffusion model conditioned on source videos and target-view warps. Blinded four-way human evaluation favors Rover, which receives 71.6% and 63.6% of interaction-fidelity votes on held-out human-object interaction and robotic manipulation videos, respectively. Among the compared methods, Rover also achieves the best source-output consistency (MEt3R) in both domains and the best hand-pose consistency (PA-MPJPE) on human-object videos. These results indicate generalization to robotic manipulation without robot-specific fine-tuning. A controlled, step-matched ablation demonstrates the benefit of ObjAlive for preserving contact and non-rigid dynamics.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-02T18:59:32Z",
+   "updated": "2026-12-02T18:59:32Z",
+   "comment": "Project page: https://research.nvidia.com/labs/sil/projects/rover/, NVIDIA Technical Report",
+   "listed": "2026-12-03",
+   "listed_by": "hf",
+   "tags": [
+    "video generation",
+    "diffusion",
+    "robotics",
+    "multimodal"
+   ],
+   "hf_upvotes": 12,
+   "ax_votes": 1,
+   "ax_visits": 102,
+   "heat": 23.2,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "A*STAR"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04354.jpg",
+   "thumb_w": 640,
+   "thumb_h": 438,
+   "summary": {
+    "en": "Rover distills interaction and dynamics priors from a pretrained video generator via ObjAlive (13.5K filtered image-to-video clips), then fine-tunes a video diffusion model conditioned on source videos and target-view warps, winning 71.6% and 63.6% of interaction-fidelity votes on human-object interaction and robotic manipulation videos.",
+    "zh": "Rover 通过 ObjAlive（13.5K 张图像转视频生成的筛选视频）从预训练视频生成器蒸馏交互与动态先验，结合同步多视角和单视角视频微调以源视频与目标视角 warp 为条件的视频扩散模型，在人物-物体交互和机器人操作视频上分别获得 71.6% 和 63.6% 的交互保真度人工投票。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.00215",
    "title": "GRAVITY: Physically Grounded Audio-Visual Object Removal",
    "authors": [
@@ -2770,63 +2827,6 @@
    "summary": {
     "en": "Physically grounded audio-visual object removal; builds IsaacWave (49.6h counterfactual audio-video pairs) via Isaac Sim with modal synthesis and a GPU wave solver, and fine-tunes LTX-2.5 with visual and audio mask control branches into GRAVITY, which outperforms video removal, audio-visual editing, and cascaded baselines on simulated scenes and generalizes to real recordings.",
     "zh": "物理落地的视听物体移除任务，在Isaac Sim中仿真有无目标物体的场景并用模态合成与GPU波动求解器生成声音，构建49.6小时视听反事实对数据集IsaacWave，基于LTX-2.5微调并以视觉和音频掩码双控制分支训练GRAVITY，在仿真场景中比视频移除、视听编辑和级联方法更忠实地生成新接触及其声音，并能泛化到真实世界录像。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.04354",
-   "title": "Rover: Interaction-Preserving Video Reshooting",
-   "authors": [
-    "Chaoyue Song",
-    "Tianshi Cao",
-    "Kangxue Yin",
-    "Shengyu Huang",
-    "Tianchang Shen",
-    "Zan Gojcic",
-    "Fayao Liu",
-    "Guosheng Lin",
-    "Jiawei Ren"
-   ],
-   "abstract": "Extending video reshooting from general scenes to object interactions requires preserving contact, motion, and object state across viewpoints. However, existing synchronized multi-view datasets offer limited coverage of interaction dynamics under diverse camera trajectories. We present Rover for interaction-preserving video reshooting. Our approach distills interaction and dynamics priors from a pretrained video generator through ObjAlive, a collection of 13.5K filtered videos produced via image-to-video generation. The collection covers contact-rich manipulation, fluid motion, deformation, topology changes, articulation, and appearance changes. We combine it with synchronized multi-view and real single-view videos to fine-tune a video diffusion model conditioned on source videos and target-view warps. Blinded four-way human evaluation favors Rover, which receives 71.6% and 63.6% of interaction-fidelity votes on held-out human-object interaction and robotic manipulation videos, respectively. Among the compared methods, Rover also achieves the best source-output consistency (MEt3R) in both domains and the best hand-pose consistency (PA-MPJPE) on human-object videos. These results indicate generalization to robotic manipulation without robot-specific fine-tuning. A controlled, step-matched ablation demonstrates the benefit of ObjAlive for preserving contact and non-rigid dynamics.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-02T18:59:32Z",
-   "updated": "2026-12-02T18:59:32Z",
-   "comment": "Project page: https://research.nvidia.com/labs/sil/projects/rover/, NVIDIA Technical Report",
-   "listed": "2026-12-03",
-   "listed_by": "hf",
-   "tags": [
-    "video generation",
-    "diffusion",
-    "robotics",
-    "multimodal"
-   ],
-   "hf_upvotes": 12,
-   "ax_votes": 1,
-   "ax_visits": 102,
-   "heat": 23.2,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "name": "A*STAR"
-    }
-   ],
-   "thumb": "data/thumbs/2612.04354.jpg",
-   "thumb_w": 640,
-   "thumb_h": 438,
-   "summary": {
-    "en": "Rover distills interaction and dynamics priors from a pretrained video generator via ObjAlive (13.5K filtered image-to-video clips), then fine-tunes a video diffusion model conditioned on source videos and target-view warps, winning 71.6% and 63.6% of interaction-fidelity votes on human-object interaction and robotic manipulation videos.",
-    "zh": "Rover 通过 ObjAlive（13.5K 张图像转视频生成的筛选视频）从预训练视频生成器蒸馏交互与动态先验，结合同步多视角和单视角视频微调以源视频与目标视角 warp 为条件的视频扩散模型，在人物-物体交互和机器人操作视频上分别获得 71.6% 和 63.6% 的交互保真度人工投票。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -4470,6 +4470,40 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.04361",
+   "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
+   "authors": [
+    "Qixin Xiao",
+    "Zhengjie Xu",
+    "Ye Li",
+    "Haochen Liu",
+    "Stella X. Yu"
+   ],
+   "abstract": "Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their motions, and maintain stable support. Existing methods typically rely on external tracking or prescribed motion guidance. We propose EgoCo, a hierarchical framework that organizes navigation and coordination around the shared object using onboard LiDAR, proprioception, and inter-robot communication. A situation-centric planner selects object waypoints from egocentric perception through privileged imitation and reinforcement learning, without requiring a prior map or route. For coordination, Kinematic-Consensus RL combines object-motion proposals and uses rigid-body kinematics to derive compatible robot commands, with learned corrections for slippage and tracking errors. A low-level controller trained for carrying executes these commands while maintaining balance and steady load support. Experiments on 2,000 simulated routes across ten multi-room layouts, together with real-world deployment on two Unitree G1 humanoids, demonstrate the effectiveness of EgoCo without external tracking.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-02T18:59:55Z",
+   "updated": "2026-12-02T18:59:55Z",
+   "comment": "Preprint; 17 pages, 11 figures, 9 tables (including supplementary material). Project page: https://chloeqxq.github.io/egoco/",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "humanoid",
+    "RL",
+    "navigation"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 96,
+   "heat": 10.6,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.03325",
    "title": "Beyond Text Coordinates: A Dorsal Pathway for Vision-Language-Action Models",
    "authors": [
@@ -4500,40 +4534,6 @@
    "ax_votes": 2,
    "ax_visits": 85,
    "heat": 10.5,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2612.04361",
-   "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
-   "authors": [
-    "Qixin Xiao",
-    "Zhengjie Xu",
-    "Ye Li",
-    "Haochen Liu",
-    "Stella X. Yu"
-   ],
-   "abstract": "Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their motions, and maintain stable support. Existing methods typically rely on external tracking or prescribed motion guidance. We propose EgoCo, a hierarchical framework that organizes navigation and coordination around the shared object using onboard LiDAR, proprioception, and inter-robot communication. A situation-centric planner selects object waypoints from egocentric perception through privileged imitation and reinforcement learning, without requiring a prior map or route. For coordination, Kinematic-Consensus RL combines object-motion proposals and uses rigid-body kinematics to derive compatible robot commands, with learned corrections for slippage and tracking errors. A low-level controller trained for carrying executes these commands while maintaining balance and steady load support. Experiments on 2,000 simulated routes across ten multi-room layouts, together with real-world deployment on two Unitree G1 humanoids, demonstrate the effectiveness of EgoCo without external tracking.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-02T18:59:55Z",
-   "updated": "2026-12-02T18:59:55Z",
-   "comment": "Preprint; 17 pages, 11 figures, 9 tables (including supplementary material). Project page: https://chloeqxq.github.io/egoco/",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "humanoid",
-    "RL",
-    "navigation"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 96,
-   "heat": 10.6,
    "sections": [
     "rl"
    ]
@@ -4773,6 +4773,33 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.03947",
+   "title": "VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting",
+   "authors": [
+    "Sayan Dhan",
+    "Selvaraju Natarajan"
+   ],
+   "abstract": "Accurate financial volatility forecasts help investors assess market risk and make informed investment decisions. While symbolic factor discovery has advanced stock return prediction, its integration with stochastic volatility modelling remains less explored. We propose VolSDEFactor, a framework that integrates symbolic factor discovery with stochastic volatility forecasting. A grammar masked policy uses a shared structure aware Transformer to generate formulas conditioned on partial expressions, retained factors, and their fitted decoder coefficients. The discovered factors parameterize a local Ornstein-Uhlenbeck process whose analytic conditional moments yield forward volatility forecasts. The policy learns from improvements in cross-sectional forecasting performance after refitting trial factor pools. Empirically, VolSDEFactor achieves the highest mean IC and ICIR and the lowest QLIKE across four Chinese equity universes compared with ten baselines, while using 97% fewer formula discovery attempts and a 60% smaller factor pool capacity compared with recent symbolic alpha discovery baselines.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "q-fin.CP"
+   ],
+   "published": "2026-12-02T14:50:41Z",
+   "updated": "2026-12-02T14:50:41Z",
+   "comment": "8 pages, 3 figures, 2 tables",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 2,
+   "ax_visits": 79,
+   "heat": 9.9,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.02628",
    "title": "Auditing VideoQA Benchmarks",
    "authors": [
@@ -4808,33 +4835,6 @@
    "ax_visits": 68,
    "heat": 9.8,
    "sections": []
-  },
-  {
-   "id": "2612.03947",
-   "title": "VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting",
-   "authors": [
-    "Sayan Dhan",
-    "Selvaraju Natarajan"
-   ],
-   "abstract": "Accurate financial volatility forecasts help investors assess market risk and make informed investment decisions. While symbolic factor discovery has advanced stock return prediction, its integration with stochastic volatility modelling remains less explored. We propose VolSDEFactor, a framework that integrates symbolic factor discovery with stochastic volatility forecasting. A grammar masked policy uses a shared structure aware Transformer to generate formulas conditioned on partial expressions, retained factors, and their fitted decoder coefficients. The discovered factors parameterize a local Ornstein-Uhlenbeck process whose analytic conditional moments yield forward volatility forecasts. The policy learns from improvements in cross-sectional forecasting performance after refitting trial factor pools. Empirically, VolSDEFactor achieves the highest mean IC and ICIR and the lowest QLIKE across four Chinese equity universes compared with ten baselines, while using 97% fewer formula discovery attempts and a 60% smaller factor pool capacity compared with recent symbolic alpha discovery baselines.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI",
-    "q-fin.CP"
-   ],
-   "published": "2026-12-02T14:50:41Z",
-   "updated": "2026-12-02T14:50:41Z",
-   "comment": "8 pages, 3 figures, 2 tables",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 2,
-   "ax_visits": 79,
-   "heat": 9.9,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.04294",
@@ -4926,6 +4926,35 @@
    "ax_visits": 82,
    "heat": 9.2,
    "sections": []
+  },
+  {
+   "id": "2612.04066",
+   "title": "From Symbols to Scenes: Navigation Policy Transfer Across Extreme Visual Gaps",
+   "authors": [
+    "Lingyu Zhang",
+    "Boyuan Chen"
+   ],
+   "abstract": "Training visual navigation policies typically requires realistic 3D environments that are costly to construct and simulate. Yet much of the behavior needed for navigation can be learned from simpler representations of spatial structure and object semantics. We investigate whether policies trained entirely in abstract environments can transfer to photorealistic scenes. Our approach trains navigation policies in procedurally generated 2D environments represented by simple geometry and symbolic objects. To bridge the visual gap, we constructed abstract correspondence of realistic observations, forming pairs to align frozen vision foundation model features through regularized canonical correlation analysis. The resulting shared representation enables direct policy transfer by switching domain-specific linear projections, without additional policy optimization in the target environment. Our approach achieves zero-shot success rates of 90.4% on HM3Dv1 PointNav, 52.6% on HM3Dv1 ObjectNav, and 58.0% on HM3Dv2 ObjectNav. The abstract simulator also achieves 44% higher stepping throughput while using 6.8% of the CPU memory required by Habitat. These results demonstrate that navigation policies can learn transferable behavior from highly simplified environments when their visual representations are aligned across extreme visual gaps.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-02T16:02:51Z",
+   "updated": "2026-12-02T16:02:51Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "navigation"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 81,
+   "heat": 9.1,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.02208",
@@ -5117,35 +5146,6 @@
     "zh": "RESELL 用教师 LLM 从历史交互推理惊喜意图，经 RL 训练学生 LLM，再用 RL 微调 SASRec 对齐该意图；服务时仅用轻量推荐器，在四个数据集上惊喜度与准确率均显著提升。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.04066",
-   "title": "From Symbols to Scenes: Navigation Policy Transfer Across Extreme Visual Gaps",
-   "authors": [
-    "Lingyu Zhang",
-    "Boyuan Chen"
-   ],
-   "abstract": "Training visual navigation policies typically requires realistic 3D environments that are costly to construct and simulate. Yet much of the behavior needed for navigation can be learned from simpler representations of spatial structure and object semantics. We investigate whether policies trained entirely in abstract environments can transfer to photorealistic scenes. Our approach trains navigation policies in procedurally generated 2D environments represented by simple geometry and symbolic objects. To bridge the visual gap, we constructed abstract correspondence of realistic observations, forming pairs to align frozen vision foundation model features through regularized canonical correlation analysis. The resulting shared representation enables direct policy transfer by switching domain-specific linear projections, without additional policy optimization in the target environment. Our approach achieves zero-shot success rates of 90.4% on HM3Dv1 PointNav, 52.6% on HM3Dv1 ObjectNav, and 58.0% on HM3Dv2 ObjectNav. The abstract simulator also achieves 44% higher stepping throughput while using 6.8% of the CPU memory required by Habitat. These results demonstrate that navigation policies can learn transferable behavior from highly simplified environments when their visual representations are aligned across extreme visual gaps.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-12-02T16:02:51Z",
-   "updated": "2026-12-02T16:02:51Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "navigation"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 81,
-   "heat": 9.1,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.03522",
@@ -5475,6 +5475,43 @@
    "sections": []
   },
   {
+   "id": "2612.04051",
+   "title": "PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation",
+   "authors": [
+    "Fei Ni",
+    "Zhuo Chen",
+    "Xianze Yao",
+    "Zerui Chen",
+    "Changrui Chen",
+    "Yifu Yuan",
+    "Shan Luo",
+    "Jianye Hao",
+    "Jiankang Deng"
+   ],
+   "abstract": "Vision-language-action (VLA) models have made rapid progress in robotic manipulation, yet the policy acts with no sense of the pace at which its own execution unfolds, whether it is advancing, stalling, or has quietly gone wrong, especially for long-horizon tasks. Recent methods supply progress through external reward models or as an auxiliary prediction inside the policy, but the signal runs alongside action generation rather than actively shaping it. Moreover, progress is inherently tied to the terminal state, making estimation fragile when the policy lacks an internal awareness of where the task should end. To this end, we propose PACE, which actively internalizes task progress as a predictive interface bridging commitment and execution, equipping the policy with a calibrated sense of the pace at which it advances toward task completion. Specifically, we first equip the VLA with a foresight anchor, a predicted terminal representation from observation and instruction, from which progress emerges as a geometric projection. Building on this anchor, the model perceives a compact past-present-future progress state capturing how much the last step advanced, how far execution has come, and how far the next step should go. This predicted progress further actively conditions the action decoder to guide the prediction, while the gap between committed and realized increments provides a built-in consistency check for lightweight failure detection. Experiments across LIBERO, SimplerEnv, and real-world single-arm and bimanual platforms show that PACE achieves 98.7% on LIBERO and 74% on real-world manipulation, with consistent gains especially on long-horizon tasks. Robustness and stable generalization across diverse scenarios confirm the advantage of internalizing progress within the policy, validating a calibrated sense of execution pace as an effective paradigm for long-horizon robot control.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-02T15:53:23Z",
+   "updated": "2026-12-02T15:53:23Z",
+   "comment": "NeurIPS 2026. 20 pages, 7 figures, 9 tables. Project page: https://PACE-embodied-robotics.github.io",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLA",
+    "manipulation"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 86,
+   "heat": 8.6,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.03552",
    "title": "Real-to-Sim-to-Real Apple Picking: Targeted Domain Randomization via System Identification",
    "authors": [
@@ -5620,6 +5657,78 @@
    "ax_visits": 53,
    "heat": 8.3,
    "sections": []
+  },
+  {
+   "id": "2612.03928",
+   "title": "Decision-Aligned Reinforcement Learning for Time-Series Foundation Models",
+   "authors": [
+    "Yifan Bao",
+    "Jun Hao Liew",
+    "Yihao Ang",
+    "Anthony K. H. Tung",
+    "Xu Liu",
+    "Taha Aksu",
+    "Hanshu Yan",
+    "Doyen Sahoo",
+    "Silvio Savarese",
+    "Junnan Li"
+   ],
+   "abstract": "Operational systems use time-series foundation models (TSFMs) to plan staffing, compute, and energy, yet forecasts with similar accuracy can induce decisions with very different costs. We introduce DARL (Decision-Aligned Reinforcement Learning), which post-trains quantile-output TSFMs directly on the costs of the decisions their forecasts induce, querying the existing decision system as a black box. To turn quantile outputs into a trainable sampling policy, we propose quantile-guided exploration (QGE): the trainable model sets where to sample, while a frozen pretrained copy sets how widely to explore on each side, yielding complete forecast paths with differentiable log densities. Across call-center staffing, cloud allocation, and generator commitment with Moirai 2.0 and Chronos-2, DARL outperforms predictive fine-tuning in all six settings, reducing decision cost by 25.8% on average relative to the pretrained model, compared with 7.0% for fine-tuning.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-02T14:38:09Z",
+   "updated": "2026-12-02T14:38:09Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 73,
+   "heat": 8.3,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2612.04137",
+   "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+   "authors": [
+    "Joshua Rosaler",
+    "Keiko Kimura",
+    "Hanyi Chen",
+    "Guanchao Feng",
+    "Dan Mbanga"
+   ],
+   "abstract": "While most work on reinforcement learning for portfolio optimization assumes an action space of next-timestep portfolio weights, this study explores a novel approach in which the action space consists of recommended active weights with respect to a given benchmark. By asking the RL agent to learn only tilts with respect to a given set of benchmark weights rather than full portfolio weights, this approach reduces the burden placed on the RL agent in its goal to surpass the benchmark. Focusing on information ratio as the central measure of out-of-sample performance, we introduce the differential information ratio - a straightforward generalization to the context of active management of (Moody & Saffell, 1998)'s differential Sharpe ratio - as our reward function. Like (Sood et al, 2026), who use the differential Sharpe ratio for their RL reward, we compare our RL approach to strategies based on traditional mean-variance-optimization (MVO) methods, but within the context of an active management approach, where the RL agent learns active weights with respect to a given benchmark and the reward is defined specifically with respect to the benchmark. As a proof of concept, we implement our study on a universe of 11 SPY GICs sector ETFs for both a cap-weighted benchmark (SPY), and an equal-weighted benchmark, showing that our active RL-based methodology surpasses both benchmarks and the corresponding active MVO-based strategies.",
+   "primary": "q-fin.CP",
+   "categories": [
+    "q-fin.CP",
+    "cs.LG",
+    "q-fin.PM",
+    "q-fin.RM",
+    "stat.AP"
+   ],
+   "published": "2026-12-02T16:42:02Z",
+   "updated": "2026-12-02T16:42:02Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 73,
+   "heat": 8.3,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.04141",
@@ -5805,43 +5914,6 @@
    "sections": []
   },
   {
-   "id": "2612.03928",
-   "title": "Decision-Aligned Reinforcement Learning for Time-Series Foundation Models",
-   "authors": [
-    "Yifan Bao",
-    "Jun Hao Liew",
-    "Yihao Ang",
-    "Anthony K. H. Tung",
-    "Xu Liu",
-    "Taha Aksu",
-    "Hanshu Yan",
-    "Doyen Sahoo",
-    "Silvio Savarese",
-    "Junnan Li"
-   ],
-   "abstract": "Operational systems use time-series foundation models (TSFMs) to plan staffing, compute, and energy, yet forecasts with similar accuracy can induce decisions with very different costs. We introduce DARL (Decision-Aligned Reinforcement Learning), which post-trains quantile-output TSFMs directly on the costs of the decisions their forecasts induce, querying the existing decision system as a black box. To turn quantile outputs into a trainable sampling policy, we propose quantile-guided exploration (QGE): the trainable model sets where to sample, while a frozen pretrained copy sets how widely to explore on each side, yielding complete forecast paths with differentiable log densities. Across call-center staffing, cloud allocation, and generator commitment with Moirai 2.0 and Chronos-2, DARL outperforms predictive fine-tuning in all six settings, reducing decision cost by 25.8% on average relative to the pretrained model, compared with 7.0% for fine-tuning.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-12-02T14:38:09Z",
-   "updated": "2026-12-02T14:38:09Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 73,
-   "heat": 8.3,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2611.41228",
    "title": "Supervise Relations, Not Answers: Relational State Identification for Spatial World Models",
    "authors": [
@@ -5900,41 +5972,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.04137",
-   "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
-   "authors": [
-    "Joshua Rosaler",
-    "Keiko Kimura",
-    "Hanyi Chen",
-    "Guanchao Feng",
-    "Dan Mbanga"
-   ],
-   "abstract": "While most work on reinforcement learning for portfolio optimization assumes an action space of next-timestep portfolio weights, this study explores a novel approach in which the action space consists of recommended active weights with respect to a given benchmark. By asking the RL agent to learn only tilts with respect to a given set of benchmark weights rather than full portfolio weights, this approach reduces the burden placed on the RL agent in its goal to surpass the benchmark. Focusing on information ratio as the central measure of out-of-sample performance, we introduce the differential information ratio - a straightforward generalization to the context of active management of (Moody & Saffell, 1998)'s differential Sharpe ratio - as our reward function. Like (Sood et al, 2026), who use the differential Sharpe ratio for their RL reward, we compare our RL approach to strategies based on traditional mean-variance-optimization (MVO) methods, but within the context of an active management approach, where the RL agent learns active weights with respect to a given benchmark and the reward is defined specifically with respect to the benchmark. As a proof of concept, we implement our study on a universe of 11 SPY GICs sector ETFs for both a cap-weighted benchmark (SPY), and an equal-weighted benchmark, showing that our active RL-based methodology surpasses both benchmarks and the corresponding active MVO-based strategies.",
-   "primary": "q-fin.CP",
-   "categories": [
-    "q-fin.CP",
-    "cs.LG",
-    "q-fin.PM",
-    "q-fin.RM",
-    "stat.AP"
-   ],
-   "published": "2026-12-02T16:42:02Z",
-   "updated": "2026-12-02T16:42:02Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 73,
-   "heat": 8.3,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2612.04199",
    "title": "Competing Event World Models: Autoregressive Generation Under Interventions on When and What to Do",
    "authors": [
@@ -5962,6 +5999,37 @@
    "ax_visits": 71,
    "heat": 8.1,
    "sections": []
+  },
+  {
+   "id": "2612.04462",
+   "title": "LOCAL: Local-Curvature Advantage Logit Regression for Scalable Policy Optimization",
+   "authors": [
+    "Yingxiao Huo",
+    "Yihe Zhou",
+    "Adrian Mircea Nenu",
+    "Wendelin Böhmer",
+    "Mingfei Sun"
+   ],
+   "abstract": "Policy optimization should account for how parameter updates change the policy distribution rather than their magnitude in parameter space. Natural policy gradient (NPG) and policy mirror descent (PMD) achieve this through parameter-space and state-wise curvature, respectively, and yield the same Boltzmann policy update for tabular softmax policies. This update determines the target logits only up to a state-dependent offset (SDO), since adding a common constant to all logits leaves the policy unchanged. While therefore negligible in the tabular setting, we show that the SDO becomes consequential under function approximation: fixing it during target fitting alters the curvature beyond the local Fisher geometry. We introduce LOCAL (Local-Curvature Advantage Logit Regression), which analytically profiles out the SDO and regresses only the policy-relevant relative logit changes. We show that the resulting objective preserves the local Fisher curvature in logit space and that its local linearization recovers NPG. We further derive a first-order implementation and a Top-$K$ approximation that makes the method practical for very large action spaces. LOCAL outperforms strong baselines on Atari and Procgen and performs comparably to PPO and GRPO in LLM post-training with RLHF and RLVR, showing that properly handling this seemingly redundant degree of freedom is important for policy learning with function approximation.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "stat.ML"
+   ],
+   "published": "2026-12-02T17:12:27Z",
+   "updated": "2026-12-02T17:12:27Z",
+   "comment": "46 pages, 15 figures, 20 tables",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 81,
+   "heat": 8.1,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.04027",
@@ -5995,32 +6063,32 @@
    "sections": []
   },
   {
-   "id": "2612.04462",
-   "title": "LOCAL: Local-Curvature Advantage Logit Regression for Scalable Policy Optimization",
+   "id": "2612.04336",
+   "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
    "authors": [
-    "Yingxiao Huo",
-    "Yihe Zhou",
-    "Adrian Mircea Nenu",
-    "Wendelin Böhmer",
-    "Mingfei Sun"
+    "Sounak Banerjee",
+    "Deepak Edakkattil Gopinath",
+    "Bonnie Yang",
+    "Emily Sumner",
+    "Guy Rosman",
+    "Eugene Vinitsky",
+    "Mark K Ho"
    ],
-   "abstract": "Policy optimization should account for how parameter updates change the policy distribution rather than their magnitude in parameter space. Natural policy gradient (NPG) and policy mirror descent (PMD) achieve this through parameter-space and state-wise curvature, respectively, and yield the same Boltzmann policy update for tabular softmax policies. This update determines the target logits only up to a state-dependent offset (SDO), since adding a common constant to all logits leaves the policy unchanged. While therefore negligible in the tabular setting, we show that the SDO becomes consequential under function approximation: fixing it during target fitting alters the curvature beyond the local Fisher geometry. We introduce LOCAL (Local-Curvature Advantage Logit Regression), which analytically profiles out the SDO and regresses only the policy-relevant relative logit changes. We show that the resulting objective preserves the local Fisher curvature in logit space and that its local linearization recovers NPG. We further derive a first-order implementation and a Top-$K$ approximation that makes the method practical for very large action spaces. LOCAL outperforms strong baselines on Atari and Procgen and performs comparably to PPO and GRPO in LLM post-training with RLHF and RLVR, showing that properly handling this seemingly redundant degree of freedom is important for policy learning with function approximation.",
-   "primary": "cs.LG",
+   "abstract": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful. This makes it hard to use bounded rationality to analyze human behavior in naturalistic tasks, as it requires computing optimal solutions under many different candidate profiles. Our method, cognition-conditioned deep inverse planning (CCDIP), addresses this by training a single hierarchical policy that takes cognitive parameters as input and yields tractable action likelihoods. By inverting this forward model, we can then recover people's subtasking strategies and cognitive profiles from their behavior. In simulation, CCDIP recovers parameters of agents with known profiles. On a new dataset of participants performing a driving task (N = 39, ~345,000 timesteps), CCDIP shows that attentional factors are needed to explain behavior and reveals stable individual differences in cognitive parameters. CCDIP thus offers a route to theory-driven, interpretable cognitive modeling in naturalistic tasks where traditional approaches do not scale.",
+   "primary": "cs.AI",
    "categories": [
-    "cs.LG",
-    "stat.ML"
+    "cs.AI",
+    "cs.HC"
    ],
-   "published": "2026-12-02T17:12:27Z",
-   "updated": "2026-12-02T17:12:27Z",
-   "comment": "46 pages, 15 figures, 20 tables",
+   "published": "2026-12-02T18:54:53Z",
+   "updated": "2026-12-02T18:54:53Z",
+   "comment": "Under review at ICLR 2027",
    "listed": "2026-12-03",
    "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 81,
-   "heat": 8.1,
+   "tags": [],
+   "ax_votes": 1,
+   "ax_visits": 70,
+   "heat": 8.0,
    "sections": [
     "rl"
    ]
@@ -6164,37 +6232,6 @@
     "zh": "在自建固件与训练管线的开源人形机器人 Asimov 1 上，逐项匹配仿真与真机接口并显式建模关键失配，单个策略无需逐机调参即迁移到三台样机，实现抗踢与四种地面稳定的全向行走。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.04336",
-   "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
-   "authors": [
-    "Sounak Banerjee",
-    "Deepak Edakkattil Gopinath",
-    "Bonnie Yang",
-    "Emily Sumner",
-    "Guy Rosman",
-    "Eugene Vinitsky",
-    "Mark K Ho"
-   ],
-   "abstract": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful. This makes it hard to use bounded rationality to analyze human behavior in naturalistic tasks, as it requires computing optimal solutions under many different candidate profiles. Our method, cognition-conditioned deep inverse planning (CCDIP), addresses this by training a single hierarchical policy that takes cognitive parameters as input and yields tractable action likelihoods. By inverting this forward model, we can then recover people's subtasking strategies and cognitive profiles from their behavior. In simulation, CCDIP recovers parameters of agents with known profiles. On a new dataset of participants performing a driving task (N = 39, ~345,000 timesteps), CCDIP shows that attentional factors are needed to explain behavior and reveals stable individual differences in cognitive parameters. CCDIP thus offers a route to theory-driven, interpretable cognitive modeling in naturalistic tasks where traditional approaches do not scale.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.HC"
-   ],
-   "published": "2026-12-02T18:54:53Z",
-   "updated": "2026-12-02T18:54:53Z",
-   "comment": "Under review at ICLR 2027",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 1,
-   "ax_visits": 70,
-   "heat": 8.0,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.03356",
@@ -6446,6 +6483,36 @@
    "sections": []
   },
   {
+   "id": "2612.04220",
+   "title": "StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL",
+   "authors": [
+    "Qihong Lin",
+    "Xinyu Xie",
+    "Huabing Yan"
+   ],
+   "abstract": "Long chain-of-thought reasoning models suffer from severe overthinking, which inflates latency and causes repeated self-doubt that triggers looping truncations and self-overturns. Existing decoding truncation and early-exit probes fail to reshape the underlying reasoning rhythm, while online length-penalized reinforcement learning (RL) requires costly verifiers and unstable training. We introduce StratEdit, an RL-free, answer-free static weight editing method with zero inference overhead. By extracting length-coupled Fisher directions from easy-stratified rollouts and applying a single calibrated update to under 0.3% of weights, StratEdit reshapes when the model stops thinking. Across dense (Qwen3-8B) and sparse MoE (Qwen3.5-35B-A3B) blind benchmarks, it cuts thinking length by 57%, slashes easy-problem post-answer backtracks from 14-20 to ~4, and spontaneously separates easy from hard reasoning (widening the hardest-to-easiest length ratio from ~3.0x to 4.2x-4.3x). Though extracted solely from math prompts, this edit transfers to logic and non-math tasks -- preserving accuracy on dense 8B while lifting every held-out benchmark on 35B sparse MoE (+10.1 pp on blind MATH) with virtually unchanged general perplexity (+0.05%).",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-12-02T17:39:59Z",
+   "updated": "2026-12-02T17:39:59Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 75,
+   "heat": 7.5,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.02918",
    "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
    "authors": [
@@ -6508,36 +6575,6 @@
    "heat": 7.4,
    "sections": [],
    "hf_upvotes": 2
-  },
-  {
-   "id": "2612.04220",
-   "title": "StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL",
-   "authors": [
-    "Qihong Lin",
-    "Xinyu Xie",
-    "Huabing Yan"
-   ],
-   "abstract": "Long chain-of-thought reasoning models suffer from severe overthinking, which inflates latency and causes repeated self-doubt that triggers looping truncations and self-overturns. Existing decoding truncation and early-exit probes fail to reshape the underlying reasoning rhythm, while online length-penalized reinforcement learning (RL) requires costly verifiers and unstable training. We introduce StratEdit, an RL-free, answer-free static weight editing method with zero inference overhead. By extracting length-coupled Fisher directions from easy-stratified rollouts and applying a single calibrated update to under 0.3% of weights, StratEdit reshapes when the model stops thinking. Across dense (Qwen3-8B) and sparse MoE (Qwen3.5-35B-A3B) blind benchmarks, it cuts thinking length by 57%, slashes easy-problem post-answer backtracks from 14-20 to ~4, and spontaneously separates easy from hard reasoning (widening the hardest-to-easiest length ratio from ~3.0x to 4.2x-4.3x). Though extracted solely from math prompts, this edit transfers to logic and non-math tasks -- preserving accuracy on dense 8B while lifting every held-out benchmark on 35B sparse MoE (+10.1 pp on blind MATH) with virtually unchanged general perplexity (+0.05%).",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CL"
-   ],
-   "published": "2026-12-02T17:39:59Z",
-   "updated": "2026-12-02T17:39:59Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 75,
-   "heat": 7.5,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2609.30719",
@@ -6625,6 +6662,34 @@
    "ax_visits": 63,
    "heat": 7.3,
    "sections": []
+  },
+  {
+   "id": "2612.03956",
+   "title": "RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems",
+   "authors": [
+    "Mao Li"
+   ],
+   "abstract": "Reinforcement learning with verifiable rewards (RLVR) improves the mathematical reasoning of language models, but may not remove all errors equally. This paper studies one error: giving the answer of a well-known original problem (the old answer) after a modification has changed the correct answer. On MATH-Perturb, which has two modified versions of each of 279 hard MATH problems, we compare six public pairs of a base model and an RLVR model trained from it. The RLVR ratio of an answer is the number of times the RLVR model gives the answer divided by the number of times the base model gives it. On MATH-Perturb, the old answer has an RLVR ratio of 1.21 (95% CI 1.07-1.35). The RLVR ratio of the most common other wrong answer is 0.84. The RLVR ratio of the answer to the other modified version, which no model can have seen in pretraining, is 0.98. Our own RLVR training of Qwen2.5-1.5B reproduces the rise of the old answer, also without training problems that resemble MATH-Perturb problems; training with a random reward does not. On 260 newly written problems, the old answer has an RLVR ratio of 0.68, compared with 1.21 on MATH-Perturb. Because the new problems also differ from MATH in source and style, the cause of this difference is not identified. Tests of RLVR on modified problems should therefore compare the old answer with other wrong answers and include newly written problems. We release the 260 problems and the programs that compute their answers.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-12-02T14:55:53Z",
+   "updated": "2026-12-02T14:55:53Z",
+   "comment": "34 pages, 2 figures. Submitted to Neurocomputing. Data and code: https://github.com/maoli67660/rlvr-old-answers",
+   "code_url": "https://github.com/maoli67660/rlvr-old-answers",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 73,
+   "heat": 7.3,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.03452",
@@ -6716,34 +6781,6 @@
    "ax_visits": 72,
    "heat": 7.2,
    "sections": []
-  },
-  {
-   "id": "2612.03956",
-   "title": "RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems",
-   "authors": [
-    "Mao Li"
-   ],
-   "abstract": "Reinforcement learning with verifiable rewards (RLVR) improves the mathematical reasoning of language models, but may not remove all errors equally. This paper studies one error: giving the answer of a well-known original problem (the old answer) after a modification has changed the correct answer. On MATH-Perturb, which has two modified versions of each of 279 hard MATH problems, we compare six public pairs of a base model and an RLVR model trained from it. The RLVR ratio of an answer is the number of times the RLVR model gives the answer divided by the number of times the base model gives it. On MATH-Perturb, the old answer has an RLVR ratio of 1.21 (95% CI 1.07-1.35). The RLVR ratio of the most common other wrong answer is 0.84. The RLVR ratio of the answer to the other modified version, which no model can have seen in pretraining, is 0.98. Our own RLVR training of Qwen2.5-1.5B reproduces the rise of the old answer, also without training problems that resemble MATH-Perturb problems; training with a random reward does not. On 260 newly written problems, the old answer has an RLVR ratio of 0.68, compared with 1.21 on MATH-Perturb. Because the new problems also differ from MATH in source and style, the cause of this difference is not identified. Tests of RLVR on modified problems should therefore compare the old answer with other wrong answers and include newly written problems. We release the 260 problems and the programs that compute their answers.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CL"
-   ],
-   "published": "2026-12-02T14:55:53Z",
-   "updated": "2026-12-02T14:55:53Z",
-   "comment": "34 pages, 2 figures. Submitted to Neurocomputing. Data and code: https://github.com/maoli67660/rlvr-old-answers",
-   "code_url": "https://github.com/maoli67660/rlvr-old-answers",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 73,
-   "heat": 7.3,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.04049",
@@ -6917,43 +6954,6 @@
    "ax_visits": 60,
    "heat": 7.0,
    "sections": []
-  },
-  {
-   "id": "2612.04051",
-   "title": "PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation",
-   "authors": [
-    "Fei Ni",
-    "Zhuo Chen",
-    "Xianze Yao",
-    "Zerui Chen",
-    "Changrui Chen",
-    "Yifu Yuan",
-    "Shan Luo",
-    "Jianye Hao",
-    "Jiankang Deng"
-   ],
-   "abstract": "Vision-language-action (VLA) models have made rapid progress in robotic manipulation, yet the policy acts with no sense of the pace at which its own execution unfolds, whether it is advancing, stalling, or has quietly gone wrong, especially for long-horizon tasks. Recent methods supply progress through external reward models or as an auxiliary prediction inside the policy, but the signal runs alongside action generation rather than actively shaping it. Moreover, progress is inherently tied to the terminal state, making estimation fragile when the policy lacks an internal awareness of where the task should end. To this end, we propose PACE, which actively internalizes task progress as a predictive interface bridging commitment and execution, equipping the policy with a calibrated sense of the pace at which it advances toward task completion. Specifically, we first equip the VLA with a foresight anchor, a predicted terminal representation from observation and instruction, from which progress emerges as a geometric projection. Building on this anchor, the model perceives a compact past-present-future progress state capturing how much the last step advanced, how far execution has come, and how far the next step should go. This predicted progress further actively conditions the action decoder to guide the prediction, while the gap between committed and realized increments provides a built-in consistency check for lightweight failure detection. Experiments across LIBERO, SimplerEnv, and real-world single-arm and bimanual platforms show that PACE achieves 98.7% on LIBERO and 74% on real-world manipulation, with consistent gains especially on long-horizon tasks. Robustness and stable generalization across diverse scenarios confirm the advantage of internalizing progress within the policy, validating a calibrated sense of execution pace as an effective paradigm for long-horizon robot control.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-02T15:53:23Z",
-   "updated": "2026-12-02T15:53:23Z",
-   "comment": "NeurIPS 2026. 20 pages, 7 figures, 9 tables. Project page: https://PACE-embodied-robotics.github.io",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLA",
-    "manipulation"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 86,
-   "heat": 8.6,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.03196",
