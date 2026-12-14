@@ -99,9 +99,9 @@
     "agents",
     "reasoning"
    ],
-   "ax_votes": 264,
+   "ax_votes": 266,
    "ax_visits": 2757,
-   "heat": 571.7,
+   "heat": 573.7,
    "sections": [],
    "orgs": [
     {
@@ -379,9 +379,9 @@
    ],
    "ax_votes": 34,
    "ax_visits": 385,
-   "heat": 220.5,
+   "heat": 221.5,
    "sections": [],
-   "hf_upvotes": 148,
+   "hf_upvotes": 149,
    "orgs": [
     {
      "name": "Zhongguancun Academy"
@@ -1138,10 +1138,10 @@
     "image generation",
     "video generation"
    ],
-   "hf_upvotes": 64,
+   "hf_upvotes": 65,
    "ax_votes": 12,
    "ax_visits": 257,
-   "heat": 101.7,
+   "heat": 102.7,
    "sections": [
     "rl"
    ],
@@ -1309,7 +1309,7 @@
    ],
    "ax_votes": 6,
    "ax_visits": 199,
-   "heat": 73.9,
+   "heat": 74.9,
    "sections": [
     "rl"
    ],
@@ -1336,7 +1336,7 @@
     "zh": "USDCraft v2 将日常物体生成建模为物理类型化程序化建模，借助编码智能体构建自改进循环，把仿真失败修复沉淀为稳定性规则、静态校验与仿真校验，并发布 DailyAct 基准；生成物体比此前生成器更稳定可用，仿真训练的形变物体策略可迁移到真实机器人。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 48
+   "hf_upvotes": 49
   },
   {
    "id": "2612.02821",
@@ -3409,6 +3409,35 @@
    ]
   },
   {
+   "id": "2612.03355",
+   "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+   "authors": [
+    "Yicheng Tao",
+    "Yitian Wang",
+    "Haotian Liu",
+    "Hongteng Xu"
+   ],
+   "abstract": "While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although existing studies report accuracy gains and speedups, these gains are difficult to interpret, primarily because the evaluations lack consistent reference baselines, unified cost accounting, and causal attribution of message content. In this study, we introduce \\textbf{LatentCommBench}, an evaluation benchmark with targeted mechanism analyses that compares seven representative training-free and learned latent communication methods. Experiments are conducted in two distinct settings: \\textbf{shared-input collaboration} and \\textbf{private-evidence transfer}. Specifically, we report task performance together with end-to-end latency and communication payload, thereby placing accuracy and efficiency under a unified accounting. Under these controlled comparisons, no latent method surpasses the single-model or text-based baselines in average score in either setting, and the top-performing learned interface trails text communication between the same agents by 11.81 points while transmitting approximately 12,700 times its payload. Furthermore, targeted mechanism analyses identify four factors that partially explain these shortfalls, i.e., receivers that largely ignore sample-specific message content, contextual contamination from transferred caches, numerical fragility of continuous recursion, and a low signal-to-noise ratio of the transmitted evidence. These findings call for text-anchored and causally verified evaluation of latent communication in scenarios where multi-agent collaboration is itself beneficial, and provide guidance for designing future latent channels.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-02T08:03:36Z",
+   "updated": "2026-12-02T08:03:36Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 78,
+   "heat": 15.8,
+   "sections": [],
+   "hf_upvotes": 3
+  },
+  {
    "id": "2612.02728",
    "title": "Hyperparameter Transfer For Reinforcement Learning Post-Training",
    "authors": [
@@ -3519,6 +3548,55 @@
    "ax_visits": 97,
    "heat": 14.7,
    "sections": []
+  },
+  {
+   "id": "2612.03359",
+   "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+   "authors": [
+    "Ziwei Guan",
+    "Shivani Modi",
+    "Buyun Zhang",
+    "Liang Luo",
+    "Zhengyu Zhang",
+    "Jingjing Zhang",
+    "Tongyi Tang",
+    "Maksym Omelchenko",
+    "Abhinandan Kelgere Ramesh",
+    "Hongnan Wang",
+    "Wenqian Ye",
+    "Junlan Lu",
+    "Yang Cao",
+    "Pan Chen",
+    "Xinyue Zhu",
+    "Xiao Liu",
+    "Li Li",
+    "Liquan Huang",
+    "Aidong Zhang",
+    "Wenlin Chen",
+    "Qin Huang",
+    "Ellie Dingqiao Wen"
+   ],
+   "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-02T08:05:31Z",
+   "updated": "2026-12-02T08:05:31Z",
+   "comment": "30 pages, 4 figures, 16 tables. Accepted to WSDM 2027 Findings (20th ACM International Conference on Web Search and Data Mining, February 15-19, 2027, Hong Kong); extended version with supplementary appendices",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 106,
+   "heat": 14.6,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.03511",
@@ -3723,55 +3801,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.03359",
-   "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
-   "authors": [
-    "Ziwei Guan",
-    "Shivani Modi",
-    "Buyun Zhang",
-    "Liang Luo",
-    "Zhengyu Zhang",
-    "Jingjing Zhang",
-    "Tongyi Tang",
-    "Maksym Omelchenko",
-    "Abhinandan Kelgere Ramesh",
-    "Hongnan Wang",
-    "Wenqian Ye",
-    "Junlan Lu",
-    "Yang Cao",
-    "Pan Chen",
-    "Xinyue Zhu",
-    "Xiao Liu",
-    "Li Li",
-    "Liquan Huang",
-    "Aidong Zhang",
-    "Wenlin Chen",
-    "Qin Huang",
-    "Ellie Dingqiao Wen"
-   ],
-   "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.LG"
-   ],
-   "published": "2026-12-02T08:05:31Z",
-   "updated": "2026-12-02T08:05:31Z",
-   "comment": "30 pages, 4 figures, 16 tables. Accepted to WSDM 2027 Findings (20th ACM International Conference on Web Search and Data Mining, February 15-19, 2027, Hong Kong); extended version with supplementary appendices",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 106,
-   "heat": 14.6,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2612.04319",
    "title": "Generative Curriculum Learning",
    "authors": [
@@ -3964,34 +3993,6 @@
    "sections": []
   },
   {
-   "id": "2612.03355",
-   "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
-   "authors": [
-    "Yicheng Tao",
-    "Yitian Wang",
-    "Haotian Liu",
-    "Hongteng Xu"
-   ],
-   "abstract": "While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although existing studies report accuracy gains and speedups, these gains are difficult to interpret, primarily because the evaluations lack consistent reference baselines, unified cost accounting, and causal attribution of message content. In this study, we introduce \\textbf{LatentCommBench}, an evaluation benchmark with targeted mechanism analyses that compares seven representative training-free and learned latent communication methods. Experiments are conducted in two distinct settings: \\textbf{shared-input collaboration} and \\textbf{private-evidence transfer}. Specifically, we report task performance together with end-to-end latency and communication payload, thereby placing accuracy and efficiency under a unified accounting. Under these controlled comparisons, no latent method surpasses the single-model or text-based baselines in average score in either setting, and the top-performing learned interface trails text communication between the same agents by 11.81 points while transmitting approximately 12,700 times its payload. Furthermore, targeted mechanism analyses identify four factors that partially explain these shortfalls, i.e., receivers that largely ignore sample-specific message content, contextual contamination from transferred caches, numerical fragility of continuous recursion, and a low signal-to-noise ratio of the transmitted evidence. These findings call for text-anchored and causally verified evaluation of latent communication in scenarios where multi-agent collaboration is itself beneficial, and provide guidance for designing future latent channels.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-02T08:03:36Z",
-   "updated": "2026-12-02T08:03:36Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 78,
-   "heat": 12.8,
-   "sections": []
-  },
-  {
    "id": "2612.03543",
    "title": "Meta-Learned Test-Time Adaptation of Latent World Models via Counterfactual Supervision",
    "authors": [
@@ -4089,6 +4090,69 @@
    "ax_visits": 84,
    "heat": 12.4,
    "sections": []
+  },
+  {
+   "id": "2612.03067",
+   "title": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models",
+   "authors": [
+    "Boshi Zhang",
+    "SiYuan Ma",
+    "Yudong Gao",
+    "Yutian Zhang",
+    "Fenghua Zhang",
+    "Xiaojin Huang",
+    "Runhan Huang"
+   ],
+   "abstract": "Looped models scale computation by repeatedly applying shared weights across depths, but reward fine-tuning typically pays for every pass used at deployment. We investigate whether improving a deep computation requires learning from equally deep rollouts. We evaluate mainstream open-weight looped models, including Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop, and LoopVL, across image generation, language reasoning, and vision-language understanding. Under matched training-time budgets, shallow training outperforms full-depth training in almost all primary image and language comparisons and remains competitive across additional seeds and rewards. Training at shallow depths with informative reward signals can unlock improvements at greater recurrent depths through shared weights. The effective training depth depends on whether shallow outputs provide informative reward signals. At deployment, reusing the trained core across all passes outperforms every single-position substitution on both image backbones. These gains extend across deployment depths and generalize beyond the training reward. Shallow reward fine-tuning thus offers a plug-and-play approach to depth-scalable improvement, without architectural changes or additional training objectives.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-02T03:26:03Z",
+   "updated": "2026-12-02T03:26:03Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "reasoning",
+    "image generation",
+    "multimodal",
+    "efficiency"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 72,
+   "heat": 12.2,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03067.jpg",
+   "thumb_w": 620,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Shallow reward fine-tuning on looped models like Looped-DiT, Ouro, and Huginn beats full-depth training in almost all image and language comparisons, with shared weights transferring gains to deeper deployment depths.",
+    "zh": "浅层奖励微调在Looped-DiT、Ouro、Huginn等循环模型上，几乎全部图像与语言主实验优于全深度训练，且共享权重可将收益迁移到更深部署深度。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.03290",
@@ -4304,69 +4368,6 @@
    "sections": [
     "rl"
    ]
-  },
-  {
-   "id": "2612.03067",
-   "title": "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models",
-   "authors": [
-    "Boshi Zhang",
-    "SiYuan Ma",
-    "Yudong Gao",
-    "Yutian Zhang",
-    "Fenghua Zhang",
-    "Xiaojin Huang",
-    "Runhan Huang"
-   ],
-   "abstract": "Looped models scale computation by repeatedly applying shared weights across depths, but reward fine-tuning typically pays for every pass used at deployment. We investigate whether improving a deep computation requires learning from equally deep rollouts. We evaluate mainstream open-weight looped models, including Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop, and LoopVL, across image generation, language reasoning, and vision-language understanding. Under matched training-time budgets, shallow training outperforms full-depth training in almost all primary image and language comparisons and remains competitive across additional seeds and rewards. Training at shallow depths with informative reward signals can unlock improvements at greater recurrent depths through shared weights. The effective training depth depends on whether shallow outputs provide informative reward signals. At deployment, reusing the trained core across all passes outperforms every single-position substitution on both image backbones. These gains extend across deployment depths and generalize beyond the training reward. Shallow reward fine-tuning thus offers a plug-and-play approach to depth-scalable improvement, without architectural changes or additional training objectives.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-02T03:26:03Z",
-   "updated": "2026-12-02T03:26:03Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "reasoning",
-    "image generation",
-    "multimodal",
-    "efficiency"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 72,
-   "heat": 12.2,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "logo": "data/logos/usc.edu.png",
-     "name": "University of Southern California",
-     "ror": "03taz7m60"
-    }
-   ],
-   "thumb": "data/thumbs/2612.03067.jpg",
-   "thumb_w": 620,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Shallow reward fine-tuning on looped models like Looped-DiT, Ouro, and Huginn beats full-depth training in almost all image and language comparisons, with shared weights transferring gains to deeper deployment depths.",
-    "zh": "浅层奖励微调在Looped-DiT、Ouro、Huginn等循环模型上，几乎全部图像与语言主实验优于全深度训练，且共享权重可将收益迁移到更深部署深度。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.03235",
@@ -4590,9 +4591,9 @@
     "RL",
     "retrieval"
    ],
-   "ax_votes": 1,
+   "ax_votes": 2,
    "ax_visits": 99,
-   "heat": 10.9,
+   "heat": 11.9,
    "sections": [
     "rl"
    ],
