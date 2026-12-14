@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T09:26:51+00:00",
+ "updated_at": "2026-12-14T17:27:10+00:00",
  "newest": "2026-12-14",
  "periods": {
   "7": {
@@ -74,9 +74,9 @@
       "diffusion",
       "multimodal"
      ],
-     "ax_votes": 267,
-     "ax_visits": 2824,
-     "heat": 549.4,
+     "ax_votes": 291,
+     "ax_visits": 2910,
+     "heat": 582.0,
      "sections": [],
      "orgs": [
       {
@@ -129,9 +129,9 @@
       "efficiency"
      ],
      "hf_upvotes": 26,
-     "ax_votes": 201,
-     "ax_visits": 2154,
-     "heat": 442.4,
+     "ax_votes": 210,
+     "ax_visits": 2185,
+     "heat": 454.5,
      "sections": [],
      "orgs": [
       {
@@ -147,57 +147,6 @@
       "zh": "nanolize 将软件仓库重写为行为保持的紧凑实现，并将重写与验证分离：先把原仓库测试与基线输出冻结为行为检查，再让 agent 依据行为规格重写代码。在包括 Detectron2 的 9 个仓库上 token 数平均减少 45.3%，通过全部 715 项检查；另 14 个跨 7 种语言的仓库减少 58.8%，通过 603 项检查；Detectron2 理解任务中 agent 少用 36.5% token。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.13385",
-     "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
-     "authors": [
-      "Boyi Zeng",
-      "Jianyu Wei",
-      "Bo Yang",
-      "Zekang Li",
-      "Shijie Cao",
-      "Zhouhan Lin",
-      "Fuli Luo"
-     ],
-     "abstract": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL"
-     ],
-     "published": "2026-12-08T15:41:18Z",
-     "updated": "2026-12-08T15:41:18Z",
-     "comment": "",
-     "listed": "2026-12-09",
-     "listed_by": "arxiv",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining",
-      "agents"
-     ],
-     "ax_votes": 157,
-     "ax_visits": 1639,
-     "heat": 326.9,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Xiaomi"
-      },
-      {
-       "name": "Shanghai Jiao Tong University",
-       "ror": "0220qvk04"
-      }
-     ],
-     "thumb": "data/thumbs/2612.13385.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Scaling looped depth to a 700B MoE HySparse2 model, the expert-tied loop MiMiMo adds 0.74% parameters, matches depth upcycling (+38%) on agentic benchmarks and lifts pass rates 8.5–20.9 points with 11–36% fewer tokens.",
-      "zh": "在700B参数的HySparse2 MoE模型上做循环深度：对22层自解码器块加二次前向，仅共享专家的expert-tied loop称为MiMiMo，仅增0.74%参数，验证与留出损失最低，在三个agentic基准上与增参38%的depth upcycling持平，通过率比非循环模型高8.5–20.9分且生成token少11%–36%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 6
     },
     {
      "id": "2612.17333",
@@ -245,9 +194,9 @@
       "LLM",
       "pretraining"
      ],
-     "ax_votes": 135,
-     "ax_visits": 1733,
-     "heat": 308.3,
+     "ax_votes": 203,
+     "ax_visits": 1994,
+     "heat": 402.4,
      "sections": [
       "rl"
      ],
@@ -285,6 +234,57 @@
       "zh": "Mini-Frontier-Lab (MFL) 是模拟前沿模型研发闭环的基准，包含 29 个长程开放式大架构研究任务，采用 chain-of-environments 延续交付物，并以人类专家设定的 frontier bar 衡量；8 个前沿模型 pass@1 最高仅 3.4%。"
      },
      "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.13385",
+     "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+     "authors": [
+      "Boyi Zeng",
+      "Jianyu Wei",
+      "Bo Yang",
+      "Zekang Li",
+      "Shijie Cao",
+      "Zhouhan Lin",
+      "Fuli Luo"
+     ],
+     "abstract": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-08T15:41:18Z",
+     "updated": "2026-12-08T15:41:18Z",
+     "comment": "",
+     "listed": "2026-12-09",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining",
+      "agents"
+     ],
+     "ax_votes": 169,
+     "ax_visits": 1687,
+     "heat": 344.7,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Xiaomi"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      }
+     ],
+     "thumb": "data/thumbs/2612.13385.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "Scaling looped depth to a 700B MoE HySparse2 model, the expert-tied loop MiMiMo adds 0.74% parameters, matches depth upcycling (+38%) on agentic benchmarks and lifts pass rates 8.5–20.9 points with 11–36% fewer tokens.",
+      "zh": "在700B参数的HySparse2 MoE模型上做循环深度：对22层自解码器块加二次前向，仅共享专家的expert-tied loop称为MiMiMo，仅增0.74%参数，验证与留出损失最低，在三个agentic基准上与增参38%的depth upcycling持平，通过率比非循环模型高8.5–20.9分且生成token少11%–36%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 7
     },
     {
      "id": "2612.11844",
@@ -334,9 +334,9 @@
       "world model"
      ],
      "hf_upvotes": 216,
-     "ax_votes": 6,
-     "ax_visits": 177,
-     "heat": 239.7,
+     "ax_votes": 8,
+     "ax_visits": 187,
+     "heat": 242.7,
      "sections": [],
      "orgs": [
       {
@@ -375,6 +375,76 @@
      "summary": {
       "en": "Coding2Anything frames code as a unified interface for generation and control, reviewing coding-agent systems, methods, and benchmarks across seven domains and distinguishing successful execution from task completion and requirement preservation across revisions.",
       "zh": "Coding2Anything 把代码视为生成与控制的统一接口，系统梳理七个领域中具有代表性的 coding agent 系统、方法与 benchmark，分析生成代码所控制的对象和执行方式、评估方式，并区分执行成功与任务完成，同时考察多轮修订中需求的保持情况。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.17346",
+     "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+     "authors": [
+      "Hongyang Du",
+      "Yunfei Xie",
+      "Cheng Wan",
+      "Xiaoyan Cong",
+      "Shihang Gui",
+      "Shitian Zhao",
+      "Vitor Guizilini",
+      "Chen Wei",
+      "Junjie Ye",
+      "Yue Wang"
+     ],
+     "abstract": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-10T18:59:58Z",
+     "updated": "2026-12-10T18:59:58Z",
+     "comment": "",
+     "listed": "2026-12-11",
+     "listed_by": "hf",
+     "tags": [
+      "image generation",
+      "LLM",
+      "diffusion",
+      "agents"
+     ],
+     "hf_upvotes": 43,
+     "ax_votes": 85,
+     "ax_visits": 854,
+     "heat": 213.4,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/usc.edu.png",
+       "name": "University of Southern California",
+       "ror": "03taz7m60"
+      },
+      {
+       "logo": "data/logos/brown.edu.png",
+       "name": "Brown University",
+       "ror": "05gq02987"
+      },
+      {
+       "logo": "data/logos/rice.edu.png",
+       "name": "Rice University",
+       "ror": "008zs3103"
+      },
+      {
+       "logo": "data/logos/cornell.edu.png",
+       "name": "Cornell University",
+       "ror": "05bnh6r87"
+      },
+      {
+       "name": "Toyota Research Institute"
+      }
+     ],
+     "thumb": "data/thumbs/2612.17346.jpg",
+     "thumb_w": 360,
+     "thumb_h": 440,
+     "summary": {
+      "en": "Code as Pixels is a training-free framework that decodes the one-step clean latent at an intermediate diffusion step, lets a coding agent edit pixels, then re-encodes and denoises only the modified region, setting open-source state of the art on six of seven benchmarks.",
+      "zh": "Code as Pixels 免训练框架在扩散中间步解码一步干净潜变量，让编码智能体在像素空间编辑后仅重编码去噪修改区域，在七个基准中的六个开源SOTA，超过 Qwen-Image 与 Nano-Banana-Pro，三轮内实现无漂移多轮编辑，超过 Nano-Banana-2 与 GPT-Image-2。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -429,9 +499,9 @@
       "world model"
      ],
      "hf_upvotes": 140,
-     "ax_votes": 27,
-     "ax_visits": 322,
-     "heat": 199.2,
+     "ax_votes": 36,
+     "ax_visits": 361,
+     "heat": 212.1,
      "sections": [
       "rl"
      ],
@@ -863,9 +933,9 @@
       "efficiency",
       "RL"
      ],
-     "ax_votes": 81,
-     "ax_visits": 888,
-     "heat": 188.8,
+     "ax_votes": 93,
+     "ax_visits": 926,
+     "heat": 204.6,
      "sections": [
       "rl"
      ],
@@ -927,9 +997,9 @@
       "efficiency"
      ],
      "hf_upvotes": 100,
-     "ax_votes": 36,
-     "ax_visits": 431,
-     "heat": 179.1,
+     "ax_votes": 49,
+     "ax_visits": 488,
+     "heat": 197.8,
      "sections": [
       "rl"
      ],
@@ -953,6 +1023,53 @@
      "summary": {
       "en": "PyRUA-Coder 1.0, a 27B robot-use agent using code actions with line-level residual context annotations instead of explicit reasoning, trained via simulation distillation and RL; it uses 18-45x fewer tokens, hits 57.1% on RoboTwin 2.0, and runs zero-shot on a real dual-arm robot.",
       "zh": "PyRUA-Coder 1.0 是一个 27B 机器人使用智能体，用代码表示动作并以行级语义注释替代显式推理，经仿真中的残差上下文蒸馏与强化学习训练，在五个仿真基准上比同规模推理智能体少用 18–45 倍 token、每轮推理约 1 秒；在 RoboTwin 2.0 上达到 57.1% 成功率，是最强视觉-语言-动作或世界动作模型的 3.8 倍，并可零样本实时部署于未见过的真实双臂机器人。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.16126",
+     "title": "Live Imitation: Robot Learning in Minutes",
+     "authors": [
+      "Aneesh Muppidi",
+      "Lars Ankile",
+      "John Hua Yao",
+      "Ajay Sridhar",
+      "Brian Kim",
+      "Chelsea Finn"
+     ],
+     "abstract": "Learning a reliable policy for a new manipulation task still takes hours or days of wall-clock time. Prior research has made significant progress optimizing for sample-efficient rather than time-efficient learning, often by collecting offline demonstrations and then using online human interventions and experience to improve the policy with imitation or reinforcement learning (RL). We find that a strikingly simple algorithm, which we call live imitation, can improve both the time and sample efficiency of learning over more complex prior approaches. Its core principle is to update the policy as quickly as possible: performing gradient steps concurrently with intervention collection and deploying the latest weights at every policy query, even mid-episode. We start this process from a randomly initialized policy, bypassing offline demonstration collection and pretraining. When precise human corrections are hard to provide, the data collected during live imitation can also seed residual RL, again without offline data. Across nine real-world bimanual tasks, live imitation, with optional RL, reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour. On three of the four tasks where we compare against prior methods, it reaches high success before they even begin online learning. With the same online learning time, live imitation, with optional RL, outperforms prior human-in-the-loop imitation and RL methods by 12 to 25 percentage points with comparable or fewer online samples, even though these past methods use significant offline data and training.",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO"
+     ],
+     "published": "2026-12-10T04:54:16Z",
+     "updated": "2026-12-10T04:54:16Z",
+     "comment": "https://aneeshers.github.io/live-imitation/",
+     "listed": "2026-12-11",
+     "listed_by": "arxiv",
+     "tags": [
+      "robotics",
+      "manipulation"
+     ],
+     "ax_votes": 97,
+     "ax_visits": 966,
+     "heat": 193.6,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/stanford.edu.png",
+       "name": "Stanford University",
+       "ror": "00f54p054"
+      }
+     ],
+     "thumb": "data/thumbs/2612.16126.jpg",
+     "thumb_w": 640,
+     "thumb_h": 200,
+     "summary": {
+      "en": "Live imitation updates the policy concurrently with intervention collection and deploys the latest weights at every query, even mid-episode, from scratch and without offline data; it reaches 88–100% success on seven of nine real bimanual tasks in 17–40 minutes and beats prior human-in-the-loop methods by 12–25 points.",
+      "zh": "Live imitation 在采集人类干预的同时并行更新策略，并在每次查询时部署最新权重（甚至回合中途），从随机策略起步、跳过离线演示与预训练；在 9 个真实双臂任务中，7 个任务 17–40 分钟达到 88–100% 成功率，最难两个任务 1 小时内达 63–69%，同在线时间下比先前人类在环模仿与 RL 方法高 12–25 个百分点。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -987,9 +1104,9 @@
       "driving"
      ],
      "hf_upvotes": 120,
-     "ax_votes": 26,
-     "ax_visits": 318,
-     "heat": 177.8,
+     "ax_votes": 28,
+     "ax_visits": 326,
+     "heat": 180.6,
      "sections": [],
      "orgs": [
       {
@@ -1010,123 +1127,6 @@
      "summary": {
       "en": "Seoul Drive Model couples city-scale traffic simulation with video generation: an LLM server agent compiles what-if requests into programs, client agents drive surrounding vehicles, and Consensus Cache keeps independently generated views consistent.",
       "zh": "Seoul Drive Model 将首尔城市级交通仿真与视频生成耦合，用 LLM server agent 把自然语言 what-if 请求转成可执行程序并依据仿真结果修正，客户端 agent 驱动周围车辆，Consensus Cache 保证多视角场景外观一致，可渲染任意车辆、任意时刻的首尔交通世界。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.17346",
-     "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
-     "authors": [
-      "Hongyang Du",
-      "Yunfei Xie",
-      "Cheng Wan",
-      "Xiaoyan Cong",
-      "Shihang Gui",
-      "Shitian Zhao",
-      "Vitor Guizilini",
-      "Chen Wei",
-      "Junjie Ye",
-      "Yue Wang"
-     ],
-     "abstract": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-10T18:59:58Z",
-     "updated": "2026-12-10T18:59:58Z",
-     "comment": "",
-     "listed": "2026-12-11",
-     "listed_by": "hf",
-     "tags": [
-      "image generation",
-      "LLM",
-      "diffusion",
-      "agents"
-     ],
-     "hf_upvotes": 41,
-     "ax_votes": 57,
-     "ax_visits": 784,
-     "heat": 176.4,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/usc.edu.png",
-       "name": "University of Southern California",
-       "ror": "03taz7m60"
-      },
-      {
-       "logo": "data/logos/brown.edu.png",
-       "name": "Brown University",
-       "ror": "05gq02987"
-      },
-      {
-       "logo": "data/logos/rice.edu.png",
-       "name": "Rice University",
-       "ror": "008zs3103"
-      },
-      {
-       "logo": "data/logos/cornell.edu.png",
-       "name": "Cornell University",
-       "ror": "05bnh6r87"
-      },
-      {
-       "name": "Toyota Research Institute"
-      }
-     ],
-     "thumb": "data/thumbs/2612.17346.jpg",
-     "thumb_w": 360,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Code as Pixels is a training-free framework that decodes the one-step clean latent at an intermediate diffusion step, lets a coding agent edit pixels, then re-encodes and denoises only the modified region, setting open-source state of the art on six of seven benchmarks.",
-      "zh": "Code as Pixels 免训练框架在扩散中间步解码一步干净潜变量，让编码智能体在像素空间编辑后仅重编码去噪修改区域，在七个基准中的六个开源SOTA，超过 Qwen-Image 与 Nano-Banana-Pro，三轮内实现无漂移多轮编辑，超过 Nano-Banana-2 与 GPT-Image-2。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.16126",
-     "title": "Live Imitation: Robot Learning in Minutes",
-     "authors": [
-      "Aneesh Muppidi",
-      "Lars Ankile",
-      "John Hua Yao",
-      "Ajay Sridhar",
-      "Brian Kim",
-      "Chelsea Finn"
-     ],
-     "abstract": "Learning a reliable policy for a new manipulation task still takes hours or days of wall-clock time. Prior research has made significant progress optimizing for sample-efficient rather than time-efficient learning, often by collecting offline demonstrations and then using online human interventions and experience to improve the policy with imitation or reinforcement learning (RL). We find that a strikingly simple algorithm, which we call live imitation, can improve both the time and sample efficiency of learning over more complex prior approaches. Its core principle is to update the policy as quickly as possible: performing gradient steps concurrently with intervention collection and deploying the latest weights at every policy query, even mid-episode. We start this process from a randomly initialized policy, bypassing offline demonstration collection and pretraining. When precise human corrections are hard to provide, the data collected during live imitation can also seed residual RL, again without offline data. Across nine real-world bimanual tasks, live imitation, with optional RL, reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour. On three of the four tasks where we compare against prior methods, it reaches high success before they even begin online learning. With the same online learning time, live imitation, with optional RL, outperforms prior human-in-the-loop imitation and RL methods by 12 to 25 percentage points with comparable or fewer online samples, even though these past methods use significant offline data and training.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO"
-     ],
-     "published": "2026-12-10T04:54:16Z",
-     "updated": "2026-12-10T04:54:16Z",
-     "comment": "https://aneeshers.github.io/live-imitation/",
-     "listed": "2026-12-11",
-     "listed_by": "arxiv",
-     "tags": [
-      "robotics",
-      "manipulation"
-     ],
-     "ax_votes": 78,
-     "ax_visits": 916,
-     "heat": 169.6,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      }
-     ],
-     "thumb": "data/thumbs/2612.16126.jpg",
-     "thumb_w": 640,
-     "thumb_h": 200,
-     "summary": {
-      "en": "Live imitation updates the policy concurrently with intervention collection and deploys the latest weights at every query, even mid-episode, from scratch and without offline data; it reaches 88–100% success on seven of nine real bimanual tasks in 17–40 minutes and beats prior human-in-the-loop methods by 12–25 points.",
-      "zh": "Live imitation 在采集人类干预的同时并行更新策略，并在每次查询时部署最新权重（甚至回合中途），从随机策略起步、跳过离线演示与预训练；在 9 个真实双臂任务中，7 个任务 17–40 分钟达到 88–100% 成功率，最难两个任务 1 小时内达 63–69%，同在线时间下比先前人类在环模仿与 RL 方法高 12–25 个百分点。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -1161,9 +1161,9 @@
       "RL",
       "agents"
      ],
-     "ax_votes": 73,
-     "ax_visits": 774,
-     "heat": 150.4,
+     "ax_votes": 79,
+     "ax_visits": 798,
+     "heat": 158.8,
      "sections": [
       "rl"
      ],
@@ -1222,10 +1222,10 @@
       "video generation",
       "speech"
      ],
-     "hf_upvotes": 73,
-     "ax_votes": 26,
-     "ax_visits": 333,
-     "heat": 132.3,
+     "hf_upvotes": 79,
+     "ax_votes": 37,
+     "ax_visits": 379,
+     "heat": 153.9,
      "sections": [],
      "orgs": [
       {
@@ -1238,53 +1238,6 @@
      "summary": {
       "en": "Qwen-SVG unifies vision, language, and audio generation as executable code: CodeLanguage typesets text, CodeImage/CodeVideo use paths and gradients, CodeAudio stores MDCT coefficients rendered by JavaScript, validated across nine tasks.",
       "zh": "Qwen-SVG 用可执行代码作为视觉、语言和音频的统一表示，将多模态生成转化为单一代码生成问题：CodeLanguage 把文本表示为字形，CodeImage 用路径和渐变描述物体，CodeVideo 指定物体运动，CodeAudio 基于 MDCT 系数存储波形，并由 JavaScript 渲染器合成语音、音效和音乐，在九项任务上验证了统一多模态生成。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.11205",
-     "title": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
-     "authors": [
-      "Junyi Wu",
-      "Yuchao Gu",
-      "Junyu Chen",
-      "Wenhang Ge",
-      "Song Han",
-      "Han Cai"
-     ],
-     "abstract": "Diffusion reinforcement learning (RL) improves image generation during post-training by using reward feedback to correct generation errors and enhance visual quality. Prior work has largely focused on reward models and optimization algorithms, while often relying on fixed, handcrafted training prompts and scoring criteria. Static supervision falls behind when training tasks no longer expose the model's errors or rubrics fail to distinguish them. To bridge this gap, we introduce SAIL-RL, a training-time harness for diffusion RL that uses rollout feedback to adapt training prompts and rubrics to the model's evolving weaknesses. To achieve this, SAIL-RL co-evolves Prompt Skills and Rubric Skills, reusable strategies for task construction and evaluation. The agent reviews groups of generated images alongside their question-level scores to decide which requirements future prompts should emphasize and which errors their rubrics should penalize. Experiments on FLUX.2 and Z-Image show that SAIL-RL consistently outperforms RL with fixed, handcrafted prompts and rubrics throughout training. With the same RL optimization algorithm, SAIL-RL achieves higher final scores on FLUX.2 than fixed supervision on both CVTG word accuracy (59.53 vs. 41.73) and GenEval2 GM (39.92 vs. 36.10), highlighting the potential of incorporating agents into the RL post-training loop.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-07T14:40:35Z",
-     "updated": "2026-12-07T14:40:35Z",
-     "comment": "Project page at https://nvlabs.github.io/AnyFlow/sail-rl/",
-     "listed": "2026-12-08",
-     "listed_by": "arxiv",
-     "tags": [
-      "image generation",
-      "RL",
-      "agents"
-     ],
-     "ax_votes": 62,
-     "ax_visits": 676,
-     "heat": 129.6,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2612.11205.jpg",
-     "thumb_w": 640,
-     "thumb_h": 332,
-     "summary": {
-      "en": "SAIL-RL co-evolves prompt and rubric skills via rollout feedback to adapt diffusion RL training prompts and scoring criteria, beating fixed supervision on FLUX.2 (CVTG 59.53 vs 41.73; GenEval2 GM 39.92 vs 36.10).",
-      "zh": "SAIL-RL 用 rollout 反馈让 agent 联合演化 Prompt Skills 与 Rubric Skills，动态调整扩散 RL 的训练提示与评分标准；在 FLUX.2 上 CVTG 词准确率 59.53 高于固定监督的 41.73，GenEval2 GM 39.92 高于 36.10。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -1316,9 +1269,9 @@
       "RL",
       "agents"
      ],
-     "ax_votes": 62,
-     "ax_visits": 652,
-     "heat": 127.2,
+     "ax_votes": 68,
+     "ax_visits": 685,
+     "heat": 136.5,
      "sections": [
       "rl"
      ],
@@ -1339,6 +1292,92 @@
      "summary": {
       "en": "PESTO decomposes AI/ML papers into connected research decisions turned into short-horizon tasks with rubric rewards, training a 27B model via SFT then RL on ICML, ICLR, NeurIPS, and arXiv papers, improving held-out and open-ended research performance.",
       "zh": "PESTO 将 AI/ML 论文拆解为识别文献空白、提出方法、设计实验等连贯决策，转化为带评分标准级奖励的短周期任务，用 ICML、ICLR、NeurIPS 和 arXiv 论文数据对 27B 模型做 SFT 加 RL，提升了留出研究任务表现并迁移到开放式研究场景。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.11205",
+     "title": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
+     "authors": [
+      "Junyi Wu",
+      "Yuchao Gu",
+      "Junyu Chen",
+      "Wenhang Ge",
+      "Song Han",
+      "Han Cai"
+     ],
+     "abstract": "Diffusion reinforcement learning (RL) improves image generation during post-training by using reward feedback to correct generation errors and enhance visual quality. Prior work has largely focused on reward models and optimization algorithms, while often relying on fixed, handcrafted training prompts and scoring criteria. Static supervision falls behind when training tasks no longer expose the model's errors or rubrics fail to distinguish them. To bridge this gap, we introduce SAIL-RL, a training-time harness for diffusion RL that uses rollout feedback to adapt training prompts and rubrics to the model's evolving weaknesses. To achieve this, SAIL-RL co-evolves Prompt Skills and Rubric Skills, reusable strategies for task construction and evaluation. The agent reviews groups of generated images alongside their question-level scores to decide which requirements future prompts should emphasize and which errors their rubrics should penalize. Experiments on FLUX.2 and Z-Image show that SAIL-RL consistently outperforms RL with fixed, handcrafted prompts and rubrics throughout training. With the same RL optimization algorithm, SAIL-RL achieves higher final scores on FLUX.2 than fixed supervision on both CVTG word accuracy (59.53 vs. 41.73) and GenEval2 GM (39.92 vs. 36.10), highlighting the potential of incorporating agents into the RL post-training loop.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-07T14:40:35Z",
+     "updated": "2026-12-07T14:40:35Z",
+     "comment": "Project page at https://nvlabs.github.io/AnyFlow/sail-rl/",
+     "listed": "2026-12-08",
+     "listed_by": "arxiv",
+     "tags": [
+      "image generation",
+      "RL",
+      "agents"
+     ],
+     "ax_votes": 62,
+     "ax_visits": 687,
+     "heat": 130.7,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.11205.jpg",
+     "thumb_w": 640,
+     "thumb_h": 332,
+     "summary": {
+      "en": "SAIL-RL co-evolves prompt and rubric skills via rollout feedback to adapt diffusion RL training prompts and scoring criteria, beating fixed supervision on FLUX.2 (CVTG 59.53 vs 41.73; GenEval2 GM 39.92 vs 36.10).",
+      "zh": "SAIL-RL 用 rollout 反馈让 agent 联合演化 Prompt Skills 与 Rubric Skills，动态调整扩散 RL 的训练提示与评分标准；在 FLUX.2 上 CVTG 词准确率 59.53 高于固定监督的 41.73，GenEval2 GM 39.92 高于 36.10。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.16318",
+     "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+     "authors": [
+      "LingSante Team"
+     ],
+     "abstract": "We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results. To support this setting, we use a multi-stage pipeline that progressively moves from knowledge acquisition to clinical decision execution: (1) pretraining on mixed medical and general corpora for a broad knowledge foundation, including a curated 2.4T-token medical corpus, (2) midtraining connects clinical evidence, diagnostic reasoning, and agent interaction through diagnostic paths, case reports, and tool-use trajectories, and (3) post-training turns medical reasoning, behavior alignment, and long-horizon interaction into verifiable tasks. LingSante-3.1-flash thus learns evidence-grounded judgment and state-dependent action rather than isolated capabilities. We then integrate capabilities from specialized reinforcement learning into a single model using multi-teacher on-policy distillation (MOPD), addressing both imbalances across tasks and conflicts in teacher supervision, and introduce exploratory MOPD (E-MOPD) to preserve valid student solutions that differ from teacher-preferred formulations. Across extensive evaluations, LingSante-3.1-flash shows strong performance on complex reasoning and agentic tasks in both medical and general domains. Model weights are available at https://huggingface.co/inclusionAI/LingSante-3.1-flash.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-10T08:12:49Z",
+     "updated": "2026-12-10T08:12:49Z",
+     "comment": "44 pages",
+     "listed": "2026-12-11",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "reasoning",
+      "agents",
+      "pretraining"
+     ],
+     "ax_votes": 7,
+     "ax_visits": 95,
+     "heat": 129.5,
+     "sections": [
+      "rl"
+     ],
+     "hf_upvotes": 113,
+     "orgs": [],
+     "thumb": "data/thumbs/2612.16318.jpg",
+     "thumb_w": 640,
+     "thumb_h": 247,
+     "summary": {
+      "en": "LingSante-3.1-flash, a 560B-parameter MoE with 25B activated, is pretrained on 2.4T medical tokens, midtrained on diagnostic and tool-use trajectories, and post-trained with MOPD/E-MOPD to fuse RL skills, excelling on medical and general reasoning and agentic tasks.",
+      "zh": "LingSante-3.1-flash 是 560B 总参数、每 token 激活 25B 的开放权重 MoE 模型，经 2.4T token 医学语料预训练、诊断路径与工具调用轨迹的中训、可验证任务后训练，并用 multi-teacher on-policy distillation 与 E-MOPD 融合多项 RL 能力，在医学与通用复杂推理和 agentic 任务上表现强劲。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -1373,10 +1412,10 @@
       "dataset",
       "benchmark"
      ],
-     "hf_upvotes": 91,
+     "hf_upvotes": 92,
      "ax_votes": 7,
-     "ax_visits": 205,
-     "heat": 118.5,
+     "ax_visits": 209,
+     "heat": 119.9,
      "sections": [],
      "orgs": [
       {
@@ -1570,9 +1609,9 @@
       "reasoning"
      ],
      "hf_upvotes": 83,
-     "ax_votes": 11,
-     "ax_visits": 239,
-     "heat": 117.9,
+     "ax_votes": 12,
+     "ax_visits": 247,
+     "heat": 119.7,
      "sections": [],
      "orgs": [
       {
@@ -1589,61 +1628,6 @@
       "zh": "RSI-Exam 1.0 是含 80 个研究任务（35 个公开、45 个私有）的基准，考察代理能否在 12 小时内改进可用方法，并只在隐藏输入上执行一次验证来评估提升的泛化性；最强系统 GPT-6.2 Astra 搭配 Codex 平均得分 48.7/100，所有系统在隐藏输入上均低于可见输入。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.11715",
-     "title": "LoopViM: Looped Visual Memory Transformer",
-     "authors": [
-      "Xingyu Chen",
-      "Yue Chen",
-      "Huachen Gao",
-      "Baorui Ma",
-      "Andreas Geiger",
-      "Anpei Chen"
-     ],
-     "abstract": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact working memory while retaining dense features for fine-grained prediction. Initialized from sampled input features, the memory persists across recurrent iterations and is updated jointly with the dense features. At each iteration, it gathers evidence from the dense context and redistributes the resulting information to guide subsequent feature updates. Training a single model across memory capacities and recurrent depths enables both quantities to be adjusted at inference time. Experiments on multi-view 3D reconstruction show comparable quality to the full-attention recurrent baseline (DVLT) with 4.7x less computation, or a 37.8% higher mean task score at comparable compute. Runtime profiling at 1,000 views across five presets shows approximately 3x-12x speedups. These results position compact working memory as a practical interface for efficient iterative spatial reasoning.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-07T18:59:47Z",
-     "updated": "2026-12-08T14:42:16Z",
-     "comment": "Project page: https://rover-xingyu.github.io/LoopViM Code: https://github.com/Inception3D/LoopViM",
-     "code_url": "https://github.com/Inception3D/LoopViM",
-     "listed": "2026-12-08",
-     "listed_by": "arxiv",
-     "tags": [
-      "efficiency",
-      "3D",
-      "reasoning"
-     ],
-     "ax_votes": 53,
-     "ax_visits": 531,
-     "heat": 110.1,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Westlake University",
-       "ror": "05hfa4n20"
-      },
-      {
-       "name": "Scalabot"
-      },
-      {
-       "logo": "data/logos/uni-tuebingen.de.png",
-       "name": "University of Tübingen",
-       "ror": "03a1kwz48"
-      }
-     ],
-     "thumb": "data/thumbs/2612.11715.jpg",
-     "thumb_w": 640,
-     "thumb_h": 213,
-     "summary": {
-      "en": "LoopViM is a looped visual memory transformer that jointly updates compact working memory with dense features, matching DVLT on multi-view 3D reconstruction with 4.7x less compute and 3-12x runtime speedups.",
-      "zh": "LoopViM 将稀疏工作记忆引入循环式视觉Transformer，与密集特征联合迭代更新，在多视角三维重建上以4.7倍更少计算达到与DVLT相当的效果，或在相同计算下平均任务分数提升37.8%，1000视图推理提速约3至12倍。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 4
     },
     {
      "id": "2612.11711",
@@ -1680,9 +1664,9 @@
       "reasoning",
       "RL"
      ],
-     "ax_votes": 33,
-     "ax_visits": 593,
-     "heat": 107.3,
+     "ax_votes": 40,
+     "ax_visits": 618,
+     "heat": 116.8,
      "sections": [
       "rl"
      ],
@@ -1722,43 +1706,59 @@
      "hf_upvotes": 15
     },
     {
-     "id": "2612.16318",
-     "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+     "id": "2612.11715",
+     "title": "LoopViM: Looped Visual Memory Transformer",
      "authors": [
-      "LingSante Team"
+      "Xingyu Chen",
+      "Yue Chen",
+      "Huachen Gao",
+      "Baorui Ma",
+      "Andreas Geiger",
+      "Anpei Chen"
      ],
-     "abstract": "We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results. To support this setting, we use a multi-stage pipeline that progressively moves from knowledge acquisition to clinical decision execution: (1) pretraining on mixed medical and general corpora for a broad knowledge foundation, including a curated 2.4T-token medical corpus, (2) midtraining connects clinical evidence, diagnostic reasoning, and agent interaction through diagnostic paths, case reports, and tool-use trajectories, and (3) post-training turns medical reasoning, behavior alignment, and long-horizon interaction into verifiable tasks. LingSante-3.1-flash thus learns evidence-grounded judgment and state-dependent action rather than isolated capabilities. We then integrate capabilities from specialized reinforcement learning into a single model using multi-teacher on-policy distillation (MOPD), addressing both imbalances across tasks and conflicts in teacher supervision, and introduce exploratory MOPD (E-MOPD) to preserve valid student solutions that differ from teacher-preferred formulations. Across extensive evaluations, LingSante-3.1-flash shows strong performance on complex reasoning and agentic tasks in both medical and general domains. Model weights are available at https://huggingface.co/inclusionAI/LingSante-3.1-flash.",
-     "primary": "cs.CL",
+     "abstract": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact working memory while retaining dense features for fine-grained prediction. Initialized from sampled input features, the memory persists across recurrent iterations and is updated jointly with the dense features. At each iteration, it gathers evidence from the dense context and redistributes the resulting information to guide subsequent feature updates. Training a single model across memory capacities and recurrent depths enables both quantities to be adjusted at inference time. Experiments on multi-view 3D reconstruction show comparable quality to the full-attention recurrent baseline (DVLT) with 4.7x less computation, or a 37.8% higher mean task score at comparable compute. Runtime profiling at 1,000 views across five presets shows approximately 3x-12x speedups. These results position compact working memory as a practical interface for efficient iterative spatial reasoning.",
+     "primary": "cs.CV",
      "categories": [
-      "cs.CL"
+      "cs.CV"
      ],
-     "published": "2026-12-10T08:12:49Z",
-     "updated": "2026-12-10T08:12:49Z",
-     "comment": "44 pages",
-     "listed": "2026-12-11",
+     "published": "2026-12-07T18:59:47Z",
+     "updated": "2026-12-08T14:42:16Z",
+     "comment": "Project page: https://rover-xingyu.github.io/LoopViM Code: https://github.com/Inception3D/LoopViM",
+     "code_url": "https://github.com/Inception3D/LoopViM",
+     "listed": "2026-12-08",
      "listed_by": "arxiv",
      "tags": [
-      "LLM",
-      "reasoning",
-      "agents",
-      "pretraining"
+      "efficiency",
+      "3D",
+      "reasoning"
      ],
-     "ax_votes": 4,
-     "ax_visits": 74,
-     "heat": 103.4,
-     "sections": [
-      "rl"
+     "ax_votes": 54,
+     "ax_visits": 540,
+     "heat": 112.0,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Westlake University",
+       "ror": "05hfa4n20"
+      },
+      {
+       "name": "Scalabot"
+      },
+      {
+       "logo": "data/logos/uni-tuebingen.de.png",
+       "name": "University of Tübingen",
+       "ror": "03a1kwz48"
+      }
      ],
-     "hf_upvotes": 92,
-     "orgs": [],
-     "thumb": "data/thumbs/2612.16318.jpg",
+     "thumb": "data/thumbs/2612.11715.jpg",
      "thumb_w": 640,
-     "thumb_h": 247,
+     "thumb_h": 213,
      "summary": {
-      "en": "LingSante-3.1-flash, a 560B-parameter MoE with 25B activated, is pretrained on 2.4T medical tokens, midtrained on diagnostic and tool-use trajectories, and post-trained with MOPD/E-MOPD to fuse RL skills, excelling on medical and general reasoning and agentic tasks.",
-      "zh": "LingSante-3.1-flash 是 560B 总参数、每 token 激活 25B 的开放权重 MoE 模型，经 2.4T token 医学语料预训练、诊断路径与工具调用轨迹的中训、可验证任务后训练，并用 multi-teacher on-policy distillation 与 E-MOPD 融合多项 RL 能力，在医学与通用复杂推理和 agentic 任务上表现强劲。"
+      "en": "LoopViM is a looped visual memory transformer that jointly updates compact working memory with dense features, matching DVLT on multi-view 3D reconstruction with 4.7x less compute and 3-12x runtime speedups.",
+      "zh": "LoopViM 将稀疏工作记忆引入循环式视觉Transformer，与密集特征联合迭代更新，在多视角三维重建上以4.7倍更少计算达到与DVLT相当的效果，或在相同计算下平均任务分数提升37.8%，1000视图推理提速约3至12倍。"
      },
-     "summary_source": "deepseek-flash"
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 4
     }
    ]
   },
@@ -1794,9 +1794,9 @@
       "zh": "研究以神经符号式 harness 管理上下文的组合泛化能力：仅用短任务强化学习训练 RLM，即可泛化到长 2-64 倍的任务；用合成数据训练 RLM-27B，在 CTC-Bench 和 ExpertLongBench 上平均提升 Qwen3.8-27B 26.9%，推理 token 约减半。"
      },
      "summary_source": "deepseek-flash",
-     "ax_votes": 756,
+     "ax_votes": 757,
      "ax_visits": 58717,
-     "heat": 6627.7,
+     "heat": 6628.7,
      "orgs": [
       {
        "name": "MIT CSAIL",
@@ -1838,9 +1838,9 @@
       "LLM",
       "efficiency"
      ],
-     "ax_votes": 585,
+     "ax_votes": 595,
      "ax_visits": 11203,
-     "heat": 1705.3,
+     "heat": 1715.3,
      "sections": [],
      "orgs": [
       {
@@ -2499,9 +2499,9 @@
       "efficiency",
       "video generation"
      ],
-     "ax_votes": 319,
+     "ax_votes": 320,
      "ax_visits": 3646,
-     "heat": 685.6,
+     "heat": 686.6,
      "sections": [],
      "orgs": [
       {
@@ -2643,6 +2643,92 @@
       "rl"
      ],
      "listed_by": "arxiv"
+    },
+    {
+     "id": "2612.12474",
+     "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+     "authors": [
+      "Atlas Team",
+      "Keunhong Park",
+      "Justin Johnson",
+      "Ben Mildenhall",
+      "Panini Bhamidipati",
+      "Jason Bunk",
+      "Minhao Chen",
+      "Zeyi Chen",
+      "Jen-Hao Cheng",
+      "Karan Desai",
+      "Mohamed El Banani",
+      "Raghav Garg",
+      "Nikunj Gupta",
+      "Winnie Lin",
+      "Baqiao Liu",
+      "Bailey Miller",
+      "Eryn Qian",
+      "Katja Schwarz",
+      "Gowthami Somepalli",
+      "Chris Wendler",
+      "Chao-Yuan Wu",
+      "Chongjie Ye",
+      "Hao Zhang",
+      "Bingbing Zhuang",
+      "Daniel Chao",
+      "Mukesh Hira",
+      "Yi Hua",
+      "Eunjae Kim",
+      "Neilson Koerner-Safrata",
+      "Oscar Lorentzon",
+      "Anushka Sagar",
+      "Joned Sarwar",
+      "Madhumitha Sivaraj",
+      "Vibhaa Sivaraman",
+      "Andreas Sundquist",
+      "Zach Teed",
+      "David Tian",
+      "Jos van der Westhuizen",
+      "Yunhua Zhang",
+      "Yufeng Zhou",
+      "Martin Casado",
+      "Bardienus Duisterhof",
+      "Sheldon Lewis",
+      "Alexander Mcneilly",
+      "David Pantera",
+      "Li Fei-Fei"
+     ],
+     "abstract": "Reconstructing and generating 3D worlds are critical problems in computer vision and AI that share the requirement of producing consistent views of a world. Yet the community has studied reconstruction and generation as separate tasks. We argue that they lie at opposite ends of a single spectrum with inputs that constrain it to varying degrees. We present Atlas, a framewise autoregressive model, which spans this spectrum and unifies the two tasks. Atlas is a diffusion model that operates on text, images, depth maps, and timestamps, producing one frame at a time conditioned on all prior frames, whether observed or generated. We introduce a novel camera encoding scheme and represent worlds as posed spacetime images. This design allows Atlas to train on large-scale image and video data. On novel view synthesis benchmarks, Atlas beats previous methods in nearly every setting, from dense to sparse inputs. When post-trained on depth data, Atlas outperforms specialist models designed for 3D reconstruction.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV",
+      "cs.AI"
+     ],
+     "published": "2026-12-08T04:55:21Z",
+     "updated": "2026-12-08T04:55:21Z",
+     "comment": "Project page: https://worldlabs.ai/blog/atlas-paper",
+     "listed": "2026-12-09",
+     "listed_by": "arxiv",
+     "tags": [
+      "3D",
+      "image generation",
+      "diffusion",
+      "multimodal"
+     ],
+     "ax_votes": 291,
+     "ax_visits": 2910,
+     "heat": 582.0,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "World Labs"
+      }
+     ],
+     "thumb": "data/thumbs/2612.12474.jpg",
+     "thumb_w": 394,
+     "thumb_h": 195,
+     "summary": {
+      "en": "Atlas is a framewise autoregressive diffusion model conditioned on text, images, depth, and timestamps that unifies 3D reconstruction and novel view synthesis; it beats prior methods across dense-to-sparse benchmarks and outperforms reconstruction specialists after depth post-training.",
+      "zh": "Atlas 是逐帧自回归扩散模型，以文本、图像、深度图和时间戳为条件，统一三维重建与新视角合成，用位姿时空图像表示世界并在大规模图像视频上训练，密集到稀疏输入的新视角合成基准几乎全面超过先前方法，在深度数据上后训练后优于三维重建专用模型。"
+     },
+     "summary_source": "deepseek-flash"
     },
     {
      "id": "2612.03329",
@@ -2794,88 +2880,58 @@
      "hf_upvotes": 32
     },
     {
-     "id": "2612.12474",
-     "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+     "id": "2612.10354",
+     "title": "Nanolize Code with Agents",
      "authors": [
-      "Atlas Team",
-      "Keunhong Park",
-      "Justin Johnson",
-      "Ben Mildenhall",
-      "Panini Bhamidipati",
-      "Jason Bunk",
-      "Minhao Chen",
-      "Zeyi Chen",
-      "Jen-Hao Cheng",
-      "Karan Desai",
-      "Mohamed El Banani",
-      "Raghav Garg",
-      "Nikunj Gupta",
-      "Winnie Lin",
-      "Baqiao Liu",
-      "Bailey Miller",
-      "Eryn Qian",
-      "Katja Schwarz",
-      "Gowthami Somepalli",
-      "Chris Wendler",
-      "Chao-Yuan Wu",
-      "Chongjie Ye",
-      "Hao Zhang",
-      "Bingbing Zhuang",
-      "Daniel Chao",
-      "Mukesh Hira",
-      "Yi Hua",
-      "Eunjae Kim",
-      "Neilson Koerner-Safrata",
-      "Oscar Lorentzon",
-      "Anushka Sagar",
-      "Joned Sarwar",
-      "Madhumitha Sivaraj",
-      "Vibhaa Sivaraman",
-      "Andreas Sundquist",
-      "Zach Teed",
-      "David Tian",
-      "Jos van der Westhuizen",
-      "Yunhua Zhang",
-      "Yufeng Zhou",
-      "Martin Casado",
-      "Bardienus Duisterhof",
-      "Sheldon Lewis",
-      "Alexander Mcneilly",
-      "David Pantera",
-      "Li Fei-Fei"
+      "Yukang Chen",
+      "Weian Mao",
+      "Yi Ge",
+      "Tianhe Ren",
+      "Wei Huang",
+      "Bohan Zhang",
+      "Shuai Yang",
+      "Zhengqin Li",
+      "Shaoteng Liu",
+      "Zeming Li",
+      "Haotong Lin",
+      "Xihui Liu",
+      "Xiaojuan Qi",
+      "Song Han"
      ],
-     "abstract": "Reconstructing and generating 3D worlds are critical problems in computer vision and AI that share the requirement of producing consistent views of a world. Yet the community has studied reconstruction and generation as separate tasks. We argue that they lie at opposite ends of a single spectrum with inputs that constrain it to varying degrees. We present Atlas, a framewise autoregressive model, which spans this spectrum and unifies the two tasks. Atlas is a diffusion model that operates on text, images, depth maps, and timestamps, producing one frame at a time conditioned on all prior frames, whether observed or generated. We introduce a novel camera encoding scheme and represent worlds as posed spacetime images. This design allows Atlas to train on large-scale image and video data. On novel view synthesis benchmarks, Atlas beats previous methods in nearly every setting, from dense to sparse inputs. When post-trained on depth data, Atlas outperforms specialist models designed for 3D reconstruction.",
-     "primary": "cs.CV",
+     "abstract": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
+     "primary": "cs.AI",
      "categories": [
-      "cs.CV",
-      "cs.AI"
+      "cs.AI",
+      "cs.CL",
+      "cs.SE"
      ],
-     "published": "2026-12-08T04:55:21Z",
-     "updated": "2026-12-08T04:55:21Z",
-     "comment": "Project page: https://worldlabs.ai/blog/atlas-paper",
-     "listed": "2026-12-09",
-     "listed_by": "arxiv",
+     "published": "2026-12-07T05:09:03Z",
+     "updated": "2026-12-07T05:09:03Z",
+     "comment": "Code is available at https://nvlabs.github.io/nanolize",
+     "listed": "2026-12-08",
+     "listed_by": "hf",
      "tags": [
-      "3D",
-      "image generation",
-      "diffusion",
-      "multimodal"
+      "agents",
+      "code",
+      "efficiency"
      ],
-     "ax_votes": 267,
-     "ax_visits": 2824,
-     "heat": 549.4,
+     "hf_upvotes": 26,
+     "ax_votes": 210,
+     "ax_visits": 2185,
+     "heat": 454.5,
      "sections": [],
      "orgs": [
       {
-       "name": "World Labs"
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
       }
      ],
-     "thumb": "data/thumbs/2612.12474.jpg",
-     "thumb_w": 394,
-     "thumb_h": 195,
+     "thumb": "data/thumbs/2612.10354.jpg",
+     "thumb_w": 640,
+     "thumb_h": 378,
      "summary": {
-      "en": "Atlas is a framewise autoregressive diffusion model conditioned on text, images, depth, and timestamps that unifies 3D reconstruction and novel view synthesis; it beats prior methods across dense-to-sparse benchmarks and outperforms reconstruction specialists after depth post-training.",
-      "zh": "Atlas 是逐帧自回归扩散模型，以文本、图像、深度图和时间戳为条件，统一三维重建与新视角合成，用位姿时空图像表示世界并在大规模图像视频上训练，密集到稀疏输入的新视角合成基准几乎全面超过先前方法，在深度数据上后训练后优于三维重建专用模型。"
+      "en": "Nanolize rewrites repositories into compact, behavior-preserving code, freezing original tests as behavior checks before agent rewriting. It cuts tokens 45.3% across nine repos and 58.8% across 14 multilingual repos, and agents use 36.5% fewer tokens on Detectron2 tasks.",
+      "zh": "nanolize 将软件仓库重写为行为保持的紧凑实现，并将重写与验证分离：先把原仓库测试与基线输出冻结为行为检查，再让 agent 依据行为规格重写代码。在包括 Detectron2 的 9 个仓库上 token 数平均减少 45.3%，通过全部 715 项检查；另 14 个跨 7 种语言的仓库减少 58.8%，通过 603 项检查；Detectron2 理解任务中 agent 少用 36.5% token。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -2984,58 +3040,89 @@
      "listed_by": "hf"
     },
     {
-     "id": "2612.10354",
-     "title": "Nanolize Code with Agents",
+     "id": "2612.17333",
+     "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
      "authors": [
-      "Yukang Chen",
-      "Weian Mao",
-      "Yi Ge",
-      "Tianhe Ren",
-      "Wei Huang",
-      "Bohan Zhang",
-      "Shuai Yang",
-      "Zhengqin Li",
-      "Shaoteng Liu",
-      "Zeming Li",
-      "Haotong Lin",
-      "Xihui Liu",
-      "Xiaojuan Qi",
-      "Song Han"
+      "Jiacheng Zhu",
+      "Yuxiang Wei",
+      "Fred Zhang",
+      "Kilian Lieret",
+      "John Yang",
+      "Yichuan Wang",
+      "Zhifei Li",
+      "Andy Su",
+      "Dinghuai Zhang",
+      "Pengcheng Yin",
+      "Yi Zhang",
+      "Yining Yang",
+      "Chao Zhou",
+      "Chen Liang",
+      "JX Lin",
+      "Joseph E. Gonzalez",
+      "Matei Zaharia",
+      "Tri Dao",
+      "Naila Murray",
+      "Luke Zettlemoyer",
+      "Tianhe Yu",
+      "Zhiqing Sun",
+      "Madian Khabsa",
+      "Siqi Zuo",
+      "Rui Hou"
      ],
-     "abstract": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
+     "abstract": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.",
      "primary": "cs.AI",
      "categories": [
-      "cs.AI",
-      "cs.CL",
-      "cs.SE"
+      "cs.AI"
      ],
-     "published": "2026-12-07T05:09:03Z",
-     "updated": "2026-12-07T05:09:03Z",
-     "comment": "Code is available at https://nvlabs.github.io/nanolize",
-     "listed": "2026-12-08",
-     "listed_by": "hf",
+     "published": "2026-12-10T18:59:30Z",
+     "updated": "2026-12-10T18:59:30Z",
+     "comment": "34 pages, 35 figures, 14 tables",
+     "listed": "2026-12-11",
+     "listed_by": "arxiv",
      "tags": [
       "agents",
-      "code",
-      "efficiency"
+      "benchmark",
+      "LLM",
+      "pretraining"
      ],
-     "hf_upvotes": 26,
-     "ax_votes": 201,
-     "ax_visits": 2154,
-     "heat": 442.4,
-     "sections": [],
+     "ax_votes": 203,
+     "ax_visits": 1994,
+     "heat": 402.4,
+     "sections": [
+      "rl"
+     ],
      "orgs": [
       {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
+       "logo": "data/logos/meta.com.png",
+       "name": "Meta"
+      },
+      {
+       "logo": "data/logos/stanford.edu.png",
+       "name": "Stanford University",
+       "ror": "00f54p054"
+      },
+      {
+       "logo": "data/logos/berkeley.edu.png",
+       "name": "UC Berkeley",
+       "ror": "01an7q238"
+      },
+      {
+       "logo": "data/logos/princeton.edu.png",
+       "name": "Princeton University",
+       "ror": "00hx57361"
+      },
+      {
+       "logo": "data/logos/washington.edu.png",
+       "name": "University of Washington",
+       "ror": "00cvxb145"
       }
      ],
-     "thumb": "data/thumbs/2612.10354.jpg",
-     "thumb_w": 640,
-     "thumb_h": 378,
+     "thumb": "data/thumbs/2612.17333.jpg",
+     "thumb_w": 618,
+     "thumb_h": 440,
      "summary": {
-      "en": "Nanolize rewrites repositories into compact, behavior-preserving code, freezing original tests as behavior checks before agent rewriting. It cuts tokens 45.3% across nine repos and 58.8% across 14 multilingual repos, and agents use 36.5% fewer tokens on Detectron2 tasks.",
-      "zh": "nanolize 将软件仓库重写为行为保持的紧凑实现，并将重写与验证分离：先把原仓库测试与基线输出冻结为行为检查，再让 agent 依据行为规格重写代码。在包括 Detectron2 的 9 个仓库上 token 数平均减少 45.3%，通过全部 715 项检查；另 14 个跨 7 种语言的仓库减少 58.8%，通过 603 项检查；Detectron2 理解任务中 agent 少用 36.5% token。"
+      "en": "Mini-Frontier-Lab benchmarks agents on 29 long-horizon LLM R&D tasks with chain-of-environments and human-set frontier bars; the best of 8 frontier models reaches only 3.4% pass@1.",
+      "zh": "Mini-Frontier-Lab (MFL) 是模拟前沿模型研发闭环的基准，包含 29 个长程开放式大架构研究任务，采用 chain-of-environments 延续交付物，并以人类专家设定的 frontier bar 衡量；8 个前沿模型 pass@1 最高仅 3.4%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -3077,9 +3164,9 @@
       "RL",
       "efficiency"
      ],
-     "ax_votes": 161,
+     "ax_votes": 162,
      "ax_visits": 1928,
-     "heat": 358.8,
+     "heat": 359.8,
      "sections": [
       "rl"
      ],
@@ -3157,6 +3244,57 @@
      "listed_by": "arxiv"
     },
     {
+     "id": "2612.13385",
+     "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+     "authors": [
+      "Boyi Zeng",
+      "Jianyu Wei",
+      "Bo Yang",
+      "Zekang Li",
+      "Shijie Cao",
+      "Zhouhan Lin",
+      "Fuli Luo"
+     ],
+     "abstract": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-08T15:41:18Z",
+     "updated": "2026-12-08T15:41:18Z",
+     "comment": "",
+     "listed": "2026-12-09",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "efficiency",
+      "pretraining",
+      "agents"
+     ],
+     "ax_votes": 169,
+     "ax_visits": 1687,
+     "heat": 344.7,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Xiaomi"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      }
+     ],
+     "thumb": "data/thumbs/2612.13385.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "Scaling looped depth to a 700B MoE HySparse2 model, the expert-tied loop MiMiMo adds 0.74% parameters, matches depth upcycling (+38%) on agentic benchmarks and lifts pass rates 8.5–20.9 points with 11–36% fewer tokens.",
+      "zh": "在700B参数的HySparse2 MoE模型上做循环深度：对22层自解码器块加二次前向，仅共享专家的expert-tied loop称为MiMiMo，仅增0.74%参数，验证与留出损失最低，在三个agentic基准上与增参38%的depth upcycling持平，通过率比非循环模型高8.5–20.9分且生成token少11%–36%。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 7
+    },
+    {
      "id": "2611.31094",
      "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
      "authors": [
@@ -3210,57 +3348,6 @@
      "listed": "2026-11-24",
      "sections": [],
      "listed_by": "arxiv"
-    },
-    {
-     "id": "2612.13385",
-     "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
-     "authors": [
-      "Boyi Zeng",
-      "Jianyu Wei",
-      "Bo Yang",
-      "Zekang Li",
-      "Shijie Cao",
-      "Zhouhan Lin",
-      "Fuli Luo"
-     ],
-     "abstract": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL"
-     ],
-     "published": "2026-12-08T15:41:18Z",
-     "updated": "2026-12-08T15:41:18Z",
-     "comment": "",
-     "listed": "2026-12-09",
-     "listed_by": "arxiv",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining",
-      "agents"
-     ],
-     "ax_votes": 157,
-     "ax_visits": 1639,
-     "heat": 326.9,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Xiaomi"
-      },
-      {
-       "name": "Shanghai Jiao Tong University",
-       "ror": "0220qvk04"
-      }
-     ],
-     "thumb": "data/thumbs/2612.13385.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Scaling looped depth to a 700B MoE HySparse2 model, the expert-tied loop MiMiMo adds 0.74% parameters, matches depth upcycling (+38%) on agentic benchmarks and lifts pass rates 8.5–20.9 points with 11–36% fewer tokens.",
-      "zh": "在700B参数的HySparse2 MoE模型上做循环深度：对22层自解码器块加二次前向，仅共享专家的expert-tied loop称为MiMiMo，仅增0.74%参数，验证与留出损失最低，在三个agentic基准上与增参38%的depth upcycling持平，通过率比非循环模型高8.5–20.9分且生成token少11%–36%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 6
     },
     {
      "id": "2612.02448",
@@ -3346,47 +3433,6 @@
       "zh": "FrontierVideo 基准包含 100 个专业视频制作任务，分重建与创作两类，通过执行项目并依对象级约定评分，最强系统总分 60.9/100，Motion Fusion 均未超 26.4。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2611.26450",
-     "title": "A CPU Inside an LLM: Zero-Gradient Compilation of Exact Circuits into Pretrained Weights",
-     "authors": [
-      "Tanmay Sah"
-     ],
-     "abstract": "Pretrained language models (LMs) remain unreliable on exact multi-digit arithmetic without gradient fine-tuning or external tool interpreters. We introduce closed-form, zero-gradient circuit-grafting primitives that compile deterministic computation directly into pretrained LM weights using zero training examples and zero runtime hooks, while bounding per-layer normalization drift and preserving natural-language (NL) competence. Our construction combines three analytical mechanisms: (1) two-layer Mellin-GLU quadrature over bias-free SwiGLU/GeGLU layers, turning unknown per-token RMSNorm scaling into translation along a log-spaced gate grid ($>250\\times$ dynamic range) with IEEE 754 error bounds; (2) cross-token scale cancellation via signed Chebyshev Indefinite-RoPE self-sink attention and memoryless SiLU-antisymmetric GatedDeltaNet shifts; and (3) axis-aligned width extension ($d \\to d+K$) with $\\sqrt{d/(d+K)}$ norm compensation, Base-1000 canonical BPE emission, and differential $(+254,-256)$ tied unembeddings. An automated 5-stage compiler synthesizes 4-8 digit signed $\\{+,-,\\times\\}$ circuits in constant $\\mathsf{TC}^0$ depth alongside 3-literal Boolean (100%, $N=1{,}728$; plus 42-layer Gemma 4 E4B audits) and 5-bit Majority/Parity (100%) circuits. On 6-digit arithmetic ($N=1{,}200$, BF16), IBM Granite 4.2 3B (1.07M-1.33M active non-zeros, $\\le 0.036\\%$) and Alibaba Qwen 3.5 4B (2.25M-2.39M non-zeros, $\\le 0.057\\%$) reach 99.17% and 100.00% ALU-prefix accuracy (100% with an FP32 sidecar) and 98%-100% mid-sentence resumption, outperforming 12.8K-sample LoRA (42.2% / 61.7%, 0% inline continuation). A factorized block-sparse sidecar holds A100 memory at 7.89 / 10.65 GiB (4.60 / 8.14 GiB under INT8/INT4 + FP32 sidecar) while passing all 14/14 pre-registered $>2$K-token Tango splits ($N=4{,}392$; 0/11,134 OOD triggers).",
-     "primary": "cs.AI",
-     "categories": [
-      "cs.AI"
-     ],
-     "published": "2026-11-19T17:18:38Z",
-     "updated": "2026-11-19T17:18:38Z",
-     "comment": "27 pages, 3 figures, 24 tables",
-     "tags": [
-      "LLM",
-      "reasoning",
-      "math",
-      "efficiency"
-     ],
-     "summary": {
-      "en": "Closed-form zero-gradient circuit-grafting compiles exact multi-digit arithmetic and Boolean/majority circuits into pretrained LM weights without training data or runtime hooks; Granite 4.2 3B and Qwen 3.5 4B reach 99.17%/100.00% ALU-prefix accuracy versus 42.2%/61.7% for 12.8K-sample LoRA.",
-      "zh": "闭式零梯度电路嫁接原语将精确多位数算术与布尔/多数/奇偶电路直接编译进预训练权重，无需训练样本或运行时钩子；IBM Granite 4.2 3B 与 Qwen 3.5 4B 在 6 位数算术上达 99.17%/100.00% ALU 前缀准确率，远超 12.8K 样本 LoRA 的 42.2%/61.7%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 7,
-     "ax_votes": 84,
-     "ax_visits": 2279,
-     "heat": 318.9,
-     "orgs": [
-      {
-       "name": "Independent Researcher"
-      }
-     ],
-     "thumb": "data/thumbs/2611.26450.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "listed": "2026-11-20",
-     "sections": [],
-     "listed_by": "arxiv"
     }
    ]
   }
