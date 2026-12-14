@@ -42,10 +42,10 @@
     "efficiency",
     "benchmark"
    ],
-   "hf_upvotes": 120,
+   "hf_upvotes": 119,
    "ax_votes": 218,
    "ax_visits": 3140,
-   "heat": 652.0,
+   "heat": 651.0,
    "sections": [],
    "orgs": [
     {
@@ -1876,6 +1876,56 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.02443",
+   "title": "4DAnything: Generalizable Feed-Forward 4D Reconstruction In-The-Wild",
+   "authors": [
+    "Nathalie Claire Chang",
+    "Yehonathan Litman",
+    "Xiaoxuan Ma",
+    "Nicolás Ugrinovic",
+    "Fernando De la Torre",
+    "Kris Kitani",
+    "Shubham Tulsiani"
+   ],
+   "abstract": "We present 4DAnything, a feed-forward generative model that reconstructs complete 4D object geometry, appearance, deformation, and camera-space transformation from casually captured monocular videos. While optimization-based methods can reconstruct dynamic objects from real-world videos, they require costly per-sequence optimization; conversely, feed-forward alternatives enable efficient inference, but learn only from synthetic 4D assets and do not recover the object's camera-space motion, limiting their robustness on real videos. To bridge this gap, 4DAnything adapts a pretrained single-image 3D generative model to video by introducing cross-frame information sharing during generation and decoding to reason about the complete object and its motion, and extends data-driven training to real-world videos reconstructed offline by test-time optimization. First, we preserve the pretrained 3D prior knowledge and reuse the model's self-attention to attend across frames, so that per-frame shape, appearance, and camera-space transformation stay coherent over time and regions visible in one frame inform those occluded in others. Second, the pretrained decoder is adapted to aggregate per-frame latents into a single set of canonical Gaussians and deformations, producing one consistent object with geometry and appearance correspondence across the video. Finally, to learn from diverse real-world data, we run test-time optimization offline to obtain large scale 4D pseudo-ground truth from videos in-the-wild, and use online direct preference optimization to score 4DAnything's own samples, reducing errors inherited from the pseudo-ground truth. Our method demonstrates state-of-the-art reconstruction performance on diverse sequences with complex motion, occlusions, and scene clutter, outperforming prior work on both synthetic and in-the-wild benchmarks. We will publicly release our code, model and data.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-01T18:59:13Z",
+   "updated": "2026-12-02T10:35:18Z",
+   "comment": "Webpage: https://4danything.github.io, Code: https://github.com/nathalie000/4DAnything",
+   "code_url": "https://github.com/nathalie000/4DAnything",
+   "listed": "2026-12-02",
+   "listed_by": "arxiv",
+   "tags": [
+    "3D",
+    "video generation",
+    "world model",
+    "pretraining"
+   ],
+   "ax_votes": 15,
+   "ax_visits": 264,
+   "heat": 42.4,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02443.jpg",
+   "thumb_w": 640,
+   "thumb_h": 361,
+   "summary": {
+    "en": "4DAnything adapts a pretrained single-image 3D generative model to video via cross-frame attention sharing and latent aggregation, trained on offline test-time-optimized pseudo-ground-truth with online DPO, achieving state-of-the-art 4D reconstruction on synthetic and in-the-wild benchmarks.",
+    "zh": "4DAnything 将预训练单图 3D 生成模型适配到视频，引入跨帧自注意力共享和跨帧 latent 聚合解码，并用离线测试时优化生成的大规模真实视频伪真值结合在线 DPO 训练，在合成与野外基准上取得最优 4D 重建性能。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.01678",
    "title": "LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation",
    "authors": [
@@ -1952,56 +2002,6 @@
     "zh": "LocoMan 构建了覆盖六类能力、121 个任务的人形机器人全身移动操作数据集与基准，通过全身遥操作采集 14,510 条演示轨迹、301 个物体、共 42.37 小时，并用 384 个 3D Gaussian Splatting 场景混合渲染增强视觉观测，评测显示全身协调与长时程执行仍是难点，并实现零样本 sim-to-real 迁移。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.02443",
-   "title": "4DAnything: Generalizable Feed-Forward 4D Reconstruction In-The-Wild",
-   "authors": [
-    "Nathalie Claire Chang",
-    "Yehonathan Litman",
-    "Xiaoxuan Ma",
-    "Nicolás Ugrinovic",
-    "Fernando De la Torre",
-    "Kris Kitani",
-    "Shubham Tulsiani"
-   ],
-   "abstract": "We present 4DAnything, a feed-forward generative model that reconstructs complete 4D object geometry, appearance, deformation, and camera-space transformation from casually captured monocular videos. While optimization-based methods can reconstruct dynamic objects from real-world videos, they require costly per-sequence optimization; conversely, feed-forward alternatives enable efficient inference, but learn only from synthetic 4D assets and do not recover the object's camera-space motion, limiting their robustness on real videos. To bridge this gap, 4DAnything adapts a pretrained single-image 3D generative model to video by introducing cross-frame information sharing during generation and decoding to reason about the complete object and its motion, and extends data-driven training to real-world videos reconstructed offline by test-time optimization. First, we preserve the pretrained 3D prior knowledge and reuse the model's self-attention to attend across frames, so that per-frame shape, appearance, and camera-space transformation stay coherent over time and regions visible in one frame inform those occluded in others. Second, the pretrained decoder is adapted to aggregate per-frame latents into a single set of canonical Gaussians and deformations, producing one consistent object with geometry and appearance correspondence across the video. Finally, to learn from diverse real-world data, we run test-time optimization offline to obtain large scale 4D pseudo-ground truth from videos in-the-wild, and use online direct preference optimization to score 4DAnything's own samples, reducing errors inherited from the pseudo-ground truth. Our method demonstrates state-of-the-art reconstruction performance on diverse sequences with complex motion, occlusions, and scene clutter, outperforming prior work on both synthetic and in-the-wild benchmarks. We will publicly release our code, model and data.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-01T18:59:13Z",
-   "updated": "2026-12-02T10:35:18Z",
-   "comment": "Webpage: https://4danything.github.io, Code: https://github.com/nathalie000/4DAnything",
-   "code_url": "https://github.com/nathalie000/4DAnything",
-   "listed": "2026-12-02",
-   "listed_by": "arxiv",
-   "tags": [
-    "3D",
-    "video generation",
-    "world model",
-    "pretraining"
-   ],
-   "ax_votes": 15,
-   "ax_visits": 264,
-   "heat": 42.4,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2612.02443.jpg",
-   "thumb_w": 640,
-   "thumb_h": 361,
-   "summary": {
-    "en": "4DAnything adapts a pretrained single-image 3D generative model to video via cross-frame attention sharing and latent aggregation, trained on offline test-time-optimized pseudo-ground-truth with online DPO, achieving state-of-the-art 4D reconstruction on synthetic and in-the-wild benchmarks.",
-    "zh": "4DAnything 将预训练单图 3D 生成模型适配到视频，引入跨帧自注意力共享和跨帧 latent 聚合解码，并用离线测试时优化生成的大规模真实视频伪真值结合在线 DPO 训练，在合成与野外基准上取得最优 4D 重建性能。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
   },
   {
    "id": "2612.01122",
@@ -2880,6 +2880,57 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.01153",
+   "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+   "authors": [
+    "Heng-Zhuang Li",
+    "Zhen Xu",
+    "Hao-Run Cai",
+    "Si-Yang Liu",
+    "Jun-Peng Jiang",
+    "Han-Jia Ye"
+   ],
+   "abstract": "Interactive visual environments such as games and embodied control require decisions over high-dimensional visual observations and long decision horizons, making policies costly to train and tune for each new task. In-context reinforcement learning avoids per-task training by conditioning a pretrained model on past interactions. Several methods rely on domain-specific pretraining or label historical interactions using repeated value updates or a trained teacher. We show that neither is necessary for high-dimensional visual tasks and introduce Visual In-context Monte Carlo (VIMC) reinforcement learning, a simple baseline that utilizes Monte Carlo returns from completed episodes as labels. Starting with an empty first-in, first-out (FIFO) buffer, VIMC learns competitive visual policies by conditioning a general-purpose pretrained regressor on these examples as they accumulate. Analyzing the FIFO mechanism reveals that repetitive visual observations can fill the buffer and crowd out rare informative examples. We therefore propose VIMC-Pro, a prioritized context curation strategy which preserves diverse and informative historical transitions at negligible overhead from lengthy visual interactions, via grouping experiences by visual similarity and allocating context slots according to each group's prediction bias. Our methods outperform competitive baselines across diverse visual tasks. Further analysis shows their strong generalizability and potential for scalability. Code is available at https://github.com/Fir-lat/VIMC",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-12-01T07:15:02Z",
+   "updated": "2026-12-01T07:15:02Z",
+   "comment": "",
+   "code_url": "https://github.com/Fir-lat/VIMC",
+   "listed": "2026-12-02",
+   "listed_by": "hf",
+   "tags": [
+    "RL",
+    "multimodal",
+    "agents",
+    "reasoning"
+   ],
+   "hf_upvotes": 18,
+   "ax_votes": 1,
+   "ax_visits": 55,
+   "heat": 24.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    }
+   ],
+   "thumb": "data/thumbs/2612.01153.jpg",
+   "thumb_w": 587,
+   "thumb_h": 440,
+   "summary": {
+    "en": "VIMC conditions a general-purpose pretrained regressor on Monte Carlo returns from completed episodes as labels, and VIMC-Pro curates context by visual-similarity groups and prediction bias, outperforming baselines on diverse visual tasks.",
+    "zh": "VIMC 用已完成回合的 Monte Carlo 回报作为标签，让通用预训练回归器在 FIFO 上下文中学习视觉策略；VIMC-Pro 按视觉相似度分组、依据预测偏差分配上下文槽位，在多种视觉任务上优于竞争基线。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.00750",
    "title": "Agentic Group Evolution For Frontier Scientific Discovery",
    "authors": [
@@ -2973,57 +3024,6 @@
    "heat": 23.5,
    "sections": [],
    "hf_upvotes": 12
-  },
-  {
-   "id": "2612.01153",
-   "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
-   "authors": [
-    "Heng-Zhuang Li",
-    "Zhen Xu",
-    "Hao-Run Cai",
-    "Si-Yang Liu",
-    "Jun-Peng Jiang",
-    "Han-Jia Ye"
-   ],
-   "abstract": "Interactive visual environments such as games and embodied control require decisions over high-dimensional visual observations and long decision horizons, making policies costly to train and tune for each new task. In-context reinforcement learning avoids per-task training by conditioning a pretrained model on past interactions. Several methods rely on domain-specific pretraining or label historical interactions using repeated value updates or a trained teacher. We show that neither is necessary for high-dimensional visual tasks and introduce Visual In-context Monte Carlo (VIMC) reinforcement learning, a simple baseline that utilizes Monte Carlo returns from completed episodes as labels. Starting with an empty first-in, first-out (FIFO) buffer, VIMC learns competitive visual policies by conditioning a general-purpose pretrained regressor on these examples as they accumulate. Analyzing the FIFO mechanism reveals that repetitive visual observations can fill the buffer and crowd out rare informative examples. We therefore propose VIMC-Pro, a prioritized context curation strategy which preserves diverse and informative historical transitions at negligible overhead from lengthy visual interactions, via grouping experiences by visual similarity and allocating context slots according to each group's prediction bias. Our methods outperform competitive baselines across diverse visual tasks. Further analysis shows their strong generalizability and potential for scalability. Code is available at https://github.com/Fir-lat/VIMC",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-12-01T07:15:02Z",
-   "updated": "2026-12-01T07:15:02Z",
-   "comment": "",
-   "code_url": "https://github.com/Fir-lat/VIMC",
-   "listed": "2026-12-02",
-   "listed_by": "hf",
-   "tags": [
-    "RL",
-    "multimodal",
-    "agents",
-    "reasoning"
-   ],
-   "hf_upvotes": 18,
-   "ax_votes": 1,
-   "ax_visits": 55,
-   "heat": 24.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Nanjing University",
-     "ror": "01rxvg760"
-    }
-   ],
-   "thumb": "data/thumbs/2612.01153.jpg",
-   "thumb_w": 587,
-   "thumb_h": 440,
-   "summary": {
-    "en": "VIMC conditions a general-purpose pretrained regressor on Monte Carlo returns from completed episodes as labels, and VIMC-Pro curates context by visual-similarity groups and prediction bias, outperforming baselines on diverse visual tasks.",
-    "zh": "VIMC 用已完成回合的 Monte Carlo 回报作为标签，让通用预训练回归器在 FIFO 上下文中学习视觉策略；VIMC-Pro 按视觉相似度分组、依据预测偏差分配上下文槽位，在多种视觉任务上优于竞争基线。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.02454",
@@ -5397,10 +5397,11 @@
    ],
    "ax_votes": 0,
    "ax_visits": 97,
-   "heat": 9.7,
+   "heat": 10.7,
    "sections": [
     "rl"
-   ]
+   ],
+   "hf_upvotes": 1
   },
   {
    "id": "2612.02421",
