@@ -31,10 +31,10 @@
     "zh": "MemOnce 通过内存编码器-解码器仅缓存末层少量隐状态为紧凑记忆表示并按需解码回 KV 缓存，配合跨层仅计算一次稀疏索引的内存稀疏注意力，将 Qwen3.5-4B 适配后 1M 上下文下记忆缓存降低 1313 倍、prefill 延迟降低 6.9 倍，吞吐提升 3.5 倍、记忆性能提升 5.77%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 31,
+   "hf_upvotes": 32,
    "ax_votes": 35,
    "ax_visits": 585,
-   "heat": 124.5,
+   "heat": 125.5,
    "orgs": [
     {
      "name": "Nanjing University",
@@ -520,53 +520,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.15449",
-   "title": "Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning",
-   "authors": [
-    "Jaeseong Lee",
-    "Jinwoo Kim",
-    "Jinho Jeong",
-    "Seon Joo Kim"
-   ],
-   "abstract": "Text-aware image super-resolution (TAISR) aims to recover high-resolution images from low-resolution inputs while preserving textual content. Existing methods treat this as a visual restoration problem, yet severely degraded text often cannot be read from local visual evidence alone. Humans instead read it by reasoning over image context, logical patterns, and prior knowledge. This raises a fundamental question: Does TAISR need reasoning? To answer this, we introduce two diagnostic tools. The first, ReasonText, is a human-curated benchmark that separates reasoning-required text from locally recoverable text. The second, Ground-Truth Text-Crop Accuracy (GTTCA), is a recognition-based metric that measures text restoration quality without text detection errors. Evaluating twelve recent super-resolution (SR) models, we find a consistent and substantial performance drop on reasoning-required text, revealing a systematic blind spot. Two observations point to a remedy. One is that text-conditioned SR models restore text substantially better when given ground-truth text. The other is that multimodal large language models (MLLMs) can read degraded text in low-resolution images through reasoning. We therefore propose Reasoning Transfer via Captioning (RTC), a training-free plug-in that uses an external MLLM to infer the degraded text and feeds the resulting caption to a text-conditioned SR model. RTC consistently improves all six text-conditioned SR models we evaluate, especially on reasoning-required text. Surprisingly, a real-world SR model with RTC can even outperform the TAISR model with RTC, suggesting that reasoning should be a core design axis for future TAISR.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-11T13:19:01Z",
-   "updated": "2026-11-11T13:19:01Z",
-   "comment": "Accepted at NeurIPS 2026",
-   "listed": "2026-11-23",
-   "tags": [
-    "image generation",
-    "reasoning",
-    "multimodal",
-    "benchmark"
-   ],
-   "hf_upvotes": 26,
-   "ax_votes": 1,
-   "ax_visits": 126,
-   "heat": 39.6,
-   "orgs": [
-    {
-     "logo": "data/logos/yonsei.ac.kr.png",
-     "name": "Yonsei University",
-     "ror": "01wjejq96"
-    }
-   ],
-   "thumb": "data/thumbs/2611.15449.jpg",
-   "thumb_w": 640,
-   "thumb_h": 208,
-   "summary": {
-    "en": "ReasonText benchmark and GTTCA metric reveal all 12 SR models drop on reasoning-required text; training-free RTC lets an MLLM caption degraded text for text-conditioned SR, consistently improving six models.",
-    "zh": "构建 ReasonText 基准和 GTTCA 指标，发现十二个超分模型在需推理的退化文本上性能明显下降；提出免训练插件 RTC，用外部 MLLM 推断文本并作为 caption 输入文本条件超分模型，在六个模型上均稳定提升，真实场景超分模型加 RTC 甚至超过 TAISR 模型加 RTC。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.27673",
    "title": "Hy-MT3: More Accurate, Robust and Practical Multilingual Translation Models in the Wild",
    "authors": [
@@ -621,58 +574,51 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.26809",
-   "title": "Search From the Start: Search-Native Pretraining for Language Models",
+   "id": "2611.15449",
+   "title": "Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning",
    "authors": [
-    "Kaustubh Ponkshe",
-    "Gyung Hyun Je",
-    "Stefan Taga",
-    "Colin Raffel",
-    "Martin Jaggi"
+    "Jaeseong Lee",
+    "Jinwoo Kim",
+    "Jinho Jeong",
+    "Seon Joo Kim"
    ],
-   "abstract": "Modern language models (LMs) are increasingly deployed with access to search tools at inference. Yet pretraining remains predominantly focused on predicting static text, with search capabilities typically introduced during post-training. We propose Search-Native Pretraining as a practical route to teach search capability during pretraining from ordinary text corpora. Specifically, we augment pretraining corpus at scale with web-search queries and retrieve web response using a local index. Training on this augmented corpus teaches models to generate search calls and incorporate retrieved evidence during language modeling. Across Wikipedia and DCLM-Edu corpora and 360M to 3.3B parameter scales, search-pretrained models (\"QueryLM\") show improved performance on knowledge-intensive tasks and higher steerability toward the retrieved evidence. Crucially, their advantage persists after supervised fine-tuning of both search-pretrained and conventionally pretrained models, indicating that the tested post-training procedures do not fully recover the capabilities developed during pretraining. Throughout our experiments, we find that a 1.4B QueryLM consistently beats or matches the performance of a FLOP-matched 3.3B baseline model across all knowledge intensive tasks. These results establish search-pretraining as a practical way to develop foundational search capabilities during pretraining. We release the training artifacts, including model checkpoints and data.",
-   "primary": "cs.CL",
+   "abstract": "Text-aware image super-resolution (TAISR) aims to recover high-resolution images from low-resolution inputs while preserving textual content. Existing methods treat this as a visual restoration problem, yet severely degraded text often cannot be read from local visual evidence alone. Humans instead read it by reasoning over image context, logical patterns, and prior knowledge. This raises a fundamental question: Does TAISR need reasoning? To answer this, we introduce two diagnostic tools. The first, ReasonText, is a human-curated benchmark that separates reasoning-required text from locally recoverable text. The second, Ground-Truth Text-Crop Accuracy (GTTCA), is a recognition-based metric that measures text restoration quality without text detection errors. Evaluating twelve recent super-resolution (SR) models, we find a consistent and substantial performance drop on reasoning-required text, revealing a systematic blind spot. Two observations point to a remedy. One is that text-conditioned SR models restore text substantially better when given ground-truth text. The other is that multimodal large language models (MLLMs) can read degraded text in low-resolution images through reasoning. We therefore propose Reasoning Transfer via Captioning (RTC), a training-free plug-in that uses an external MLLM to infer the degraded text and feeds the resulting caption to a text-conditioned SR model. RTC consistently improves all six text-conditioned SR models we evaluate, especially on reasoning-required text. Surprisingly, a real-world SR model with RTC can even outperform the TAISR model with RTC, suggesting that reasoning should be a core design axis for future TAISR.",
+   "primary": "cs.CV",
    "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.LG"
+    "cs.CV",
+    "cs.AI"
    ],
-   "published": "2026-11-19T20:58:34Z",
-   "updated": "2026-11-25T10:49:46Z",
-   "comment": "",
+   "published": "2026-11-11T13:19:01Z",
+   "updated": "2026-11-11T13:19:01Z",
+   "comment": "Accepted at NeurIPS 2026",
+   "listed": "2026-11-23",
    "tags": [
-    "LLM",
-    "pretraining",
-    "retrieval",
-    "reasoning"
+    "image generation",
+    "reasoning",
+    "multimodal",
+    "benchmark"
    ],
-   "hf_upvotes": 9,
-   "ax_votes": 6,
-   "ax_visits": 229,
-   "heat": 37.9,
+   "hf_upvotes": 26,
+   "ax_votes": 1,
+   "ax_visits": 126,
+   "heat": 39.6,
    "orgs": [
     {
-     "logo": "data/logos/epfl.ch.png",
-     "name": "EPFL",
-     "ror": "02s376052"
-    },
-    {
-     "logo": "data/logos/utoronto.ca.png",
-     "name": "University of Toronto",
-     "ror": "03dbr7087"
+     "logo": "data/logos/yonsei.ac.kr.png",
+     "name": "Yonsei University",
+     "ror": "01wjejq96"
     }
    ],
-   "thumb": "data/thumbs/2611.26809.jpg",
+   "thumb": "data/thumbs/2611.15449.jpg",
    "thumb_w": 640,
-   "thumb_h": 137,
-   "listed": "2026-11-23",
+   "thumb_h": 208,
    "summary": {
-    "en": "Search-Native Pretraining augments pretraining corpora with web-search queries and locally indexed retrieved responses, teaching QueryLM to emit search calls and use evidence; on 360M-3.3B scales it improves knowledge-intensive tasks, with a 1.4B model matching a FLOP-matched 3.3B baseline and gains persisting after SFT.",
-    "zh": " Search-Native Pretraining：在预训练语料中大规模加入网络搜索查询，并用本地索引检索回应，训练 QueryLM 学会生成搜索调用并整合检索证据；在 360M–3.3B 参数上，知识密集任务性能提升，1.4B 模型可匹敌 FLOP 匹配的 3.3B 基线，优势在 SFT 后仍保持。"
+    "en": "ReasonText benchmark and GTTCA metric reveal all 12 SR models drop on reasoning-required text; training-free RTC lets an MLLM caption degraded text for text-conditioned SR, consistently improving six models.",
+    "zh": "构建 ReasonText 基准和 GTTCA 指标，发现十二个超分模型在需推理的退化文本上性能明显下降；提出免训练插件 RTC，用外部 MLLM 推断文本并作为 caption 输入文本条件超分模型，在六个模型上均稳定提升，真实场景超分模型加 RTC 甚至超过 TAISR 模型加 RTC。"
    },
    "summary_source": "deepseek-flash",
    "sections": [],
-   "listed_by": "arxiv"
+   "listed_by": "hf"
   },
   {
    "id": "2611.27924",
@@ -742,6 +688,60 @@
    },
    "summary_source": "deepseek-flash",
    "listed": "2026-11-23",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.26809",
+   "title": "Search From the Start: Search-Native Pretraining for Language Models",
+   "authors": [
+    "Kaustubh Ponkshe",
+    "Gyung Hyun Je",
+    "Stefan Taga",
+    "Colin Raffel",
+    "Martin Jaggi"
+   ],
+   "abstract": "Modern language models (LMs) are increasingly deployed with access to search tools at inference. Yet pretraining remains predominantly focused on predicting static text, with search capabilities typically introduced during post-training. We propose Search-Native Pretraining as a practical route to teach search capability during pretraining from ordinary text corpora. Specifically, we augment pretraining corpus at scale with web-search queries and retrieve web response using a local index. Training on this augmented corpus teaches models to generate search calls and incorporate retrieved evidence during language modeling. Across Wikipedia and DCLM-Edu corpora and 360M to 3.3B parameter scales, search-pretrained models (\"QueryLM\") show improved performance on knowledge-intensive tasks and higher steerability toward the retrieved evidence. Crucially, their advantage persists after supervised fine-tuning of both search-pretrained and conventionally pretrained models, indicating that the tested post-training procedures do not fully recover the capabilities developed during pretraining. Throughout our experiments, we find that a 1.4B QueryLM consistently beats or matches the performance of a FLOP-matched 3.3B baseline model across all knowledge intensive tasks. These results establish search-pretraining as a practical way to develop foundational search capabilities during pretraining. We release the training artifacts, including model checkpoints and data.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-19T20:58:34Z",
+   "updated": "2026-11-25T10:49:46Z",
+   "comment": "",
+   "tags": [
+    "LLM",
+    "pretraining",
+    "retrieval",
+    "reasoning"
+   ],
+   "hf_upvotes": 9,
+   "ax_votes": 6,
+   "ax_visits": 229,
+   "heat": 37.9,
+   "orgs": [
+    {
+     "logo": "data/logos/epfl.ch.png",
+     "name": "EPFL",
+     "ror": "02s376052"
+    },
+    {
+     "logo": "data/logos/utoronto.ca.png",
+     "name": "University of Toronto",
+     "ror": "03dbr7087"
+    }
+   ],
+   "thumb": "data/thumbs/2611.26809.jpg",
+   "thumb_w": 640,
+   "thumb_h": 137,
+   "listed": "2026-11-23",
+   "summary": {
+    "en": "Search-Native Pretraining augments pretraining corpora with web-search queries and locally indexed retrieved responses, teaching QueryLM to emit search calls and use evidence; on 360M-3.3B scales it improves knowledge-intensive tasks, with a 1.4B model matching a FLOP-matched 3.3B baseline and gains persisting after SFT.",
+    "zh": " Search-Native Pretraining：在预训练语料中大规模加入网络搜索查询，并用本地索引检索回应，训练 QueryLM 学会生成搜索调用并整合检索证据；在 360M–3.3B 参数上，知识密集任务性能提升，1.4B 模型可匹敌 FLOP 匹配的 3.3B 基线，优势在 SFT 后仍保持。"
+   },
+   "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "arxiv"
   },
@@ -958,6 +958,48 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.27891",
+   "title": "Speculative Decoding Is Less Speculative Than You Think",
+   "authors": [
+    "Guanning Zeng",
+    "Andrea Zanette"
+   ],
+   "abstract": "Speculative decoding accelerates language-model inference by preparing candidate continuations before the target model generates them. Its efficiency depends on how well limited drafting computation anticipates the path the target will actually follow. Anticipating this path involves two sources of uncertainty: the target model's predictions and the randomness of sampling. Yet the former requires a target-model forward pass, while the latter can be fixed before drafting. Building on this observation, we introduce DICE (Draw-Informed Candidate Selection), which pre-samples and synchronizes verification randomness across drafting and verification. By combining these known draws with predictions from an existing drafter, DICE allocates computation toward continuations more likely to be used in the current sampling run. This principle guides node selection throughout draft-tree construction and extends to asynchronous prefetching, where DICE predicts which next-round drafts to prepare. Without additional drafter training or changes to the target sampling distribution, DICE achieves state-of-the-art decoding throughput across diverse settings, with speedups of up to 24.6pp over strong baselines.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-20T17:33:21Z",
+   "updated": "2026-11-20T17:33:21Z",
+   "comment": "Preprint",
+   "tags": [
+    "efficiency",
+    "LLM",
+    "reasoning"
+   ],
+   "ax_votes": 8,
+   "ax_visits": 185,
+   "heat": 26.5,
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27891.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "DICE pre-samples and synchronizes verification randomness across drafting and verification, combining known draws with drafter predictions to allocate computation to likely-used continuations and extend to asynchronous prefetching; without extra training or changing the target sampling distribution, it achieves state-of-the-art decoding throughput with up to 24.6pp speedup over strong baselines.",
+    "zh": "DICE 通过在起草与验证之间预采样并同步随机数，将已知采样随机性与现有 drafter 预测结合，把计算分配给本次采样更可能用到的续写，并扩展到异步预取；无需额外训练或改变目标采样分布，吞吐量在多种设置下达到 SOTA，相较强基线最高提升 24.6pp。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed": "2026-11-23",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.21485",
    "title": "Lost in the Hallway: Benchmarking Persistent Spatial Memory Across Revisits",
    "authors": [
@@ -1012,48 +1054,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.27891",
-   "title": "Speculative Decoding Is Less Speculative Than You Think",
-   "authors": [
-    "Guanning Zeng",
-    "Andrea Zanette"
-   ],
-   "abstract": "Speculative decoding accelerates language-model inference by preparing candidate continuations before the target model generates them. Its efficiency depends on how well limited drafting computation anticipates the path the target will actually follow. Anticipating this path involves two sources of uncertainty: the target model's predictions and the randomness of sampling. Yet the former requires a target-model forward pass, while the latter can be fixed before drafting. Building on this observation, we introduce DICE (Draw-Informed Candidate Selection), which pre-samples and synchronizes verification randomness across drafting and verification. By combining these known draws with predictions from an existing drafter, DICE allocates computation toward continuations more likely to be used in the current sampling run. This principle guides node selection throughout draft-tree construction and extends to asynchronous prefetching, where DICE predicts which next-round drafts to prepare. Without additional drafter training or changes to the target sampling distribution, DICE achieves state-of-the-art decoding throughput across diverse settings, with speedups of up to 24.6pp over strong baselines.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-20T17:33:21Z",
-   "updated": "2026-11-20T17:33:21Z",
-   "comment": "Preprint",
-   "tags": [
-    "efficiency",
-    "LLM",
-    "reasoning"
-   ],
-   "ax_votes": 8,
-   "ax_visits": 185,
-   "heat": 26.5,
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27891.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "DICE pre-samples and synchronizes verification randomness across drafting and verification, combining known draws with drafter predictions to allocate computation to likely-used continuations and extend to asynchronous prefetching; without extra training or changing the target sampling distribution, it achieves state-of-the-art decoding throughput with up to 24.6pp speedup over strong baselines.",
-    "zh": "DICE 通过在起草与验证之间预采样并同步随机数，将已知采样随机性与现有 drafter 预测结合，把计算分配给本次采样更可能用到的续写，并扩展到异步预取；无需额外训练或改变目标采样分布，吞吐量在多种设置下达到 SOTA，相较强基线最高提升 24.6pp。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed": "2026-11-23",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.27889",
    "title": "Renormalized Entropy from Symmetries: Simplicity Bias and Neural Heat Death",
    "authors": [
@@ -1095,6 +1095,57 @@
    "summary_source": "deepseek-flash",
    "listed": "2026-11-23",
    "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.27780",
+   "title": "Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier",
+   "authors": [
+    "Chengchao Lv",
+    "Yin Wang",
+    "Chunzheng Zhu",
+    "Wanli Chang"
+   ],
+   "abstract": "Multimodal search agents answer knowledge intensive visual questions by grounding them in retrieved evidence, and recent recipes train them on multi hop tasks that are synthesized from knowledge graphs and grown online to keep pace with the agent. These recipes, however, treat the searchable world as fixed: a new question can be well formed and verifiable while its evidence is absent from the retrieval backend, so the agent issues the right query, retrieves nothing, and is penalized as if its policy were at fault. Such unreachable negatives accumulate with every round of growth. We propose Search-RSI, a recursive self improvement framework that expands the search world along the agent's capability frontier. In each round, the current policy diagnoses its partially mastered regions of a task space spanned by hop depth, relation rarity, and distractor density; new tasks there are grown together with their evidence; and the same policy decides how they are used: candidates on which its probes disagree feed reinforcement learning, while those beyond its reach become hint guided demonstrations of its own. Keeping the policy inside this loop matters: an improver frozen at the start of training loses 3.2 points. On nine multimodal search benchmarks, Search-RSI keeps improving where static task growth saturates, raising the average accuracy of the recipe it builds on by 9.8 and 9.5 points at 9B and 27B, of which 7.0 points are out of reach for a world that is merely made consistent. The loop uses no external model and only privileged task structure that is removed before training, at 1.27x the compute of static growth.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-20T16:09:46Z",
+   "updated": "2026-11-23T07:30:33Z",
+   "comment": "25 pages, including supplementary material",
+   "tags": [
+    "multimodal",
+    "agents",
+    "retrieval",
+    "RL"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 216,
+   "heat": 22.6,
+   "orgs": [
+    {
+     "name": "Hunan University",
+     "ror": "05htk5m33"
+    },
+    {
+     "name": "New York University",
+     "ror": "0190ak572"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27780.jpg",
+   "thumb_w": 437,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Search-RSI recursively expands the searchable world along a multimodal agent's capability frontier, growing tasks with their evidence and routing probe-disagreement cases to RL; it beats static task growth by 9.8 and 9.5 points on nine benchmarks at 9B and 27B.",
+    "zh": "Search-RSI 让多模态搜索智能体沿能力边界递归扩展搜索世界：每轮按跳数、关系稀有度和干扰密度诊断半掌握区域，并同步生成任务与证据，对策略探测有分歧的样本做强化学习、超出能力的转为提示示范；在九个多模态搜索基准上，9B 和 27B 模型平均准确率分别较基线提升 9.8 和 9.5 点，算力为静态增长的 1.27 倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed": "2026-11-23",
+   "sections": [
+    "rl"
+   ],
    "listed_by": "arxiv"
   },
   {
@@ -1158,55 +1209,77 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.27780",
-   "title": "Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier",
+   "id": "2611.27765",
+   "title": "Weave: Routing-Adaptive Runtime Warp Scheduling for MoE Megakernels",
    "authors": [
-    "Chengchao Lv",
-    "Yin Wang",
-    "Chunzheng Zhu",
-    "Wanli Chang"
+    "Ziyu Huang",
+    "Yangjie Zhou",
+    "Chenhao Zhu",
+    "Hongzhe Yan",
+    "Tianwei Qiao",
+    "Sicheng He",
+    "Zihan Liu",
+    "Peng Yu",
+    "Shulai Zhang",
+    "Xingxun Tang",
+    "Xinhao Luo",
+    "Minyi Guo",
+    "Xiu Lin",
+    "Yinghao Yu",
+    "Guodong Yang",
+    "Liping Zhang",
+    "Shixuan Sun",
+    "Qingyun Chen",
+    "Jingwen Leng"
    ],
-   "abstract": "Multimodal search agents answer knowledge intensive visual questions by grounding them in retrieved evidence, and recent recipes train them on multi hop tasks that are synthesized from knowledge graphs and grown online to keep pace with the agent. These recipes, however, treat the searchable world as fixed: a new question can be well formed and verifiable while its evidence is absent from the retrieval backend, so the agent issues the right query, retrieves nothing, and is penalized as if its policy were at fault. Such unreachable negatives accumulate with every round of growth. We propose Search-RSI, a recursive self improvement framework that expands the search world along the agent's capability frontier. In each round, the current policy diagnoses its partially mastered regions of a task space spanned by hop depth, relation rarity, and distractor density; new tasks there are grown together with their evidence; and the same policy decides how they are used: candidates on which its probes disagree feed reinforcement learning, while those beyond its reach become hint guided demonstrations of its own. Keeping the policy inside this loop matters: an improver frozen at the start of training loses 3.2 points. On nine multimodal search benchmarks, Search-RSI keeps improving where static task growth saturates, raising the average accuracy of the recipe it builds on by 9.8 and 9.5 points at 9B and 27B, of which 7.0 points are out of reach for a world that is merely made consistent. The loop uses no external model and only privileged task structure that is removed before training, at 1.27x the compute of static growth.",
-   "primary": "cs.CV",
+   "abstract": "The Mixture-of-Experts (MoE) architecture is widely used in mainstream large language models. Under expert parallelism (EP), state-of-the-art systems fuse each MoE layer into a persistent megakernel for high performance. By the nature of EP, each GPU's communication and computation volumes vary with the routing result. However, prior work either fixes how GPU resources are divided between communication and computation at compile time (e.g., MegaMoE), or adapts to runtime dynamism only at coarse-grained SM granularity (e.g., mKernel), dedicating whole SMs to communication and leaving their Tensor Cores idle. At the finer warp granularity within each SM, static warp schedules can neither match routing-dependent loads nor prevent warps from idling while waiting for inputs or after finishing their assigned work. Therefore, we propose Weave, an MoE megakernel with three key designs. First, a spatial schedule allocates resources between communication and computation at both SM and warp granularities to match each GPU's load. Second, a temporal schedule switches warp roles as execution progresses, enlisting all warps at the start and end of a layer and selectively handing output scatter to idle communication warps. Third, a fused cost model jointly selects both schedules per GPU at launch from runtime routing statistics. Across all evaluated platforms, Weave outperforms the strongest baselines: under EP8 over DeepGEMM-MegaMoE, it speeds up the MoE layer by 1.30x geomean and up to 1.97x on SM103, and by 1.24x geomean and up to 1.72x on SM90; under EP16 on CDNA3, it beats the fastest official RCCL+AITER baseline by 1.44x geomean (up to 2.87x; 1.67x over vLLM).",
+   "primary": "cs.DC",
    "categories": [
-    "cs.CV",
-    "cs.AI"
+    "cs.DC"
    ],
-   "published": "2026-11-20T16:09:46Z",
-   "updated": "2026-11-23T07:30:33Z",
-   "comment": "25 pages, including supplementary material",
+   "published": "2026-11-20T15:55:34Z",
+   "updated": "2026-11-20T15:55:34Z",
+   "comment": "",
    "tags": [
-    "multimodal",
-    "agents",
-    "retrieval",
-    "RL"
+    "efficiency",
+    "LLM",
+    "agents"
    ],
-   "ax_votes": 1,
-   "ax_visits": 216,
-   "heat": 22.6,
+   "ax_votes": 2,
+   "ax_visits": 187,
+   "heat": 20.7,
    "orgs": [
     {
-     "name": "Hunan University",
-     "ror": "05htk5m33"
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
     },
     {
-     "name": "New York University",
-     "ror": "0190ak572"
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
+    },
+    {
+     "name": "Shanghai TokMach Technology"
     }
    ],
-   "thumb": "data/thumbs/2611.27780.jpg",
-   "thumb_w": 437,
+   "thumb": "data/thumbs/2611.27765.jpg",
+   "thumb_w": 618,
    "thumb_h": 440,
-   "summary": {
-    "en": "Search-RSI recursively expands the searchable world along a multimodal agent's capability frontier, growing tasks with their evidence and routing probe-disagreement cases to RL; it beats static task growth by 9.8 and 9.5 points on nine benchmarks at 9B and 27B.",
-    "zh": "Search-RSI 让多模态搜索智能体沿能力边界递归扩展搜索世界：每轮按跳数、关系稀有度和干扰密度诊断半掌握区域，并同步生成任务与证据，对策略探测有分歧的样本做强化学习、超出能力的转为提示示范；在九个多模态搜索基准上，9B 和 27B 模型平均准确率分别较基线提升 9.8 和 9.5 点，算力为静态增长的 1.27 倍。"
-   },
-   "summary_source": "deepseek-flash",
    "listed": "2026-11-23",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
+   "sections": [],
+   "listed_by": "arxiv",
+   "summary": {
+    "en": "Weave is a routing-adaptive warp scheduler for MoE megakernels that splits communication and compute at SM and warp granularity, dynamically switches warp roles, and selects schedules via a fused cost model, speeding MoE layers up to 1.30x geomean over DeepGEMM-MegaMoE.",
+    "zh": "Weave 是面向 MoE megakernel 的路由自适应 warp 调度方案，在 SM 与 warp 两级按负载划分通信与计算资源，并随执行动态切换 warp 角色，用融合代价模型按路由统计选出调度。在 EP8 下较 DeepGEMM-MegaMoE 于 SM103 提速 1.30x 几何平均（最高 1.97x），于 SM90 提速 1.24x；在 EP16/CDNA3 上较 RCCL+AITER 提速 1.44x。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.22343",
@@ -1252,6 +1325,52 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.27797",
+   "title": "EvoTER: Evolving Embodied Agents via Tool-Use Experience and Reflection",
+   "authors": [
+    "Yingting Zhou",
+    "Yuyin Zhou",
+    "Yongliang Wang",
+    "Haoran Li",
+    "Dongbin Zhao"
+   ],
+   "abstract": "Long-horizon embodied tasks require agents to ground instructions in changing observations, coordinate heterogeneous tools, and recover from failures that can propagate through downstream operations. Although existing LLM-based agents retain experience and refine reusable skills, successful local repairs do not by themselves establish complete-task gains over the current shared procedure library. We present EvoTER, an experience-driven framework that enables embodied agents to self-evolve tool-use skills without updating model parameters. EvoTER operates through a three-role evolution loop: Explorer records tool-use trajectories; Diagnoser distills successful and failed executions into skills for tool selection, parameter computation, postcondition checks, and recovery; and Validator retains candidate revisions only when they improve complete-task success in fresh sessions. In simulation, EvoTER improves overall task success from a pre-evolution baseline of 53.60% to 80.40%. In real-world experiments, simulation initialization reduces the attempts required to acquire short-horizon skills, while continued real-world evolution improves long-horizon success from 20% to 80%-100% across tasks and enables the evolving skill library to incorporate new tool functionality introduced after simulation development. Project page: https://evoter-project.github.io/",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-11-20T16:28:51Z",
+   "updated": "2026-11-20T16:28:51Z",
+   "comment": "",
+   "tags": [
+    "agents",
+    "robotics",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 166,
+   "heat": 20.6,
+   "orgs": [
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27797.jpg",
+   "thumb_w": 640,
+   "thumb_h": 293,
+   "listed": "2026-11-23",
+   "summary": {
+    "en": "EvoTER evolves embodied agents' tool-use skills without parameter updates via an Explorer-Diagnoser-Validator loop, lifting simulated task success from 53.60% to 80.40% and real-world long-horizon success from 20% to 80%-100%.",
+    "zh": "EvoTER 通过 Explorer、Diagnoser、Validator 三角色演化循环，让具身智能体在不更新模型参数的情况下自演化工具使用技能并沉淀经验，仿真任务成功率从 53.60% 提升到 80.40%，真实世界长程任务成功率从 20% 提升到 80%-100%。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.27211",
@@ -1474,52 +1593,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.27797",
-   "title": "EvoTER: Evolving Embodied Agents via Tool-Use Experience and Reflection",
-   "authors": [
-    "Yingting Zhou",
-    "Yuyin Zhou",
-    "Yongliang Wang",
-    "Haoran Li",
-    "Dongbin Zhao"
-   ],
-   "abstract": "Long-horizon embodied tasks require agents to ground instructions in changing observations, coordinate heterogeneous tools, and recover from failures that can propagate through downstream operations. Although existing LLM-based agents retain experience and refine reusable skills, successful local repairs do not by themselves establish complete-task gains over the current shared procedure library. We present EvoTER, an experience-driven framework that enables embodied agents to self-evolve tool-use skills without updating model parameters. EvoTER operates through a three-role evolution loop: Explorer records tool-use trajectories; Diagnoser distills successful and failed executions into skills for tool selection, parameter computation, postcondition checks, and recovery; and Validator retains candidate revisions only when they improve complete-task success in fresh sessions. In simulation, EvoTER improves overall task success from a pre-evolution baseline of 53.60% to 80.40%. In real-world experiments, simulation initialization reduces the attempts required to acquire short-horizon skills, while continued real-world evolution improves long-horizon success from 20% to 80%-100% across tasks and enables the evolving skill library to incorporate new tool functionality introduced after simulation development. Project page: https://evoter-project.github.io/",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-11-20T16:28:51Z",
-   "updated": "2026-11-20T16:28:51Z",
-   "comment": "",
-   "tags": [
-    "agents",
-    "robotics",
-    "reasoning",
-    "efficiency"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 166,
-   "heat": 20.6,
-   "orgs": [
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27797.jpg",
-   "thumb_w": 640,
-   "thumb_h": 293,
-   "listed": "2026-11-23",
-   "summary": {
-    "en": "EvoTER evolves embodied agents' tool-use skills without parameter updates via an Explorer-Diagnoser-Validator loop, lifting simulated task success from 53.60% to 80.40% and real-world long-horizon success from 20% to 80%-100%.",
-    "zh": "EvoTER 通过 Explorer、Diagnoser、Validator 三角色演化循环，让具身智能体在不更新模型参数的情况下自演化工具使用技能并沉淀经验，仿真任务成功率从 53.60% 提升到 80.40%，真实世界长程任务成功率从 20% 提升到 80%-100%。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.28123",
    "title": "Seeing the Invisible: How Vision-Language Models Read, Predict and Trace Radio Fields",
    "authors": [
@@ -1681,44 +1754,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.27490",
-   "title": "Which Dwarf Is This? Doppeldwarf-306 and Near-Identical Instance Retrieval",
-   "authors": [
-    "Turhan Can Kargin"
-   ],
-   "abstract": "Most established instance-retrieval benchmarks emphasise landmarks; small sculptures from visually similar series offer a complementary challenge. We introduce Doppeldwarf-306: 1,691 openly licensed photographs of 306 bronze dwarf statues in Wrocław, Poland, many made in themed series that share one style, with the photographer of each image recorded. With no training, nearest-neighbour search over frozen DINOv2 features names the right statue first for 93.1% of leave-one-out queries, and the best of thirteen backbones from seven pretraining paradigms reaches 94.7%. Accuracy falls slowly as candidates are added: for DINOv2, by about 0.8 points each time their number doubles. A natural design for a phone guide compares a photograph only with statues near the user. In simulation this helps, but less than an equal number of randomly chosen statues does, so random subsampling overstates its value; a permutation test ties the penalty to the real layout (p = 0.005). Used as a weight instead of a filter, location raises DINOv2 from 93.4% to 98.7% for a simulated user 25 m from the statue. With the query's photographer withheld, learned local-feature matching raises DINOv2 accuracy from 81.8% to 85.5% and also improves DINOv3. Comparing the two best candidates cuts DINOv2's false acceptance of unknown statues from 38.3% to 19.6% at 90% known acceptance.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.IR"
-   ],
-   "published": "2026-11-20T11:36:19Z",
-   "updated": "2026-11-20T11:36:19Z",
-   "comment": "23 pages, 6 figures in the main text; includes appendix. Project page: https://turhancan97.github.io/doppeldwarf-306/",
-   "tags": [
-    "retrieval",
-    "benchmark",
-    "image generation",
-    "dataset"
-   ],
-   "summary": {
-    "en": "Doppeldwarf-306 collects 1,691 photos of 306 bronze dwarf statues in Wrocław for near-identical instance retrieval; frozen DINOv2 nearest-neighbor reaches 93.1% leave-one-out accuracy, best backbone 94.7%, and location weighting lifts it to 98.7%.",
-    "zh": "构建 Doppeldwarf-306，包含 1,691 张波兰弗罗茨瓦夫 306 座铜矮人雕像的开放授权照片，用于近同实例检索；冻结 DINOv2 特征的无训练最近邻在留一查询中达 93.1%，最佳骨干达 94.7%，模拟中用位置加权可提至 98.7%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 2,
-   "ax_votes": 2,
-   "ax_visits": 129,
-   "heat": 16.9,
-   "orgs": [],
-   "thumb": "data/thumbs/2611.27490.jpg",
-   "thumb_w": 640,
-   "thumb_h": 301,
-   "listed": "2026-11-23",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.27701",
    "title": "FOREST: Coordinating Tree-based HBF, RRAM, and HBM for Efficient Speculative LLM Inference",
    "authors": [
@@ -1777,77 +1812,42 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.27765",
-   "title": "Weave: Routing-Adaptive Runtime Warp Scheduling for MoE Megakernels",
+   "id": "2611.27490",
+   "title": "Which Dwarf Is This? Doppeldwarf-306 and Near-Identical Instance Retrieval",
    "authors": [
-    "Ziyu Huang",
-    "Yangjie Zhou",
-    "Chenhao Zhu",
-    "Hongzhe Yan",
-    "Tianwei Qiao",
-    "Sicheng He",
-    "Zihan Liu",
-    "Peng Yu",
-    "Shulai Zhang",
-    "Xingxun Tang",
-    "Xinhao Luo",
-    "Minyi Guo",
-    "Xiu Lin",
-    "Yinghao Yu",
-    "Guodong Yang",
-    "Liping Zhang",
-    "Shixuan Sun",
-    "Qingyun Chen",
-    "Jingwen Leng"
+    "Turhan Can Kargin"
    ],
-   "abstract": "The Mixture-of-Experts (MoE) architecture is widely used in mainstream large language models. Under expert parallelism (EP), state-of-the-art systems fuse each MoE layer into a persistent megakernel for high performance. By the nature of EP, each GPU's communication and computation volumes vary with the routing result. However, prior work either fixes how GPU resources are divided between communication and computation at compile time (e.g., MegaMoE), or adapts to runtime dynamism only at coarse-grained SM granularity (e.g., mKernel), dedicating whole SMs to communication and leaving their Tensor Cores idle. At the finer warp granularity within each SM, static warp schedules can neither match routing-dependent loads nor prevent warps from idling while waiting for inputs or after finishing their assigned work. Therefore, we propose Weave, an MoE megakernel with three key designs. First, a spatial schedule allocates resources between communication and computation at both SM and warp granularities to match each GPU's load. Second, a temporal schedule switches warp roles as execution progresses, enlisting all warps at the start and end of a layer and selectively handing output scatter to idle communication warps. Third, a fused cost model jointly selects both schedules per GPU at launch from runtime routing statistics. Across all evaluated platforms, Weave outperforms the strongest baselines: under EP8 over DeepGEMM-MegaMoE, it speeds up the MoE layer by 1.30x geomean and up to 1.97x on SM103, and by 1.24x geomean and up to 1.72x on SM90; under EP16 on CDNA3, it beats the fastest official RCCL+AITER baseline by 1.44x geomean (up to 2.87x; 1.67x over vLLM).",
-   "primary": "cs.DC",
+   "abstract": "Most established instance-retrieval benchmarks emphasise landmarks; small sculptures from visually similar series offer a complementary challenge. We introduce Doppeldwarf-306: 1,691 openly licensed photographs of 306 bronze dwarf statues in Wrocław, Poland, many made in themed series that share one style, with the photographer of each image recorded. With no training, nearest-neighbour search over frozen DINOv2 features names the right statue first for 93.1% of leave-one-out queries, and the best of thirteen backbones from seven pretraining paradigms reaches 94.7%. Accuracy falls slowly as candidates are added: for DINOv2, by about 0.8 points each time their number doubles. A natural design for a phone guide compares a photograph only with statues near the user. In simulation this helps, but less than an equal number of randomly chosen statues does, so random subsampling overstates its value; a permutation test ties the penalty to the real layout (p = 0.005). Used as a weight instead of a filter, location raises DINOv2 from 93.4% to 98.7% for a simulated user 25 m from the statue. With the query's photographer withheld, learned local-feature matching raises DINOv2 accuracy from 81.8% to 85.5% and also improves DINOv3. Comparing the two best candidates cuts DINOv2's false acceptance of unknown statues from 38.3% to 19.6% at 90% known acceptance.",
+   "primary": "cs.CV",
    "categories": [
-    "cs.DC"
+    "cs.CV",
+    "cs.IR"
    ],
-   "published": "2026-11-20T15:55:34Z",
-   "updated": "2026-11-20T15:55:34Z",
-   "comment": "",
+   "published": "2026-11-20T11:36:19Z",
+   "updated": "2026-11-20T11:36:19Z",
+   "comment": "23 pages, 6 figures in the main text; includes appendix. Project page: https://turhancan97.github.io/doppeldwarf-306/",
    "tags": [
-    "efficiency",
-    "LLM",
-    "agents"
+    "retrieval",
+    "benchmark",
+    "image generation",
+    "dataset"
    ],
+   "summary": {
+    "en": "Doppeldwarf-306 collects 1,691 photos of 306 bronze dwarf statues in Wrocław for near-identical instance retrieval; frozen DINOv2 nearest-neighbor reaches 93.1% leave-one-out accuracy, best backbone 94.7%, and location weighting lifts it to 98.7%.",
+    "zh": "构建 Doppeldwarf-306，包含 1,691 张波兰弗罗茨瓦夫 306 座铜矮人雕像的开放授权照片，用于近同实例检索；冻结 DINOv2 特征的无训练最近邻在留一查询中达 93.1%，最佳骨干达 94.7%，模拟中用位置加权可提至 98.7%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2,
    "ax_votes": 2,
-   "ax_visits": 187,
-   "heat": 20.7,
-   "orgs": [
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "logo": "data/logos/alibaba.com.png",
-     "name": "Alibaba"
-    },
-    {
-     "name": "Shanghai TokMach Technology"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27765.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
+   "ax_visits": 129,
+   "heat": 16.9,
+   "orgs": [],
+   "thumb": "data/thumbs/2611.27490.jpg",
+   "thumb_w": 640,
+   "thumb_h": 301,
    "listed": "2026-11-23",
    "sections": [],
-   "listed_by": "arxiv",
-   "summary": {
-    "zh": "Weave 是面向 MoE megakernel 的路由自适应 warp 调度方案，在 SM 与 warp 两级按负载划分通信与计算资源，并随执行动态切换 warp 角色，用融合代价模型按路由统计选出调度。在 EP8 下较 DeepGEMM-MegaMoE 于 SM103 提速 1.30x 几何平均（最高 1.97x），于 SM90 提速 1.24x；在 EP16/CDNA3 上较 RCCL+AITER 提速 1.44x。",
-    "en": "Weave is a routing-adaptive warp scheduler for MoE megakernels that splits communication and compute at SM and warp granularity, dynamically switches warp roles, and selects schedules via a fused cost model, speeding MoE layers up to 1.30x geomean over DeepGEMM-MegaMoE."
-   },
-   "summary_source": "deepseek-flash"
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.27901",
@@ -1949,53 +1949,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.27572",
-   "title": "Minimax-Optimal Small-Loss Regret in Online Convex Optimization and Applications to Contextual Search and Online Inverse Optimization",
-   "authors": [
-    "Shinsaku Sakaue"
-   ],
-   "abstract": "We give small-loss regret bounds for online convex optimization (OCO), using one subgradient per round. Let $Δ_T^\\star$ denote the cumulative loss of the best fixed decision in hindsight, measured relative to the per-round minima. Our algorithm achieves the regret bound $O(1+\\sqrt{Δ_T^\\star})$ without knowing $Δ_T^\\star$, up to domain and gradient-scale factors. The bound is minimax optimal, including its domain dependence, on $\\ell_p$ balls for every $1\\le p\\le\\infty$. No smoothness or condition bounding gradient norms by loss values is assumed, and neither loss values nor the time horizon are needed. Algorithmically, we extend the metric-update revocation of Gupta et al. (2026), originally developed for online inverse optimization, to general OCO using the follow-the-regularized-leader framework and a mixture of multiple base learners. We also apply our algorithm to contextual search and online inverse optimization. In $d$-dimensional contextual search with comparison flips of unknown bias $κ>0$, we obtain minimax expected cumulative absolute error $Θ(\\sqrt{d}/κ^2)$ under Euclidean normalization using polynomially many arithmetic operations, resolving an open question of Liu et al. (2021). For online inverse optimization with the Euclidean unit-ball utility domain, our algorithm bounds the regret relative to observed actions by $O(\\sqrt{d}+d^{1/4}\\sqrt{D_T})$, where $D_T$ is their cumulative suboptimality; this matches the regret rate of Gupta et al. (2026) when $D_T=0$. Our guarantee extends to other utility domains; for example, on the probability simplex, the bound improves to $O(\\log(d+1)+\\sqrt{D_T\\log(d+1)})$.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.DS"
-   ],
-   "published": "2026-11-20T13:08:41Z",
-   "updated": "2026-11-20T13:08:41Z",
-   "comment": "",
-   "tags": [
-    "theory",
-    "efficiency"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 146,
-   "heat": 14.6,
-   "orgs": [
-    {
-     "name": "CyberAgent"
-    },
-    {
-     "name": "National Institute of Informatics",
-     "ror": "04ksd4g47"
-    },
-    {
-     "name": "RIKEN",
-     "ror": "01sjwvz98"
-    }
-   ],
-   "thumb": "data/thumbs/2611.27572.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Extending metric-update revocation within follow-the-regularized-leader and a mixture of base learners, the algorithm achieves minimax-optimal small-loss regret O(1+sqrt(Delta_T^*)) on l_p balls without knowing Delta_T^*, yielding Theta(sqrt(d)/kappa^2) contextual-search error and resolving an open question.",
-    "zh": "基于follow-the-regularized-leader框架与多基学习器混合、扩展Gupta等(2026)的度量更新撤销机制，在只需每轮一个次梯度、无需知道Δ_T^⋆的条件下取得小损失遗憾O(1+√Δ_T^⋆)，在ℓ_p球上具minimax最优性；用于上下文搜索时达到Θ(√d/κ²)期望累积绝对误差，解决Liu等(2021)的开放问题。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed": "2026-11-23",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.27645",
    "title": "Efficient VLA Reinforcement Learning via Subchunk Rollouts in Latent World Models",
    "authors": [
@@ -2087,6 +2040,53 @@
    "thumb_h": 440,
    "sections": [],
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.27572",
+   "title": "Minimax-Optimal Small-Loss Regret in Online Convex Optimization and Applications to Contextual Search and Online Inverse Optimization",
+   "authors": [
+    "Shinsaku Sakaue"
+   ],
+   "abstract": "We give small-loss regret bounds for online convex optimization (OCO), using one subgradient per round. Let $Δ_T^\\star$ denote the cumulative loss of the best fixed decision in hindsight, measured relative to the per-round minima. Our algorithm achieves the regret bound $O(1+\\sqrt{Δ_T^\\star})$ without knowing $Δ_T^\\star$, up to domain and gradient-scale factors. The bound is minimax optimal, including its domain dependence, on $\\ell_p$ balls for every $1\\le p\\le\\infty$. No smoothness or condition bounding gradient norms by loss values is assumed, and neither loss values nor the time horizon are needed. Algorithmically, we extend the metric-update revocation of Gupta et al. (2026), originally developed for online inverse optimization, to general OCO using the follow-the-regularized-leader framework and a mixture of multiple base learners. We also apply our algorithm to contextual search and online inverse optimization. In $d$-dimensional contextual search with comparison flips of unknown bias $κ>0$, we obtain minimax expected cumulative absolute error $Θ(\\sqrt{d}/κ^2)$ under Euclidean normalization using polynomially many arithmetic operations, resolving an open question of Liu et al. (2021). For online inverse optimization with the Euclidean unit-ball utility domain, our algorithm bounds the regret relative to observed actions by $O(\\sqrt{d}+d^{1/4}\\sqrt{D_T})$, where $D_T$ is their cumulative suboptimality; this matches the regret rate of Gupta et al. (2026) when $D_T=0$. Our guarantee extends to other utility domains; for example, on the probability simplex, the bound improves to $O(\\log(d+1)+\\sqrt{D_T\\log(d+1)})$.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.DS"
+   ],
+   "published": "2026-11-20T13:08:41Z",
+   "updated": "2026-11-20T13:08:41Z",
+   "comment": "",
+   "tags": [
+    "theory",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 146,
+   "heat": 14.6,
+   "orgs": [
+    {
+     "name": "CyberAgent"
+    },
+    {
+     "name": "National Institute of Informatics",
+     "ror": "04ksd4g47"
+    },
+    {
+     "name": "RIKEN",
+     "ror": "01sjwvz98"
+    }
+   ],
+   "thumb": "data/thumbs/2611.27572.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Extending metric-update revocation within follow-the-regularized-leader and a mixture of base learners, the algorithm achieves minimax-optimal small-loss regret O(1+sqrt(Delta_T^*)) on l_p balls without knowing Delta_T^*, yielding Theta(sqrt(d)/kappa^2) contextual-search error and resolving an open question.",
+    "zh": "基于follow-the-regularized-leader框架与多基学习器混合、扩展Gupta等(2026)的度量更新撤销机制，在只需每轮一个次梯度、无需知道Δ_T^⋆的条件下取得小损失遗憾O(1+√Δ_T^⋆)，在ℓ_p球上具minimax最优性；用于上下文搜索时达到Θ(√d/κ²)期望累积绝对误差，解决Liu等(2021)的开放问题。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed": "2026-11-23",
+   "sections": [],
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.22495",
