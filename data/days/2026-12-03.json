@@ -228,10 +228,10 @@
     "VLA",
     "humanoid"
    ],
-   "hf_upvotes": 115,
+   "hf_upvotes": 116,
    "ax_votes": 84,
    "ax_visits": 862,
-   "heat": 285.2,
+   "heat": 286.2,
    "sections": [],
    "orgs": [
     {
@@ -377,9 +377,9 @@
     "pretraining",
     "reasoning"
    ],
-   "ax_votes": 34,
+   "ax_votes": 35,
    "ax_visits": 385,
-   "heat": 222.5,
+   "heat": 223.5,
    "sections": [],
    "hf_upvotes": 150,
    "orgs": [
@@ -1138,10 +1138,10 @@
     "image generation",
     "video generation"
    ],
-   "hf_upvotes": 65,
+   "hf_upvotes": 66,
    "ax_votes": 12,
    "ax_visits": 257,
-   "heat": 102.7,
+   "heat": 103.7,
    "sections": [
     "rl"
    ],
@@ -2079,11 +2079,11 @@
     "interpretability",
     "efficiency"
    ],
-   "ax_votes": 20,
+   "ax_votes": 21,
    "ax_visits": 222,
-   "heat": 44.2,
+   "heat": 46.2,
    "sections": [],
-   "hf_upvotes": 2,
+   "hf_upvotes": 3,
    "orgs": [
     {
      "name": "Inria"
@@ -5217,6 +5217,38 @@
    "sections": []
   },
   {
+   "id": "2612.04027",
+   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
+   "authors": [
+    "Sergio Burdisso",
+    "Hasindri Watawana",
+    "Diego A. Moreno-Galván",
+    "Shashi Kumar",
+    "Yanis Labrak",
+    "Dairazalia Sánchez-Cortés",
+    "Esaú Villatoro-Tello",
+    "Petr Motlicek"
+   ],
+   "abstract": "Audio models are increasingly asked for decisions rather than text: which emotion a speaker conveys, whether a voice is a deepfake, how natural a synthetic voice sounds. System One models such as Qwen-Audio-Jev answer such questions in one forward pass with calibrated probabilities, but read them from fixed-size heads, one per decision type, with one trained row per option position. These heads fail beyond the option counts seen in training and cannot go past a hard cap. We introduce Optio, a readout that scores each option by its content: an [OPT] token follows every option, and its hidden state is compared with the decision state by a dot product. A single readout thus gives a truly unified interface: any number of options, and all three decision types (choice, yes/no and rating). Trained with the same recipe on two open backbones, Optio matches our reimplementation of the Qwen-Audio-Jev head on the training tasks, and degrades slowly where Qwen-Audio-Jev falls towards a random guess: on ESC-50 questions with 50 options, 46 of them never seen in training, Qwen-Audio-Jev reaches only 23% accuracy, while Optio reaches 84-91%; with more than 200 options, far beyond the 64 that Qwen-Audio-Jev can handle, Optio still reaches 73-81%. The Qwen-Audio-Jev checkpoints show the same limits as our reimplementation. We release our models, Optio-Audio-Jev, fully open: to our knowledge, they are the first audio decision models that keep, and measure, the backbone's text generation capability, released with their weights, training code, full training recipe and a documented design study, all under Apache-2.0.",
+   "primary": "cs.SD",
+   "categories": [
+    "cs.SD",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-02T15:39:07Z",
+   "updated": "2026-12-10T10:30:40Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 2,
+   "ax_visits": 60,
+   "heat": 9.0,
+   "sections": [],
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.03747",
    "title": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
    "authors": [
@@ -6264,37 +6296,6 @@
    "sections": [
     "rl"
    ]
-  },
-  {
-   "id": "2612.04027",
-   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
-   "authors": [
-    "Sergio Burdisso",
-    "Hasindri Watawana",
-    "Diego A. Moreno-Galván",
-    "Shashi Kumar",
-    "Yanis Labrak",
-    "Dairazalia Sánchez-Cortés",
-    "Esaú Villatoro-Tello",
-    "Petr Motlicek"
-   ],
-   "abstract": "Audio models are increasingly asked for decisions rather than text, for instance: which emotion does the speaker convey, is this voice a deepfake, how natural does this synthetic speech sound. System One models such as Jev, and its audio counterpart Qwen-Audio-Jev, answer such questions in one forward pass with calibrated probabilities, but read them from fixed-size output heads: one trained slot per option position, up to a hard cap (64 options in Qwen-Audio-Jev, 255 in Jev), and a separate head for each decision type. These heads break as soon as a question has more options than the training questions had, and cannot go past the hard cap. We introduce Optio, a unified decision mechanism that scores each option by its content instead of its position. In a single forward pass, Optio encodes each option as the hidden state of an [OPT] token placed after it, and picks the option whose hidden state is closest to the decision's. The same mechanism thus covers any number of options and every decision type, with yes/no questions as two options and ratings as one option per level. Trained on the same data as Qwen-Audio-Jev and compared with it on two open backbones, Qwen2-Audio-7B and Qwen3-Omni-30B-A3B, Optio is as accurate on the training tasks and far ahead beyond them. On ESC-50 questions with 50 options, almost four times more than any training question and 46 of them never seen in training, Qwen-Audio-Jev reaches only 23% accuracy, while Optio reaches 84-91%; and as questions scale to more than 200 options, far beyond Qwen-Audio-Jev's hard cap, Optio still reaches 73-81%. Unlike Qwen-Audio-Jev, which releases no code or weights, Optio-Audio-Jev is fully open: code, training recipes and both models under Apache-2.0, with every design choice documented, to our knowledge the first such release of System One models for audio.",
-   "primary": "cs.SD",
-   "categories": [
-    "cs.SD",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-12-02T15:39:07Z",
-   "updated": "2026-12-03T15:45:56Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 2,
-   "ax_visits": 60,
-   "heat": 8.0,
-   "sections": []
   },
   {
    "id": "2612.04220",
