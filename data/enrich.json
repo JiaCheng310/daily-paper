@@ -23736,5 +23736,694 @@
   "thumb": "data/thumbs/2612.14469.jpg",
   "w": 640,
   "h": 267
+ },
+ "2612.20313": {
+  "orgs": [
+   "Physion Labs"
+  ],
+  "affils": [
+   "\n\nPhysion Labs\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20313.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.19433": {
+  "orgs": [
+   "Fudan University"
+  ],
+  "affils": [
+   "OpenOCRv2 Technical Report\nTowards the 2.0 Era of Open-Source General OCR Systems\nXingsong Ye1,*, Yongkun Du1,*, Yuchen Su1, Yanglin Huang1, Zhixian Li1,\nCong Xu1, Leyu Zhou1, Conghan Yue1, Zuxuan Wu1, Yu-Gang Jiang1, Zhineng Chen1,†\n1Institute of Trustworthy Embodied AI, Fudan University"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19433.jpg",
+  "w": 640,
+  "h": 260
+ },
+ "2612.16507": {
+  "orgs": [
+   "HKU",
+   "A STAR Centre for Frontier AI Research (A STAR CFAR)"
+  ],
+  "affils": [
+   "The University of Hong Kong",
+   "A*STAR Centre for Frontier AI Research (A*STAR CFAR), Singapore"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.16507.jpg",
+  "w": 640,
+  "h": 276
+ },
+ "2612.19383": {
+  "orgs": [
+   "Simon Fraser University"
+  ],
+  "affils": [
+   "Simon Fraser University",
+   "RBC Borealis"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19383.jpg",
+  "w": 300,
+  "h": 256
+ },
+ "2612.20124": {
+  "orgs": [
+   "Baidu"
+  ],
+  "affils": [
+   "Xinran Chen, Jianqiang Xia, Yuchen Li",
+   "Baidu Inc.",
+   "xhbj66@gmail.com, wuchangwo@baidu.com"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20124.jpg",
+  "w": 566,
+  "h": 440
+ },
+ "2612.19876": {
+  "orgs": [
+   "Huazhong University of Science and Technology"
+  ],
+  "affils": [
+   "1Huazhong University of Science and Technology"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19876.jpg",
+  "w": 640,
+  "h": 247
+ },
+ "2612.20156": {
+  "orgs": [
+   "Independent Researcher"
+  ],
+  "affils": [
+   "Independent Researcher"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20156.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.20174": {
+  "orgs": [
+   "Lovart Research"
+  ],
+  "affils": [
+   "MTVEdit-Bench: Benchmarking Editability and\nAudio-Visual Quality in Multi-Turn Video Editing\nLovart Research\nIn multi-turn video editing, each edited clip becomes the input to the next edit.\nEven when\nindividual edits succeed, brightness loss, visual artifacts, and audio distortion can accumulate until\nthe clip is unsuitable for delivery.\nWe use separate controls to probe how repeated variational\nautoencoder (VAE) reconstruction, unintended changes introduced by diffusion transformers,\nand lossy media transcoding contribute to this degradation.\nEven with direct latent handover,\nvideo and audio still drift when the model is instructed to leave the clip unchanged. Single-turn\nevaluations fail to capture this cumulative drift. We therefore introduce MTVEdit-Bench, which\ntracks editing success and audio-visual quality across 350 five- and ten-turn chains comprising\n2,375 annotated edits, with still-image references on selected turns. To mitigate model-induced\ndrift, we further propose MTVEdit, which trains video editing models on their own multi-turn\nrollouts.\nOn-Policy Masked Distillation guides changes within the estimated edit region, while\nfrequency-split supervision and an audio loss encourage preservation of the surrounding scene\nand soundtrack.\nWe evaluate MTVEdit against MiniMax-H3 and H3–Pika on 20 five-second\nlocal visual editing chains from MTVEdit-Bench and all 200 chains from its companion set,\nMTVEdit-Bench-H3. Across both test sets and chain lengths, MTVEdit achieves the highest mean\nfinal scores for technical video quality, frame quality, and audio production quality.\nCompared\nwith H3–Pika, it better preserves all three from the first edit to the last, with a trade-off in average\nediting success. The quality advantage persists even on chains where both models pass every turn.\nDate\nDec, 2026\nProject Page\nhttps://mtvedit-bench.github.io/\n1 Introduction\nVideo models increasingly unify generation and editing in a multimodal framework [1, 3, 29, 30, 43]. Beyond\ntext, conditioning inputs can include images and video clips [4, 44, 45] or audio [46, 47]. VBench and AVGen-\nBench assess the quality of generated clips [37, 40], while VEFX-Bench evaluates whether individual edits\nfollow their instructions [21]. In production, a clip often undergoes several revisions, and the output of each\nedit becomes the starting point for the next.\nImage editing has followed a similar path from generation to iterative refinement [17]. Seedream 5.5 demon-\nstrates a sequence of 100 edits [6].\nACEdit, MT-OPSD, and MT Forcing train on self-generated editing\ntrajectories to improve stability [8, 10, 12]. TailSteer learns corrections late in denoising [13], while Déjà-VAE\nstabilizes reconstruction at inference [11]. MTEdit-Bench tracks both instruction following and visual drift\nacross turns [14].\nVideo models already perform reference-guided generation and single-turn editing well [3, 2], but their behav-\nior under repeated revision is less well understood. Consider alternating the text on a sign between “MOON”\nand “SUN” (Figure 4). The lettering can be correct at each turn even as the sign’s background darkens, the\nwindow frames lose definition, or the soundtrack becomes distorted. After several revisions, these defects can\nmake the clip unsuitable for delivery. We probe three potential sources of cumulative degradation through\nseparate controls for repeated variational autoencoder (VAE) reconstruction, diffusion transformer (DiT)\nediting under a fixed keep instruction, and lossy media transcoding.\nMeasuring this degradation requires tracking the quality of the clip alongside the success of each edit. In\nconcurrent work, ChatVE-Bench checks each output against the goal established by the conversation so far [5].\nWe introduce MTVEdit-Bench, which judges each requested change by comparing the turn’s actual input\nand output. It independently tracks video and audio quality and reports the fraction of chains in which every\nedit succeeds. Its five- and ten-turn chains cover local and global visual edits, audio-only edits, and mixed\nedits, with still-image references on selected turns.\n1\narXiv:2612.20174v1  [cs.CV]  12 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20174.jpg",
+  "w": 640,
+  "h": 265
+ },
+ "2612.19314": {
+  "orgs": [
+   "Amazon Iowa State University Tulane University Work done outside of and independent of Amazon.Model"
+  ],
+  "affils": [
+   "Amazon* Iowa State University Tulane University*Work done outside of and independent of Amazon.Model: https://huggingface.co/pkulium/RoboReward-R1"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19314.jpg",
+  "w": 640,
+  "h": 387
+ },
+ "2612.19335": {
+  "orgs": [
+   "Foundation Labs"
+  ],
+  "affils": [
+   "\n\nFoundation Labs\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19335.jpg",
+  "w": 640,
+  "h": 245
+ },
+ "2612.19374": {
+  "orgs": [
+   "Carnegie Mellon University",
+   "New York University"
+  ],
+  "affils": [
+   "Carnegie Mellon University",
+   "New York University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19374.jpg",
+  "w": 640,
+  "h": 250
+ },
+ "2612.19411": {
+  "orgs": [
+   "Columbia University"
+  ],
+  "affils": [
+   "Columbia University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19411.jpg",
+  "w": 640,
+  "h": 298
+ },
+ "2612.19439": {
+  "orgs": [
+   "Columbia University"
+  ],
+  "affils": [
+   "Columbia University"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19439.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.19529": {
+  "orgs": [
+   "National Tsing Hua University",
+   "Deakin University",
+   "National Taipei University"
+  ],
+  "affils": [
+   "Department of Electrical Engineering, National Tsing Hua University, Taiwan",
+   "School of Information Technology, Deakin University, Australia",
+   "Department of Electrical Engineering, National Taipei University, Taiwan"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19529.jpg",
+  "w": 640,
+  "h": 424
+ },
+ "2612.19599": {
+  "orgs": [
+   "MIT EECS"
+  ],
+  "affils": [
+   "MIT EECS ; Cambridge, USA ; shrishc@mit.edu"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19599.jpg",
+  "w": 586,
+  "h": 440
+ },
+ "2612.19652": {
+  "orgs": [
+   "Southeast University",
+   "Key Laboratory of New Generation Artificial Intelligence Technology and Its InterdisciplinaryApplications",
+   "Nanjing University of Science and Technology",
+   "Tencent YouTu Lab"
+  ],
+  "affils": [
+   "School of Computer Science and Engineering, Southeast University, China",
+   "Key Laboratory of New Generation Artificial Intelligence Technology and Its InterdisciplinaryApplications, Ministry of Education, China",
+   "School of Computer Science and Engineering, Nanjing University of Science and Technology, China",
+   "Jarvis Research Center, Tencent YouTu Lab, Shenzhen, China"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19652.jpg",
+  "w": 640,
+  "h": 431
+ },
+ "2612.19654": {
+  "orgs": [
+   "African Institute for Mathematical Sciences (AIMS)",
+   "AI Research and Innovation Nexus for Africa (AIRINA Labs)",
+   "Sefako Makgatho Health Sciences University (SMU)",
+   "African Center for Advanced Studies (ACAS)"
+  ],
+  "affils": [
+   "African Institute for Mathematical Sciences (AIMS), Rwanda",
+   "AI Research and Innovation Nexus for Africa (AIRINA Labs), AI.Technipreneurs, Bénin",
+   "Sefako Makgatho Health Sciences University (SMU), South Africa",
+   "African Center for Advanced Studies (ACAS), Cameroon*Corresponding author: christophe.hounwanou@aims.ac.rwCode: https://github.com/chrishounwanou/convergence-dynamics-llm-rl"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19654.jpg",
+  "w": 601,
+  "h": 440
+ },
+ "2612.19717": {
+  "orgs": [
+   "Temple University",
+   "Argonne National Laboratory"
+  ],
+  "affils": [
+   "UT Arlington, Arlington, TX, USA",
+   "Temple University, Philadelphia, PA, USA",
+   "Argonne National Laboratory, Lemont, IL, USA"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19717.jpg",
+  "w": 404,
+  "h": 164
+ },
+ "2612.19718": {
+  "orgs": [
+   "Seoul National University"
+  ],
+  "affils": [
+   "Seoul National University",
+   "KT"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19718.jpg",
+  "w": 307,
+  "h": 305
+ },
+ "2612.19736": {
+  "orgs": [
+   "Adelaide University",
+   "Australian National University"
+  ],
+  "affils": [
+   "Metacognition AI",
+   "Adelaide University",
+   "Australian National University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19736.jpg",
+  "w": 573,
+  "h": 440
+ },
+ "2612.19760": {
+  "orgs": [
+   "Pengcheng Laboratory",
+   "Chinese Academy of Sciences",
+   "Harbin Institute of Technology"
+  ],
+  "affils": [
+   "Towards Traceable Reasoning for MLLM-based\nSegmentation via Sparse Circuit Attribution\nZhenyu Lu1,2,5, Liupeng Li3, Haoqian Kang3, Ying Luo4, Ke Chen1,\nJinpeng Wang3∗, Yaowei Wang1,3∗\n1Pengcheng Laboratory\n2Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences\n3Harbin Institute of Technology, Shenzhen\n4Meituan, Beijing\n5University of Chinese Academy of Sciences\nzhenyulu22@m.fudan.edu.cn, wangjp26@gmail.com, wangyaowei@hit.edu.cn"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19760.jpg",
+  "w": 640,
+  "h": 243
+ },
+ "2612.19790": {
+  "orgs": [
+   "Sun Yat-sen University Shenzhen Campus"
+  ],
+  "affils": [
+   "Soft Order-Preserving Imitation Learning from Observations\nChenyu Wang∗, Tingting Long∗, Sheng Yue†\nSchool of Cyber Science and Technology, Sun Yat-sen University Shenzhen Campus\n{wangchy287, longtt}@mail2.sysu.edu.cn, yuesh5@mail.sysu.edu.cn"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19790.jpg",
+  "w": 640,
+  "h": 308
+ },
+ "2612.19828": {
+  "orgs": [
+   "NUS",
+   "UC Berkeley",
+   "University of Oxford"
+  ],
+  "affils": [
+   "FlowPPO: Proximal Policy Optimization\nfor Deterministic Flow Models\nWei Chow1, Xiongwei Zhu2, Lingdong Kong1, XiuYu Zhang1, Jingxi Duan3, Xian Sun4,\nYingshuo Wang5, Qinyi Shen6, Alan Liang1, Dongyue Lu1, Yifei Dong7,\nGuian Fang1, Shengqiong Wu8, Jiayi Lyu1, Leigang Qu1, †, Tat-Seng Chua1\n1National University of Singapore, 2Independent Researcher, 3Nanyang Technological University, 4Duke\nUniversity, 5University of California, Berkeley, 6City University of Hong Kong, 7University of Washington,\n8University of Oxford, † Corresponding author\nProject Page: https://worldbench.github.io/FlowPPO/\nGitHub Repo: https://github.com/worldbench/FlowPPO\nHugging Face: https://huggingface.co/WeiChow/FlowPPO"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.19828.jpg",
+  "w": 640,
+  "h": 204
+ },
+ "2612.19853": {
+  "orgs": [
+   "University of Science and Technology of China",
+   "Qwen Business Unit of Alibaba",
+   "Hefei Comprehensive National Science Center"
+  ],
+  "affils": [
+   "University of Science and Technology of China",
+   "Qwen Business Unit of Alibaba",
+   "Institute of Artificial Intelligence, Hefei Comprehensive National Science Center*Corresponding authors"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19853.jpg",
+  "w": 640,
+  "h": 291
+ },
+ "2612.19899": {
+  "orgs": [
+   "Bilkent University"
+  ],
+  "affils": [
+   "\n\nYanki Evliyaoglu\n\n  \nYildiray Yildiz\n††thanks: Authors are with the Department of Mechanical Engineering, Bilkent University, Ankara, Turkey, 06800."
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19899.jpg",
+  "w": 559,
+  "h": 440
+ },
+ "2612.19939": {
+  "orgs": [
+   "Imperial College London"
+  ],
+  "affils": [
+   "\n\n\n\nShuo He*, Jose Escribano, Panagiotis Angeloudis\n\n††thanks: All authors are with the Transport Section, Department of Civil and Environmental Engineering, Imperial College London, London SW7 2AZ, United Kingdom. *Corresponding author: S. He (email: s.he24@imperial.ac.uk) \n\n \nAccepted for publication in the proceedings of The 29th IEEE International Conference on Intelligent Transportation Systems (IEEE ITSC 2026)."
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.19939.jpg",
+  "w": 419,
+  "h": 268
+ },
+ "2612.19987": {
+  "orgs": [
+   "Huazhong University of Science and Technology"
+  ],
+  "affils": [
+   "DocRLVR: Self-Supervised Reinforcement Learning with\nVerifiable Rewards for Long Document Understanding\nWenyu Ruan1, Hao Yan1, Yuyi Zhang1, Xiaojin Zhang1, Minghui Liao2\nYuliang Liu1, Wei Chen1†, Xiang Bai1†\n1Huazhong University of Science and Technology, 2Huawei"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19987.jpg",
+  "w": 640,
+  "h": 298
+ },
+ "2612.19990": {
+  "orgs": [
+   "Fudan University",
+   "Shanghai Innovation Institute",
+   "OpenMOSS Team"
+  ],
+  "affils": [
+   "Can Video Generation Models Really Learn to Reason?\nHongji Chen1,2,3,*, Jingqi Tong1,2,3,*, Hangcheng Li1,2,3,‡, Mingzhe Li1,2,3,‡, Yurong Mou1,2,3,‡, Yongzhuo Yang1,3,‡,\nHaowei Zhang1,2,3, Zile Wang1,2,3, Zhide Xie1,2,3, Shenling Qiu1,3, Ke Chen1, Xiaomeng Hu5,\nChenglin Li2,6, Shihan Dou1, Hokin Deng4, Yining Zheng1,2,3, Tsung-Yi Ho5, Jun Zhao1,†, Xinchi Chen1,3,†\n1Fudan University\n2Shanghai Innovation Institute\n3OpenMOSS Team\n4CMU\n5CUHK\n6ZJU\n*Equal contribution.\n‡Core contributors.\n†Corresponding author.\nCorrespondence: {hongjichen25,jqtong25}@m.fudan.edu.cn, {xc_chen,zhaoj19}@fudan.edu.cn\n Project\n§ Code\nDataset\nBenchmark\nModel"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19990.jpg",
+  "w": 640,
+  "h": 289
+ },
+ "2612.19992": {
+  "orgs": [],
+  "affils": [
+   "Navigating the Tropics with a Certificate:\nSustainable-Rate Shields for Max-Plus Reinforcement Learning\nBoussad ADDAD\nDecember 2026"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.19992.jpg",
+  "w": 395,
+  "h": 440
+ },
+ "2612.20059": {
+  "orgs": [
+   "HKUST"
+  ],
+  "affils": [
+   "Department of Computer Science and Engineering, HKUST"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20059.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.20085": {
+  "orgs": [
+   "City University of Hong Kong"
+  ],
+  "affils": [
+   "City University of Hong Kong, Hong Kong SAR"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20085.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.20094": {
+  "orgs": [],
+  "affils": [
+   "Xatu: Robust One-Turn Search and Two-Scale Adaptation\nfor Best-of-Three Pokémon VGC\nXin Li\nyexun3xiao@gmail.com"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.20094.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.20130": {
+  "orgs": [
+   "Agyeya Research",
+   "University of Virginia"
+  ],
+  "affils": [
+   "Probe-Guided Reinforcement Learning for\nVision-Language Models\nSathwik Reddy1,2,†\nArihant Rastogi1\nHari Aakash K1\nKhai-Nguyen Nguyen3\nPonnurangam Kumaraguru1\nChirag Agarwal2,3\n1IIIT Hyderabad\n2Agyeya Research\n3University of Virginia\nProject page\n·\nCode\n·\nModels"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20130.jpg",
+  "w": 640,
+  "h": 291
+ },
+ "2612.20142": {
+  "orgs": [
+   "USA University of Central Florida",
+   "Clemson University"
+  ],
+  "affils": [
+   "United Imaging Intelligence, Boston, MA, USA University of Central Florida, Orlando, FL, USA",
+   "Clemson University, Clemson, SC, USA Duke University, Durham, NC, USA"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.20142.jpg",
+  "w": 640,
+  "h": 210
+ },
+ "2612.20154": {
+  "orgs": [
+   "Peking University",
+   "NTU"
+  ],
+  "affils": [
+   "Peking University Taobao & Tmall Group of Alibaba",
+   "The Hong Kong University of Science and Technology (Guangzhou) Nanyang Technological UniversityCode: https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.20154.jpg",
+  "w": 640,
+  "h": 301
+ },
+ "2612.20165": {
+  "orgs": [
+   "University of Michigan"
+  ],
+  "affils": [
+   "\n\nAlperen Tercan\n\n  \nMohamad Louai Shehab\n\n  \nNecmiye Ozay\n††thanks: The authors are with the University of Michigan, Ann Arbor. Emails: ${$tercan,mlshehab,necmiye$}$@umich.edu. This work is supported in part by ONR grant\nN00014-21-1-2431 (CLEVR-AI).\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20165.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.20170": {
+  "orgs": [
+   "Hanyang University"
+  ],
+  "affils": [
+   "Department of Computer Science, Hanyang University, Seoul, Republic of Korea"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.20170.jpg",
+  "w": 640,
+  "h": 285
+ },
+ "2612.20272": {
+  "orgs": [
+   "Brown University",
+   "Amazon"
+  ],
+  "affils": [
+   "Brown University",
+   "Amazon"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.20272.jpg",
+  "w": 597,
+  "h": 440
+ },
+ "2612.20324": {
+  "orgs": [
+   "UC Irvine",
+   "EPFL",
+   "UCLA"
+  ],
+  "affils": [
+   "UC Irvine",
+   "EPFL",
+   "UCLA",
+   "UCSD"
+  ],
+  "kind": "tagged",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20324.jpg",
+  "w": 618,
+  "h": 440
+ },
+ "2612.20363": {
+  "orgs": [
+   "Cornell University"
+  ],
+  "affils": [
+   "REACH: Trust-Weighted Sensor Fusion through Reachability Estimation for\nRobust Robot Policy Learning\nPrajwal Koirala, Mark Campbell\nCornell University\nIthaca, New York, USA\n{pk596, mc288} @cornell.edu"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.20363.jpg",
+  "w": 640,
+  "h": 301
+ },
+ "2612.18501": {
+  "orgs": [
+   "Johns Hopkins University",
+   "University of California San Diego",
+   "Stanford University",
+   "University of Washington",
+   "Cornell University",
+   "HKU",
+   "UC Berkeley",
+   "Harvard University",
+   "Google",
+   "Texas A&M University",
+   "Independent researcher",
+   "HKUST",
+   "University of Hyderabad",
+   "CUHK",
+   "Stockholm University",
+   "University of Virginia",
+   "Princeton University",
+   "Flatiron Institute",
+   "Stony Brook University",
+   "Duke University",
+   "University of Tokyo",
+   "Tampere University",
+   "University of Texas",
+   "University of Alabama",
+   "University of Pittsburgh",
+   "University of Toronto",
+   "Lehigh University",
+   "Technion – Israel Institute of Technology",
+   "University of Maryland",
+   "University of Chicago",
+   "University of Warwick",
+   "HUN-REN Wigner Research Centre for Physics"
+  ],
+  "affils": [
+   "Johns Hopkins University",
+   "University of California San Diego",
+   "Stanford University",
+   "University of Washington",
+   "Cornell University",
+   "The University of Hong Kong",
+   "University of California, Berkeley",
+   "Harvard University",
+   "Google",
+   "Texas A&M University",
+   "Independent researcher",
+   "The Hong Kong University of Science and Technology",
+   "IISER Thiruvananthapuram",
+   "University of Hyderabad",
+   "The Chinese University of Hong Kong",
+   "Stockholm University",
+   "INSP Paris",
+   "University of Virginia",
+   "Princeton University",
+   "Flatiron Institute",
+   "Stony Brook University",
+   "Duke University",
+   "The University of Tokyo",
+   "Tampere University",
+   "University of Texas at Austin",
+   "University of Alabama",
+   "Universidad Adolfo Ibáñez",
+   "Ansys (Synopsys)",
+   "ICTP-SISSA Trieste",
+   "University of Pittsburgh",
+   "University of Toronto",
+   "Lehigh University",
+   "Technion – Israel Institute of Technology",
+   "University of Maryland",
+   "University of Chicago",
+   "AfterQuery",
+   "University of Warwick",
+   "HUN-REN Wigner Research Centre for Physics"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.18501.jpg",
+  "w": 640,
+  "h": 322
+ },
+ "2612.09104": {
+  "orgs": [
+   "University of Macau",
+   "BYBOT Robotics",
+   "City University of Hong Kong",
+   "Imperial College London",
+   "Hunan University",
+   "HKU",
+   "HKUST",
+   "Fudan University",
+   "Tsinghua University",
+   "X Star Technology",
+   "Microsoft",
+   "Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)",
+   "Sun Yat-sen University",
+   "North Carolina State University"
+  ],
+  "affils": [
+   ": In-Context Learning from\nHuman Ego Demonstrations\nWenzhen Li1,2,*, Weitao Ma3,*, Chenxu Zhang4,*, Xiaofang Wu5,*, Haojian Huang6,7,*, Qiang Huang8,\nQichao Zhao9, Yixing Song6, Lei Zhang10,†, Heng Cao11,†, Qunyou Liu12,†, Dongfu Yin13,†, Haoye Dong14,\nShengran Guo15, Wei Zhai8, Chenpeng Wang16, Yuhu Shan2,†,\n1University of Macau\n2BYBOT Robotics\n3City University of Hong Kong\n4Imperial College London\n5Hunan University\n6The University of Hong Kong\n7The Hong Kong University of Science and Technology (GZ)\n8Fudan University\n9Tsinghua University\n10X Star Technology\n11Microsoft\n12Veloxis AI\n13Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)\n14Sun Yat-sen University\n15North Carolina State University\n16Yixin\n*Equal contribution\n†Corresponding author\nProject lead\nProject Page\nCode\nWeights\nData\nDecember 2026\nHumans can teach a manipulation task by showing it once. We study this problem as cross-embodiment in-context\nimitation: given one bare-hand video, a robot with fixed weights performs the demonstrated task in its own scene.\nExisting in-context imitation policies require prompts recorded in the robot’s own sensorimotor space, whereas video-\nprompted world action models rely on thousands of paired human-robot demonstrations to bridge the embodiment\ngap in pixel space; in both cases, a single model must track task progress and control motion simultaneously. JEV-WAM\nbridges the embodiment gap in action space instead: human hand and robot demonstrations are both encoded as EGO,\nan event-adaptive sequence of virtual-gripper poses and openings, enabling in-context imitation to be learned from\nindependent robot trajectory pairs alone. JEV-WAM also separates semantics from physics: JEV, a vision-language\nmodel aligned with EGO, selects the next segment to imitate in closed loop, and a world action model executes that\nsegment by predicting future frames and decoding actions. On RoboTwin 2.0, JEV-WAM achieves 63.1% success in\nunseen scenes and 36.4% on held-out tasks, outperforming the strongest demonstration-conditioned baseline by 16.2\nand 15.0 percentage points. On a real single-arm robot, it follows uncalibrated bare-hand videos zero-shot, retaining\n90% of its robot-demonstration success without any paired human-robot data, while pixel-prompted baselines retain\nroughly a third.\n0 paired human–robot data\nJEV\nWAM\nWan2.2 5B\nAction\nfuture\nactions\nCurrent observation\nPredicted future\nHuman demonstration\nEGO segments\nRobot execution\nHuman hand demos (%)\n0\n30\n60\nJEV-WAM 55.8\nHOST\nZero-WAM\n0\n60\n240\npaired human–robot videos\nSuccess retained (%)\n0\n50\n100\nJEV-WAM\nHOST\nZero-WAM\nSame\nrobot\nFranka\nUR5\nHuman\nhand\nsimulation\nreal\nComparison\nFigure 1\nOverview of JEV-WAM. Left: given bare-hand demonstrations and no paired human-robot data, JEV-WAM\noutperforms video-prompted world action models post-trained on up to 240 pairs (top), and retains most of its success\nacross embodiments while baselines degrade sharply (bottom). Middle: a human demonstration is encoded into EGO\nsegments; in closed loop, JEV selects the next segment to imitate and the world action model predicts future frames and\nactions. Right: robot execution on RoboTwin 2.0 tasks.\n1\narXiv:2612.09104v1  [cs.RO]  5 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.09104.jpg",
+  "w": 640,
+  "h": 273
+ },
+ "2612.18685": {
+  "orgs": [
+   "TU Munich"
+  ],
+  "affils": [
+   "Technical University of Munich",
+   "https://robinborth.github.io/mosaic4d/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.18685.jpg",
+  "w": 640,
+  "h": 279
  }
 }

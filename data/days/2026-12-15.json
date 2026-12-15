@@ -1,0 +1,2122 @@
+{
+ "date": "2026-12-15",
+ "category": "all",
+ "source": "hot",
+ "papers": [
+  {
+   "id": "2612.20313",
+   "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+   "authors": [
+    "Zhengqing Yuan",
+    "Jiahao Li",
+    "Qin Zhang"
+   ],
+   "abstract": "The cost of advancing frontier intelligence depends as much on software as on hardware. We present NexTron, Physion Labs' GPU-agnostic training engine, which introduces a new paradigm for model training by breaking the traditional dependence of model scale and training efficiency on GPU memory capacity through a RAM-centric architecture: persistent model states reside in host RAM, while GPU high-bandwidth memory (HBM) holds only the working set of computation. This separation enables larger batches, less recomputation, and longer contexts, while the runtime overlaps data movement and state updates with GPU execution. Across 14 open dense and Mixture-of-Experts (MoE) models spanning 4B to 2.8T parameters on 8 to 224 NVIDIA H100 GPUs, NexTron achieves up to 54.9% Model FLOPs Utilization (MFU) in BF16, scales MoE pre-training to 224 GPUs at 97.5% of linear throughput, and enables full-parameter training of the 2.8T-parameter Kimi-K3.1-Pro at a million-token context length. On the same models, NexTron achieves 1.13--6.6$\\times$ the per-GPU throughput of NVIDIA's fastest published Megatron Bridge runs, including one using FP8 matrix multiplications, and 3.35--21.4$\\times$ that of Megatron Core and DeepSpeed ZeRO-3. On eight AMD Instinct MI325X GPUs, the same engine achieves 45.6% MFU, up to 4.44$\\times$ the throughput of ROCm + Megatron, and 1.22--1.67$\\times$ its own throughput on eight NVIDIA H200 GPUs. In online reinforcement learning, NexTron achieves 1.3--3.3$\\times$ the GRPO iteration throughput of veRL and Miles on Qwen3.8-27B using the same 16 GPUs, with GRPO and vLLM rollouts demonstrated across eight models on up to 96 GPUs. Within the same hardware budget, NexTron enables the training of far larger models while extracting substantially more computational performance from existing GPUs.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.DC"
+   ],
+   "published": "2026-12-12T23:48:12Z",
+   "updated": "2026-12-12T23:48:12Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "efficiency",
+    "pretraining",
+    "RL",
+    "LLM"
+   ],
+   "hf_upvotes": 16,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 16.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Physion Labs"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20313.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "Physion Labs 推出 GPU 无关的训练引擎 NexTron，以主机内存为中心，把持久状态放在 RAM、GPU 仅存工作集，支撑 4B 到 2.8T 模型在 NVIDIA 与 AMD GPU 上训练；BF16 MFU 最高 54.9%，吞吐达 Megatron Bridge 的 1.13–6.6 倍，并在 96 张 GPU 上实现 GRPO 迭代吞吐为 veRL 和 Miles 的 1.3–3.3 倍。",
+    "en": "Physion Labs' NexTron is a RAM-centric, GPU-agnostic training engine: states live in host RAM while GPUs hold only working sets, reaching 54.9% MFU, 1.13-6.6x Megatron Bridge throughput, and 1.3-3.3x GRPO speedup over veRL and Miles."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19433",
+   "title": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
+   "authors": [
+    "Xingsong Ye",
+    "Yongkun Du",
+    "Yuchen Su",
+    "Yanglin Huang",
+    "Zhixian Li",
+    "Cong Xu",
+    "Leyu Zhou",
+    "Conghan Yue",
+    "Zuxuan Wu",
+    "Yu-Gang Jiang",
+    "Zhineng Chen"
+   ],
+   "abstract": "Practical optical character recognition (OCR) should return both the text in an image and its location accurately and efficiently across scenes, documents, and languages. General vision-language models (VLMs) can hallucinate text, struggle with text localization, and are difficult to deploy on edge devices. Dedicated OCR systems such as the first-generation OpenOCR read text more efficiently but remain limited by their model capabilities. General OCR should support multiple recognition paradigms, cover more languages, and maintain high accuracy and fast inference. Achieving these goals requires scalable data construction and efficient task-specific models to advance together. We develop OpenOCRv2, which combines advances in text detection and recognition with a large-scale automated data engine based on heterogeneous model predictions. The data engine aligns the predictions of three heterogeneous annotators at the text-instance level, selects consensus transcriptions while retaining valid text regions, and turns 12M+ diverse images into 60M+ recognition crops and 8M+ detection images. Adding existing open-source data brings the totals to 9M+ detection images and 90M+ recognition crops. OpenOCRv2 pairs a compact 9M-parameter low-rank contour detector with a 37M-parameter autoregressive (AR) recognizer or a 22M-parameter connectionist temporal classification (CTC) recognizer, both based on a strong visual encoder. We compare OpenOCRv2 with eight dedicated OCR systems and seven VLMs on 35 tasks covering end-to-end text spotting, multilingual text reading, short-text and full-page OCR, text grounding, and counting. The AR pipeline ranks among the top three on 29 tasks in the dedicated OCR comparison. With fewer than 50M parameters per pipeline, OpenOCRv2 achieves state-of-the-art general OCR performance while maintaining inference speed comparable to leading systems.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-11T21:57:13Z",
+   "updated": "2026-12-11T21:57:13Z",
+   "comment": "Code is available at https://github.com/Topdu/OpenOCR and model weights at https://huggingface.co/Yesianrohn/OpenOCRv2",
+   "code_url": "https://github.com/Topdu/OpenOCR",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "efficiency",
+    "dataset"
+   ],
+   "hf_upvotes": 11,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 11.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19433.jpg",
+   "thumb_w": 640,
+   "thumb_h": 260,
+   "summary": {
+    "zh": "OpenOCRv2 用三种异构标注模型在文本实例级对齐预测、投票选出共识转写，构建 60M+ 识别裁剪图与 8M+ 检测图；其 9M 参数轮廓检测器配 37M 自回归或 22M CTC 识别器，在 35 项任务中 29 项进入专用 OCR 系统前三，端到端 OCR 能力接近 SOTA 且速度领先。",
+    "en": "OpenOCRv2 builds 90M+ recognition crops and 9M+ detection images by consensus among three heterogeneous annotators, pairing a 9M-parameter contour detector with 37M AR or 22M CTC recognizers for state-of-the-art OCR under 50M parameters."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19383",
+   "title": "Adaptive Supervision Helps Tiny Recursive Models Learn Better",
+   "authors": [
+    "Zhe Wang",
+    "Siqi Liu",
+    "Linyi Li"
+   ],
+   "abstract": "Tiny recursive models (TRMs), as a class of latent depth-recursive models, demonstrate powerful reasoning capabilities and provide promising avenues for scaling reasoning capabilities in limited model size. Despite remarkable progress, training recursive models faces challenges in how supervision is applied across thinking steps. Supervising only the final output provides sparse learning signals, while TRMs address this by applying full supervision at every thinking step. However, at early thinking steps, full supervision can be noisy since the model may need more steps to derive a complete solution. Building on this intuition, we introduce AS-TRM, a simple yet powerful training method for TRMs with Adaptive Supervision. The core idea is to use the outcome of each thinking step to partition the training signals into focus and non-focus sets. We analyze AS-TRM through gradient and loss landscape diagnostics, and show that it reduces supervision noise and leads to faster convergence. Despite its simplicity, AS-TRM delivers substantial gains in both training speed and final performance: on Sudoku-Extreme, it achieves a 7.9-point accuracy gain (11.3% relative) and speeds up training by up to 1.79x; on Maze-Hard, AS-TRM enables flip and rotation augmentation, improving final accuracy by 6.3 points over an already strong baseline; and on ARC-AGI-1, it achieves up to 1.51x speedup.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-11T20:59:33Z",
+   "updated": "2026-12-11T20:59:33Z",
+   "comment": "37 pages, 21 figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "reasoning",
+    "LLM",
+    "efficiency"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 2,
+   "heat": 2.2,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/sfu.ca.png",
+     "name": "Simon Fraser University",
+     "ror": "0213rcc28"
+    },
+    {
+     "name": "RBC Borealis"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19383.jpg",
+   "thumb_w": 300,
+   "thumb_h": 256,
+   "summary": {
+    "zh": "AS-TRM 依据各思考步的输出把监督信号划分为 focus 与 non-focus 两类，以自适应方式施加监督；在 Sudoku-Extreme 上准确率提升 7.9 个点、训练加速最高 1.79x，Maze-Hard 提升 6.3 个点，ARC-AGI-1 加速最高 1.51x。",
+    "en": "AS-TRM splits each thinking step's supervision into focus and non-focus signals, reducing noise in Tiny Recursive Model training: +7.9 accuracy points and up to 1.79x speedup on Sudoku-Extreme, +6.3 on Maze-Hard, 1.51x on ARC-AGI-1."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.20124",
+   "title": "CARTA: Composing and Preserving Relational Structure for Deep-Search Training",
+   "authors": [
+    "Han Xu",
+    "Changwo Wu",
+    "Xiaojian Liu",
+    "Ke Xu",
+    "Xinran Chen",
+    "Jianqiang Xia",
+    "Yuchen Li"
+   ],
+   "abstract": "Training deep-search agents requires tasks that combine relational depth, branching, and cross-path coupling. Longer chains alone need not provide such composition, and the intended dependencies may be lost in generated questions or left unaddressed in answer-correct teacher reasoning. We call this discrepancy the relational fidelity gap. We introduce CARTA (Compositional Answer-Rooted Task Assembly), an offline framework that explicitly composes relational structures and preserves them in training data. Three graph operations construct answer-rooted tasks, which are compiled into a reusable Relational Contract of relation obligations and entity bindings. The contract guides question realization and revision, and selects teacher traces according to their relation satisfaction. Under a shared teacher and supervised fine-tuning protocol with matched example counts, CARTA outperforms synthesis baselines across three benchmarks at two backbone scales. Contract-guided realization raises whole-query conformance from 72.9% to 86.3%; a separate comparison with source graphs held fixed yields downstream gains of 4.1-6.6 percentage points. On fixed tasks and candidate pools, contract-based selection outperforms random and evidence-only selection among answer-correct traces. These results support composing relational dependencies and preserving them throughout training-data construction. Code and data are available at https://github.com/tokencraft-lab/CARTA.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12T17:02:34Z",
+   "updated": "2026-12-12T17:02:34Z",
+   "comment": "",
+   "code_url": "https://github.com/tokencraft-lab/CARTA",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "reasoning",
+    "dataset",
+    "retrieval"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 2,
+   "heat": 2.2,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/baidu.com.png",
+     "name": "Baidu"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20124.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "CARTA 通过三种图操作构造以答案为根的任务，并编译成 Relational Contract 以约束问题实现与教师轨迹筛选；在同等教师与 SFT 设定下，于三个基准、两个骨干规模上超过合成基线，整体查询符合率从 72.9% 升至 86.3%，下游提升 4.1–6.6 个百分点。",
+    "en": "CARTA compiles answer-rooted relational structures into contracts that guide question realization and teacher-trace selection; it beats synthesis baselines on three benchmarks, raising query conformance from 72.9% to 86.3% and downstream gains 4.1–6.6 points."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19876",
+   "title": "Sys0.5: Decoupling Action Generation from Physical Execution for Dexterous Manipulation",
+   "authors": [
+    "Junqi Yang",
+    "Dongping Chen"
+   ],
+   "abstract": "Remote robot APIs can bring general-purpose foundation models to robots with modest onboard compute, but their responses are long and variable, with a median response time of 845 ms in one measured configuration. This timing mismatch is especially consequential in contact-rich dexterous manipulation, where fingertip support and friction can shift within tens of milliseconds, potentially causing an object to slip before the next action chunk arrives. We hypothesize that learning physical execution separately from action generation can improve control, reduce reliance on frequent upstream inference, and preserve the benefits of stronger guidance. To bridge this execution gap between black-box action generation (System 1) and low-level motor control (System 0), we introduce Sys0.5, a 319k-parameter, model-external sensorimotor executor that treats action chunks as motion guidance and adapts their execution through live proprioceptive feedback. In simulated 16-DoF LEAP Hand reorientation with a state-based PPO surrogate, Sys0.5 improves primary success by 17.6 percentage points over two baselines at 250 ms latency under a matched fixed-stride schedule issuing 45% fewer upstream requests than arrival-triggered querying. With the executor frozen, success at 1000 ms increases from 2.6% to 36.3% across four progressively stronger upstream policy checkpoints. Further experiments reveal zero-shot transfer to unseen object conditions and actuator changes, while broader multi-object training can increase survival yet reduce task success. Together, these findings motivate a path toward independently scalable yet cooperative task and sensorimotor intelligence, where physical interaction remains continuous and benefits from increasingly capable upstream models.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-12-12T11:36:39Z",
+   "updated": "2026-12-12T11:36:39Z",
+   "comment": "11 pages, 3 figures, 7 tables",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "manipulation",
+    "VLA",
+    "efficiency"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Huazhong University of Science and Technology",
+     "ror": "00p991c53"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19876.jpg",
+   "thumb_w": 640,
+   "thumb_h": 247,
+   "summary": {
+    "zh": "针对远程 API 延迟下灵巧手接触操作易滑落的问题，设计 319k 参数的模型外部传感器运动执行器 Sys0.5，将动作块当作运动引导并结合本体感觉实时调整执行；在 LEAP Hand 重定向中，250 ms 延迟下比两个基线主成功率提高 17.6 个百分点，1000 ms 延迟下冻结执行器仍将成功率从 2.6% 提升至 36.3%。",
+    "en": "Sys0.5, a 319k-parameter external sensorimotor executor, adapts action-chunk execution via proprioceptive feedback for dexterous manipulation, lifting LEAP Hand reorientation success by 17.6 points at 250 ms latency and from 2.6% to 36.3% at 1000 ms."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.16507",
+   "title": "Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models",
+   "authors": [
+    "Tao Han",
+    "Haiyan Yin",
+    "Jie-Jing Shao"
+   ],
+   "abstract": "Typed decision models are cheap to build: developers quickly adapt a few public backbone checkpoints and deploy them for sensitive decisions such as financial risk assessment. We show that this also makes them easy to attack. The sibling attack crafts adversarial image perturbations on a public sibling adapted from the same checkpoint as a private target. Across six held-out targets, sibling-crafted perturbations flip 55.9\\% of initially correct decisions, compared with 15.4\\% for the shared ancestor and 62.5\\% for white-box attacks on the same targets. Layer-depth and gradient analyses reveal that this sibling advantage crystallizes at the final decision readout and siblings retain shared spatial sensitivities and aligned perturbation directions. We then propose alignment-based fusion rules on a bank of public models to improve transfer across scales. Across six held-out targets and three seeds, fusion raises the mean ASR over a single D3-9B source from 12.9\\% to 27.3\\% on Hateful Memes, 20.1\\% to 48.7\\% on FinMME, 13.6\\% to 39.6\\% on KIE, and 21.0\\% to 52.1\\% on DecisionRobust. We also evaluate the model-bank attack on two commercial APIs, including Jev. Adversarial training mitigates model-bank attacks within the training domain, whereas its effects on other domains are smaller and less consistent, underscoring the need for lineage-aware defenses for private decision models. Keywords: AI Safety, Jev, System One Models, Adversarial Attacks, Red Teaming",
+   "primary": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI"
+   ],
+   "published": "2026-12-10T10:31:06Z",
+   "updated": "2026-12-10T10:31:06Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "safety",
+    "VLM",
+    "alignment",
+    "interpretability"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 1,
+   "ax_visits": 3,
+   "heat": 2.3,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "name": "A*STAR Centre for Frontier AI Research (A*STAR CFAR)"
+    }
+   ],
+   "thumb": "data/thumbs/2612.16507.jpg",
+   "thumb_w": 640,
+   "thumb_h": 276,
+   "summary": {
+    "zh": "针对与私有目标模型共享同一骨干预训练检查点的公开同胞模型，sibling attack 生成对抗扰动并使 55.9% 的初始正确判定翻转，远高于共享祖先的 15.4%；对齐融合规则在四个数据集上将跨尺度迁移 ASR 从 12.9–21.0% 提升至 27.3–52.1%，并评测了两个商业 API。",
+    "en": "A sibling-attack exploits public models adapted from the same checkpoint, flipping 55.9% of correct decisions vs 15.4% from the ancestor; alignment-based model-bank fusion raises cross-scale attack success rates to 27.3–52.1% and is tested on two commercial APIs."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.20156",
+   "title": "Irodori-TTS v5 Technical Report",
+   "authors": [
+    "Chihiro Arata"
+   ],
+   "abstract": "We present Irodori-TTS v5, an open Japanese text-to-speech model. It is a diffusion transformer trained with flow matching that generates the continuous latents of an audio variational autoencoder (VAE). A single model supports zero-shot voice cloning from up to 120 seconds of reference audio, voice design from a free-form description of the speaker, style control from a description of the delivery, local control through tags written inside the text, and continuation of an existing recording. It is trained on about 123,000 hours of speech whose captions and tags were written by a fine-tuned audio language model. On the Joyo Kanji Yomi Benchmark: Parakeet Edition, Irodori-TTS v5 reaches a reading accuracy of 95.1% without reference audio, the highest among the open models we compare with. We also release a MeanFlow-distilled model that generates in four steps without classifier-free guidance and stays close to the 40-step model in reading accuracy and speaker similarity. Code and weights are available at https://github.com/Aratako/Irodori-TTS and https://huggingface.co/Aratako/Irodori-TTS-v5-Small.",
+   "primary": "cs.SD",
+   "categories": [
+    "cs.SD",
+    "eess.AS"
+   ],
+   "published": "2026-12-12T18:00:27Z",
+   "updated": "2026-12-12T18:00:27Z",
+   "comment": "16 pages, 1 figure. Code: https://github.com/Aratako/Irodori-TTS",
+   "code_url": "https://github.com/Aratako/Irodori-TTS",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "speech",
+    "diffusion",
+    "multimodal"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 1.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Independent Researcher"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20156.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "Irodori-TTS v5 是采用 flow matching 训练的扩散 Transformer，基于音频 VAE 潜变量生成日语语音，在约 123,000 小时语料上训练，支持零样本音色克隆、音色与风格设计和续写；在 Joyo Kanji Yomi Benchmark 无参考音频下读音准确率达 95.1%，并发布四步 MeanFlow 蒸馏版。",
+    "en": "Irodori-TTS v5, a flow-matching diffusion transformer over audio VAE latents, supports zero-shot cloning, voice design, style control and continuation; it reaches 95.1% reading accuracy on Joyo Kanji Yomi Benchmark and releases a four-step MeanFlow distilled model."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.20174",
+   "title": "MTVEdit-Bench: Benchmarking Editability and Audio-Visual Quality in Multi-Turn Video Editing",
+   "authors": [
+    "Lovart Research",
+    ":",
+    "Haofan Wang",
+    "Song Wu",
+    "Tianyu Lao",
+    "Yichen Gong"
+   ],
+   "abstract": "In multi-turn video editing, each edited clip becomes the input to the next edit. Even when individual edits succeed, brightness loss, visual artifacts, and audio distortion can accumulate until the clip is unsuitable for delivery. We use separate controls to probe how repeated variational autoencoder (VAE) reconstruction, unintended changes introduced by diffusion transformers, and lossy media transcoding contribute to this degradation. Even with direct latent handover, video and audio still drift when the model is instructed to leave the clip unchanged. Single-turn evaluations fail to capture this cumulative drift. We therefore introduce MTVEdit-Bench, which tracks editing success and audio-visual quality across 350 five- and ten-turn chains comprising 2,375 annotated edits, with still-image references on selected turns. To mitigate model-induced drift, we further propose MTVEdit, which trains video editing models on their own multi-turn rollouts. On-Policy Masked Distillation guides changes within the estimated edit region, while frequency-split supervision and an audio loss encourage preservation of the surrounding scene and soundtrack. We evaluate MTVEdit against MiniMax-H3 and H3-Pika on 20 five-second local visual editing chains from MTVEdit-Bench and all 200 chains from its companion set, MTVEdit-Bench-H3. Across both test sets and chain lengths, MTVEdit achieves the highest mean final scores for technical video quality, frame quality, and audio production quality. Compared with H3-Pika, it better preserves all three from the first edit to the last, with a trade-off in average editing success. The quality advantage persists even on chains where both models pass every turn.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-12T18:34:24Z",
+   "updated": "2026-12-12T18:34:24Z",
+   "comment": "20 pages, 8 figures, 4 tables. Project page: https://mtvedit-bench.github.io/",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "video generation",
+    "benchmark",
+    "dataset",
+    "efficiency"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 1.0,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hartresearch.com.png",
+     "name": "Hart Research",
+     "ror": "05r3zx006"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20174.jpg",
+   "thumb_w": 640,
+   "thumb_h": 265,
+   "summary": {
+    "zh": " MTVEdit-Bench 追踪 350 条五轮至十轮视频编辑链的编辑成功率与音视频质量，并以 On-Policy Masked Distillation 训练 MTVEdit 抑制累积漂移，在技术视频质量、帧质量与音频制作质量上均优于 MiniMax-H3 和 H3-Pika。",
+    "en": "MTVEdit-Bench tracks editing success and audio-visual quality over 350 five- to ten-turn video editing chains; MTVEdit, trained with On-Policy Masked Distillation, beats MiniMax-H3 and H3-Pika on technical video, frame, and audio quality."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19314",
+   "title": "Robotic Reward-R1: RL-Based Reward Model Training for World-Model-Driven VLA Policy",
+   "authors": [
+    "Ming Liu",
+    "Liwen Wang",
+    "Yunbei Zhang",
+    "Jingru Cheng",
+    "Huiyuan Chen",
+    "Wensheng Zhang"
+   ],
+   "abstract": "We present Robotic Reward-R1, a video-language reward model that reasons before it scores and that replaces the task-specific success classifier in world-model-based policy optimization without any in-domain reward training. Learned world models let Vision-Language-Action (VLA) policies improve by reinforcement learning in imagination, but the reward is still a classifier trained on labeled frames of each target task suite, and this classifier stops working outside the suite it was trained on. Robotic Reward-R1 is a vision-language model trained with Group Relative Policy Optimization (GRPO) to produce chain-of-thought reasoning followed by a five-level progress score, and it is paired with a clip-construction recipe that controls how many frames, and at what resolution, of an imagined rollout the model sees. On RoboRewardBench, Robotic Reward-R1 lowers mean absolute error from 0.597 to 0.499 relative to the supervised RoboReward model of the same size, with the gain concentrated on RoboArena, the subset of real policy rollouts (0.992 to 0.694). Measured against simulator ground truth on LIBERO, Robotic Reward-R1 detects success with 87.5%, 93.8%, and 71.9% accuracy on three task suites it has never seen, whereas a classifier trained on a different suite is at chance (44-51%); used as the reward inside a video world model on LIBERO-Spatial, it yields the same policy success as the in-domain classifier (60.0% vs. 60.3%). Clip construction is decisive: showing the model 8 frames at 256 px recovers 9% of true successes, and showing it 33 frames at 512 px recovers 83%.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-11T19:41:53Z",
+   "updated": "2026-12-11T19:41:53Z",
+   "comment": "11 pages, 5 figures, 5 tables. Model: https://huggingface.co/pkulium/RoboReward-R1",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "VLA",
+    "RL",
+    "world model"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/amazon.com.png",
+     "name": "Amazon"
+    },
+    {
+     "name": "Iowa State University",
+     "ror": "04rswrd78",
+     "logo": "data/logos/iastate.edu.png"
+    },
+    {
+     "logo": "data/logos/tulane.edu.png",
+     "name": "Tulane University",
+     "ror": "04vmvtb21"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19314.jpg",
+   "thumb_w": 640,
+   "thumb_h": 387,
+   "summary": {
+    "zh": "Robotic Reward-R1 用 GRPO 训练视频语言奖励模型，先输出思维链再给五级进度分；在 RoboRewardBench 上将 MAE 从 0.597 降至 0.499，在三个未见 LIBERO 任务套件上成功率检测准确率达 87.5%、93.8%、71.9%，远高于域外分类器的 44–51%。",
+    "en": "Robotic Reward-R1 trains a video-language reward model with GRPO to reason then score five-level progress; it cuts RoboRewardBench MAE from 0.597 to 0.499 and detects success at 87.5–93.8% on unseen LIBERO suites where out-of-domain classifiers hit chance."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19335",
+   "title": "The Promises and Perils of Numerical Readouts for Language Model Forecasters",
+   "authors": [
+    "Noam Razin",
+    "Leon Agmon-Nacht",
+    "Zachary Chase Lipton",
+    "Ido Ben-Shaul"
+   ],
+   "abstract": "There is growing hope that, given sufficient data and compute, reinforcement learning (RL) can turn language models into expert forecasters. However, the standard approach of parsing the forecast from text that the model generates is unsatisfactory, as RL updates then merely encourage the model to \"do more of what worked best,\" rather than directly push the forecast toward the realized outcome. We study whether this limitation can be remedied by instead using a numerical readout, which computes the forecast as a differentiable function of the model parameters. We find that numerical readouts are indeed beneficial, but not without drawbacks. On the one hand, they substantially accelerate the rate at which the training Brier score improves, in line with a theoretical analysis establishing that numerical readouts eliminate flat regions of the RL objective landscape, and can generalize better to held-out questions from a later time period. On the other hand, these gains come at the cost of the forecast becoming inconsistent with the reasoning tokens that precede it, and of reduced robustness to slight shifts in the question distribution. Seeking the best of both worlds, we then introduce a simple consistency regularization that penalizes deviations between the numerical and textual forecasts, and show that it can keep the forecast consistent with the reasoning while retaining much of the improvement in learning efficiency. Overall, our results highlight both the promise of numerical readouts for training language model forecasters via RL and the pitfalls that must be addressed to realize it.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-11T20:03:45Z",
+   "updated": "2026-12-11T20:03:45Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "RL",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Foundation Labs"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19335.jpg",
+   "thumb_w": 640,
+   "thumb_h": 245,
+   "summary": {
+    "zh": "语言模型预测器训练中用数值读出替代文本解析，可加速训练Brier分数提升并更好泛化到后期问题，但预测与推理token不一致且对问题分布偏移更脆弱，一致性正则化能兼顾两者。",
+    "en": "Numerical readouts accelerate Brier score improvement for RL-trained language model forecasters and generalize better, but break consistency with reasoning tokens; a consistency regularizer retains most efficiency gains."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19374",
+   "title": "From Representation Learning to Reshaping Latent Geometry in World Models",
+   "authors": [
+    "Rémi Al Ajroudi",
+    "Oumayma Bounou",
+    "Frederike Dümbgen"
+   ],
+   "abstract": "Latent world models encode high-dimensional observations into compact representations, where the dynamics can be learned and used for planning. Their representation quality is typically evaluated based on few-step prediction accuracy, while goal-conditioned planning aims to minimize the distance between long-term predictions and an encoded goal. In this work, we show that without proper supervision, the representation's metric consistency is poor, meaning that latent distances do not align well with the optimal cost of reaching the goal. We then reshape latent geometry using these costs and generalize the method through temporal ordering within recorded trajectories. Next, we show that geometry reshaping does not require extensive visual representation learning. We introduce an inexpensive test for representation sufficiency, based on the recovery of task-relevant state variables. We show empirically that this test is an early indicator that adaptation in latent space may be worthwhile. After two epochs of visual training in TwoRoom, a checkpoint fixed in advance, the representation already passes our sufficiency test, but CEM planning success is only 11%. Freezing the encoder and continuing training in latent space raises success to 88% with proportional task-distance supervision and 90% with temporal ordering, compared with 27% using the base objective. Continued expensive visual training without reshaping plateaus at 37%.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-11T20:51:29Z",
+   "updated": "2026-12-11T20:51:29Z",
+   "comment": "22 pages, 9 figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "reasoning",
+    "agents",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    },
+    {
+     "name": "New York University",
+     "ror": "0190ak572"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19374.jpg",
+   "thumb_w": 640,
+   "thumb_h": 250,
+   "summary": {
+    "zh": "用到达目标的代价重塑世界模型潜在几何，并用轨迹时间序作监督，免去昂贵视觉训练；在TwoRoom上冻结编码器后CEM规划成功率从11%升至88%–90%，对比基线仅27%。",
+    "en": "Reshaping latent geometry in world models via goal-cost supervision and trajectory temporal ordering boosts TwoRoom CEM planning success from 11% to 88-90% over base objective's 27%, requiring no further visual training."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19411",
+   "title": "Beyond the Reward Curve: Profiling and Predicting the Systems Cost of RL Post-Training",
+   "authors": [
+    "Zhenhao Zhang",
+    "Shuang Feng",
+    "Xinyi Yang"
+   ],
+   "abstract": "Reward curves over training updates hide the systems cost of reinforcement learning (RL) post-training. This cost depends on the algorithm, rollout schedule, and token work the evolving policy generates. We measure this cost in 243 Qwen3 runs at 0.6B, 1.7B, and 4B parameters. We cross PPO, GRPO, and DAPO with synchronous, tail batching, and SortedRL style on-policy schedules, using three seeds for default comparisons and six workload sweeps per pair. We separately track attempted and accepted tokens, phase times, request idle, memory, and accuracy. Algorithm choice dominates. Synchronous PPO takes 237 seconds per update versus 168 for GRPO at 0.6B, and 414 versus 266 at 4B. Synchronous DAPO discards 58-62% of its generated response tokens. Lower request idle can still mean slower training. Sorted cuts GRPO request idle from 51.2% to 30.7%, yet raises update time to 203 seconds and is the slowest GRPO and PPO schedule at all three sizes. From 0.6B to 1.7B, update time grows far more slowly than parameter count: a 2.89x larger model costs a median 1.23x as much per update. A cost model that splits each update into phases and uses work derived from the model architecture explains the cost of unseen workloads at 0.6B with 3.45% MAPE. When fitted at one size, however, it overestimates every 1.7B configuration by 1.9-3.3x because time per FLOP did not transfer. Fitted on 0.6B and 1.7B and fixed before any 4B measurement, it forecasts 4B cost with 12.0% MAPE overall and 2.2% at the default workload. In this regime, budget attempted token work instead of request idle or GPU utilization.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.DC",
+    "cs.LG"
+   ],
+   "published": "2026-12-11T21:28:32Z",
+   "updated": "2026-12-11T21:28:32Z",
+   "comment": "40 pages, 11figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "LLM",
+    "efficiency",
+    "pretraining"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/columbia.edu.png",
+     "name": "Columbia University",
+     "ror": "00hj8s172"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19411.jpg",
+   "thumb_w": 640,
+   "thumb_h": 298,
+   "summary": {
+    "zh": "在 243 次 Qwen3（0.6B/1.7B/4B）RL 训练中测量 PPO、GRPO、DAPO 与同步、tail batching、SortedRL 调度的系统开销：0.6B 下同步 PPO 每更新 237 秒、GRPO 168 秒，DAPO 丢弃 58-62% 生成 token；分段成本模型以 3.45% MAPE 预测 0.6B 未知负载。",
+    "en": "Profiling 243 Qwen3 RL runs, sync PPO costs 237s/update vs GRPO's 168s at 0.6B; DAPO discards 58-62% of tokens. A phase-based cost model predicts unseen 0.6B workloads with 3.45% MAPE."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19439",
+   "title": "One Model, Two Verdicts: When GRPO Sharpens and When It Expands, Measured Against Exact Luck Baselines",
+   "authors": [
+    "Zhenhao Zhang",
+    "Hancen Fan",
+    "Xinyi Yang"
+   ],
+   "abstract": "Reinforcement learning with verifiable rewards raises a model's pass@1; whether it also raises pass@k at large k, and so expands what the model can solve, is disputed. We test this question where the alternatives can be made exact. On Countdown, with one model (Qwen3-0.6B), one split, one GRPO recipe and two output formats, we compute exact target-blind chance curves, pair every trained model against the identically decoded base with simultaneous bands over k at n = 2048 samples per problem, and treat training seeds as replicates. Two verdicts result. With answer-only outputs, GRPO collapses onto one answer per problem: pass@1 rises from 0.025 to 0.117 and the base is certified ahead from k = 18 on, in every seed and checkpoint. With a reasoning prompt, the same recipe lifts the whole curve (pass@1 from 0.166 to 0.422; pass@1024 from 0.743 to 0.862), certified ahead at every k up to 1024 against the base at either decoding temperature. In both formats, what changes is how a sample is spent: the reasoning policy tries more candidates and answers only after a verified hit; the answer-only policy keeps one better-informed guess. A sampler that never reads the target overtakes both models from k = 512 at the default decoding, so a large-k gain counts as capability only against such a curve. Each verdict is bounded by the base's decoding, the token budget and training time.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-12-11T22:04:55Z",
+   "updated": "2026-12-11T22:04:55Z",
+   "comment": "20 pages, 11 figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "reasoning",
+    "math",
+    "LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/columbia.edu.png",
+     "name": "Columbia University",
+     "ror": "00hj8s172"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19439.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "在Countdown任务上用Qwen3-0.6B对比GRPO与基座的pass@k曲线，发现纯答案格式下GRPO使pass@1从0.025升至0.117但k≥18时反被基座超越；推理提示格式下整体曲线抬升，pass@1从0.166升至0.422。",
+    "en": "On Countdown with Qwen3-0.6B, GRPO raises pass@1 from 0.025 to 0.117 in answer-only format but loses to the base at k≥18, while reasoning format lifts the whole curve (pass@1 0.166→0.422)."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19529",
+   "title": "Adaptive Coordination of Nonlinear Model Predictive Control and Soft Actor-Critic for Multivariable Liquid Tanks",
+   "authors": [
+    "Chong-Zhi Xie",
+    "Wei-Yu Chiu",
+    "Chien-Feng Wu"
+   ],
+   "abstract": "This paper presents an adaptive control framework that combines Nonlinear Model Predictive Control (NMPC) and Soft Actor-Critic (SAC) for simultaneous liquid-level and temperature regulation in a coupled thermal-mixing tank system. A sigmoid-based error-dependent weighting mechanism dynamically blends the two controllers, increasing the contribution of SAC during transient responses and gradually shifting control authority toward NMPC as the system approaches the desired operating point. By integrating the complementary strengths of both approaches, the proposed framework exploits the constrainthandling capabilities of NMPC and the adaptive learning capabilities of SAC. Simulation results demonstrate superior overall performance compared with the benchmark controllers, achieving a waterlevel MAPE of 2.79%, a settling time of 89 s, and zero temperature overshoot. Compared with standalone NMPC, the proposed method reduces settling time by approximately 40%, while reducing disturbance sensitivity by 19.01% relative to the NMPC-SAC configuration. These findings demonstrate the potential of the proposed approach to improve tracking accuracy, transient response, and robustness in multivariable process control.",
+   "primary": "eess.SY",
+   "categories": [
+    "eess.SY",
+    "cs.LG"
+   ],
+   "published": "2026-12-12T01:03:20Z",
+   "updated": "2026-12-12T01:03:20Z",
+   "comment": "27 pages, 6 figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "National Tsing Hua University",
+     "ror": "00zdnkx70"
+    },
+    {
+     "name": "Deakin University",
+     "ror": "02czsnj07"
+    },
+    {
+     "name": "National Taipei University",
+     "ror": "03e29r284"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19529.jpg",
+   "thumb_w": 640,
+   "thumb_h": 424,
+   "summary": {
+    "zh": "基于sigmoid误差加权机制自适应融合NMPC与SAC的多变量液位温度控制框架，瞬态时偏向SAC、接近目标时转向NMPC，仿真中液位MAPE为2.79%、调节时间89s、温度零超调，较单独NMPC缩短调节时间约40%。",
+    "en": "An adaptive framework blends NMPC and SAC via sigmoid error-dependent weighting for multivariable liquid-level and temperature control, achieving 2.79% water-level MAPE, 89 s settling time, zero temperature overshoot, and ~40% shorter settling time than standalone NMPC."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19599",
+   "title": "Multi-agent Quadruped Cooperation: How Contact Choice and Team Size Affect Delivery",
+   "authors": [
+    "Shrish Choudhary"
+   ],
+   "abstract": "When a single robot struggles to push an object, an additional robot can help complete the task. While an additional robot can help, the way it is trained and the size of the team heavily influence the task performance. We explore this coordination through a quadruped manipulation task using ANYmal in simulation across twelve object shapes with position and heading targets. We test multi-agent learning methods and planning to evaluate the benefit of various coordination attempts. We find that at 20 kg, one quadruped delivered 89% of objects and a jointly trained pair delivered 90%, while when we increased to 60 kg, the pair delivered 53% versus 25% alone. We also found that object shapes greatly affect manipulation tasks, where assigning contacts explicitly raised success on a 60 kg arch from 17.5% with traditional MAPPO methods to 72.5%. Our multi-robot contact planner setup found its best completion percentage after extending the deadline from 80 to 140 seconds, which raised delivery from 62.3% to 71.8% for the original planner and from 62.4% to 74.8% when the planner penalized repeated failed contacts. We then tested recruitment by completing tasks with and without a helper. Across our evaluations, we found that recruiting a third robot increased delivery by 8.8 percentage points, while recruiting a fourth reduced it by 7.2 points. After the fourth robot joined, the first three supplied 20 N less force toward the goal, and the newcomer contributed only 12 N.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG",
+    "cs.MA"
+   ],
+   "published": "2026-12-12T03:21:23Z",
+   "updated": "2026-12-12T03:21:23Z",
+   "comment": "15 pages, 17 figures. Code: github.com/ShrishChou/QuadCoop",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "multimodal",
+    "RL",
+    "agents"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/mit.edu.png",
+     "name": "MIT",
+     "ror": "042nb2s44"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19599.jpg",
+   "thumb_w": 586,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "在 ANYmal 仿真四足机器人上研究多机器人推物协作：20 kg 时单机送达率 89%、双机联合训练 90%，60 kg 时双机 53% 对比单机 25%；显式分配接触把 60 kg 拱形物成功率从 17.5% 提升到 72.5%。",
+    "en": "Using simulated ANYmal quadrupeds, studies multi-robot pushing: pairs deliver 53% of 60 kg objects vs 25% alone, explicit contact assignment lifts arch success from 17.5% to 72.5%."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19652",
+   "title": "Reading Space, Learning Regions: Grounding and Policy Optimization for Medical Reasoning Segmentation",
+   "authors": [
+    "Yuming Chen",
+    "Tao Zhou",
+    "Yawen Huang",
+    "Yi Zhou"
+   ],
+   "abstract": "Medical reasoning segmentation requires interpreting clinical queries and delineating corresponding image regions. Our analyses reveal limited linear decodability of spatial attributes from segmentation-token representations and show that continuous losses can decrease without changing discrete spatial decisions. We propose AFFIRM-Seg, combining affinity-guided grounding with Counterfactual Spatial Policy Optimization (CSPO). AffiConn aligns contextual answer and segmentation-token representations with image features through learned affinities, producing sparse semantic and dense spatial prompts with coarse-mask supervision. CSPO models mask generation as a conditional Bernoulli policy and compares foreground and background Hard Dice rewards at each location while holding other sampled actions fixed. These counterfactual differences guide location-specific updates to AffiConn and the segmentation decoder, complementing group-relative language-policy optimization without additional segmentation-network evaluations. We further introduce ComLesion++-24K, comprising 24,017 samples from 26 public datasets with expanded coverage of challenging lesions and anatomical structures. AFFIRM-Seg achieves 47.17% Dice on ComLesion++-24K and 51.46% on U-MRG-14K, surpassing the strongest competing baseline on each dataset by 7.36 and 1.29 percentage points, respectively. Ablations support the complementary contributions of spatial grounding and policy optimization.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-12T05:02:18Z",
+   "updated": "2026-12-12T05:02:18Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM",
+    "segmentation",
+    "reasoning",
+    "multimodal"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Southeast University",
+     "ror": "04ct4d772"
+    },
+    {
+     "name": "Nanjing University of Science and Technology",
+     "ror": "00xp9wg62"
+    },
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19652.jpg",
+   "thumb_w": 640,
+   "thumb_h": 431,
+   "summary": {
+    "zh": "AFFIRM-Seg 结合 AffiConn 亲和度空间接地与 CSPO 反事实策略优化，在新建 ComLesion++-24K 上取得 47.17% Dice，在 U-MRG-14K 上达 51.46%，分别超过最强基线 7.36 和 1.29 个百分点。",
+    "en": "AFFIRM-Seg combines affinity-guided grounding (AffiConn) with Counterfactual Spatial Policy Optimization, reaching 47.17% Dice on ComLesion++-24K and 51.46% on U-MRG-14K, beating the strongest baselines by 7.36 and 1.29 points."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19654",
+   "title": "Convergence Dynamics of LLM-Augmented Reinforcement Learning",
+   "authors": [
+    "Christophe D. Hounwanou",
+    "John Emeka Eze",
+    "Yaé U. Gaba"
+   ],
+   "abstract": "Hybrid agents that pair a large language model (LLM) planner with a reinforcement learning (RL) controller can be formalized as a Goal-Augmented MDP (GA-MDP). In companion work we showed that using the LLM's per-state progress score as a bounded potential preserves the set of optimal policies, whatever the LLM's scoring errors. We study the dynamics of training that this fixed-point result leaves open. First, a generic perturbation argument shows that shaped Q-iteration with $L_\\infty$ scoring error $B$ converges at rate $γ^N$ to within $(1+γ)B/(1-γ)$ of the oracle-shaped optimum. Second, a Q-space form of the Ng-Harada-Russell shaping identity on the augmented state space shows that the true asymptotic bias is exactly $\\|\\varepsilon\\|_\\infty \\le B$, so the generic constant is pessimistic by $(1+γ)/(1-γ)$; the same identity shows that shaped value iteration is unshaped value iteration from a shifted initialization, so the error affects greedy decisions only through a transient that vanishes at rate $γ^N$. Third, under a sub-Gaussian error model with parameter $σ$, the bias is at most $σ\\sqrt{2\\log(2|\\mathcal{X}|)}$ in expectation and with high probability, which improves on the worst case exactly when $σ< B/\\sqrt{2\\log(2|\\mathcal{X}|)}$. For policy-gradient methods, potential-based LLM shaping shifts the objective by a policy-independent constant and leaves advantages and temporal-difference residuals unchanged, so its only effect passes through the critic. Exact computations on toy GA-MDPs and a structural DoorKey-6x6 model confirm every bound and the predicted crossover between the worst-case and distributional regimes.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-12T05:06:52Z",
+   "updated": "2026-12-12T05:06:52Z",
+   "comment": "26 pages, 7 figures. Companion to arXiv:2608.18008. Code: https://github.com/chrishounwanou/convergence-dynamics-llm-rl",
+   "code_url": "https://github.com/chrishounwanou/convergence-dynamics-llm-rl",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "LLM",
+    "theory",
+    "agents"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "African Institute for Mathematical Sciences (AIMS)"
+    },
+    {
+     "name": "AI Research and Innovation Nexus for Africa (AIRINA Labs)"
+    },
+    {
+     "name": "Sefako Makgatho Health Sciences University",
+     "ror": "003hsr719"
+    },
+    {
+     "name": "African Centre for Advanced Studies",
+     "ror": "036w35554"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19654.jpg",
+   "thumb_w": 601,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "分析 LLM 进度评分作为势函数增强 RL 的收敛性：shaped Q-iteration 在 $L_\\infty$ 误差 $B$ 下以 $γ^N$ 收敛至最优解的 $(1+γ)B/(1-γ)$ 内，Q-space 整形恒等式表明真实渐近偏差恰为 $\\|\\varepsilon\\|_\\infty≤B$，并在 sub-Gaussian 误差下给出高概率界。",
+    "en": "Analyzes convergence of LLM-potential-shaped RL: shaped Q-iteration converges at rate γ^N within (1+γ)B/(1-γ) of optimum, Q-space shaping shows true asymptotic bias ‖ε‖∞≤B, with sub-Gaussian high-probability bounds verified on GA-MDPs and DoorKey-6x6."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19717",
+   "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
+   "authors": [
+    "Wenqi Jia",
+    "Sian Jin",
+    "Sheng Di",
+    "Miao Yin"
+   ],
+   "abstract": "Interactive robot world models let policies be trained and evaluated without real-world interaction, but a policy is only as good as the physics of its model. Reinforcement learning (RL) post-training can optimize physical consistency, yet it is prohibitively expensive for these autoregressive models, and mostly wasted: physically critical moments are sparse, so most frames carry little signal yet cost as much as the rest. We present KeyTree, which organizes each clip's rollouts as a physics-aware prefix tree: rooted at a key moment, it generates its shared prefix once and branches only where the physical outcomes of its leaves can diverge. Rollouts share one copy of the key-value cache, and training computes and back-propagates each shared prefix once. Since sharing favors a late branch, which narrows reward spread, KeyTree decides per clip when to branch, with a speculative fork that keeps a branch only if its probes differ, and where to inject noise, with a noise head that predicts the reward-sensitive region. On a 1B-parameter DROID world model, with the same frames and scored steps as vanilla GRPO, KeyTree runs each update up to 9.0$\\times$ faster, and a policy trained in the world model post-trained by KeyTree succeeds in 65.0% of real-robot trials, against 40.0% for the same policy trained in the pretrained world model on the same tasks.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.DC",
+    "cs.LG"
+   ],
+   "published": "2026-12-12T07:03:21Z",
+   "updated": "2026-12-12T07:03:21Z",
+   "comment": "12 pages, 16 figures, 8 tables",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "RL",
+    "robotics",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "UT Arlington",
+     "ror": "019kgqr73",
+     "logo": "data/logos/uta.edu.png"
+    },
+    {
+     "name": "Temple University",
+     "ror": "00kx1jb78"
+    },
+    {
+     "name": "Argonne National Laboratory",
+     "ror": "05gvnxz63"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19717.jpg",
+   "thumb_w": 404,
+   "thumb_h": 164,
+   "summary": {
+    "zh": "KeyTree 将每条短视频的 rollout 组织成物理感知前缀树：从关键帧出发共享前缀的 KV 缓存，仅在物理结果可能分叉处分支，并用推测分叉与噪声头决定分支时机和加噪区域；在 1B 参数 DROID 世界模型上，与 vanilla GRPO 使用相同帧数和评分步数时，单次更新最高快 9.0 倍，训练出的策略在真实机器人试次中成功率为 65.0%，高于预训练世界模型策略的 40.0%。",
+    "en": "KeyTree organizes each clip's rollouts as a physics-aware prefix tree with shared KV cache, speculative branching, and a noise head; on a 1B DROID world model it runs updates up to 9.0x faster than vanilla GRPO and yields 65.0% real-robot success versus 40.0%."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19718",
+   "title": "SARA: Stepwise Advisory Agent with Counterfactual Repair Augmentation",
+   "authors": [
+    "Sang-eun Han",
+    "Dae Woong Jo",
+    "Seung-won Hwang"
+   ],
+   "abstract": "We introduce SARA (Stepwise Advisory Agent with Counterfactual Repair Augmentation), a dual-agent framework where an advisory agent repairs a failed trajectory from the base agent. Given a failed trajectory, unlike existing work identifying a failed action, SARA identifies a failed hypothesis and experiments with a repaired hypothesis. Experiment with a counterfactual rollout is successful if task succeeds, and successful experiments are stored into memory. At inference time, an advisory agent retrieves these verified experiences and provides step-level verbal feedback, requiring neither model parameters nor additional rollouts during live execution. This structure allows online learning, which is critical for training from accumulating real-world user requests. Experiments on agentic coding (AppWorld) show that SARA consistently improves task performance, while its hypothesis-based reasoning framework also transfers to spatial decision making (ALFWorld).",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12T07:06:40Z",
+   "updated": "2026-12-12T07:06:40Z",
+   "comment": "Submitted to NAACL 2027 Industry",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "reasoning",
+    "code"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/snu.ac.kr.png",
+     "name": "Seoul National University",
+     "ror": "04h9pn542"
+    },
+    {
+     "name": "KT"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19718.jpg",
+   "thumb_w": 307,
+   "thumb_h": 305,
+   "summary": {
+    "zh": "SARA 采用双智能体框架：advisory agent 从失败轨迹中定位失败的假设，并以反事实 rollout 验证修复假设，成功经验存入记忆，推理时检索这些经验提供步骤级反馈；在 AppWorld 上任务性能持续提升，并迁移到 ALFWorld。",
+    "en": "SARA is a dual-agent framework where an advisory agent identifies a failed hypothesis from a failed trajectory and repairs it via counterfactual rollouts, storing verified experiences for step-level feedback; it improves AppWorld performance and transfers to ALFWorld."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19736",
+   "title": "Light the Corners: Slot-Memories Control Information Highways over Loops",
+   "authors": [
+    "Shan Zhang",
+    "Stephen Gould",
+    "Anton van den Hengel"
+   ],
+   "abstract": "Standard Transformers process every input through a fixed-depth stack, but harder problems or complex physical dynamics may require multiple iterations to reach a solution. Looped Transformers enable this by repeatedly applying shared layers to hidden states before making a final prediction. However, plain loops lack explicit control over what information to retain or update across iterations, leading to residual-state explosion. Moreover, they lack memory to preserve information and pointers to selectively access hidden representations. In theoretical computer science, memory, pointers, and control states form the fundamental components of a Turing machine's computational configuration. Recursive computation therefore needs not simply more depth but a new model configuration. We thus propose Spinner, a looped Transformer with (1) slot-based memory, updated through a GRU to selectively retain past information and incorporate new observations; (2) pointers, which use masked cross-attention to direct memory slots toward distinct representations; and (3) controllers, which learn layer-wise residual gates to regulate information flow across loops. We instantiate Spinner in LeWorldModel (LeWM) and evaluate it on 2D and 3D control tasks (+1.5%-4.3% SR). Our method remains stable as the planning horizon increases (5-20) or the visual conditions shift (noise, brightness, object colors, and backgrounds), while the baseline LeWM degrades substantially. We further extend Spinner to large language models (LLMs), freezing the pretrained LLMs and learning only the memory updates and control states. Our method consistently improves performance across three QA benchmarks, whereas plain looping degrades performance.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12T07:50:02Z",
+   "updated": "2026-12-12T07:50:02Z",
+   "comment": "19 pages, 20 figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "world model",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Metacognition AI"
+    },
+    {
+     "logo": "data/logos/adelaide.edu.au.png",
+     "name": "Adelaide University",
+     "ror": "028g18b61"
+    },
+    {
+     "logo": "data/logos/anu.edu.au.png",
+     "name": "Australian National University",
+     "ror": "019wvm592"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19736.jpg",
+   "thumb_w": 573,
+   "thumb_h": 440,
+   "summary": {
+    "zh": " Spinner 循环 Transformer，用槽位记忆、指针和控制器三种机制来调节信息流并防止残差状态爆炸；在 2D、3D 控制任务中，它比基线 LeWM 提升 1.5%–4.3% 的成功率，在长途规划和视觉条件变化下仍保持稳定，冻结 LLM 后仅学习记忆更新和控制状态，并在三个 QA 基准上稳定改进。",
+    "en": "Spinner, a looped Transformer with slot memories, pointers, and controllers, boosts LeWM success rate by 1.5–4.3% on 2D/3D control tasks and consistently improves three QA benchmarks on frozen LLMs."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19760",
+   "title": "Towards Traceable Reasoning for MLLM-based Segmentation via Sparse Circuit Attribution",
+   "authors": [
+    "Zhenyu Lu",
+    "Liupeng Li",
+    "Haoqian Kang",
+    "Ying Luo",
+    "Ke Chen",
+    "Jinpeng Wang",
+    "Yaowei Wang"
+   ],
+   "abstract": "While Multimodal Large Language Models (MLLMs) demonstrate strong reasoning through explicit chains of thought, their textual rationales remain weakly connected to dense perception, making it difficult to determine how reasoning contributes to spatial localization. Existing reasoning segmentation methods either rely on opaque latent alignment or generate CoT rationales without an explicit link to mask prediction. We propose Spark-Seg, a traceable reasoning framework that discovers task-aware sparse circuits across selected MLLM layers. Sparse autoencoders decompose hidden states into high-dimensional sparse features, while activation-gradient attribution and gradient-weighted attention identify pathways associated with reasoning and reference-token grounding. Spark-Seg further uses circuit-tracing reinforcement learning to encourage task-relevant internal pathways beyond CoT-format supervision, jointly with segmentation losses for mask prediction. Across five benchmarks, Spark-Seg consistently matches or surpasses established methods with comparable inference cost. Controlled ablations, circuit interventions, and feature-activation and sparsification analyses, together with qualitative and efficiency analyses, support its robust performance and the functional relevance of the discovered circuits. Code is at https://github.com/ZhenyuLU-Heliodore/Spark-Seg",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.MM"
+   ],
+   "published": "2026-12-12T08:38:27Z",
+   "updated": "2026-12-12T08:38:27Z",
+   "comment": "Accepted to AAAI'27. 12pages, 8 tables, 6 figures",
+   "code_url": "https://github.com/ZhenyuLU-Heliodore/Spark-Seg",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "segmentation",
+    "reasoning",
+    "interpretability"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Pengcheng Laboratory"
+    },
+    {
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35",
+     "logo": "data/logos/cas.cn.png"
+    },
+    {
+     "name": "Harbin Institute of Technology",
+     "ror": "01yqg2h08"
+    },
+    {
+     "logo": "data/logos/meituan.com.png",
+     "name": "Meituan",
+     "ror": "0272kpg92"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19760.jpg",
+   "thumb_w": 640,
+   "thumb_h": 243,
+   "summary": {
+    "zh": "Spark-Seg 用稀疏自编码器分解 MLLM 隐藏状态，结合激活梯度归因与梯度加权注意力定位推理通路，并以电路追踪强化学习联合分割损失训练，在五个基准上达到或超过已有方法且推理成本相当。",
+    "en": "Spark-Seg decomposes MLLM hidden states via sparse autoencoders and activation-gradient attribution to locate reasoning circuits, training with circuit-tracing RL and segmentation losses; it matches or surpasses prior methods on five benchmarks at comparable inference cost."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19790",
+   "title": "Soft Order-Preserving Imitation Learning from Observations",
+   "authors": [
+    "Chenyu Wang",
+    "Tingting Long",
+    "Sheng Yue"
+   ],
+   "abstract": "In this paper, we study how to appropriately preserve expert temporal information in Imitation Learning from Observa?tion (IfO). Existing methods either overlook temporal struc?ture or impose brittle constraints based on absolute timestep synchronization or monotonic progress, potentially excluding valid correspondences under variations in execution speed or recurring motion phases. We propose ROPI, a soft order?preserving IfO method built on a regularized optimal transport framework. ROPI augments the original Wasserstein-based formulation with an inverse-difference moment to encourage relative-order-consistent matches and a structured KL regular?izer to preserve plausible asynchronous alternatives. Together, they promote relative-order preservation in complementary ways without enforcing rigid alignment. Experiments on 20 continuous-control tasks demonstrate that ROPI consistently outperforms existing methods in final performance while achieving a substantially faster convergence speed. The project page is available at https://ataraxyyeah.github.io/ROPI/.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-12T09:25:38Z",
+   "updated": "2026-12-12T09:25:38Z",
+   "comment": "Accepted at AAAI 2027. Extended version with supplementary material. Project page: https://ataraxyyeah.github.io/ROPI/",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "agents"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Sun Yat-sen University",
+     "ror": "0064kty71"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19790.jpg",
+   "thumb_w": 640,
+   "thumb_h": 308,
+   "summary": {
+    "zh": "ROPI 在 Wasserstein 最优传输基础上加入逆差矩与结构化 KL 正则，避免刚性时序同步，在 20 个连续控制任务上比现有 IfO 方法性能更好、收敛更快。",
+    "en": "ROPI adds an inverse-difference moment and structured KL regularizer to Wasserstein optimal transport, avoiding rigid timestep alignment and outperforming existing IfO methods with faster convergence across 20 continuous-control tasks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19828",
+   "title": "FlowPPO: Proximal Policy Optimization for Deterministic Flow Models",
+   "authors": [
+    "Wei Chow",
+    "Xiongwei Zhu",
+    "Lingdong Kong",
+    "XiuYu Zhang",
+    "Jingxi Duan",
+    "Xian Sun",
+    "Yingshuo Wang",
+    "Qinyi Shen",
+    "Alan Liang",
+    "Dongyue Lu",
+    "Yifei Dong",
+    "Guian Fang",
+    "Shengqiong Wu",
+    "Jiayi Lyu",
+    "Leigang Qu",
+    "Tat-Seng Chua"
+   ],
+   "abstract": "Reinforcement learning for diffusion and flow models adapts pretrained generators to human preferences while preserving fast deterministic ODE sampling. Across reinforcement learning domains, Proximal Policy Optimization works reliably because clipped probability ratios reuse rollouts across stable updates without trajectory backpropagation. However, likelihood ratio policy gradients require stochastic transition densities, whereas deterministic ODE trajectories lack transition probabilities and observe rewards only at the final image. Existing methods bypass this by injecting rollout noise, backpropagating gradients across denoising steps, or fitting local targets, causing a mismatch between training and inference, heavy memory cost, or unverified trajectory shifts. To resolve these bottlenecks, we propose FlowPPO, a deterministic alignment framework wrapping each clean latent prediction in a calibrated Gaussian surrogate for noiseless probability ratios. Along the terminal reward gradient, FlowPPO evaluates symmetric forward continuations to verify downstream gains without generator backpropagation. During optimization, coordinatewise dual clipping bounds outlier latent updates, while online microgroup synchronization refreshes early denoising states across shared parameters. Across 15 single reward and joint alignment tasks, FlowPPO consistently outperforms baselines, improving PickScore by up to 7.6%, lifting held out HPSv3 by up to 10.2% over DiffusionOPSD v2, and exceeding three human wins per loss on PickScore specialists. Wall clock comparisons under official configurations further show FlowPPO reaches baseline alignment threefold faster on SD3.5-M and cuts training compute by 68% versus full batch regeneration. Overall, FlowPPO offers a practical framework for optimizing deterministic flows without a critic.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CV"
+   ],
+   "published": "2026-12-12T10:17:58Z",
+   "updated": "2026-12-12T10:17:58Z",
+   "comment": "Project Page: https://worldbench.github.io/FlowPPO/",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "alignment",
+    "image generation",
+    "diffusion"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "Independent Researcher"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/duke.edu.png",
+     "name": "Duke University",
+     "ror": "00py81415"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "University of California, Berkeley",
+     "ror": "01an7q238"
+    },
+    {
+     "logo": "data/logos/cityu.edu.hk.png",
+     "name": "City University of Hong Kong",
+     "ror": "03q8dnn23"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    },
+    {
+     "logo": "data/logos/ox.ac.uk.png",
+     "name": "University of Oxford",
+     "ror": "052gg0110"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19828.jpg",
+   "thumb_w": 640,
+   "thumb_h": 204,
+   "summary": {
+    "zh": "FlowPPO 用校准高斯代理构造确定性 flow 模型的无噪概率比，并以对称前向延续验证终端奖励，在 15 项对齐任务上 PickScore 提升至多 7.6%、HPSv3 提升至多 10.2%，且无需 critic、训练算力降 68%。",
+    "en": "FlowPPO aligns deterministic flow models via calibrated Gaussian surrogates, symmetric forward continuations, and dual clipping, improving PickScore by 7.6% and HPSv3 by 10.2% without a critic."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19853",
+   "title": "APEX: Adaptively Balancing Off-Policy Guidance and On-Policy Exploration for LLM Reasoning",
+   "authors": [
+    "Yuchen Wang",
+    "Zikang Zhang",
+    "Duo Xu",
+    "Kunpeng Xu",
+    "Qihui Zhu",
+    "Wei Huang",
+    "Siying Wu",
+    "Caihong Cheng",
+    "Xin He",
+    "Yang Yang",
+    "Guanjun Jiang",
+    "Xiaoyan Sun"
+   ],
+   "abstract": "In post-training large language models (LLMs), supervised fine-tuning (SFT) provides expert guidance but can overfit, while reinforcement learning (RL) enables exploration but often suffers from cold-start and sparse-reward issues. Although combining SFT with RL is intuitive, naively mixing off-policy expert data into on-policy RL can induce distribution shift and destabilize optimization. We propose APEX, a framework that harmonizes off-policy guidance and on-policy exploration via a Cognitive State Awareness mechanism. Specifically, APEX leverages a perplexity-based Student's $t$-test to compare the sequence-level perplexity distributions of on-policy generations against candidate offline data. This comparison diagnoses whether failures reflect sampling stochasticity or missing knowledge. Guided by this diagnosis, APEX adaptively gates GRPO optimization and modulates SFT supervision. The framework preferentially selects offline samples that are statistically consistent with the current on-policy distribution to guide RL updates, while filtering out high-shift data and verifiably incorrect samples that could destabilize training. APEX also uses a dynamically weighted SFT loss when needed. Extensive experiments show that APEX improves over SFT-then-RL by +7.10 points in average pass@1 on six math benchmarks and by +15.50 points on three general reasoning benchmarks.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-12T11:03:43Z",
+   "updated": "2026-12-12T11:03:43Z",
+   "comment": "12 pages, 3 figures, 4 tables. Published in Findings of EMNLP 2026",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "RL",
+    "math"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
+    },
+    {
+     "name": "Hefei Comprehensive National Science Center"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19853.jpg",
+   "thumb_w": 640,
+   "thumb_h": 291,
+   "summary": {
+    "zh": "APEX 用基于困惑度的 Student's t 检验比较 on-policy 生成与离线数据的序列困惑度分布，诊断失败源于采样随机性还是知识缺失，据此自适应门控 GRPO 并调节 SFT 监督，在六个数学基准上平均 pass@1 比 SFT-then-RL 提升 7.10 分，三个通用推理基准提升 15.50 分。",
+    "en": "APEX uses a perplexity-based Student's t-test to compare on-policy generations with offline data, diagnosing failure causes and adaptively gating GRPO and SFT supervision; it beats SFT-then-RL by +7.10 pass@1 on six math benchmarks and +15.50 on three general reasoning benchmarks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19899",
+   "title": "How Much Diversity Is Enough? Behavioral Saturation in Reinforcement Learning for Driving Tasks",
+   "authors": [
+    "Yanki Evliyaoglu",
+    "Yildiray Yildiz"
+   ],
+   "abstract": "Unsupervised skill discovery learns diverse behaviors without task rewards, but increasing the number of skills need not yield proportionate gains in behavioral diversity or task performance. We propose a post-training method for assessing behavioral redundancy and examining how behavioral diversity changes with skill-library size. Each rollout is summarized by a vector of driving descriptors, and differences between skills are measured using maximum mean discrepancy (MMD) between the distributions of these vectors. We group skills into behavioral families using average-linkage hierarchical clustering and a similarity threshold calculated from repeated comparisons between subsets of each skill's rollouts. The number of families is therefore an output of the analysis rather than a predefined input. Across 80 independently trained DIAYN libraries in a simulated highway-merging scenario, the mean family count increases from 12.98 to 13.48 as library size increases from 24 to 32 skills, indicating diminishing growth in measured behavioral diversity. This pattern, termed behavioral saturation, persists when we vary the clustering threshold or use common normalization parameters and MMD kernel bandwidth across libraries. Descriptor choice affects the family counts and apparent onset of saturation. Retaining one representative skill from each family yields smaller libraries with high average task completion rates under hierarchical reinforcement learning, without modifying the retained skills. Separately, independently trained four-skill libraries achieve a mean task completion rate of 96.4%, showing that a small skill library can suffice for the evaluated merging task.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-12T12:04:49Z",
+   "updated": "2026-12-12T12:04:49Z",
+   "comment": "8 pages, 7 figures",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "driving",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Bilkent University"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19899.jpg",
+   "thumb_w": 559,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "用驾驶描述符向量与MMD后训练评估技能库的行为冗余：在80个DIAYN技能库的高速公路汇入场景中，技能数从24增至32时行为家族数仅由12.98升至13.48，呈现行为饱和；每家族保留一个代表性技能可得到小而高完成率的技能库，4技能独立训练库平均完成率达96.4%。",
+    "en": "A post-training MMD-based analysis of DIAYN skill libraries in highway merging shows behavioral saturation: families grow only from 12.98 to 13.48 as skills go from 24 to 32, and 4-skill libraries reach 96.4% task completion."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19939",
+   "title": "A Hyper-Metaheuristic for Vehicle Routing Problem with Drones",
+   "authors": [
+    "Shuo He",
+    "Jose Escribano",
+    "Panagiotis Angeloudis"
+   ],
+   "abstract": "Vehicle Routing Problems with Drones (VRP-D) optimize routing plans for both trucks and drones in a synchronized manner, creating a strongly coupled decision space that is difficult to perform more efficient searches at practical scales within strict time budgets for heuristic and metaheuristic algorithms. This paper proposes a hyper-metaheuristic that augments Adaptive Large Neighborhood Search (ALNS) with deep reinforcement learning (DRL) to adaptively control the search process during optimization. The selection procedure for ALNS hyper-parameters is modeled as a reinforcement learning process. Specifically, the state space covers the information of search progress, solution quality and truck-drone awareness features, the agent composed of Double Branching Dueling Deep Q-Network (DQN) with learnable branch weights is responsible for selecting a multi-discrete action, and the stage-aware exponential reward function shapes cost reduction feedback for better convergence. The computational analysis indicates that RL-enhanced ALNS outperforms vanilla ALNS and other baseline algorithms, with the incorporation of truck-drone awareness information producing the largest cost reduction across different instance scales under a strict time budget. Additionally, a case study and sensitivity analysis based on the London road network further demonstrates algorithmic improvements and sensitivity trends with respect to drone speed and endurance.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "math.OC"
+   ],
+   "published": "2026-12-12T13:07:33Z",
+   "updated": "2026-12-12T13:07:33Z",
+   "comment": "8 pages, 7 figures, accepted for publication in the proceedings of The 29th IEEE International Conference on Intelligent Transportation Systems (IEEE ITSC 2026)",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "math",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/imperial.ac.uk.png",
+     "name": "Imperial College London",
+     "ror": "041kmwe10"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19939.jpg",
+   "thumb_w": 419,
+   "thumb_h": 268,
+   "summary": {
+    "zh": "Hyper-metaheuristic 把 ALNS 的超参数选择建模为强化学习过程，用带可学习分支权重的双分支 Dueling DQN 与阶段感知指数奖励自适应控制搜索，在严格时间预算下相比 vanilla ALNS 等基线取得更低成本。",
+    "en": "A hyper-metaheuristic models ALNS hyperparameter selection as reinforcement learning, using a Double Branching Dueling DQN with stage-aware exponential rewards, outperforming vanilla ALNS and baselines under strict time budgets."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19987",
+   "title": "DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding",
+   "authors": [
+    "Wenyu Ruan",
+    "Hao Yan",
+    "Yuyi Zhang",
+    "Xiaojin Zhang",
+    "Minghui Liao",
+    "Yuliang Liu",
+    "Wei Chen",
+    "Xiang Bai"
+   ],
+   "abstract": "OCR-free multi-page document question answering requires a model to both route evidence across pages and ground answers to fine-grained visual regions. Existing post-training methods for this setting often rely on question-answer supervision or teacher-distilled reasoning traces, which are costly to obtain and may transfer poorly beyond the training task. We propose DocRLVR, a self-supervised reinforcement learning framework that derives verifiable rewards directly from unlabeled document images. Instead of using VQA labels, DocRLVR constructs structure-induced training episodes from intrinsic document regularities and optimizes the model with deterministic verifiers. Experiments on five vision-language backbones and five multi-page document VQA benchmarks show that DocRLVR consistently improves downstream performance using only 2k unlabeled training documents. Further analysis shows that DocRLVR improves both cross-page reasoning and fine-grained grounding, and transfers better out of domain than several QA-centered post-training baselines.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12T14:17:25Z",
+   "updated": "2026-12-12T14:17:25Z",
+   "comment": "24 pages, 9 figures, 8 tables, including appendix. Code: https://github.com/yzqcn5b4sb-cloud/DocRLVR",
+   "code_url": "https://github.com/yzqcn5b4sb-cloud/DocRLVR",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "RL",
+    "VLM",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Huazhong University of Science and Technology",
+     "ror": "00p991c53"
+    },
+    {
+     "logo": "data/logos/huawei.com.png",
+     "name": "Huawei"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19987.jpg",
+   "thumb_w": 640,
+   "thumb_h": 298,
+   "summary": {
+    "zh": "DocRLVR 从无标注文档图像的内在结构规律构造可验证的训练回合，用确定性验证器做自监督强化学习，在五个多页文档 VQA 基准上仅用 2k 无标注文档即持续提升性能并更好地跨域迁移。",
+    "en": "DocRLVR builds verifiable training episodes from intrinsic document regularities and optimizes models with deterministic verifiers, improving five multi-page document VQA benchmarks with only 2k unlabeled documents and transferring better out of domain."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19990",
+   "title": "Can Video Generation Models Really Learn to Reason?",
+   "authors": [
+    "Hongji Chen",
+    "Jingqi Tong",
+    "Hangcheng Li",
+    "Mingzhe Li",
+    "Yurong Mou",
+    "Yongzhuo Yang",
+    "Haowei Zhang",
+    "Zile Wang",
+    "Zhide Xie",
+    "Shenling Qiu",
+    "Ke Chen",
+    "Xiaomeng Hu",
+    "Chenglin Li",
+    "Shihan Dou",
+    "Hokin Deng",
+    "Yining Zheng",
+    "Tsung-Yi Ho",
+    "Jun Zhao",
+    "Xinchi Chen"
+   ],
+   "abstract": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-training, or do they merely fit familiar task patterns? To answer this, we build VideoGym to train and evaluate models across seven generalization levels. It verifies the full video frame by frame, measuring generalization from trained tasks to combined rules, new tasks in the same categories, and another benchmark. Across these levels, tested base models can hardly complete our reasoning tasks, scoring near zero; post-trained models improve only within familiar task patterns and drop near zero on unseen tasks and on combined rules, even when each rule is mastered alone. The same generalization boundary holds across different model backbones, training sets, and SFT or RLVR post-training. Thus, current video generation models cannot really learn to reason through post-training alone: they replay familiar task patterns and remain visual renderers. Because standard video pretraining mainly teaches models to render described scenes rather than work out unknown solutions, our results suggest that building visual reasoners will likely require large-scale pretraining on visual reasoning tasks.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-12T14:21:14Z",
+   "updated": "2026-12-12T14:21:14Z",
+   "comment": "33 pages, 7 figures, 31 tables. Project page: https://videogym.github.io/VideoGym/, Code: https://github.com/VideoGym/VideoGym",
+   "code_url": "https://github.com/VideoGym/VideoGym",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "video generation",
+    "reasoning",
+    "benchmark",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "logo": "data/logos/sii.edu.cn.png",
+     "name": "Shanghai Innovation Institute",
+     "ror": "01fatbw66"
+    },
+    {
+     "name": "OpenMOSS Team"
+    },
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19990.jpg",
+   "thumb_w": 640,
+   "thumb_h": 289,
+   "summary": {
+    "zh": "构建 VideoGym 在七个泛化层级上逐帧验证视频生成模型的推理能力：基座模型得分近零，经 SFT 或 RLVR 后训练后仅在熟悉任务模式上提升，未见任务与规则组合上仍近零。",
+    "en": "VideoGym evaluates video generation models across seven generalization levels, showing base models score near zero and SFT or RLVR post-training only helps within familiar task patterns, failing on unseen tasks and rule combinations."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.19992",
+   "title": "Navigating the Tropics with a Certificate: Sustainable-Rate Shields for Max-Plus Reinforcement Learning",
+   "authors": [
+    "Boussad Addad"
+   ],
+   "abstract": "Max-plus reinforcement learning trains schedulers for repetitive discrete event systems on an exact switched max-plus linear simulator, and on repetitive job shops with due dates it beats a one-round model-predictive controller (MPC) without search at decision time. Nothing in training, however, stops a policy from repeatedly choosing schedules longer than the demand period, so that the backlog grows without bound. We show that the max-plus structure also provides a certificate against this failure. Using Karp's maximum cycle mean and a Kleene star, we compute for each instance a set S of modes and a vector v such that any switching within S keeps every completion date below the envelope nT_c+v+W, with T_c equal to the demand period whenever possible. An envelope shield checks each proposed schedule with one simulated round, resamples from the policy if needed and otherwise falls back to the best mode of S. For any controller, the envelope then holds at every round as long as realized durations do not exceed the certified ones. On 3x3 to 10x5 shops, a certificate at the demand period exists for 62% of the 3x3 instances and for all larger ones. How often a method leaves the envelope predicts how much the shield lowers its cost (Spearman rho=-0.92). Dispatching rules leave it in 33-61% of rounds and become 39-82% cheaper once shielded. The learned policy leaves it in at most 2.1% of rounds, so certification changes its cost by only -4.6% to +0.5%. The certified policy is 8-56% cheaper than the certified MPC and decides in 0.2-0.5 ms instead of 15-20 ms. With random durations, widening the envelope by one period removes the violations of the policy and the MPC but cancels most of the repair of the rules, which suggests testing against a tight envelope while certifying a wide one.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.FL"
+   ],
+   "published": "2026-12-12T14:22:23Z",
+   "updated": "2026-12-12T14:22:23Z",
+   "comment": "15 pages",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "theory",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.19992.jpg",
+   "thumb_w": 395,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "利用 Karp 最大周期均值与 Kleene star 为每个 max-plus RL 调度实例计算模态集合 S 和偏差向量 v，构建包络盾牌检查每轮调度，保证完成日期不超过 nT_c+v+W；在 3x3 至 10x5 车间上，带证书策略比带证书 MPC 便宜 8-56%，决策仅需 0.2-0.5 ms。",
+    "en": "Using Karp's maximum cycle mean and a Kleene star, an envelope shield certifies max-plus RL schedule modes so completion dates stay bounded; certified policies beat certified MPC by 8-56% in cost at 0.2-0.5 ms per decision."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.20059",
+   "title": "Optimal Model-Free Sample Complexity for Time-Homogeneous MDPs",
+   "authors": [
+    "Chenyu Lu",
+    "Zijun Chen",
+    "Zihan Zhang"
+   ],
+   "abstract": "We study the sample complexity of model-free algorithms for time-homogeneous Markov decision processes (MDPs) with a generative model. Specifically, we consider tabular MDPs with $S$ states and $A$ actions. For $γ$-discounted MDPs, we design an algorithm that returns an $\\varepsilon$-optimal stationary policy with high probability using $\\widetilde{O}(SAH^3/\\varepsilon^2)$ samples and $O(SA\\log(2H))$ memory cost, where $H=(1-γ)^{-1}$. For weakly communicating average-reward MDPs, we obtain the same guarantee using $\\widetilde{O}(SA\\operatorname{span}(h^*)/\\varepsilon^2)$ samples and $O(SA\\log(2\\operatorname{span}(h^*)/\\varepsilon))$ space, where $h^*$ is an optimal bias with $\\operatorname{span}(h^*)\\ge1$. Both sample complexity bounds match those of model-based algorithms up to logarithmic factors. Our method is based on value iteration with dyadic scheduling both across and within epochs. Across epochs, we refine the approximation to the optimal value function, with the error tolerance halved between successive epochs. Within each epoch, we maintain value snapshots at dyadic scales and reuse estimates of their differences across iterations, requiring only $O(SA\\log(2H))$ memory. A slow update scheme limits changes in the value iterates, reducing the sample cost of estimating differences over short intervals. By controlling both the accumulated estimation error and its variation, we establish a performance guarantee for the returned stationary policy.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "stat.ML"
+   ],
+   "published": "2026-12-12T15:44:03Z",
+   "updated": "2026-12-12T15:44:03Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "theory",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20059.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "zh": "针对时间齐次表格 MDP，设计基于 dyadic 调度的 value iteration 无模型算法，以 O(SAH^3/ε^2) 样本和 O(SA log(2H)) 内存达到 ε-最优平稳策略，样本复杂度与 model-based 算法在对数因子内持平。",
+    "en": "A value iteration algorithm with dyadic scheduling across and within epochs achieves O(SAH^3/ε^2) sample and O(SA log(2H)) memory complexity for ε-optimal stationary policies, matching model-based bounds up to log factors."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.20085",
+   "title": "Online Habit Compilation with Sublinear Epistemic Wakeups under Non-Stationary Dynamics",
+   "authors": [
+    "Shiqi Cao"
+   ],
+   "abstract": "Querying a large language model (LLM) at every embodied step incurs multi-second latency and linear token cost on repetitive routines, while frozen fast policies or single-signal deferral gates fail under unseen hazards or silent reward reversals. We present HabitController, a zero-pretraining online CPU habit compiler (0.03-0.05 ms median local step; 0.91-1.11 ms with rehearsal). It pairs Sherman-Morrison epistemic gating and an expanding 2-layer tanh MLP with an asymmetric outcome-shortfall predictor that triggers directional rank-1 eligibility-trace covariance inflation and localized replay decay on unexpected outcomes or hazards. Under covariance updates on completed wakeups, we give worst-case failure bounds for pure state-novelty and pure post-hoc gates (Proposition 1) and separate i.i.d. slip denoising from deterministic bias ceilings (Proposition 2). Directional rank-1 inflation bounds epistemic-exceedance wakeups $N_{\\text{epi}}(T)$ by $[d\\log(1+T/(dλ))+ML\\log(1+T/λ)]/\\log(1+τ_{\\text{epi}}^2)$, which is $o(T)$ when $(d+ML)\\log T=o(T)$, whereas isotropic resets force $Ω(Md)$ orthogonal re-wakeups (Theorem 1); periodic stagnation caps remain $Θ(T)$. Across 870 live-LM runs (123,872 calls) on qwen4-35b-a3b and qwen3.5-9b, HabitController on 10-seed MiniGrid (35B) cuts calls by 70.3% (trading 9.7 pp overall success vs. Always-LLM). It raises hidden pad-reversal success from 0.0% to 72.5% ($p_{\\text{Holm}}=0.014$) over ThriftyDAgger-style, Epi+FailMem, and kNN Cache, and lowers P5 return calls from 42.5% (Dual-Global) to 15.0%. Under slow-thinking Crafter drift, it cuts LM wait by 59.9% and leads equal-rate baselines in mean post-drift achievements on 8-9/10 seeds ($p_{\\text{Holm}}\\ge0.211$).",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-12T16:10:59Z",
+   "updated": "2026-12-12T16:10:59Z",
+   "comment": "16 pages, 4 figures, 10 tables. Code available at https://github.com/KonmaKanSinPack/mine-ai-mcp",
+   "code_url": "https://github.com/KonmaKanSinPack/mine-ai-mcp",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "embodied",
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cityu.edu.hk.png",
+     "name": "City University of Hong Kong",
+     "ror": "03q8dnn23"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20085.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440
+  },
+  {
+   "id": "2612.20094",
+   "title": "Xatu: Robust One-Turn Search and Two-Scale Adaptation for Best-of-Three Pokémon VGC",
+   "authors": [
+    "Xin Li"
+   ],
+   "abstract": "Many competitive settings pit the same two players against each other repeatedly, both within a short match series and across rematches on an online ladder. We study how far a lightweight agent can go in Pokémon VGC, a simultaneous-move, stochastic, imperfect-information doubles game played in best-of-three (Bo3) sets, where existing strong agents train for hundreds of GPU-hours and treat every game independently. Our agent, Xatu, pairs a small policy cloned from human Bo3 games (1.4 GPU-hours on a single consumer GPU) with two lightweight laptop-CPU mechanisms: (1) a robust one-turn matrix-game search that anchors choices to the cloned prior while guarding against the opponent's worst plausible reply--carrying a formal safe-exploitation guarantee--and (2) two-scale adaptation that tracks opponent behavior and hidden parameters across both games of a set and repeated matches. In controlled multi-team evaluations, Xatu outperforms classical game-theoretic baselines (Pure Nash equilibrium and Restricted Nash Response) as well as ablations without cover or adaptation, and a domain-independent noisy matrix-game benchmark reproduces the same ranking outside Pokémon. On the public ranked ladder, our pre-registered 225-set runs on fresh accounts reached the top 1% of ranked accounts, with our final configuration winning 75.6% of its sets. Against six invited tournament experts up to a World Championships top-8 finisher, our frozen agent won 12 of 18 mirror sets and every three-set series.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.GT",
+    "cs.LG",
+    "cs.MA"
+   ],
+   "published": "2026-12-12T16:18:29Z",
+   "updated": "2026-12-12T16:18:29Z",
+   "comment": "13 pages (7-page main paper + references and appendices), 5 figures, 15 tables",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.20094.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440
+  },
+  {
+   "id": "2612.20130",
+   "title": "Probe-Guided Reinforcement Learning for Vision-Language Models",
+   "authors": [
+    "Sathwik Reddy",
+    "Arihant Rastogi",
+    "Hari Aakash K",
+    "Khai-Nguyen Nguyen",
+    "Ponnurangam Kumaraguru",
+    "Chirag Agarwal"
+   ],
+   "abstract": "Vision-language models (VLMs) frequently hallucinate, generating objects, attributes, and relations that are not grounded in the input image. Although reinforcement learning (RL) has emerged as a promising mitigation strategy, existing methods rely on costly external reward signals, such as LLM judges, object detectors, or human annotations, that typically only score responses globally. In this work, we introduce SPIRO (Self-Probe Internal Reward Optimisation), a novel framework that trains lightweight probes on a frozen model's activations and uses them as token-span rewards for RL fine-tuning via Group Relative Policy Optimization (GRPO). On average across five VLMs from three model families, we show that SPIRO is highly effective and generalizable, where it reduces hallucinations by 37.14% on MSCOCO. Furthermore, it demonstrates strong cross-dataset generalization, achieving an average hallucination reduction of 32.23% on out-of-distribution images from DOCCI. We also show that probes trained on MSCOCO transfer seamlessly as reward models when RL fine-tuning on DOCCI and Open Images, yielding a 42.59% and 41.14% reduction in hallucinations respectively. Notably, SPIRO achieves these results using only 1,200 images and 300 training steps, offering a highly data and compute-efficient framework that outperforms existing mitigation techniques. Beyond image captioning, SPIRO extends to visual question-answering tasks, significantly improving the reliability of object existence predictions and multimodal reasoning. To our knowledge, SPIRO is the first framework to repurpose interpretability probes as intrinsic RL rewards, establishing a highly efficient new paradigm for grounding large vision-language models.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-12-12T17:16:36Z",
+   "updated": "2026-12-12T17:16:36Z",
+   "comment": "24 pages",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/virginia.edu.png",
+     "name": "University of Virginia",
+     "ror": "0153tk833"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20130.jpg",
+   "thumb_w": 640,
+   "thumb_h": 291
+  },
+  {
+   "id": "2612.20142",
+   "title": "Look Before You Answer: Active Evidence Seeking for Multi-Video, Multi-Stream Reasoning",
+   "authors": [
+    "Yuanhao Zou",
+    "Benjamin Planche",
+    "Zhongpai Gao",
+    "Chaoyi Zhou",
+    "Sihan Lyu",
+    "Anwesa Choudhuri",
+    "Meng Zheng",
+    "Terrence Chen",
+    "Chen Chen",
+    "Ziyan Wu"
+   ],
+   "abstract": "Multimodal large language models (MLLMs) have made rapid progress in video semantic understanding, yet real-world scenes are often recorded as multiple videos, each with multiple streams from different cameras and sensors (e.g., RGB, thermal and depth), and only a few frames carry the evidence that a question requires. A model must therefore actively seek the evidence by choosing which video, stream and moment to look at. To evaluate this ability, we build HayStream, a benchmark of 974 questions in four tasks, each asked over a haystack of 100 to 1,000 frames in which the evidence can lie in any stream with look-alike scenes; we evaluate both answer accuracy and evidence recall. We further propose Evi-Seeker, an agent that skims thumbnails of every stream, plans which evidence to look for, calls a tool to inspect one stream at full resolution, and verifies each observation, correcting its search until it has enough evidence to answer. It is trained with reinforcement learning under evidence rewards, which reward a correct answer in proportion to the evidence found. On HayStream, Evi-Seeker raises the joint score of answer accuracy and evidence recall over its baselines by 20.2% to 45.6% at haystack size 1,000 and performs comparably to proprietary MLLMs; on external cross-video benchmarks, it outperforms the previous state of the art.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-12T17:38:31Z",
+   "updated": "2026-12-12T17:38:31Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ucf.edu.png",
+     "name": "University of Central Florida",
+     "ror": "036nfer12"
+    },
+    {
+     "name": "Clemson University",
+     "ror": "037s24f05"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20142.jpg",
+   "thumb_w": 640,
+   "thumb_h": 210
+  },
+  {
+   "id": "2612.20154",
+   "title": "CoTAG: Post-Training Visual Autoregressive Models in Native Code Space",
+   "authors": [
+    "Chao Tang",
+    "Ye Tian",
+    "Qingyu Shi",
+    "Yueyi Sun",
+    "Tian Ye",
+    "Jianzong Wu",
+    "Wanggui He",
+    "Mushui Liu",
+    "Aixi Zhang",
+    "Jason Li",
+    "Hao Jiang",
+    "Yunhai Tong"
+   ],
+   "abstract": "Post-training an autoregressive (AR) image generator with reinforcement learning currently requires decoding every sampled rollout into pixels for evaluation by a pixel-space reward model. This rendering step dominates the training loop, requires dedicated serving infrastructure alongside the trainer, and evaluates a stochastic reconstruction rather than the policy's exact output. As post-training scales toward industrial deployment, this dependency becomes increasingly restrictive, underscoring the need for a render-free post-training paradigm. To overcome this bottleneck, we leverage the model's native generative interface: since the policy outputs a discrete sequence of visual codes, structurally identical to text tokens, rewards can be defined directly in this space, closing the training loop without pixel decoding. We term the resulting framework CoTAG (Code-space Training for Autoregressive Generation models). First, we introduce Code-Space GRPO, which replaces pixel-space evaluators with code-space reward models distilled once from rollout data. Our rank-fidelity analysis reveals three key properties that make code-space evaluation uniquely suited for group-relative optimization: rendering-noise elimination, feedback consistency, and a GRPO-complementary error structure. Building on the efficiency of code-space training, we further propose Code-Space MOPD, a multi-teacher on-policy distillation pipeline that fuses reward-specific specialists into a single student via per-token online policy distillation. Experiments on five benchmarks show that Code-Space GRPO matches or surpasses its pixel-space equivalent while fully removing the rendering bottleneck, and that Code-Space MOPD delivers balanced gains across all dimensions by distilling three different reward signals directly in the code space.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-12T17:56:21Z",
+   "updated": "2026-12-12T17:56:21Z",
+   "comment": "Project page available at https://tangc03.github.io/CoTAG.github.io/ . Code available at https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG",
+   "code_url": "https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20154.jpg",
+   "thumb_w": 640,
+   "thumb_h": 301
+  },
+  {
+   "id": "2612.20165",
+   "title": "Inverse Reinforcement Learning under State Abstractions",
+   "authors": [
+    "Alperen Tercan",
+    "Mohamad Louai Shehab",
+    "Necmiye Ozay"
+   ],
+   "abstract": "We study inverse reinforcement learning (IRL) when the expert's demonstrations are available only at the level of an abstract Markov decision process (MDP) obtained by state aggregation of a high-fidelity concrete MDP. This setting arises naturally when an expert operates in a low-fidelity simulator, while the goal is to recover a reward on the full concrete state space. Within the maximum-entropy IRL framework, we define the lifted abstract feasible reward set: the set of all concrete rewards obtained by lifting rewards consistent with the abstract expert policy. We then analyze the distance from the true concrete reward to this lifted set. Under exact model-irrelevance abstractions, the distance is zero; under approximate model-irrelevance, we derive explicit bounds in terms of the abstraction quality parameters. We further show how these distance bounds yield suboptimality bounds for planning with lifted abstract rewards rather than the true concrete reward. For comparison, we also establish a maximum-entropy analogue of classical abstraction suboptimality bounds. Finally, experiments on randomly generated MDPs confirm the theory and show that a minimum-span reward heuristic performs well in practice.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-12T18:18:22Z",
+   "updated": "2026-12-12T18:18:22Z",
+   "comment": "CDC 2026",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "imitation",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/umich.edu.png",
+     "name": "University of Michigan",
+     "ror": "00jmfr291"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20165.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440
+  },
+  {
+   "id": "2612.20170",
+   "title": "TrickDog: Learning Quadrupedal Skateboarding Tricks via Interaction-Gated Reference Progress",
+   "authors": [
+    "Kyungeon Byeon",
+    "Jinhwan Huhr",
+    "Yoonsang Lee"
+   ],
+   "abstract": "We aim to enable a quadrupedal robot to perform skateboarding tricks such as manuals, beyond basic maneuvers such as glide and push. Since tricks require poses and contacts in a prescribed order that is hard to specify through rewards alone, we imitate the pose and contact patterns of reference motions. In standard motion imitation, however, brief contact transitions can be diluted in a weighted sum of rewards, and the reference can advance even when contacts are wrong. We hypothesize that using whether each foot's contact target and the board state match the reference as an additional progress condition reproduces the required contact patterns and board states more accurately, and that this condition can be estimated from proprioception alone for real-world deployment. Our framework (1) obtains references from generated videos of skateboarding dogs, (2) gates reference progress with an interaction gate on contact targets and board state, and (3) estimates this gate on the real robot with GateNet as a continuous gate, with two-step training that fine-tunes the policy to the estimate. In simulation, time-based progress reproduced 21.5% of reference ground contacts, versus 98.7% for ours. On a real Unitree A1, both the continuous gate and two-step training were needed for stable push, and the robot performed glide, push, tail manual, and nose manual without foot contact sensors or external sensing.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-12T18:28:53Z",
+   "updated": "2026-12-12T18:28:53Z",
+   "comment": "Project page: https://cgrhyu.github.io/publications/2027-trickdog.html",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "locomotion"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Hanyang University",
+     "ror": "046865y68"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20170.jpg",
+   "thumb_w": 640,
+   "thumb_h": 285
+  },
+  {
+   "id": "2612.20272",
+   "title": "Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models",
+   "authors": [
+    "Dan Haramati",
+    "Chandradithya S Jonnalagadda",
+    "Akhil Bagaria",
+    "George Konidaris"
+   ],
+   "abstract": "World Models enable counterfactual reasoning and planning but struggle in long horizon tasks because prediction errors compound over the horizon. Temporal abstraction can mitigate these errors by simply requiring fewer consecutive predictions for a given horizon. We propose a Temporally-extended Latent Action World Model (Te-LAWM) and present a hierarchical model-based framework for goal-conditioned reinforcement learning that leverages it to generate subgoals for a value-based model-free policy. Our temporally-extended latent action model learns a multi-step action abstraction, a multi-step dynamics model conditioned on these abstract actions (the Te-LAWM), and a prior policy over the actions within a single objective. Subgoal planning is done by rolling out the prior policy within the Te-LAWM. We study the capabilities of our framework compared to representative model-based and model-free approaches for solving long-horizon tasks. Our approach matches or outperforms baselines in a variety of navigation and manipulation tasks, and does so by a large margin in long-horizon tasks that require stitching. Ablations show that autoregressive subgoal generation allows the agent to stitch together experience from different trajectories, and that temporal action abstraction is essential for scaling world model predictions to long horizons and large action spaces.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-12T22:07:43Z",
+   "updated": "2026-12-12T22:07:43Z",
+   "comment": "Code: https://github.com/DanHrmti/TeLAWM",
+   "code_url": "https://github.com/DanHrmti/TeLAWM",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "world model",
+    "manipulation",
+    "RL",
+    "navigation"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/brown.edu.png",
+     "name": "Brown University",
+     "ror": "05gq02987"
+    },
+    {
+     "logo": "data/logos/amazon.com.png",
+     "name": "Amazon"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20272.jpg",
+   "thumb_w": 597,
+   "thumb_h": 440
+  },
+  {
+   "id": "2612.20324",
+   "title": "Why Use Rollouts Only Once? Encore: Efficient On-Policy Distillation with Anchored Rollout Reuse",
+   "authors": [
+    "Yu Fei",
+    "Simin Fan",
+    "Genglin Liu",
+    "Feng Yao",
+    "Jingbo Shang",
+    "Sameer Singh"
+   ],
+   "abstract": "On-policy distillation (OPD) is an effective way to transfer the capabilities of a large language model to a smaller one: the student model is trained on its own rollouts, with the teacher scoring every token. Existing OPD methods sample a fresh batch of rollouts for every update and use it only once. As a result, sampling and teacher scoring take most of the training time. Does a rollout have to be discarded \\emph{only} after one update? We propose Encore, a drop-in speed-up for OPD that reuses each batch for several passes. Since each reused pass moves the student further from the rollouts it trains on, Encore clips the importance ratio between the current student and the one that sampled the batch, as in PPO, to keep the two close. Across OPD and several of its variants on two 1.7B students, Encore with 2 to 8 passes trains up to 4.4x faster and matches the accuracy of single-pass training on three math benchmarks. Simply repeating the standard update on the same batch overshoots instead: the response length swings and accuracy degrades. We then investigate why OPD tolerates reuse so well, and find that its gradients agree across batches (cosine 0.98 at the start of training, and well above RL throughout), so another pass over a batch does much of the work of a fresh one. In RL with a verifiable reward, this agreement is missing, and Encore loses half or more of the gain of single-pass training. Our findings motivate a closer study of the learning dynamics of OPD and RL, and more effective use of model rollouts.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-13T00:26:52Z",
+   "updated": "2026-12-13T00:26:52Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/uci.edu.png",
+     "name": "UC Irvine",
+     "ror": "04gyf1771"
+    },
+    {
+     "logo": "data/logos/epfl.ch.png",
+     "name": "EPFL",
+     "ror": "02s376052"
+    },
+    {
+     "name": "UCLA"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20324.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440
+  },
+  {
+   "id": "2612.20363",
+   "title": "REACH: Trust-Weighted Sensor Fusion through Reachability Estimation for Robust Robot Policy Learning",
+   "authors": [
+    "Prajwal Koirala",
+    "Mark Campbell"
+   ],
+   "abstract": "Learning robot policies from offline datasets increasingly relies on multimodal observations such as multiple RGB cameras and depth sensors. While multimodal sensing has the potential to improve robustness, existing fusion mechanisms often become overly dependent on particular modalities or structurally privileged components, leading to brittle behavior when sensors become unavailable or corrupted at deployment. We present \\emph{REACH}, a representation-learning framework for multimodal offline robot learning that estimates sensor trust through goal-conditioned reachability. REACH learns modality-specific latent representations using reachability and dynamics objectives, and performs deployment-time fusion by weighting each candidate latent according to its estimated dynamic consistency with previously observed trajectories. Experiments on multimodal robotic manipulation tasks demonstrate that REACH matches or exceeds baselines under nominal sensing conditions while providing substantially improved robustness to missing and corrupted sensor observations. To facilitate future research, we also release a benchmark and baseline implementations for evaluating multimodal sensor fusion in offline robot learning.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-13T02:18:01Z",
+   "updated": "2026-12-13T02:18:01Z",
+   "comment": "AAAI 2027",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "manipulation",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cornell.edu.png",
+     "name": "Cornell University",
+     "ror": "05bnh6r87"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20363.jpg",
+   "thumb_w": 640,
+   "thumb_h": 301
+  },
+  {
+   "id": "2612.20369",
+   "title": "MSP: From Weight-Space Programming to Model-Space Programming for Zero-Gradient Repair of Foundation Models",
+   "authors": [
+    "Dengzhe Hou",
+    "Kazunori D Yamada"
+   ],
+   "abstract": "Foundation models often fail on domain invariants such as molecular chirality, and fine-tuning on scarce data risks forgetting. We introduce Model-Space Programming (MSP), a zero-gradient repair paradigm that extends Weight-Space Programming so that a single patch can jointly modify a model's weights and architecture, or abstain when evidence is insufficient. On MSP-Bench v1, a 23-task benchmark, fixed-architecture baselines solved none of the 11 architecture and joint tasks, while coding agents passed up to 28 of 33 runs. In case studies, agents' architecture edits lifted Uni-Mol chirality AUROC from chance to above 0.87 and recovered overlapping cells in Cellpose-SAM, where fixed-architecture baselines failed. These results show that a model's input representation and output space bound what weight editing can repair. MSP makes the architecture an editable target for zero-gradient repair, and MSP-Bench offers a common protocol to test when joint edits are needed and whether they preserve normal behavior.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.NE"
+   ],
+   "published": "2026-12-13T02:36:05Z",
+   "updated": "2026-12-13T02:36:05Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": []
+  },
+  {
+   "id": "2612.20418",
+   "title": "The Statistical Value of Lyapunov Stability in Reinforcement Learning",
+   "authors": [
+    "Chenbei Lu",
+    "Zaiwei Chen"
+   ],
+   "abstract": "Reinforcement learning for long-running tasks, such as robotic and queueing control, must achieve high reward while maintaining stability. Tracking errors and queue lengths can grow without bound, so finite data can cover only part of the state space. We show how a global stability constraint makes learning in countably infinite MDPs effectively finite: negative Lyapunov drift concentrates long-run occupancy near a finite region, the Lyapunov core. We propose a model-based algorithm, LyCore, which samples drift uniformly in the core, estimates rewards and transitions more precisely near its center, and uses a known stabilizing policy outside it. We show that, with high probability the resulting policy is globally stable and near-optimal among stable policies sharing a fixed reference action. With the other parameters fixed, the polynomial dependence on reward accuracy $\\varepsilon$ is $\\varepsilon^{-\\max\\{2,ν\\}}$ for performance learning and $\\varepsilon^{-ν}$ for stability learning, where $ν$ describes how the core grows with its radius. We prove the matching upper and lower bounds for stable near-optimal policy learning up to logarithmic factors in a broad parameter regime. A multi-shell experiment tests these accuracy exponents, and nonlinear voltage control on the IEEE 33-bus feeder illustrates the performance.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-13T04:39:14Z",
+   "updated": "2026-12-13T04:39:14Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2612.20518",
+   "title": "Anytime-Valid Off-Policy Evaluation for Large Language Models",
+   "authors": [
+    "Hongfu Gao",
+    "Dingzi Guo",
+    "Yiming Liu",
+    "Wang Zhou"
+   ],
+   "abstract": "Accurate evaluation of whether a candidate model or configuration outperforms the current one is central to deploying large language models (LLMs). Such evaluation typically relies on logged deployment data, which are collected adaptively and are costly to obtain, while practitioners monitor the results continuously. In this paper, we propose Martingale Empirical Likelihood for Off-Policy Evaluation (MEL-OPE), a principled and efficient framework for anytime-valid inference on the candidate's value from such data. MEL-OPE builds doubly robust scores from earlier episodes and combines them with calibration moments through predictable empirical-likelihood $e$-processes to construct confidence sequences. Theoretically, we show that the confidence sequence remains valid under adaptive logging and optional stopping, even when the action-value estimates are not consistent. Its log $e$-process is asymptotically equivalent to the classical profile empirical likelihood ratio after a logarithmic correction. The variance constant in its width equals the semiparametric efficiency bound of the limiting behavior policy when the calibration features capture the action-value error. Experiments demonstrate that MEL-OPE maintains coverage while producing narrower confidence sequences than baselines.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-13T07:58:03Z",
+   "updated": "2026-12-13T07:58:03Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2612.20734",
+   "title": "Trust-Region Residual Alignment: Dynamic Meta-Alignment for Embodied Agents",
+   "authors": [
+    "Saptarshi Pani",
+    "Jotiraditya Banerjee",
+    "Rajdeep Pal"
+   ],
+   "abstract": "Many ways of aligning an embodied agent with human input, including behavior cloning, inverse reinforcement learning, preference fine-tuning, and fixed-blend shared autonomy, reduce the question of how much to trust a person to a single global weight. A human teacher is not uniformly reliable. Guidance can be clear in one state and ambiguous or unsafe to extrapolate in another, and across several users genuine preferences conflict. We present Trust-Region Residual Alignment (TRRA), a meta-alignment architecture that picks an alignment strategy per state. A conformal calibration over human input certifies a reliable region, where the agent imitates under a trust-region constraint, and a frontier, where it falls back to an independent safety layer and to human oversight. We are careful about what the certificate means. It gives distribution-free marginal coverage for an input-consistency score and not a guarantee of intent, action safety, or per-state reliability. A spectral consensus step with an explicit sign test separates preferences shared across users from individual ones and feeds both into the objective. We give the conditions under which training reaches an approximate stationary point, state the assumptions the safety layer needs, and treat the manipulation boundary as a design principle backed by an audit. Across five simulated benchmarks with a shared safety layer, two multi-operator corpora, and a counterbalanced study with 22 analyzed participants, TRRA raises task success by 5.1% over the strongest safety-matched baseline and lifts worst-user satisfaction from 0.49 to 0.74 at no cost to the mean.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-13T13:10:47Z",
+   "updated": "2026-12-13T13:10:47Z",
+   "comment": "9 pages, 2 figures. Accepted at the Embodied Meta-Alignment (EMA) AAAI 2027 Workshop",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "manipulation",
+    "imitation",
+    "embodied",
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ]
+  }
+ ]
+}
