@@ -163,9 +163,9 @@
     "zh": "研究RL后训练产生的rollout中保留多少知识，发现直接用最大似然拟合归档rollout（maximum likelihood replay），不区分对错、按生成顺序回放，即可复现在线RL的性能，单次更新即可追踪完整学习曲线。"
    },
    "summary_source": "deepseek-flash",
-   "ax_votes": 159,
+   "ax_votes": 160,
    "ax_visits": 1948,
-   "heat": 353.8,
+   "heat": 354.8,
    "orgs": [
     {
      "name": "Tufa Labs"
@@ -1249,73 +1249,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.31822",
-   "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
-   "authors": [
-    "Tianyuan Yuan",
-    "Baijun Ye",
-    "Shicheng Cao",
-    "Xing Nie",
-    "Xiaopeng Yu",
-    "Ke Dong",
-    "Zijie Zhao",
-    "Shenling Qiu",
-    "Yizhao Xu",
-    "Feiyang Xue",
-    "Haonan Liu",
-    "Haoyu Zhang",
-    "Haobo Jia",
-    "Zheng Liu",
-    "Bowen Zhang",
-    "Haodong Yang",
-    "Anqi Yang",
-    "Jiahui Niu",
-    "Yue Sun",
-    "Tailai Cheng",
-    "Jianpeng Yu",
-    "Yang Wen",
-    "Longhao Wei",
-    "Zibin Dong",
-    "Shiduo Zhang",
-    "Yicheng Liu",
-    "Hang Zhao"
-   ],
-   "abstract": "World action models (WAMs) adapt pretrained video generators for robot control by jointly predicting future camera frames and actions, transferring physical priors learned from video into manipulation policies. However, generating future frames before every action makes test-time inference too slow for closed-loop control, while most existing policies remain restricted to short observation histories. Building on Fast-WAM, which showed that video prediction shapes policy representations during training so that future frame synthesis can be skipped at deployment, we present G0.7, a generalist world action model scaled along two axes: extending the context window from a single observation to up to five minutes of history, and scaling pretraining to a large-scale corpus of robot teleoperation and human egocentric (ego) video. Across public simulation suites and real-robot deployments, direct action decoding (Fast mode) matches imagine-then-act (IDM) inference from the same checkpoint while running in 60 ms per 16-step action chunk on a single RTX 5090 (7.6x faster than IDM) and supporting pause-free real-time chunking. Performance scales consistently with pretraining data, with human ego video driving the largest gains in out-of-distribution generalization: G0.7 achieves a 70.8 mean score across five simulation benchmark suites, 48% and 54% zero-shot pick-and-place success on Galaxea R1 Pro and R1 Lite, 96.7% in-distribution and 93.3% out-of-distribution success on video-conditioned in-context learning tasks, and 86.9% mean task progress across seven real-world post-training tasks including multi-minute box folding, drink preparation, and product bagging. Project page: https://www.galaxea-ai.com/model-g07.html",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-11-24T02:17:04Z",
-   "updated": "2026-11-25T09:14:49Z",
-   "comment": "",
-   "tags": [
-    "world model",
-    "robotics",
-    "manipulation",
-    "pretraining"
-   ],
-   "summary": {
-    "en": "G0.7 scales Fast-WAM to five-minute context and large robot teleoperation plus human ego video pretraining; Fast mode decodes a 16-step action chunk in 60 ms (7.6x faster than IDM), scoring 70.8 across five simulation suites and 48%/54% zero-shot pick-and-place success.",
-    "zh": "G0.7 将 Fast-WAM 的上下文窗口从单帧观测扩展到最多五分钟历史，并在大规模机器人遥操作与人类自我中心视频上扩大预训练；Fast 模式每 16 步动作块仅需 60ms（较 IDM 快 7.6 倍），五项仿真基准平均 70.8 分，Galaxea R1 Pro 与 R1 Lite 零样本抓放成功率 48% 与 54%。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 21,
-   "ax_visits": 346,
-   "heat": 55.6,
-   "orgs": [
-    {
-     "name": "Galaxea AI"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31822.jpg",
-   "thumb_w": 588,
-   "thumb_h": 440,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.32736",
    "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
    "authors": [
@@ -1379,6 +1312,73 @@
    "thumb": "data/thumbs/2611.32736.jpg",
    "thumb_w": 640,
    "thumb_h": 343,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.31822",
+   "title": "G0.7: Scaling Up a Fast World Action Model with Long Context",
+   "authors": [
+    "Tianyuan Yuan",
+    "Baijun Ye",
+    "Shicheng Cao",
+    "Xing Nie",
+    "Xiaopeng Yu",
+    "Ke Dong",
+    "Zijie Zhao",
+    "Shenling Qiu",
+    "Yizhao Xu",
+    "Feiyang Xue",
+    "Haonan Liu",
+    "Haoyu Zhang",
+    "Haobo Jia",
+    "Zheng Liu",
+    "Bowen Zhang",
+    "Haodong Yang",
+    "Anqi Yang",
+    "Jiahui Niu",
+    "Yue Sun",
+    "Tailai Cheng",
+    "Jianpeng Yu",
+    "Yang Wen",
+    "Longhao Wei",
+    "Zibin Dong",
+    "Shiduo Zhang",
+    "Yicheng Liu",
+    "Hang Zhao"
+   ],
+   "abstract": "World action models (WAMs) adapt pretrained video generators for robot control by jointly predicting future camera frames and actions, transferring physical priors learned from video into manipulation policies. However, generating future frames before every action makes test-time inference too slow for closed-loop control, while most existing policies remain restricted to short observation histories. Building on Fast-WAM, which showed that video prediction shapes policy representations during training so that future frame synthesis can be skipped at deployment, we present G0.7, a generalist world action model scaled along two axes: extending the context window from a single observation to up to five minutes of history, and scaling pretraining to a large-scale corpus of robot teleoperation and human egocentric (ego) video. Across public simulation suites and real-robot deployments, direct action decoding (Fast mode) matches imagine-then-act (IDM) inference from the same checkpoint while running in 60 ms per 16-step action chunk on a single RTX 5090 (7.6x faster than IDM) and supporting pause-free real-time chunking. Performance scales consistently with pretraining data, with human ego video driving the largest gains in out-of-distribution generalization: G0.7 achieves a 70.8 mean score across five simulation benchmark suites, 48% and 54% zero-shot pick-and-place success on Galaxea R1 Pro and R1 Lite, 96.7% in-distribution and 93.3% out-of-distribution success on video-conditioned in-context learning tasks, and 86.9% mean task progress across seven real-world post-training tasks including multi-minute box folding, drink preparation, and product bagging. Project page: https://www.galaxea-ai.com/model-g07.html",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-11-24T02:17:04Z",
+   "updated": "2026-11-25T09:14:49Z",
+   "comment": "",
+   "tags": [
+    "world model",
+    "robotics",
+    "manipulation",
+    "pretraining"
+   ],
+   "summary": {
+    "en": "G0.7 scales Fast-WAM to five-minute context and large robot teleoperation plus human ego video pretraining; Fast mode decodes a 16-step action chunk in 60 ms (7.6x faster than IDM), scoring 70.8 across five simulation suites and 48%/54% zero-shot pick-and-place success.",
+    "zh": "G0.7 将 Fast-WAM 的上下文窗口从单帧观测扩展到最多五分钟历史，并在大规模机器人遥操作与人类自我中心视频上扩大预训练；Fast 模式每 16 步动作块仅需 60ms（较 IDM 快 7.6 倍），五项仿真基准平均 70.8 分，Galaxea R1 Pro 与 R1 Lite 零样本抓放成功率 48% 与 54%。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 21,
+   "ax_visits": 346,
+   "heat": 55.6,
+   "orgs": [
+    {
+     "name": "Galaxea AI"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31822.jpg",
+   "thumb_w": 588,
+   "thumb_h": 440,
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
@@ -2130,9 +2130,9 @@
     "reasoning",
     "efficiency"
    ],
-   "ax_votes": 14,
+   "ax_votes": 15,
    "ax_visits": 263,
-   "heat": 40.3,
+   "heat": 41.3,
    "listed": "2026-11-25",
    "sections": [
     "rl"

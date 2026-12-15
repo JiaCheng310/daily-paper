@@ -101,7 +101,7 @@
    ],
    "ax_votes": 266,
    "ax_visits": 2757,
-   "heat": 573.7,
+   "heat": 574.7,
    "sections": [],
    "orgs": [
     {
@@ -150,7 +150,7 @@
     "zh": "FantasticML 是一个由领域专家验证的 ML 研究基准，包含 48 个 2026 年各子领域前沿任务，并复现当前最优方法作为起点。评测显示前沿 LLM 智能体在几乎每个任务上都能提出超越人类 SOTA 的方法，但多数改进广度有余而深度不足，各任务仍留有充足提升空间。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 32
+   "hf_upvotes": 33
   },
   {
    "id": "2612.04362",
@@ -2079,9 +2079,9 @@
     "interpretability",
     "efficiency"
    ],
-   "ax_votes": 19,
+   "ax_votes": 20,
    "ax_visits": 222,
-   "heat": 43.2,
+   "heat": 44.2,
    "sections": [],
    "hf_upvotes": 2,
    "orgs": [
@@ -2755,9 +2755,9 @@
     "efficiency",
     "pretraining"
    ],
-   "ax_votes": 11,
+   "ax_votes": 12,
    "ax_visits": 131,
-   "heat": 24.1,
+   "heat": 25.1,
    "sections": [],
    "orgs": [
     {
@@ -2908,9 +2908,9 @@
    ],
    "ax_votes": 5,
    "ax_visits": 78,
-   "heat": 19.8,
+   "heat": 21.8,
    "sections": [],
-   "hf_upvotes": 7
+   "hf_upvotes": 9
   },
   {
    "id": "2612.04288",
@@ -3438,6 +3438,55 @@
    ]
   },
   {
+   "id": "2612.03359",
+   "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+   "authors": [
+    "Ziwei Guan",
+    "Shivani Modi",
+    "Buyun Zhang",
+    "Liang Luo",
+    "Zhengyu Zhang",
+    "Jingjing Zhang",
+    "Tongyi Tang",
+    "Maksym Omelchenko",
+    "Abhinandan Kelgere Ramesh",
+    "Hongnan Wang",
+    "Wenqian Ye",
+    "Junlan Lu",
+    "Yang Cao",
+    "Pan Chen",
+    "Xinyue Zhu",
+    "Xiao Liu",
+    "Li Li",
+    "Liquan Huang",
+    "Aidong Zhang",
+    "Wenlin Chen",
+    "Qin Huang",
+    "Ellie Dingqiao Wen"
+   ],
+   "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-02T08:05:31Z",
+   "updated": "2026-12-02T08:05:31Z",
+   "comment": "30 pages, 4 figures, 16 tables. Accepted to WSDM 2027 Findings (20th ACM International Conference on Web Search and Data Mining, February 15-19, 2027, Hong Kong); extended version with supplementary appendices",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 106,
+   "heat": 15.6,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.02728",
    "title": "Hyperparameter Transfer For Reinforcement Learning Post-Training",
    "authors": [
@@ -3519,6 +3568,70 @@
    "thumb_h": 440
   },
   {
+   "id": "2612.03065",
+   "title": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
+   "authors": [
+    "Zechao Chen",
+    "Sijie Wang",
+    "Zheng Bian",
+    "Xiang Li",
+    "Runping Chen",
+    "Dabiao Huang",
+    "Zeyong Cai",
+    "Jianshe Zhang",
+    "Zhe Liu",
+    "Jiayu Pan",
+    "Yonghan Dong",
+    "Yaoyuan Wang"
+   ],
+   "abstract": "We introduce a task construction method for evaluating coding agents on full-lifecycle LLM infrastructure engineering. Each task fixes the model workload, required computation, state transitions, and performance objectives while leaving implementation choices open. Using this method, we construct AscendInfraBench: 24 tasks on Ascend NPUs across Pre-Training, Reinforcement Learning (RL) Training, and Serving, spanning 4 engineering scopes---Implementation Optimization, Joint Optimization, Model Adaptation, and Open Build. We evaluate 9 agents in 216 runs under a 2-hour development budget per task, analyzing correctness and performance improvement. Our study yields 3 findings: (1) Agents can already optimize supplied implementations, integrate new models, and independently build complete infrastructure, yet these scopes test distinct engineering capabilities---agents show different strengths in correct delivery and speedup across Pre-Training, RL Training, and Serving. (2) Development trajectories reveal agents choosing system architectures, diagnosing bottlenecks and correctness bugs, and using runtime feedback to validate or revise their designs. (3) Performance optimization often changes how computation, state transitions, and execution dependencies are implemented, and agents still struggle to achieve real speedups while preserving correctness. This weakness is particularly pronounced in RL Training, where model computation, training updates, weight transfer, and subsequent generation must be correctly integrated. https://ascendinfrabench.github.io/",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-02T03:22:47Z",
+   "updated": "2026-12-02T03:22:47Z",
+   "comment": "",
+   "listed": "2026-12-03",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark",
+    "agents",
+    "code",
+    "efficiency"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 90,
+   "heat": 15.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/huawei.com.png",
+     "name": "Huawei"
+    },
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/neu.edu.png",
+     "name": "Northeastern University",
+     "ror": "03awzbc87"
+    }
+   ],
+   "thumb": "data/thumbs/2612.03065.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "AscendInfraBench benchmarks coding agents on 24 full-lifecycle LLM infrastructure tasks on Ascend NPUs across pre-training, RL training, and serving; 9 agents over 216 runs can optimize and build infrastructure but struggle for real speedups with correctness, especially in RL training.",
+    "zh": "AscendInfraBench 在 Ascend NPU 上构建了 24 个覆盖预训练、RL 训练与推理服务的全生命周期基础设施工程任务，并用 9 个 coding agent 执行 216 次、每次限时 2 小时的评测，发现 agent 已能优化实现和搭建完整基础设施，但在保持正确性的同时取得真实加速仍然困难，RL 训练场景尤为突出。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 5
+  },
+  {
    "id": "2612.03504",
    "title": "Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts",
    "authors": [
@@ -3548,55 +3661,6 @@
    "ax_visits": 97,
    "heat": 14.7,
    "sections": []
-  },
-  {
-   "id": "2612.03359",
-   "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
-   "authors": [
-    "Ziwei Guan",
-    "Shivani Modi",
-    "Buyun Zhang",
-    "Liang Luo",
-    "Zhengyu Zhang",
-    "Jingjing Zhang",
-    "Tongyi Tang",
-    "Maksym Omelchenko",
-    "Abhinandan Kelgere Ramesh",
-    "Hongnan Wang",
-    "Wenqian Ye",
-    "Junlan Lu",
-    "Yang Cao",
-    "Pan Chen",
-    "Xinyue Zhu",
-    "Xiao Liu",
-    "Li Li",
-    "Liquan Huang",
-    "Aidong Zhang",
-    "Wenlin Chen",
-    "Qin Huang",
-    "Ellie Dingqiao Wen"
-   ],
-   "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.LG"
-   ],
-   "published": "2026-12-02T08:05:31Z",
-   "updated": "2026-12-02T08:05:31Z",
-   "comment": "30 pages, 4 figures, 16 tables. Accepted to WSDM 2027 Findings (20th ACM International Conference on Web Search and Data Mining, February 15-19, 2027, Hong Kong); extended version with supplementary appendices",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 106,
-   "heat": 15.6,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.03511",
@@ -3683,70 +3747,6 @@
     "zh": "Loop2Scenic 用检索增强生成加闭环视觉反馈的多模态智能体框架生成 Scenic 驾驶场景：以文本、图像或视频查询检索种子程序并在 CARLA 中执行，VLM 评审渲染视图与轨迹后决定接受、修复或重生成。在 250 条查询的自建基准上五轮达 100% CSR、80.2% FA，优于四个基线（最高 65.2% CSR、54.5% FA）；SafeBench 分数比基线低 2.7-14.1%，场景更危险。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.03065",
-   "title": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
-   "authors": [
-    "Zechao Chen",
-    "Sijie Wang",
-    "Zheng Bian",
-    "Xiang Li",
-    "Runping Chen",
-    "Dabiao Huang",
-    "Zeyong Cai",
-    "Jianshe Zhang",
-    "Zhe Liu",
-    "Jiayu Pan",
-    "Yonghan Dong",
-    "Yaoyuan Wang"
-   ],
-   "abstract": "We introduce a task construction method for evaluating coding agents on full-lifecycle LLM infrastructure engineering. Each task fixes the model workload, required computation, state transitions, and performance objectives while leaving implementation choices open. Using this method, we construct AscendInfraBench: 24 tasks on Ascend NPUs across Pre-Training, Reinforcement Learning (RL) Training, and Serving, spanning 4 engineering scopes---Implementation Optimization, Joint Optimization, Model Adaptation, and Open Build. We evaluate 9 agents in 216 runs under a 2-hour development budget per task, analyzing correctness and performance improvement. Our study yields 3 findings: (1) Agents can already optimize supplied implementations, integrate new models, and independently build complete infrastructure, yet these scopes test distinct engineering capabilities---agents show different strengths in correct delivery and speedup across Pre-Training, RL Training, and Serving. (2) Development trajectories reveal agents choosing system architectures, diagnosing bottlenecks and correctness bugs, and using runtime feedback to validate or revise their designs. (3) Performance optimization often changes how computation, state transitions, and execution dependencies are implemented, and agents still struggle to achieve real speedups while preserving correctness. This weakness is particularly pronounced in RL Training, where model computation, training updates, weight transfer, and subsequent generation must be correctly integrated. https://ascendinfrabench.github.io/",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-02T03:22:47Z",
-   "updated": "2026-12-02T03:22:47Z",
-   "comment": "",
-   "listed": "2026-12-03",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark",
-    "agents",
-    "code",
-    "efficiency"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 90,
-   "heat": 15.0,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/huawei.com.png",
-     "name": "Huawei"
-    },
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "logo": "data/logos/neu.edu.png",
-     "name": "Northeastern University",
-     "ror": "03awzbc87"
-    }
-   ],
-   "thumb": "data/thumbs/2612.03065.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "AscendInfraBench benchmarks coding agents on 24 full-lifecycle LLM infrastructure tasks on Ascend NPUs across pre-training, RL training, and serving; 9 agents over 216 runs can optimize and build infrastructure but struggle for real speedups with correctness, especially in RL training.",
-    "zh": "AscendInfraBench 在 Ascend NPU 上构建了 24 个覆盖预训练、RL 训练与推理服务的全生命周期基础设施工程任务，并用 9 个 coding agent 执行 216 次、每次限时 2 小时的评测，发现 agent 已能优化实现和搭建完整基础设施，但在保持正确性的同时取得真实加速仍然困难，RL 训练场景尤为突出。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 5
   },
   {
    "id": "2612.03230",

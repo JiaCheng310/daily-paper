@@ -29,9 +29,9 @@
     "LLM",
     "efficiency"
    ],
-   "ax_votes": 595,
+   "ax_votes": 598,
    "ax_visits": 11203,
-   "heat": 1715.3,
+   "heat": 1718.3,
    "sections": [],
    "orgs": [
     {
@@ -628,9 +628,9 @@
    ],
    "ax_votes": 20,
    "ax_visits": 295,
-   "heat": 166.5,
+   "heat": 167.5,
    "sections": [],
-   "hf_upvotes": 117,
+   "hf_upvotes": 118,
    "orgs": [
     {
      "name": "Shanghai AI Lab"
@@ -675,9 +675,9 @@
     "efficiency"
    ],
    "hf_upvotes": 20,
-   "ax_votes": 64,
+   "ax_votes": 65,
    "ax_visits": 725,
-   "heat": 156.5,
+   "heat": 157.5,
    "sections": [
     "rl"
    ],
@@ -779,6 +779,81 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.39694",
+   "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+   "authors": [
+    "Dehong Zheng",
+    "Tong Zhu",
+    "Yunkai Chai",
+    "Xiaoyang Chen",
+    "Zefeng He",
+    "Zhe Xu",
+    "Xuyang Hu",
+    "Xinyu Zhang",
+    "Zongliang Wu",
+    "Zhongzhi Zhang",
+    "Yun Luo",
+    "Yafu Li",
+    "Yu Cheng"
+   ],
+   "abstract": "Looped Transformers increase computational depth at a fixed parameter count, but their key--value (KV) cache grows linearly with recursion depth. To investigate what can be shared, we learn to combine KV histories across recursions during pretraining. Under simulated storage pressure, later recursions favor early histories while retaining intermediate ones, motivating a shared base latent with compact stage-specific latents. Surprisingly, extending base sharing across physical layers improves quality while reducing KV storage; deriving the base directly from token embeddings works best. Our key insight is that KV representations can share token-dependent features across layers and recursions, freeing stage-specific capacity for contextual refinement. We introduce Token-Anchored Latent Attention (TALA), which shares one token-derived base latent across all layers and recursions. Each layer execution derives a compact stage latent from the current hidden state; layer-specific projections of the base and stage are summed to form keys and values. With $12\\times$ KV cache compression, TALA surpasses vanilla looped Transformers in language modeling and downstream performance. Compute-optimal scaling experiments show lower validation loss than all three baselines across all four compute budgets and along fitted scaling curves. These gains persist in 100B-token pretraining of 1.2B-parameter models: TALA reaches the same training loss with 46.7% fewer FLOPs than looped Transformers with multi-head latent attention at matched KV budgets, while achieving lower final validation loss and stronger commonsense and RULER results. Its advantages hold across recursion depths, grow under tighter KV budgets, and extend to conventional Transformers.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-29T14:18:28Z",
+   "updated": "2026-12-10T09:16:27Z",
+   "comment": "29 pages. v2 adds 1.2B-parameter pretraining on 100B tokens, practical training and inference efficiency benchmarks, and expanded analyses. Code: https://github.com/ddshif/TALA",
+   "listed": "2026-12-01",
+   "listed_by": "hf",
+   "tags": [
+    "efficiency",
+    "LLM",
+    "pretraining",
+    "interpretability"
+   ],
+   "hf_upvotes": 15,
+   "ax_votes": 56,
+   "ax_visits": 748,
+   "heat": 145.8,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2611.39694.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Token-Anchored Latent Attention (TALA) splits each token's KV into a shared base latent and compact stage latents, achieving ~12x KV cache compression and 28.4% fewer training FLOPs while beating vanilla looped Transformers on validation NLL and benchmarks.",
+    "zh": "Token-Anchored Latent Attention (TALA) 将每个 token 的 KV 拆成跨层跨递归共享的 base latent 与紧凑的 stage latent，实现约 12 倍 KV cache 压缩、训练 FLOPs 减少 28.4%，并在验证 NLL 与常识、RULER-NIAH 上优于 vanilla looped Transformer。"
+   },
+   "summary_source": "deepseek-flash",
+   "code_url": "https://github.com/ddshif/TALA"
+  },
+  {
    "id": "2611.38800",
    "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
    "authors": [
@@ -869,136 +944,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.39694",
-   "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
-   "authors": [
-    "Dehong Zheng",
-    "Tong Zhu",
-    "Yunkai Chai",
-    "Xiaoyang Chen",
-    "Zefeng He",
-    "Zhe Xu",
-    "Xuyang Hu",
-    "Xinyu Zhang",
-    "Zongliang Wu",
-    "Zhongzhi Zhang",
-    "Yun Luo",
-    "Yafu Li",
-    "Yu Cheng"
-   ],
-   "abstract": "Looped Transformers increase computational depth at a fixed parameter count, but their key--value (KV) cache grows linearly with recursion depth. To investigate what can be shared, we learn to combine KV histories across recursions during pretraining. Under simulated storage pressure, later recursions favor early histories while retaining intermediate ones, motivating a shared base latent with compact stage-specific latents. Surprisingly, extending base sharing across physical layers improves quality while reducing KV storage; deriving the base directly from token embeddings works best. Our key insight is that KV representations can share token-dependent features across layers and recursions, freeing stage-specific capacity for contextual refinement. We introduce Token-Anchored Latent Attention (TALA), which shares one token-derived base latent across all layers and recursions. Each layer execution derives a compact stage latent from the current hidden state; layer-specific projections of the base and stage are summed to form keys and values. With $12\\times$ KV cache compression, TALA surpasses vanilla looped Transformers in language modeling and downstream performance. Compute-optimal scaling experiments show lower validation loss than all three baselines across all four compute budgets and along fitted scaling curves. These gains persist in 100B-token pretraining of 1.2B-parameter models: TALA reaches the same training loss with 46.7% fewer FLOPs than looped Transformers with multi-head latent attention at matched KV budgets, while achieving lower final validation loss and stronger commonsense and RULER results. Its advantages hold across recursion depths, grow under tighter KV budgets, and extend to conventional Transformers.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-11-29T14:18:28Z",
-   "updated": "2026-12-10T09:16:27Z",
-   "comment": "29 pages. v2 adds 1.2B-parameter pretraining on 100B tokens, practical training and inference efficiency benchmarks, and expanded analyses. Code: https://github.com/ddshif/TALA",
-   "listed": "2026-12-01",
-   "listed_by": "hf",
-   "tags": [
-    "efficiency",
-    "LLM",
-    "pretraining",
-    "interpretability"
-   ],
-   "hf_upvotes": 15,
-   "ax_votes": 53,
-   "ax_visits": 748,
-   "heat": 142.8,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2611.39694.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Token-Anchored Latent Attention (TALA) splits each token's KV into a shared base latent and compact stage latents, achieving ~12x KV cache compression and 28.4% fewer training FLOPs while beating vanilla looped Transformers on validation NLL and benchmarks.",
-    "zh": "Token-Anchored Latent Attention (TALA) 将每个 token 的 KV 拆成跨层跨递归共享的 base latent 与紧凑的 stage latent，实现约 12 倍 KV cache 压缩、训练 FLOPs 减少 28.4%，并在验证 NLL 与常识、RULER-NIAH 上优于 vanilla looped Transformer。"
-   },
-   "summary_source": "deepseek-flash",
-   "code_url": "https://github.com/ddshif/TALA"
-  },
-  {
-   "id": "2611.38132",
-   "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
-   "authors": [
-    "Venus Team",
-    "Sunhao Dai",
-    "Changle Qu",
-    "Minghao Tang",
-    "Xiaofeng Wu",
-    "Jingwen Chen",
-    "Shiyu Ni",
-    "Qiao Tong",
-    "Guoqing Wang",
-    "Changshuo Zhang",
-    "Keping Bi",
-    "Changhua Meng",
-    "Weiqiang Wang"
-   ],
-   "abstract": "As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise as agents execute tasks. To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill. Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise. Training a skill search model for this paradigm requires data that capture both what agents search for during execution and which skills help them make progress. To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them. From these trajectories, we extract search queries and derive supervision based on skill relevance, adoption, and utility to train our skill searcher with a masked contrastive objective. We further construct complementary benchmarks for offline skill search and end-to-end task execution. Extensive experiments demonstrate that Skill-Venus improves skill search performance over corresponding base models. Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.IR"
-   ],
-   "published": "2026-11-27T18:04:04Z",
-   "updated": "2026-11-27T18:04:04Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "hf",
-   "tags": [
-    "agents",
-    "retrieval",
-    "LLM"
-   ],
-   "hf_upvotes": 97,
-   "ax_votes": 4,
-   "ax_visits": 132,
-   "heat": 114.2,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
-    }
-   ],
-   "thumb": "data/thumbs/2611.38132.jpg",
-   "thumb_w": 640,
-   "thumb_h": 268,
-   "summary": {
-    "en": "Skill-Venus lets agents autonomously query, inspect, and load skills during execution via a skill-search meta-skill, trained on 100K synthesized task trajectories with masked contrastive objectives; it raises average end-to-end scores 6.3% and cuts skill-search calls 26.4%.",
-    "zh": "Skill-Venus 让智能体通过 skill-search meta-skill 在执行中自主构造查询、检查并加载候选技能，并用约 10 万条可执行任务轨迹构建掩码对比训练数据；在三个智能体模型上端到端任务均分提升 6.3%，技能搜索调用减少 26.4%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.39952",
    "title": "Active Vision Transformers",
    "authors": [
@@ -1045,6 +990,61 @@
    "summary": {
     "en": "Active Vision Transformers (aViTs) adapt pretrained vision foundation models like DINO via foveated tokenisation and a lightweight persistent spatial memory; they beat other active vision models on 2D segmentation and depth, matching full ViT-B/L encoders with up to 10x less compute, 22 GPU-hours, and 37 fps on iPhone 13.",
     "zh": "Active Vision Transformers (aViTs) 通过注视点式 tokenisation 把 DINO 等预训练视觉基础模型改造成更高效的架构，并加入持久轻量空间记忆来累积稠密场景特征；在分割、深度预测等 2D 任务上优于其他主动视觉基础模型，精度可媲美完整 ViT-B/L 编码器而计算量最多省 10 倍，单 GPU 训练 22 小时，在 iPhone 13 上以 37 fps 实时运行。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.38132",
+   "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+   "authors": [
+    "Venus Team",
+    "Sunhao Dai",
+    "Changle Qu",
+    "Minghao Tang",
+    "Xiaofeng Wu",
+    "Jingwen Chen",
+    "Shiyu Ni",
+    "Qiao Tong",
+    "Guoqing Wang",
+    "Changshuo Zhang",
+    "Keping Bi",
+    "Changhua Meng",
+    "Weiqiang Wang"
+   ],
+   "abstract": "As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise as agents execute tasks. To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill. Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise. Training a skill search model for this paradigm requires data that capture both what agents search for during execution and which skills help them make progress. To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them. From these trajectories, we extract search queries and derive supervision based on skill relevance, adoption, and utility to train our skill searcher with a masked contrastive objective. We further construct complementary benchmarks for offline skill search and end-to-end task execution. Extensive experiments demonstrate that Skill-Venus improves skill search performance over corresponding base models. Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.IR"
+   ],
+   "published": "2026-11-27T18:04:04Z",
+   "updated": "2026-11-27T18:04:04Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "hf",
+   "tags": [
+    "agents",
+    "retrieval",
+    "LLM"
+   ],
+   "hf_upvotes": 98,
+   "ax_votes": 4,
+   "ax_visits": 132,
+   "heat": 115.2,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2611.38132.jpg",
+   "thumb_w": 640,
+   "thumb_h": 268,
+   "summary": {
+    "en": "Skill-Venus lets agents autonomously query, inspect, and load skills during execution via a skill-search meta-skill, trained on 100K synthesized task trajectories with masked contrastive objectives; it raises average end-to-end scores 6.3% and cuts skill-search calls 26.4%.",
+    "zh": "Skill-Venus 让智能体通过 skill-search meta-skill 在执行中自主构造查询、检查并加载候选技能，并用约 10 万条可执行任务轨迹构建掩码对比训练数据；在三个智能体模型上端到端任务均分提升 6.3%，技能搜索调用减少 26.4%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1458,11 +1458,11 @@
    ],
    "ax_votes": 6,
    "ax_visits": 273,
-   "heat": 81.3,
+   "heat": 82.3,
    "sections": [
     "rl"
    ],
-   "hf_upvotes": 48,
+   "hf_upvotes": 49,
    "orgs": [
     {
      "name": "Fudan University",
@@ -2864,9 +2864,9 @@
     "alignment"
    ],
    "hf_upvotes": 12,
-   "ax_votes": 12,
+   "ax_votes": 13,
    "ax_visits": 161,
-   "heat": 40.1,
+   "heat": 41.1,
    "sections": [
     "rl"
    ],
@@ -6126,6 +6126,40 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.40543",
+   "title": "LiND-JEPA: Structured Linear-Nonlinear Dynamics for Latent World Models",
+   "authors": [
+    "Hongxu Shen",
+    "Xiaoyu Liu",
+    "Yuyang Jiang",
+    "Yongqi Zhang",
+    "Jian Sun",
+    "Huaxin Pei",
+    "Yiqin Yang",
+    "Qinghua Tao"
+   ],
+   "abstract": "Joint-embedding predictive architectures (JEPAs) provide a framework for learning world models and planning from visual observations in the learned latent space. A key design choice is how to structure latent representations and model their temporal evolution during predictive rollouts. In this work, we introduce LiND-JEPA, which partitions the latent space into two jointly learned subspaces with Linear and Nonlinear Dynamics. An action-conditioned linear map predicts the evolution of one subspace, while a causal Transformer models history-dependent dynamics in the other. The two branches are trained jointly with a prediction loss and subspace-specific regularization to discourage representation collapse and reduce redundancy in the linear coordinates. Experiments on four image-goal control environments show higher average planning success than the evaluated baselines, particularly for distant goals. Ablation studies support the contributions of the predictive structure and subspace-specific regularization. The source code is available at https://github.com/shenhongxu123/LiND-JEPA.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-30T06:26:46Z",
+   "updated": "2026-11-30T06:26:46Z",
+   "comment": "",
+   "code_url": "https://github.com/shenhongxu123/LiND-JEPA",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model"
+   ],
+   "ax_votes": 6,
+   "ax_visits": 81,
+   "heat": 14.1,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2611.40527",
    "title": "Adversarial Vulnerability of Relational Reasoning in LVLMs",
    "authors": [
@@ -6229,40 +6263,6 @@
    "ax_visits": 38,
    "heat": 13.8,
    "sections": []
-  },
-  {
-   "id": "2611.40543",
-   "title": "LiND-JEPA: Structured Linear-Nonlinear Dynamics for Latent World Models",
-   "authors": [
-    "Hongxu Shen",
-    "Xiaoyu Liu",
-    "Yuyang Jiang",
-    "Yongqi Zhang",
-    "Jian Sun",
-    "Huaxin Pei",
-    "Yiqin Yang",
-    "Qinghua Tao"
-   ],
-   "abstract": "Joint-embedding predictive architectures (JEPAs) provide a framework for learning world models and planning from visual observations in the learned latent space. A key design choice is how to structure latent representations and model their temporal evolution during predictive rollouts. In this work, we introduce LiND-JEPA, which partitions the latent space into two jointly learned subspaces with Linear and Nonlinear Dynamics. An action-conditioned linear map predicts the evolution of one subspace, while a causal Transformer models history-dependent dynamics in the other. The two branches are trained jointly with a prediction loss and subspace-specific regularization to discourage representation collapse and reduce redundancy in the linear coordinates. Experiments on four image-goal control environments show higher average planning success than the evaluated baselines, particularly for distant goals. Ablation studies support the contributions of the predictive structure and subspace-specific regularization. The source code is available at https://github.com/shenhongxu123/LiND-JEPA.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-30T06:26:46Z",
-   "updated": "2026-11-30T06:26:46Z",
-   "comment": "",
-   "code_url": "https://github.com/shenhongxu123/LiND-JEPA",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "world model"
-   ],
-   "ax_votes": 6,
-   "ax_visits": 81,
-   "heat": 14.1,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.02295",
