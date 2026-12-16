@@ -4038,6 +4038,53 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34366",
+   "title": "ConTra: A Training Framework for Effective Contextual Retrieval via Prefix Generation",
+   "authors": [
+    "Jiajun Hou",
+    "Jingbang Chen"
+   ],
+   "abstract": "Data management systems organize large text collections for tasks such as finding relevant studies and extracting contract clauses. Systems make long documents searchable by splitting them into independently indexed chunks. Chunking can separate text from its identifying details. The indexing challenge is to keep each chunk independently searchable while preserving the context needed to find and rank it. Existing methods either encode that context in chunk vectors or attach it as a text prefix. Context encoded only in vectors is unavailable to text rerankers. Prompted prefixes serve both vector search and reranking, but are costly to generate at indexing time and can underperform contextual encoders. We propose ConTra (Context That Travels), a reinforcement learning framework for training lightweight prefix generators. Its reward combines feedback from frozen embedding and reranking models with factual verification and length control. ConTra generates one prefix per chunk during index construction and stores the augmented text and its embedding for reuse across queries. To evaluate contextual retrieval across workloads and under interference, we introduce RealContextBench, a benchmark with five application collections and three controlled conditions that isolate the effect of distracting text. On ConTEB and RealContextBench, ConTra-2B outperforms the prompted 9B baseline using Anthropic's method and the PPLX-4B contextual encoder, with a margin of up to 3.15 points over their best overall scores, while indexing short documents 7.74 times and 2.15 times as fast as those baselines, respectively. Post-trained only on ConTEB, it leads the standalone methods on RealContextBench after reranking and is less sensitive than the prompted 2B baseline to random and topically similar distractors. Code, datasets, and trained models are available at https://github.com/SStan1/ConTra.",
+   "primary": "cs.IR",
+   "categories": [
+    "cs.IR",
+    "cs.AI"
+   ],
+   "published": "2026-11-25T13:30:46Z",
+   "updated": "2026-11-25T13:30:46Z",
+   "comment": "15 pages",
+   "code_url": "https://github.com/SStan1/ConTra",
+   "tags": [
+    "retrieval",
+    "RL",
+    "efficiency"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 134,
+   "heat": 18.4,
+   "listed": "2026-11-26",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34366.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "ConTra trains lightweight prefix generators with RL, rewarding frozen embedding and reranking feedback plus factual verification and length control; ConTra-2B beats prompted 9B and PPLX-4B baselines by up to 3.15 points while indexing 7.74x and 2.15x faster.",
+    "zh": "ConTra 用强化学习训练轻量前缀生成器，奖励融合冻结的嵌入与重排模型反馈、事实校验和长度控制，索引时为每个 chunk 生成一个前缀；ConTra-2B 在 ConTEB 和 RealContextBench 上最多超过 Anthropic 提示式 9B 基线及 PPLX-4B 上下文编码器 3.15 分，短文档索引分别快 7.74 倍和 2.15 倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2611.34884",
    "title": "FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation",
    "authors": [
@@ -4124,9 +4171,9 @@
     "zh": "研究 VLA 模型的 best-of-N 测试时引导：在 π0.5 策略与 60 个 LIBERO-Safety 任务上重复 10 次实验，发现 N 增大时 MuJoCo 验证器误差被利用，出现 reward hacking；验证器校准与 softmax 选择可部分缓解。"
    },
    "summary_source": "deepseek-flash",
-   "ax_votes": 4,
+   "ax_votes": 5,
    "ax_visits": 143,
-   "heat": 18.3,
+   "heat": 19.3,
    "orgs": [
     {
      "logo": "data/logos/vt.edu.png",
@@ -4187,53 +4234,6 @@
    },
    "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.34366",
-   "title": "ConTra: A Training Framework for Effective Contextual Retrieval via Prefix Generation",
-   "authors": [
-    "Jiajun Hou",
-    "Jingbang Chen"
-   ],
-   "abstract": "Data management systems organize large text collections for tasks such as finding relevant studies and extracting contract clauses. Systems make long documents searchable by splitting them into independently indexed chunks. Chunking can separate text from its identifying details. The indexing challenge is to keep each chunk independently searchable while preserving the context needed to find and rank it. Existing methods either encode that context in chunk vectors or attach it as a text prefix. Context encoded only in vectors is unavailable to text rerankers. Prompted prefixes serve both vector search and reranking, but are costly to generate at indexing time and can underperform contextual encoders. We propose ConTra (Context That Travels), a reinforcement learning framework for training lightweight prefix generators. Its reward combines feedback from frozen embedding and reranking models with factual verification and length control. ConTra generates one prefix per chunk during index construction and stores the augmented text and its embedding for reuse across queries. To evaluate contextual retrieval across workloads and under interference, we introduce RealContextBench, a benchmark with five application collections and three controlled conditions that isolate the effect of distracting text. On ConTEB and RealContextBench, ConTra-2B outperforms the prompted 9B baseline using Anthropic's method and the PPLX-4B contextual encoder, with a margin of up to 3.15 points over their best overall scores, while indexing short documents 7.74 times and 2.15 times as fast as those baselines, respectively. Post-trained only on ConTEB, it leads the standalone methods on RealContextBench after reranking and is less sensitive than the prompted 2B baseline to random and topically similar distractors. Code, datasets, and trained models are available at https://github.com/SStan1/ConTra.",
-   "primary": "cs.IR",
-   "categories": [
-    "cs.IR",
-    "cs.AI"
-   ],
-   "published": "2026-11-25T13:30:46Z",
-   "updated": "2026-11-25T13:30:46Z",
-   "comment": "15 pages",
-   "code_url": "https://github.com/SStan1/ConTra",
-   "tags": [
-    "retrieval",
-    "RL",
-    "efficiency"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 134,
-   "heat": 18.4,
-   "listed": "2026-11-26",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34366.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "ConTra trains lightweight prefix generators with RL, rewarding frozen embedding and reranking feedback plus factual verification and length control; ConTra-2B beats prompted 9B and PPLX-4B baselines by up to 3.15 points while indexing 7.74x and 2.15x faster.",
-    "zh": "ConTra 用强化学习训练轻量前缀生成器，奖励融合冻结的嵌入与重排模型反馈、事实校验和长度控制，索引时为每个 chunk 生成一个前缀；ConTra-2B 在 ConTEB 和 RealContextBench 上最多超过 Anthropic 提示式 9B 基线及 PPLX-4B 上下文编码器 3.15 分，短文档索引分别快 7.74 倍和 2.15 倍。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv",
-   "hf_upvotes": 1
   },
   {
    "id": "2611.21056",
