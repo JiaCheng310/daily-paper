@@ -88,10 +88,10 @@
     "zh": "针对 Gated DeltaNet-2 长上下文训练中擦除方向不对称导致循环状态指数增长的问题，提出 Stable Gated DeltaNet-2，用对称擦除保证非扩张状态传播，并配合衰减调节的残差写入，理论上给出 O(√T) 状态增长上界且保留分块并行。1.6B 参数模型上训练稳定，128K 平均 RULER 分数提升 6.80 分，九个下游任务平均准确率提升 0.62 分。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 145,
+   "hf_upvotes": 143,
    "ax_votes": 47,
    "ax_visits": 677,
-   "heat": 259.7,
+   "heat": 257.7,
    "orgs": [
     {
      "name": "MemTensor"
@@ -302,6 +302,66 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.36205",
+   "title": "Grouped Mixture-of-Experts",
+   "authors": [
+    "Chao Wang",
+    "Tao Zhou",
+    "Jiaqi Zhang",
+    "Han Lu",
+    "Yuwei Jiang",
+    "Mingliang Zhang",
+    "Hong Liu",
+    "Chang Lu",
+    "Weilin Cai",
+    "Gang Liu",
+    "Bole Zhou",
+    "Tao Li",
+    "Ge Li",
+    "Yipeng Mei",
+    "Yifan Lu",
+    "Xue Wang",
+    "Peng Pei",
+    "Yuchen Xie",
+    "Xunliang Cai"
+   ],
+   "abstract": "Fine-grained expert segmentation has become a cornerstone of modern mixture-of-experts (MoE) architectures. Extending this design along an orthogonal dimension, we introduce Grouped Mixture-of-Experts (GMoE), which projects the hidden state into multiple low-dimensional groups, each with an independent router and dedicated expert pool, before merging their outputs back into the residual stream. To integrate this grouped architecture into established fine-grained MoE training recipes, we develop a training-aligned parameterization that enables their reuse without additional hyperparameter tuning. Together, the architecture and its tailored parameterization improve sparsity scaling at a constant active-compute budget. Power-law fits indicate that fine-grained MoE requires approximately 1.79 times GMoE's sparsity ratio to achieve the same validation loss. Scaling up to 69B parameters, GMoE outperforms its fine-grained baseline on all 13 benchmarks after 5T training tokens and surpasses LatentMoE on 10 of 13 benchmarks after 1.4T tokens. At the systems level, placing each group's expert pool on a single rank under expert parallelism keeps dispatch and combine local, eliminating routing-dependent workload imbalance across ranks, while kernel optimizations further accelerate local execution. Collectively, these results demonstrate that GMoE improves both model performance and distributed training efficiency.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-11-26T15:03:08Z",
+   "updated": "2026-11-26T15:03:08Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "pretraining",
+    "efficiency"
+   ],
+   "ax_votes": 23,
+   "ax_visits": 738,
+   "heat": 96.8,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/meituan.com.png",
+     "name": "Meituan",
+     "ror": "0272kpg92"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36205.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Grouped Mixture-of-Experts projects hidden states into multiple low-dimensional groups, each with its own router and expert pool, merged back into the residual stream. Fine-grained MoE needs ~1.79x its sparsity ratio to match validation loss; 69B GMoE beats its baseline on all 13 benchmarks after 5T tokens.",
+    "zh": "GMoE 将隐藏状态投影到多个低维分组，每组配备独立 router 与专家池后再合并回残差流，并配套训练对齐的参数化以复用细粒度 MoE 配方；同验证损失下细粒度 MoE 需约 1.79 倍稀疏比，69B 模型在 5T token 后于全部 13 个基准上超越细粒度基线。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.34813",
    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
    "authors": [
@@ -395,66 +455,6 @@
     "rl"
    ],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.36205",
-   "title": "Grouped Mixture-of-Experts",
-   "authors": [
-    "Chao Wang",
-    "Tao Zhou",
-    "Jiaqi Zhang",
-    "Han Lu",
-    "Yuwei Jiang",
-    "Mingliang Zhang",
-    "Hong Liu",
-    "Chang Lu",
-    "Weilin Cai",
-    "Gang Liu",
-    "Bole Zhou",
-    "Tao Li",
-    "Ge Li",
-    "Yipeng Mei",
-    "Yifan Lu",
-    "Xue Wang",
-    "Peng Pei",
-    "Yuchen Xie",
-    "Xunliang Cai"
-   ],
-   "abstract": "Fine-grained expert segmentation has become a cornerstone of modern mixture-of-experts (MoE) architectures. Extending this design along an orthogonal dimension, we introduce Grouped Mixture-of-Experts (GMoE), which projects the hidden state into multiple low-dimensional groups, each with an independent router and dedicated expert pool, before merging their outputs back into the residual stream. To integrate this grouped architecture into established fine-grained MoE training recipes, we develop a training-aligned parameterization that enables their reuse without additional hyperparameter tuning. Together, the architecture and its tailored parameterization improve sparsity scaling at a constant active-compute budget. Power-law fits indicate that fine-grained MoE requires approximately 1.79 times GMoE's sparsity ratio to achieve the same validation loss. Scaling up to 69B parameters, GMoE outperforms its fine-grained baseline on all 13 benchmarks after 5T training tokens and surpasses LatentMoE on 10 of 13 benchmarks after 1.4T tokens. At the systems level, placing each group's expert pool on a single rank under expert parallelism keeps dispatch and combine local, eliminating routing-dependent workload imbalance across ranks, while kernel optimizations further accelerate local execution. Collectively, these results demonstrate that GMoE improves both model performance and distributed training efficiency.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CL"
-   ],
-   "published": "2026-11-26T15:03:08Z",
-   "updated": "2026-11-26T15:03:08Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "pretraining",
-    "efficiency"
-   ],
-   "ax_votes": 22,
-   "ax_visits": 738,
-   "heat": 95.8,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/meituan.com.png",
-     "name": "Meituan",
-     "ror": "0272kpg92"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36205.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Grouped Mixture-of-Experts projects hidden states into multiple low-dimensional groups, each with its own router and expert pool, merged back into the residual stream. Fine-grained MoE needs ~1.79x its sparsity ratio to match validation loss; 69B GMoE beats its baseline on all 13 benchmarks after 5T tokens.",
-    "zh": "GMoE 将隐藏状态投影到多个低维分组，每组配备独立 router 与专家池后再合并回残差流，并配套训练对齐的参数化以复用细粒度 MoE 配方；同验证损失下细粒度 MoE 需约 1.79 倍稀疏比，69B 模型在 5T token 后于全部 13 个基准上超越细粒度基线。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.35388",
@@ -2870,11 +2870,11 @@
    ],
    "ax_votes": 1,
    "ax_visits": 78,
-   "heat": 9.8,
+   "heat": 10.8,
    "sections": [
     "rl"
    ],
-   "hf_upvotes": 1
+   "hf_upvotes": 2
   },
   {
    "id": "2611.36219",
