@@ -29,9 +29,9 @@
     "LLM",
     "efficiency"
    ],
-   "ax_votes": 606,
+   "ax_votes": 609,
    "ax_visits": 11203,
-   "heat": 1726.3,
+   "heat": 1729.3,
    "sections": [],
    "orgs": [
     {
@@ -745,9 +745,9 @@
     "interpretability"
    ],
    "hf_upvotes": 15,
-   "ax_votes": 59,
+   "ax_votes": 61,
    "ax_visits": 748,
-   "heat": 148.8,
+   "heat": 150.8,
    "sections": [],
    "orgs": [
     {
@@ -1890,6 +1890,54 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.40122",
+   "title": "Video models are in-context learners",
+   "authors": [
+    "Andreas Hochlehnert",
+    "Thaddäus Wiedemer",
+    "Paul Hayes",
+    "Thomas Kipf",
+    "Been Kim",
+    "Robert Geirhos"
+   ],
+   "abstract": "The transition from zero-shot prompting to few-shot in-context learning was an important milestone in the rise of large language models as general-purpose foundation models. We show for the first time that off-the-shelf generative video models (Gemini Omni 1.1, Seedance 2.5) are in-context learners too, requiring no weight updates, adapters, or architectural changes. Our findings are threefold: (1) Video models can leverage in-context examples to beat zero-shot performance across a wide variety of spatiotemporal prompt formats. (2) Across many tested computer vision and reasoning tasks, error rates systematically decrease with more in-context examples. (3) On a controlled task, in-context learning and best-of-N sampling are super-additive: more examples in context make inference-time scaling increasingly effective. Our findings reveal a deep parallel between frontier language and video models: the ability to infer patterns from in-context examples. This convergence raises a broader question: does intelligence in generative models follow a common developmental path, irrespective of the modality?",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-11-29T22:34:50Z",
+   "updated": "2026-11-29T22:34:50Z",
+   "comment": "Project page: https://video-in-context-learning.github.io",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "video generation",
+    "multimodal",
+    "reasoning"
+   ],
+   "ax_votes": 30,
+   "ax_visits": 351,
+   "heat": 65.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/deepmind.google.png",
+     "name": "Google DeepMind"
+    }
+   ],
+   "thumb": "data/thumbs/2611.40122.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "summary": {
+    "en": "Off-the-shelf video models Gemini Omni 1.1 and Seedance 2.5 do in-context learning without weight updates: examples beat zero-shot, error rates drop with more examples, and in-context examples are super-additive with best-of-N sampling.",
+    "zh": "实验表明 Gemini Omni 1.1 和 Seedance 2.5 等现成视频生成模型无需权重更新即可进行上下文学习：在多种时空提示格式下用示例超越零样本，且在视觉与推理任务上错误率随示例增多而系统性下降；在受控任务中，上下文示例与 best-of-N 采样呈超加性，示例越多推理时扩展越有效。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.38268",
    "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
    "authors": [
@@ -1967,50 +2015,55 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.40122",
-   "title": "Video models are in-context learners",
+   "id": "2611.39251",
+   "title": "STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World",
    "authors": [
-    "Andreas Hochlehnert",
-    "Thaddäus Wiedemer",
-    "Paul Hayes",
-    "Thomas Kipf",
-    "Been Kim",
-    "Robert Geirhos"
+    "Zhi Cao",
+    "Zesen Zhao",
+    "Zixuan Lu",
+    "Yining Hong",
+    "Peihao Li",
+    "Yin Yang",
+    "Zhuoqing Mao",
+    "Chenfanfu Jiang",
+    "Li Fei-Fei",
+    "Jiajun Wu",
+    "Huang Huang"
    ],
-   "abstract": "The transition from zero-shot prompting to few-shot in-context learning was an important milestone in the rise of large language models as general-purpose foundation models. We show for the first time that off-the-shelf generative video models (Gemini Omni 1.1, Seedance 2.5) are in-context learners too, requiring no weight updates, adapters, or architectural changes. Our findings are threefold: (1) Video models can leverage in-context examples to beat zero-shot performance across a wide variety of spatiotemporal prompt formats. (2) Across many tested computer vision and reasoning tasks, error rates systematically decrease with more in-context examples. (3) On a controlled task, in-context learning and best-of-N sampling are super-additive: more examples in context make inference-time scaling increasingly effective. Our findings reveal a deep parallel between frontier language and video models: the ability to infer patterns from in-context examples. This convergence raises a broader question: does intelligence in generative models follow a common developmental path, irrespective of the modality?",
-   "primary": "cs.CV",
+   "abstract": "Dexterous robots usually learn deformable, contact-rich tasks from teleoperated demonstrations, and the resulting policy works only where the data reached. Robot agents built on large language models need no such data, but they accumulate skills that overfit to the task they were found on. We argue that an agent is all you need for dexterous manipulation if it learns as people do, by abstracting physical schemas from embodied experience instead of collecting skills. We present STRING, a system in which a schema-based robot agent gains this experience in STRING World, a multiphysics engine we built from scratch. STRING World gives each class of material its own solver, from elastic solids and thin shells to fracturing, granular and liquid matter, strings with audio, and air, and simulates them together with the robot in one scene, covering more kinds of matter than simulators such as MuJoCo and Isaac Sim. It returns the physical quantities it computes, such as contact reactions and solver state, to the agent as observables. From one human demonstration, the agent rehearses the task in STRING World and abstracts physical schemas, whose roles, relations, phases and force ranges are predicates over the observables. The schemas and their subgoals carry from simulation to reality, where the robot reproduces the task from a real-time 3D reconstruction of the scene, with no teleoperation data or policy network. On a bimanual dexterous robot, STRING reaches 50.0% average success over ten tasks, from knotting a rope to flying a paper plane with a hair dryer, against 2.5% for the best general-purpose agent given the same demonstration and STRING World. On the four hardest tasks it reaches 43.8%, against 27.5% for the best fine-tuned policy.",
+   "primary": "cs.RO",
    "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.LG",
-    "cs.RO"
+    "cs.RO",
+    "cs.AI"
    ],
-   "published": "2026-11-29T22:34:50Z",
-   "updated": "2026-11-29T22:34:50Z",
-   "comment": "Project page: https://video-in-context-learning.github.io",
+   "published": "2026-11-29T02:30:38Z",
+   "updated": "2026-11-29T02:30:38Z",
+   "comment": "25 pages, 10 figures",
    "listed": "2026-12-01",
    "listed_by": "arxiv",
    "tags": [
-    "video generation",
-    "multimodal",
+    "robotics",
+    "agents",
+    "manipulation",
     "reasoning"
    ],
-   "ax_votes": 30,
-   "ax_visits": 351,
-   "heat": 65.1,
+   "ax_votes": 27,
+   "ax_visits": 364,
+   "heat": 63.4,
    "sections": [],
    "orgs": [
     {
-     "logo": "data/logos/deepmind.google.png",
-     "name": "Google DeepMind"
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
     }
    ],
-   "thumb": "data/thumbs/2611.40122.jpg",
+   "thumb": "data/thumbs/2611.39251.jpg",
    "thumb_w": 640,
-   "thumb_h": 360,
+   "thumb_h": 113,
    "summary": {
-    "en": "Off-the-shelf video models Gemini Omni 1.1 and Seedance 2.5 do in-context learning without weight updates: examples beat zero-shot, error rates drop with more examples, and in-context examples are super-additive with best-of-N sampling.",
-    "zh": "实验表明 Gemini Omni 1.1 和 Seedance 2.5 等现成视频生成模型无需权重更新即可进行上下文学习：在多种时空提示格式下用示例超越零样本，且在视觉与推理任务上错误率随示例增多而系统性下降；在受控任务中，上下文示例与 best-of-N 采样呈超加性，示例越多推理时扩展越有效。"
+    "en": "STRING is a schema-based robot agent that rehearses one human demo in its own multiphysics engine, STRING World, abstracts physical schemas over observables, and transfers them to a real bimanual robot, reaching 50.0% average success versus 2.5% for the best general-purpose agent.",
+    "zh": "STRONG 是一位基于物理 schema 的机器人智能体，在自建多物理引擎 STRING World 中排练单次人类示范并抽象出基于可观测量的物理 schema，再迁移到真实双臂灵巧机器人上，十项任务平均成功率 50.0%，远超最佳通用智能体的 2.5%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2093,59 +2146,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.39251",
-   "title": "STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World",
-   "authors": [
-    "Zhi Cao",
-    "Zesen Zhao",
-    "Zixuan Lu",
-    "Yining Hong",
-    "Peihao Li",
-    "Yin Yang",
-    "Zhuoqing Mao",
-    "Chenfanfu Jiang",
-    "Li Fei-Fei",
-    "Jiajun Wu",
-    "Huang Huang"
-   ],
-   "abstract": "Dexterous robots usually learn deformable, contact-rich tasks from teleoperated demonstrations, and the resulting policy works only where the data reached. Robot agents built on large language models need no such data, but they accumulate skills that overfit to the task they were found on. We argue that an agent is all you need for dexterous manipulation if it learns as people do, by abstracting physical schemas from embodied experience instead of collecting skills. We present STRING, a system in which a schema-based robot agent gains this experience in STRING World, a multiphysics engine we built from scratch. STRING World gives each class of material its own solver, from elastic solids and thin shells to fracturing, granular and liquid matter, strings with audio, and air, and simulates them together with the robot in one scene, covering more kinds of matter than simulators such as MuJoCo and Isaac Sim. It returns the physical quantities it computes, such as contact reactions and solver state, to the agent as observables. From one human demonstration, the agent rehearses the task in STRING World and abstracts physical schemas, whose roles, relations, phases and force ranges are predicates over the observables. The schemas and their subgoals carry from simulation to reality, where the robot reproduces the task from a real-time 3D reconstruction of the scene, with no teleoperation data or policy network. On a bimanual dexterous robot, STRING reaches 50.0% average success over ten tasks, from knotting a rope to flying a paper plane with a hair dryer, against 2.5% for the best general-purpose agent given the same demonstration and STRING World. On the four hardest tasks it reaches 43.8%, against 27.5% for the best fine-tuned policy.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-29T02:30:38Z",
-   "updated": "2026-11-29T02:30:38Z",
-   "comment": "25 pages, 10 figures",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "robotics",
-    "agents",
-    "manipulation",
-    "reasoning"
-   ],
-   "ax_votes": 27,
-   "ax_visits": 364,
-   "heat": 63.4,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    }
-   ],
-   "thumb": "data/thumbs/2611.39251.jpg",
-   "thumb_w": 640,
-   "thumb_h": 113,
-   "summary": {
-    "en": "STRING is a schema-based robot agent that rehearses one human demo in its own multiphysics engine, STRING World, abstracts physical schemas over observables, and transfers them to a real bimanual robot, reaching 50.0% average success versus 2.5% for the best general-purpose agent.",
-    "zh": "STRONG 是一位基于物理 schema 的机器人智能体，在自建多物理引擎 STRING World 中排练单次人类示范并抽象出基于可观测量的物理 schema，再迁移到真实双臂灵巧机器人上，十项任务平均成功率 50.0%，远超最佳通用智能体的 2.5%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.40248",
    "title": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
    "authors": [
@@ -2195,66 +2195,6 @@
    "summary": {
     "en": "Holosoma-Tracker is an open humanoid whole-body tracker for Unitree G1, trained on ~850 hours of public motion data; Holosoma-Global cuts root drift roughly 10x with mocap and 5x with lidar-inertial odometry, and supports PPO, FastSAC, and SuperMimic training.",
     "zh": "Holosoma-Tracker 面向 Unitree G1 全身运动跟踪，用约 850 小时公开动捕数据训练并开源代码与检查点；全局版本 Holosoma-Global 在真机上将局部跟踪器根漂移降低约十倍（动捕）和五倍（激光惯性里程计），并支持 PPO、FastSAC、SuperMimic 多种训练方案。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.41224",
-   "title": "LiT: Towards Efficient Training for Continual Learning Intelligence",
-   "authors": [
-    "Jingdi Lei",
-    "Di Zhang",
-    "Zhanqiu Zhang",
-    "Yiwen Guo",
-    "Soujanya Poria"
-   ],
-   "abstract": "As large language models increasingly serve as personal agents, they must adapt to diverse user needs and evolving environments. Continual learning seeks to enable this adaptation by allowing models to progressively acquire new knowledge and capabilities while retaining what they have previously learned. The computational cost of continual adaptation has motivated the widespread adoption of parameter-efficient training methods such as low-rank adaptation (LoRA). However, sequentially updating a shared LoRA adapter can lead to interference between tasks and catastrophic forgetting, while maintaining task-specific adapters complicates the integration of acquired knowledge into a unified model. This raises a natural question: can parameter-efficient training be achieved by directly updating a small subset of the model's existing weights, without relying on low-rank parameterization? Surprisingly, we find that this is indeed possible. We introduce LiT, a simple yet effective training method that directly optimizes a uniformly random subset of model weight coordinates without imposing low-rank constraints. Under matched trainable parameter budgets, LiT outperforms LoRA in both continual learning and reinforcement learning settings. On TRACE, LiT outperforms LoRA by up to 18.95 points in sequential learning, while reducing performance degradation relative to single-task training by up to 58.2% when merging independently trained updates. Across both settings, LiT also incurs substantially less degradation to general capabilities and safety alignment. In reinforcement learning, LiT outperforms both LoRA and full fine-tuning across all six evaluated settings. These results demonstrate that LiT provides a more effective alternative to LoRA for the efficient training of continual learning.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-30T14:00:30Z",
-   "updated": "2026-11-30T14:00:30Z",
-   "comment": "22 pages, 13 figures",
-   "listed": "2026-12-01",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "RL",
-    "alignment"
-   ],
-   "hf_upvotes": 31,
-   "ax_votes": 12,
-   "ax_visits": 163,
-   "heat": 59.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "LIGHTSPEED"
-    },
-    {
-     "name": "Independent Researcher"
-    }
-   ],
-   "thumb": "data/thumbs/2611.41224.jpg",
-   "thumb_w": 640,
-   "thumb_h": 424,
-   "summary": {
-    "en": "LiT directly optimizes a uniformly random sparse subset of model weight coordinates without low-rank constraints, beating LoRA at matched budgets: up to +18.95 points on TRACE and 58.2% less merging degradation.",
-    "zh": "LiT 直接优化模型权重中均匀随机的稀疏坐标子集、不依赖低秩约束，在相同可训练参数预算下持续学习与强化学习均优于 LoRA：TRACE 上提升最高 18.95 分，合并独立训练更新时性能退化相对单任务训练减少 58.2%，且对通用能力与安全对齐的损害更小。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2330,6 +2270,66 @@
    "summary": {
     "en": "ATLAS turns one human video and one prompt into humanoid whole-body loco-manipulation: a pretrained agent splits motion into navigation and interaction, a frozen tracker follows edited references, and online model-based RL closes the gap, raising real-world pick success from 25% to 63%.",
     "zh": "ATLAS 用一段人类视频和一句指令驱动人形机器人完成全身移动操作：预训练智能体将动作切分为导航与交互阶段并按物体可供性与几何对齐，冻结的全身跟踪器执行编辑后的参考轨迹，在线基于模型的 RL 缩小跟踪差距；真实机器人地面抓取成功率由 25% 提升到 63%，SIMPLE 基准三项全身抓取任务在 30 次中分别成功 29、28、30 次。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.41224",
+   "title": "LiT: Towards Efficient Training for Continual Learning Intelligence",
+   "authors": [
+    "Jingdi Lei",
+    "Di Zhang",
+    "Zhanqiu Zhang",
+    "Yiwen Guo",
+    "Soujanya Poria"
+   ],
+   "abstract": "As large language models increasingly serve as personal agents, they must adapt to diverse user needs and evolving environments. Continual learning seeks to enable this adaptation by allowing models to progressively acquire new knowledge and capabilities while retaining what they have previously learned. The computational cost of continual adaptation has motivated the widespread adoption of parameter-efficient training methods such as low-rank adaptation (LoRA). However, sequentially updating a shared LoRA adapter can lead to interference between tasks and catastrophic forgetting, while maintaining task-specific adapters complicates the integration of acquired knowledge into a unified model. This raises a natural question: can parameter-efficient training be achieved by directly updating a small subset of the model's existing weights, without relying on low-rank parameterization? Surprisingly, we find that this is indeed possible. We introduce LiT, a simple yet effective training method that directly optimizes a uniformly random subset of model weight coordinates without imposing low-rank constraints. Under matched trainable parameter budgets, LiT outperforms LoRA in both continual learning and reinforcement learning settings. On TRACE, LiT outperforms LoRA by up to 18.95 points in sequential learning, while reducing performance degradation relative to single-task training by up to 58.2% when merging independently trained updates. Across both settings, LiT also incurs substantially less degradation to general capabilities and safety alignment. In reinforcement learning, LiT outperforms both LoRA and full fine-tuning across all six evaluated settings. These results demonstrate that LiT provides a more effective alternative to LoRA for the efficient training of continual learning.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-30T14:00:30Z",
+   "updated": "2026-11-30T14:00:30Z",
+   "comment": "22 pages, 13 figures",
+   "listed": "2026-12-01",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "RL",
+    "alignment"
+   ],
+   "hf_upvotes": 31,
+   "ax_votes": 12,
+   "ax_visits": 163,
+   "heat": 59.3,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "LIGHTSPEED"
+    },
+    {
+     "name": "Independent Researcher"
+    }
+   ],
+   "thumb": "data/thumbs/2611.41224.jpg",
+   "thumb_w": 640,
+   "thumb_h": 424,
+   "summary": {
+    "en": "LiT directly optimizes a uniformly random sparse subset of model weight coordinates without low-rank constraints, beating LoRA at matched budgets: up to +18.95 points on TRACE and 58.2% less merging degradation.",
+    "zh": "LiT 直接优化模型权重中均匀随机的稀疏坐标子集、不依赖低秩约束，在相同可训练参数预算下持续学习与强化学习均优于 LoRA：TRACE 上提升最高 18.95 分，合并独立训练更新时性能退化相对单任务训练减少 58.2%，且对通用能力与安全对齐的损害更小。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2984,9 +2984,9 @@
     "alignment"
    ],
    "hf_upvotes": 15,
-   "ax_votes": 10,
+   "ax_votes": 11,
    "ax_visits": 128,
-   "heat": 37.8,
+   "heat": 38.8,
    "sections": [
     "rl"
    ],
@@ -4068,6 +4068,41 @@
    "hf_upvotes": 14
   },
   {
+   "id": "2611.38931",
+   "title": "Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning",
+   "authors": [
+    "Kien Do",
+    "Tu Nguyen",
+    "Vu-An Hoang",
+    "Cuong Pham",
+    "Trung Le",
+    "Khoat Than",
+    "Dieu Hoang Vu",
+    "Tuc Nguyen"
+   ],
+   "abstract": "Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on surrogate objectives and approximate advantage estimators, token-level optimization that overlooks trajectory-level dependencies, and predominantly on-policy training that restricts the utilization of offline data. We introduce \\textbf{Advantage Matching}, a general framework for KL-regularized RL that leverages the principled relationship between the policy ratio and the soft advantage to learn the optimal policy by aligning the two quantities. Our formulation yields a family of stable and flexible objectives that support critic-free optimization, trajectory-level reasoning, and seamless integration of off-policy and offline data. Empirical results on diverse mathematical reasoning and code generation benchmarks and model families show improvements in performance of our method compared to existing baselines.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-11-28T15:59:19Z",
+   "updated": "2026-11-28T15:59:19Z",
+   "comment": "",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 13,
+   "ax_visits": 139,
+   "heat": 26.9,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2611.39434",
    "title": "SE-JEPA: Self-Evolving Latent World Models",
    "authors": [
@@ -4226,41 +4261,6 @@
    "thumb": "data/thumbs/2611.41498.jpg",
    "thumb_w": 401,
    "thumb_h": 440
-  },
-  {
-   "id": "2611.38931",
-   "title": "Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning",
-   "authors": [
-    "Kien Do",
-    "Tu Nguyen",
-    "Vu-An Hoang",
-    "Cuong Pham",
-    "Trung Le",
-    "Khoat Than",
-    "Dieu Hoang Vu",
-    "Tuc Nguyen"
-   ],
-   "abstract": "Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on surrogate objectives and approximate advantage estimators, token-level optimization that overlooks trajectory-level dependencies, and predominantly on-policy training that restricts the utilization of offline data. We introduce \\textbf{Advantage Matching}, a general framework for KL-regularized RL that leverages the principled relationship between the policy ratio and the soft advantage to learn the optimal policy by aligning the two quantities. Our formulation yields a family of stable and flexible objectives that support critic-free optimization, trajectory-level reasoning, and seamless integration of off-policy and offline data. Empirical results on diverse mathematical reasoning and code generation benchmarks and model families show improvements in performance of our method compared to existing baselines.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-11-28T15:59:19Z",
-   "updated": "2026-11-28T15:59:19Z",
-   "comment": "",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 13,
-   "ax_visits": 139,
-   "heat": 26.9,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.38699",
@@ -5478,9 +5478,9 @@
     "manipulation",
     "RL"
    ],
-   "ax_votes": 5,
+   "ax_votes": 6,
    "ax_visits": 117,
-   "heat": 16.7,
+   "heat": 17.7,
    "sections": [
     "rl"
    ]
