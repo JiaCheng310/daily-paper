@@ -1124,6 +1124,51 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.36099",
+   "title": "Reconsolidatable Streaming 3D Reconstruction",
+   "authors": [
+    "Yihang Chen",
+    "Lin-Zhuo Chen",
+    "Jian Gao",
+    "Jiacheng Dong",
+    "Yao Yao",
+    "Nan Xue",
+    "Xing Zhu",
+    "Yujun Shen",
+    "Yinghao Xu"
+   ],
+   "abstract": "In this work, we enhance LingBot-Map with a reconsolidation mechanism, yielding LingBot-Map 2.0. Underlying this design is the observation that popular streaming reconstruction systems process each frame in a single pass, which often causes errors to accumulate over time. Instead, we adopt a hierarchical strategy in which the lower layers inherit the streaming capability of LingBot-Map, while the upper layers can switch between a streaming mode and a reconsolidation mode. The two modes share identical weights and differ only in the use of causal versus bidirectional attention. As a result, reconsolidation can be triggered at any time step, upon which the upper layers jointly re-process all selected keyframes and update the KV cache with the refined results, ensuring that subsequent streaming steps always benefit from the most up-to-date context. This capability, termed Geometric Context Reconsolidation (GCR), makes drift correction a native part of the model design, obviating the need for offline refinement. Alongside GCR, we also strengthen the base model of LingBot-Map 2.0, which outperforms existing streaming reconstruction counterparts across nine settings on seven datasets. Notably, our proposed feed-forward reconsolidation alone, without iterative optimization or an external back-end, suffices to lift LingBot-Map 2.0 above loop-closure-equipped streaming methods and offline models on most benchmarks.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T13:45:17Z",
+   "updated": "2026-11-26T13:45:17Z",
+   "comment": "Project page: https://technology.robbyant.com/lingbot-map-v2 Code: https://github.com/Robbyant/lingbot-map-v2",
+   "code_url": "https://github.com/Robbyant/lingbot-map-v2",
+   "listed": "2026-11-30",
+   "listed_by": "hf",
+   "tags": [
+    "3D",
+    "efficiency",
+    "world model"
+   ],
+   "hf_upvotes": 16,
+   "ax_votes": 10,
+   "ax_visits": 201,
+   "heat": 46.1,
+   "sections": [],
+   "orgs": [],
+   "thumb": "data/thumbs/2611.36099.jpg",
+   "thumb_w": 346,
+   "thumb_h": 440,
+   "summary": {
+    "en": "LingBot-Map 2.0 adds a hierarchical reconsolidation mode, sharing weights with streaming mode but using bidirectional attention; Geometric Context Reconsolidation updates the KV cache from keyframes to correct drift online, outperforming streaming baselines across nine settings on seven datasets.",
+    "zh": "LingBot-Map 2.0 采用分层策略，下层保留流式处理能力，上层在流式与重巩固模式间切换，两者共享权重，仅因果与双向注意力不同；几何上下文重巩固（GCR）可在任意时刻触发，联合重处理关键帧并更新 KV cache，无需离线精修即可纠正漂移，在七个数据集九种设置上优于现有流式重建方法。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.36826",
    "title": "More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation",
    "authors": [
@@ -1217,51 +1262,6 @@
    "summary": {
     "en": "Bowerbird combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization for long-horizon visual coding agents, improving overall score by 18.8% over outcome-based training while cutting tokens and turns by 31.8% and 32.2%.",
     "zh": "Bowerbird 通过步骤级评估、反馈引导的策略演化和策略内化，让多模态智能体在长程视觉编码中实现自我进化：策略演化不更新参数，只保留能提升验证表现的修订；策略内化则把演化出的策略作为特权输入用于 SFT 和带密集步骤奖励的 RL。整体分数比基于结果的训练提升 18.8%，token 用量和交互轮数分别减少 31.8% 和 32.2%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.36099",
-   "title": "Reconsolidatable Streaming 3D Reconstruction",
-   "authors": [
-    "Yihang Chen",
-    "Lin-Zhuo Chen",
-    "Jian Gao",
-    "Jiacheng Dong",
-    "Yao Yao",
-    "Nan Xue",
-    "Xing Zhu",
-    "Yujun Shen",
-    "Yinghao Xu"
-   ],
-   "abstract": "In this work, we enhance LingBot-Map with a reconsolidation mechanism, yielding LingBot-Map 2.0. Underlying this design is the observation that popular streaming reconstruction systems process each frame in a single pass, which often causes errors to accumulate over time. Instead, we adopt a hierarchical strategy in which the lower layers inherit the streaming capability of LingBot-Map, while the upper layers can switch between a streaming mode and a reconsolidation mode. The two modes share identical weights and differ only in the use of causal versus bidirectional attention. As a result, reconsolidation can be triggered at any time step, upon which the upper layers jointly re-process all selected keyframes and update the KV cache with the refined results, ensuring that subsequent streaming steps always benefit from the most up-to-date context. This capability, termed Geometric Context Reconsolidation (GCR), makes drift correction a native part of the model design, obviating the need for offline refinement. Alongside GCR, we also strengthen the base model of LingBot-Map 2.0, which outperforms existing streaming reconstruction counterparts across nine settings on seven datasets. Notably, our proposed feed-forward reconsolidation alone, without iterative optimization or an external back-end, suffices to lift LingBot-Map 2.0 above loop-closure-equipped streaming methods and offline models on most benchmarks.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-26T13:45:17Z",
-   "updated": "2026-11-26T13:45:17Z",
-   "comment": "Project page: https://technology.robbyant.com/lingbot-map-v2 Code: https://github.com/Robbyant/lingbot-map-v2",
-   "code_url": "https://github.com/Robbyant/lingbot-map-v2",
-   "listed": "2026-11-30",
-   "listed_by": "hf",
-   "tags": [
-    "3D",
-    "efficiency",
-    "world model"
-   ],
-   "hf_upvotes": 16,
-   "ax_votes": 10,
-   "ax_visits": 201,
-   "heat": 46.1,
-   "sections": [],
-   "orgs": [],
-   "thumb": "data/thumbs/2611.36099.jpg",
-   "thumb_w": 346,
-   "thumb_h": 440,
-   "summary": {
-    "en": "LingBot-Map 2.0 adds a hierarchical reconsolidation mode, sharing weights with streaming mode but using bidirectional attention; Geometric Context Reconsolidation updates the KV cache from keyframes to correct drift online, outperforming streaming baselines across nine settings on seven datasets.",
-    "zh": "LingBot-Map 2.0 采用分层策略，下层保留流式处理能力，上层在流式与重巩固模式间切换，两者共享权重，仅因果与双向注意力不同；几何上下文重巩固（GCR）可在任意时刻触发，联合重处理关键帧并更新 KV cache，无需离线精修即可纠正漂移，在七个数据集九种设置上优于现有流式重建方法。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1695,60 +1695,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.38444",
-   "title": "Mining and Simulating Engineer Workflows for Agentic CAD Modeling",
-   "authors": [
-    "Sunqi Fan",
-    "Runqi Yin",
-    "Lingshan Chen",
-    "Zhiguang Liu",
-    "Yongming Rao",
-    "Qunce Xu",
-    "Shi-Min Hu"
-   ],
-   "abstract": "Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most Agentic CAD systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one. The former struggles to generate complex CAD models in a single pass, whereas the latter creates excessively long-horizon tasks in which errors accumulate. To overcome these limitations, we present Workflow-CAD, a closed-loop agentic CAD modeling system whose action space consists of engineer-level workflows extracted from massive feature trees and assembly relations. We also introduce Workflow-CAD-Bench, a holistic Agentic CAD Modeling benchmark spanning text-to-part generation, CAD reconstruction from three-view drawings, and generation of complex, physically plausible and kinematically valid assemblies. Experiments show that Workflow-CAD outperforms existing agentic CAD modeling systems by a large margin. Especially on motion-aware assembly, Workflow-CAD improves pass@1 over CADDesigner by 22 percentage points. Beyond comparing Agentic CAD Modeling systems, Workflow-CAD-Bench also evaluates the underlying LLMs' ability to use tools and perform autonomous spatial modeling. Code and benchmark data are released at https://github.com/workflowcad/Workflow-CAD",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CV"
-   ],
-   "published": "2026-11-28T02:28:47Z",
-   "updated": "2026-11-28T02:28:47Z",
-   "comment": "Project page: https://workflowcad.github.io/",
-   "code_url": "https://github.com/workflowcad/Workflow-CAD",
-   "listed": "2026-11-30",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "agents",
-    "3D",
-    "benchmark"
-   ],
-   "hf_upvotes": 19,
-   "ax_votes": 2,
-   "ax_visits": 112,
-   "heat": 32.2,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    },
-    {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
-    }
-   ],
-   "thumb": "data/thumbs/2611.38444.jpg",
-   "thumb_w": 640,
-   "thumb_h": 276,
-   "summary": {
-    "en": "Workflow-CAD builds a closed-loop agentic CAD system whose action space is engineer-level workflows mined from feature trees and assembly relations, plus Workflow-CAD-Bench; it beats CADDesigner by 22 points pass@1 on motion-aware assembly.",
-    "zh": "Workflow-CAD 将动作空间定义为从大量特征树和装配关系中提取的工程师级工作流，构建闭环 agentic CAD 建模系统，并发布覆盖 text-to-part、三视图重建与运动学装配的 Workflow-CAD-Bench；在 motion-aware assembly 上 pass@1 比 CADDesigner 高 22 个百分点。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.35786",
    "title": "GUI-JEV: Grounded Action Selection for Fast GUI Automation",
    "authors": [
@@ -1938,6 +1884,60 @@
    "summary": {
     "en": "MeshAxiom-Base generates low-poly meshes from one image and a target face count, trained on 600K Unreal Engine assets; it beats TRELLIS, TRELLIS.2 and Pixal3D on Chamfer, Hausdorff, edge distance and ULIP similarity, generating 4K faces in a median 6.7 s.",
     "zh": "MeshAxiom-Base 从单图和目标面数生成低多边形网格，在 60 万 Unreal Engine 资产上训练；500 个对象上 Chamfer、Hausdorff 和边缘距离低于简化到 8K 面的 TRELLIS、TRELLIS.2 和 Pixal3D，ULIP 相似度更高，4K 面生成中位耗时 6.7 秒。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.38444",
+   "title": "Mining and Simulating Engineer Workflows for Agentic CAD Modeling",
+   "authors": [
+    "Sunqi Fan",
+    "Runqi Yin",
+    "Lingshan Chen",
+    "Zhiguang Liu",
+    "Yongming Rao",
+    "Qunce Xu",
+    "Shi-Min Hu"
+   ],
+   "abstract": "Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most Agentic CAD systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one. The former struggles to generate complex CAD models in a single pass, whereas the latter creates excessively long-horizon tasks in which errors accumulate. To overcome these limitations, we present Workflow-CAD, a closed-loop agentic CAD modeling system whose action space consists of engineer-level workflows extracted from massive feature trees and assembly relations. We also introduce Workflow-CAD-Bench, a holistic Agentic CAD Modeling benchmark spanning text-to-part generation, CAD reconstruction from three-view drawings, and generation of complex, physically plausible and kinematically valid assemblies. Experiments show that Workflow-CAD outperforms existing agentic CAD modeling systems by a large margin. Especially on motion-aware assembly, Workflow-CAD improves pass@1 over CADDesigner by 22 percentage points. Beyond comparing Agentic CAD Modeling systems, Workflow-CAD-Bench also evaluates the underlying LLMs' ability to use tools and perform autonomous spatial modeling. Code and benchmark data are released at https://github.com/workflowcad/Workflow-CAD",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-11-28T02:28:47Z",
+   "updated": "2026-11-28T02:28:47Z",
+   "comment": "Project page: https://workflowcad.github.io/",
+   "code_url": "https://github.com/workflowcad/Workflow-CAD",
+   "listed": "2026-11-30",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "agents",
+    "3D",
+    "benchmark"
+   ],
+   "hf_upvotes": 19,
+   "ax_votes": 2,
+   "ax_visits": 112,
+   "heat": 32.2,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2611.38444.jpg",
+   "thumb_w": 640,
+   "thumb_h": 276,
+   "summary": {
+    "en": "Workflow-CAD builds a closed-loop agentic CAD system whose action space is engineer-level workflows mined from feature trees and assembly relations, plus Workflow-CAD-Bench; it beats CADDesigner by 22 points pass@1 on motion-aware assembly.",
+    "zh": "Workflow-CAD 将动作空间定义为从大量特征树和装配关系中提取的工程师级工作流，构建闭环 agentic CAD 建模系统，并发布覆盖 text-to-part、三视图重建与运动学装配的 Workflow-CAD-Bench；在 motion-aware assembly 上 pass@1 比 CADDesigner 高 22 个百分点。"
    },
    "summary_source": "deepseek-flash"
   },
