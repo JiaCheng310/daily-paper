@@ -302,6 +302,55 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.35388",
+   "title": "Token-Level Credit Assignment via In-Context Value Learning",
+   "authors": [
+    "Rohin Manvi",
+    "Joey Hong",
+    "Kevin Frans",
+    "Sergey Levine"
+   ],
+   "abstract": "Reinforcement learning has proven extraordinarily effective at fine-tuning large language models to align to human preferences and elicit reasoning capabilities. However, when training policies for long-horizon tasks, a sparse outcome reward provides poor credit assignment, resulting in unstable and inefficient learning. In such settings, value functions are a natural tool for providing token-level training signals and stabilizing learning. Our work addresses how to learn value functions that are powerful enough to perform such token-level credit assignment. Our key insight is that value functions make strong usage of privileged information, which can be provided in-context to base language models. In our approach, we allow the value function access to multiple auxiliary rollouts and their rewards, such that the model can leverage counterfactual futures and semantic structure to produce more meaningful value estimates. We show that value function accuracy scales with the number of in-context rollouts. At sufficient scale, this unlocks accurate per-token advantage estimates: orders of magnitude denser credit assignment than outcome reward alone. These value estimates can then be combined with an off-the-shelf policy improvement method to perform fine-tuning. Empirically, we demonstrate that value functions learned via our approach perform more accurate token-level credit assignment and accordingly result in faster policy improvement. Especially motivating, we find that value functions can be reliably pretrained on offline data, and then later used for rapid adaptation from limited online samples by providing lower variance targets for policy learning.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-26T01:18:09Z",
+   "updated": "2026-11-26T01:18:09Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "LLM",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 41,
+   "ax_visits": 585,
+   "heat": 99.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "UC Berkeley",
+     "ror": "01an7q238"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35388.jpg",
+   "thumb_w": 616,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Learns value functions with in-context auxiliary rollouts and rewards for token-level credit assignment, yielding far denser, more accurate advantage estimates and faster policy improvement than sparse outcome rewards.",
+    "zh": "将多次辅助 rollout 及其奖励作为 in-context 信息学习价值函数，实现 token 级信用分配，价值估计精度随 in-context rollout 数量提升，比稀疏结果奖励密集数个数量级，并带来更快的策略改进。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.36205",
    "title": "Grouped Mixture-of-Experts",
    "authors": [
@@ -358,55 +407,6 @@
    "summary": {
     "en": "Grouped Mixture-of-Experts projects hidden states into multiple low-dimensional groups, each with its own router and expert pool, merged back into the residual stream. Fine-grained MoE needs ~1.79x its sparsity ratio to match validation loss; 69B GMoE beats its baseline on all 13 benchmarks after 5T tokens.",
     "zh": "GMoE 将隐藏状态投影到多个低维分组，每组配备独立 router 与专家池后再合并回残差流，并配套训练对齐的参数化以复用细粒度 MoE 配方；同验证损失下细粒度 MoE 需约 1.79 倍稀疏比，69B 模型在 5T token 后于全部 13 个基准上超越细粒度基线。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.35388",
-   "title": "Token-Level Credit Assignment via In-Context Value Learning",
-   "authors": [
-    "Rohin Manvi",
-    "Joey Hong",
-    "Kevin Frans",
-    "Sergey Levine"
-   ],
-   "abstract": "Reinforcement learning has proven extraordinarily effective at fine-tuning large language models to align to human preferences and elicit reasoning capabilities. However, when training policies for long-horizon tasks, a sparse outcome reward provides poor credit assignment, resulting in unstable and inefficient learning. In such settings, value functions are a natural tool for providing token-level training signals and stabilizing learning. Our work addresses how to learn value functions that are powerful enough to perform such token-level credit assignment. Our key insight is that value functions make strong usage of privileged information, which can be provided in-context to base language models. In our approach, we allow the value function access to multiple auxiliary rollouts and their rewards, such that the model can leverage counterfactual futures and semantic structure to produce more meaningful value estimates. We show that value function accuracy scales with the number of in-context rollouts. At sufficient scale, this unlocks accurate per-token advantage estimates: orders of magnitude denser credit assignment than outcome reward alone. These value estimates can then be combined with an off-the-shelf policy improvement method to perform fine-tuning. Empirically, we demonstrate that value functions learned via our approach perform more accurate token-level credit assignment and accordingly result in faster policy improvement. Especially motivating, we find that value functions can be reliably pretrained on offline data, and then later used for rapid adaptation from limited online samples by providing lower variance targets for policy learning.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-26T01:18:09Z",
-   "updated": "2026-11-26T01:18:09Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "LLM",
-    "reasoning",
-    "efficiency"
-   ],
-   "ax_votes": 41,
-   "ax_visits": 585,
-   "heat": 99.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/berkeley.edu.png",
-     "name": "UC Berkeley",
-     "ror": "01an7q238"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35388.jpg",
-   "thumb_w": 616,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Learns value functions with in-context auxiliary rollouts and rewards for token-level credit assignment, yielding far denser, more accurate advantage estimates and faster policy improvement than sparse outcome rewards.",
-    "zh": "将多次辅助 rollout 及其奖励作为 in-context 信息学习价值函数，实现 token 级信用分配，价值估计精度随 in-context rollout 数量提升，比稀疏结果奖励密集数个数量级，并带来更快的策略改进。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2238,12 +2238,13 @@
    "tags": [],
    "ax_votes": 4,
    "ax_visits": 146,
-   "heat": 18.6,
+   "heat": 19.6,
    "sections": [],
    "orgs": [],
    "thumb": "data/thumbs/2611.36044.jpg",
    "thumb_w": 618,
-   "thumb_h": 440
+   "thumb_h": 440,
+   "hf_upvotes": 1
   },
   {
    "id": "2611.36195",
