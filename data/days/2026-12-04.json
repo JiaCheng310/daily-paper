@@ -546,9 +546,9 @@
     "LLM",
     "efficiency"
    ],
-   "ax_votes": 39,
+   "ax_votes": 42,
    "ax_visits": 512,
-   "heat": 156.2,
+   "heat": 159.2,
    "sections": [],
    "hf_upvotes": 66,
    "orgs": [
@@ -925,9 +925,9 @@
     "diffusion",
     "efficiency"
    ],
-   "ax_votes": 44,
+   "ax_votes": 45,
    "ax_visits": 461,
-   "heat": 95.1,
+   "heat": 96.1,
    "sections": [],
    "orgs": [
     {
@@ -1030,9 +1030,9 @@
     "efficiency",
     "reasoning"
    ],
-   "ax_votes": 37,
+   "ax_votes": 38,
    "ax_visits": 375,
-   "heat": 88.5,
+   "heat": 89.5,
    "sections": [],
    "hf_upvotes": 14,
    "orgs": [
@@ -3156,6 +3156,72 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.04778",
+   "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+   "authors": [
+    "Bomin Wei",
+    "Junwei Yu",
+    "Yiming Qin",
+    "Konstantinos Kallidromitis",
+    "Jiaxin Ge",
+    "Trevor Darrell",
+    "XuDong Wang"
+   ],
+   "abstract": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-03T01:01:40Z",
+   "updated": "2026-12-03T01:01:40Z",
+   "comment": "20 pages, including references and appendix",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "reasoning",
+    "VLM",
+    "RL"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 124,
+   "heat": 24.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ucla.edu.png",
+     "name": "University of California, Los Angeles",
+     "ror": "046rm7j60"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "University of California, Berkeley",
+     "ror": "01an7q238"
+    },
+    {
+     "logo": "data/logos/duke.edu.png",
+     "name": "Duke University",
+     "ror": "00py81415"
+    },
+    {
+     "logo": "data/logos/sanin-panasonic.jp.png",
+     "name": "Panasonic",
+     "ror": "03gtgnn53"
+    }
+   ],
+   "thumb": "data/thumbs/2612.04778.jpg",
+   "thumb_w": 575,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Chain-of-Multimodal-Thought (CoMT) interleaves free-form text with continuous visual latents, distilling DINOv2, Depth Anything V2, and SAM 3 supervision and RL post-training; it beats CoVT-4B by 4.8 points on 16 multimodal benchmarks and Vero by 2.0 points on perception benchmarks.",
+    "zh": "Chain-of-Multimodal-Thought（CoMT）将自由文本与连续视觉隐变量交错推理，用 DINOv2、Depth Anything V2 和 SAM 3 蒸馏监督隐变量，并以 RL 后训练；在 16 个多模态基准上平均超过 CoVT-4B 4.8 分，感知类基准较 Vero 高 2.0 分。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 7
+  },
+  {
    "id": "2612.06302",
    "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
    "authors": [
@@ -3241,72 +3307,6 @@
    "sections": [
     "rl"
    ]
-  },
-  {
-   "id": "2612.04778",
-   "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
-   "authors": [
-    "Bomin Wei",
-    "Junwei Yu",
-    "Yiming Qin",
-    "Konstantinos Kallidromitis",
-    "Jiaxin Ge",
-    "Trevor Darrell",
-    "XuDong Wang"
-   ],
-   "abstract": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text with continuous visual thoughts to improve perceptual reasoning while preserving the analytical strengths of textual CoT. The model begins with a visual summary of the scene and generates object-level visual latents as it refers to individual objects in the text. During supervised warm-up, we distill knowledge from three frozen vision experts into these latents. DINOv2 and Depth Anything V2 supervise scene semantics and depth, respectively, while SAM 3 provides instance-level supervision for localizing individual objects. To encourage the model to use its visual latents, we block direct attention from text tokens to image patches on a random subset of warm-up examples. We then post-train CoMT with reinforcement learning (RL). The sequence-level reward includes depth and object-grounding terms only for correctly answered natural-image questions, while on-policy distillation from a text-only teacher guides the textual reasoning steps on math and chart questions. Across 16 multimodal benchmarks, CoMT outperforms CoVT-4B by 4.8 points on average. Compared with Vero, a text-only RL baseline trained from the same base model on the same RL data, CoMT improves average accuracy on perception-centric benchmarks by 2.0 points and maintains comparable average scores on text reasoning-centric benchmarks.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-03T01:01:40Z",
-   "updated": "2026-12-03T01:01:40Z",
-   "comment": "20 pages, including references and appendix",
-   "listed": "2026-12-04",
-   "listed_by": "arxiv",
-   "tags": [
-    "multimodal",
-    "reasoning",
-    "VLM",
-    "RL"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 124,
-   "heat": 24.4,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/ucla.edu.png",
-     "name": "University of California, Los Angeles",
-     "ror": "046rm7j60"
-    },
-    {
-     "logo": "data/logos/berkeley.edu.png",
-     "name": "University of California, Berkeley",
-     "ror": "01an7q238"
-    },
-    {
-     "logo": "data/logos/duke.edu.png",
-     "name": "Duke University",
-     "ror": "00py81415"
-    },
-    {
-     "logo": "data/logos/sanin-panasonic.jp.png",
-     "name": "Panasonic",
-     "ror": "03gtgnn53"
-    }
-   ],
-   "thumb": "data/thumbs/2612.04778.jpg",
-   "thumb_w": 575,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Chain-of-Multimodal-Thought (CoMT) interleaves free-form text with continuous visual latents, distilling DINOv2, Depth Anything V2, and SAM 3 supervision and RL post-training; it beats CoVT-4B by 4.8 points on 16 multimodal benchmarks and Vero by 2.0 points on perception benchmarks.",
-    "zh": "Chain-of-Multimodal-Thought（CoMT）将自由文本与连续视觉隐变量交错推理，用 DINOv2、Depth Anything V2 和 SAM 3 蒸馏监督隐变量，并以 RL 后训练；在 16 个多模态基准上平均超过 CoVT-4B 4.8 分，感知类基准较 Vero 高 2.0 分。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 7
   },
   {
    "id": "2612.06199",

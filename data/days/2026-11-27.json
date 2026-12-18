@@ -2139,6 +2139,36 @@
    "listed_by": "hf"
   },
   {
+   "id": "2611.36044",
+   "title": "A Masked Future Is Not a Hidden Future: Keeping MXFP8 Attention Causal",
+   "authors": [
+    "Pushkar Patel",
+    "Romit Jain",
+    "Tejesh Bhalla"
+   ],
+   "abstract": "Causal attention must prevent future tokens from influencing earlier predictions, including during parallel training and prompt prefill. Its cost grows quadratically with sequence length, making lower-precision arithmetic an attractive way to accelerate these computations. MXFP8 enables fast eight-bit matrix products on NVIDIA Blackwell GPUs, but sharing quantization scales across tokens can break causality. In Transformer Engine's stock MXFP8 attention, a masked future token can change how an earlier value is rounded and alter an earlier prediction. We demonstrate this dependency in released language models and present a causal attention kernel that removes it. Within value blocks containing both visible and future tokens, our kernel uses token-local scales and folds them into the corresponding attention weights, retaining native MXFP8 for both forward matrix products. We support training with a causal dequantized-input backward and inference with an MXFP8 KV cache. On Qwen3-4B-Base at 32K context, our kernel reduces full-sequence versus prefix disagreement on the most likely next token from 0.416% to 0.021%, close to the BF16 reference of 0.015%. In end-to-end Qwen3-4B training at 32K, our recipe improves throughput by 4.9% and reduces peak memory by 5.2% relative to BF16. For single-request inference, it improves Qwen3-4B decode throughput by 3.8-9.9% over vLLM with FP8 attention and an FP8 KV cache at 4K-32K context, with broadly comparable throughput on Qwen3-14B.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-11-26T13:04:03Z",
+   "updated": "2026-11-26T13:04:03Z",
+   "comment": "All authors contributed equally and are listed alphabetically by given name",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 4,
+   "ax_visits": 146,
+   "heat": 19.6,
+   "sections": [],
+   "orgs": [],
+   "thumb": "data/thumbs/2611.36044.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "hf_upvotes": 1
+  },
+  {
    "id": "2611.28849",
    "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
    "authors": [
@@ -2215,36 +2245,6 @@
    "thumb": "data/thumbs/2611.35112.jpg",
    "thumb_w": 440,
    "thumb_h": 440
-  },
-  {
-   "id": "2611.36044",
-   "title": "A Masked Future Is Not a Hidden Future: Keeping MXFP8 Attention Causal",
-   "authors": [
-    "Pushkar Patel",
-    "Romit Jain",
-    "Tejesh Bhalla"
-   ],
-   "abstract": "Causal attention must prevent future tokens from influencing earlier predictions, including during parallel training and prompt prefill. Its cost grows quadratically with sequence length, making lower-precision arithmetic an attractive way to accelerate these computations. MXFP8 enables fast eight-bit matrix products on NVIDIA Blackwell GPUs, but sharing quantization scales across tokens can break causality. In Transformer Engine's stock MXFP8 attention, a masked future token can change how an earlier value is rounded and alter an earlier prediction. We demonstrate this dependency in released language models and present a causal attention kernel that removes it. Within value blocks containing both visible and future tokens, our kernel uses token-local scales and folds them into the corresponding attention weights, retaining native MXFP8 for both forward matrix products. We support training with a causal dequantized-input backward and inference with an MXFP8 KV cache. On Qwen3-4B-Base at 32K context, our kernel reduces full-sequence versus prefix disagreement on the most likely next token from 0.416% to 0.021%, close to the BF16 reference of 0.015%. In end-to-end Qwen3-4B training at 32K, our recipe improves throughput by 4.9% and reduces peak memory by 5.2% relative to BF16. For single-request inference, it improves Qwen3-4B decode throughput by 3.8-9.9% over vLLM with FP8 attention and an FP8 KV cache at 4K-32K context, with broadly comparable throughput on Qwen3-14B.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-11-26T13:04:03Z",
-   "updated": "2026-11-26T13:04:03Z",
-   "comment": "All authors contributed equally and are listed alphabetically by given name",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 4,
-   "ax_visits": 146,
-   "heat": 19.6,
-   "sections": [],
-   "orgs": [],
-   "thumb": "data/thumbs/2611.36044.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "hf_upvotes": 1
   },
   {
    "id": "2611.36195",
@@ -2415,9 +2415,9 @@
     "alignment",
     "interpretability"
    ],
-   "ax_votes": 5,
+   "ax_votes": 6,
    "ax_visits": 112,
-   "heat": 16.2,
+   "heat": 17.2,
    "sections": [
     "rl"
    ],

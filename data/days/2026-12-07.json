@@ -2731,6 +2731,37 @@
    "sections": []
   },
   {
+   "id": "2612.06975",
+   "title": "How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation",
+   "authors": [
+    "Wenhan Jiang",
+    "Jiabao Wu",
+    "Linrui Xu",
+    "Lizheng Zu",
+    "Yue Zeng",
+    "Yanshan Li",
+    "Pan Zhou"
+   ],
+   "abstract": "Compressing the visual key-value (KV) cache of vision-and-language navigation (VLN) agents involves two decisions: which entries to retain and at what precision to store them. Hybrid methods typically derive both decisions from a single attention-based importance ranking, which assumes that entries worth retaining also deserve higher precision. We find that an entry can be costly to delete yet tolerate low-precision storage. A local analysis explains this mismatch: attention measures how strongly an entry is used, but deletion and quantization alter the entry in different ways. In controlled offline experiments on NaVILA, NaVid, and StreamVLN, matching measured rankings to operations lowers reference-action NLL by 2%-11% compared with reusing the measured deletion ranking, at the same operation counts and bytes. Used as an oracle, these rankings lower NLL by 16%-38% compared with the strongest of five adapted scoring rules, leaving headroom for operation-aware signals. Building on this finding, we introduce OpKV, a training-free method in which attention scores guide deletion and an attention-output reconstruction loss, computed with queries the model has already produced, guides precision allocation. Across 18,372 closed-loop episode executions on R2R-CE and RxR-CE, OpKV retains 95.67%-101.97% of the uncompressed agents' navigation success rate on all three frameworks at a nominal visual-KV compression of approximately 18x. These results identify operation-specific signals, beyond a shared attention ranking, as a complementary axis for KV-cache compression.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-04T07:02:33Z",
+   "updated": "2026-12-04T07:02:33Z",
+   "comment": "24 pages, 10 figures, 19 tables (including supplementary material)",
+   "listed": "2026-12-07",
+   "listed_by": "arxiv",
+   "tags": [
+    "navigation"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 37,
+   "heat": 10.7,
+   "sections": [],
+   "hf_upvotes": 6
+  },
+  {
    "id": "2612.06694",
    "title": "Making Generative Protein Language Models Faster and Less Repetitive with Post-Training",
    "authors": [
@@ -3021,37 +3052,6 @@
    "sections": []
   },
   {
-   "id": "2612.06975",
-   "title": "How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation",
-   "authors": [
-    "Wenhan Jiang",
-    "Jiabao Wu",
-    "Linrui Xu",
-    "Lizheng Zu",
-    "Yue Zeng",
-    "Yanshan Li",
-    "Pan Zhou"
-   ],
-   "abstract": "Compressing the visual key-value (KV) cache of vision-and-language navigation (VLN) agents involves two decisions: which entries to retain and at what precision to store them. Hybrid methods typically derive both decisions from a single attention-based importance ranking, which assumes that entries worth retaining also deserve higher precision. We find that an entry can be costly to delete yet tolerate low-precision storage. A local analysis explains this mismatch: attention measures how strongly an entry is used, but deletion and quantization alter the entry in different ways. In controlled offline experiments on NaVILA, NaVid, and StreamVLN, matching measured rankings to operations lowers reference-action NLL by 2%-11% compared with reusing the measured deletion ranking, at the same operation counts and bytes. Used as an oracle, these rankings lower NLL by 16%-38% compared with the strongest of five adapted scoring rules, leaving headroom for operation-aware signals. Building on this finding, we introduce OpKV, a training-free method in which attention scores guide deletion and an attention-output reconstruction loss, computed with queries the model has already produced, guides precision allocation. Across 18,372 closed-loop episode executions on R2R-CE and RxR-CE, OpKV retains 95.67%-101.97% of the uncompressed agents' navigation success rate on all three frameworks at a nominal visual-KV compression of approximately 18x. These results identify operation-specific signals, beyond a shared attention ranking, as a complementary axis for KV-cache compression.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-04T07:02:33Z",
-   "updated": "2026-12-04T07:02:33Z",
-   "comment": "24 pages, 10 figures, 19 tables (including supplementary material)",
-   "listed": "2026-12-07",
-   "listed_by": "arxiv",
-   "tags": [
-    "navigation"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 37,
-   "heat": 9.7,
-   "sections": [],
-   "hf_upvotes": 5
-  },
-  {
    "id": "2612.07173",
    "title": "Fused Multi-Latent Reasoning: Unified Multimodal Reasoning in Latent Space",
    "authors": [
@@ -3298,6 +3298,39 @@
    "ax_visits": 70,
    "heat": 9.0,
    "sections": []
+  },
+  {
+   "id": "2612.06836",
+   "title": "$Φ$-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
+   "authors": [
+    "Shuaiyang Xie",
+    "Jingyi Zhang",
+    "Yuxi Wang",
+    "He Guan",
+    "Xiuze Xia",
+    "Mingren Jia",
+    "Junyu Dong"
+   ],
+   "abstract": "World Action Models (WAMs) have demonstrated the effectiveness of future scene prediction for robotic manipulation. However, existing WAMs predict either pixel-level futures or generic latent representations, both of which may contain control-irrelevant information, such as background and illumination changes. Moreover, predicted futures may deviate from actual outcomes under occlusion, contact ambiguity, and distribution shifts, potentially misleading action generation. We argue that effective robotic foresight requires addressing both what to predict and how predicted futures should influence action generation. To this end, we propose $Φ$-WAM, a latent world action model that integrates control-relevant future prediction with evidence-calibrated action generation. Specifically, a vision-language model predicts control-relevant latent transition specifications from current observations and language instructions, guiding a latent world model to predict future representations aligned with the next action chunk without RGB reconstruction. An evidence-calibrated action module preserves current-observation representations as the primary control pathway while selectively incorporating predicted future evidence through a consistency-supervised residual gate. Experiments on LIBERO, LIBERO-Plus Long, and real-world manipulation tasks demonstrate strong in-distribution performance and out-of-distribution generalization, with particularly clear gains under distribution shifts and challenging long-horizon, contact-sensitive manipulation.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-04T04:13:08Z",
+   "updated": "2026-12-04T04:13:08Z",
+   "comment": "",
+   "listed": "2026-12-07",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "manipulation",
+    "VLM/LLM"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 36,
+   "heat": 8.6,
+   "sections": [],
+   "hf_upvotes": 3
   },
   {
    "id": "2612.07398",
@@ -4847,38 +4880,6 @@
    "ax_votes": 0,
    "ax_visits": 57,
    "heat": 5.7,
-   "sections": []
-  },
-  {
-   "id": "2612.06836",
-   "title": "$Φ$-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
-   "authors": [
-    "Shuaiyang Xie",
-    "Jingyi Zhang",
-    "Yuxi Wang",
-    "He Guan",
-    "Xiuze Xia",
-    "Mingren Jia",
-    "Junyu Dong"
-   ],
-   "abstract": "World Action Models (WAMs) have demonstrated the effectiveness of future scene prediction for robotic manipulation. However, existing WAMs predict either pixel-level futures or generic latent representations, both of which may contain control-irrelevant information, such as background and illumination changes. Moreover, predicted futures may deviate from actual outcomes under occlusion, contact ambiguity, and distribution shifts, potentially misleading action generation. We argue that effective robotic foresight requires addressing both what to predict and how predicted futures should influence action generation. To this end, we propose $Φ$-WAM, a latent world action model that integrates control-relevant future prediction with evidence-calibrated action generation. Specifically, a vision-language model predicts control-relevant latent transition specifications from current observations and language instructions, guiding a latent world model to predict future representations aligned with the next action chunk without RGB reconstruction. An evidence-calibrated action module preserves current-observation representations as the primary control pathway while selectively incorporating predicted future evidence through a consistency-supervised residual gate. Experiments on LIBERO, LIBERO-Plus Long, and real-world manipulation tasks demonstrate strong in-distribution performance and out-of-distribution generalization, with particularly clear gains under distribution shifts and challenging long-horizon, contact-sensitive manipulation.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-04T04:13:08Z",
-   "updated": "2026-12-04T04:13:08Z",
-   "comment": "",
-   "listed": "2026-12-07",
-   "listed_by": "arxiv",
-   "tags": [
-    "world model",
-    "manipulation",
-    "VLM/LLM"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 36,
-   "heat": 5.6,
    "sections": []
   },
   {

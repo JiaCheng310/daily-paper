@@ -816,6 +816,49 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.11533",
+   "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+   "authors": [
+    "Haiquan Lu",
+    "Zigeng Chen",
+    "Xinchao Wang"
+   ],
+   "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-07T17:23:36Z",
+   "updated": "2026-12-07T17:23:36Z",
+   "comment": "",
+   "listed": "2026-12-08",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "reasoning"
+   ],
+   "hf_upvotes": 52,
+   "ax_votes": 21,
+   "ax_visits": 254,
+   "heat": 98.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11533.jpg",
+   "thumb_w": 640,
+   "thumb_h": 213,
+   "summary": {
+    "en": "LoopMax reuses the target model's pretrained weights and final-loop prefix KV cache to draft tokens at shallow depth and verifies them across recurrent depths, accelerating looped Transformer decoding 9.9x on average, 1.9x over DFlash and 2.8x over LoopSpec, with mean acceptance length above 16 tokens.",
+    "zh": "LoopMax 针对 looped Transformer 的循环解码延迟，复用目标模型预训练权重与最后一轮 prefix KV cache，在浅层并行草拟多个 token，并跨循环深度做投机验证；在 3 个模型、7 个基准上平均加速自回归解码 9.9x，为 DFlash 的 1.9x、LoopSpec 的 2.8x，平均接受长度超过 16 个 token。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.11463",
    "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
    "authors": [
@@ -902,49 +945,6 @@
    "summary": {
     "en": "CausalViT pairs a 3:1 hybrid spatiotemporal backbone with Kimi Delta Attention and Mixture-of-Time Attention, scaling to millions of visual tokens at constant memory; image understanding rises 3.40 on average, and PatchSelector cuts 60%-75% of tokens for a 2.23x LLM prefill speedup at 256K context.",
     "zh": "CausalViT 采用 3:1 混合时空骨干，结合 KDA 与 MoTA，以恒定历史内存扩展到百万级视觉 token；图像理解平均提升 3.40，PatchSelector 削减 60%-75% token 且近乎无损，256K 上下文下 LLM 预填充加速 2.23x。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.11533",
-   "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
-   "authors": [
-    "Haiquan Lu",
-    "Zigeng Chen",
-    "Xinchao Wang"
-   ],
-   "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-07T17:23:36Z",
-   "updated": "2026-12-07T17:23:36Z",
-   "comment": "",
-   "listed": "2026-12-08",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "reasoning"
-   ],
-   "hf_upvotes": 52,
-   "ax_votes": 21,
-   "ax_visits": 254,
-   "heat": 98.4,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2612.11533.jpg",
-   "thumb_w": 640,
-   "thumb_h": 213,
-   "summary": {
-    "en": "LoopMax reuses the target model's pretrained weights and final-loop prefix KV cache to draft tokens at shallow depth and verifies them across recurrent depths, accelerating looped Transformer decoding 9.9x on average, 1.9x over DFlash and 2.8x over LoopSpec, with mean acceptance length above 16 tokens.",
-    "zh": "LoopMax 针对 looped Transformer 的循环解码延迟，复用目标模型预训练权重与最后一轮 prefix KV cache，在浅层并行草拟多个 token，并跨循环深度做投机验证；在 3 个模型、7 个基准上平均加速自回归解码 9.9x，为 DFlash 的 1.9x、LoopSpec 的 2.8x，平均接受长度超过 16 个 token。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1421,6 +1421,60 @@
    "hf_upvotes": 24
   },
   {
+   "id": "2612.11004",
+   "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+   "authors": [
+    "Yijing Chen",
+    "Shaojie Zhang",
+    "Kaipeng Huang",
+    "Wenhui Tan",
+    "Ruoceng Zhang",
+    "Xin Cheng",
+    "Kaisi Guan",
+    "Pei Fu",
+    "Jian Luan",
+    "Ruihua Song"
+   ],
+   "abstract": "Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-07T13:00:19Z",
+   "updated": "2026-12-16T09:09:42Z",
+   "comment": "Homepage: https://seerray-lab.github.io/AV-DuplexBench/",
+   "listed": "2026-12-08",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "speech",
+    "benchmark",
+    "LLM"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 105,
+   "heat": 57.5,
+   "sections": [],
+   "hf_upvotes": 42,
+   "orgs": [
+    {
+     "name": "Renmin University of China",
+     "ror": "041pakw92"
+    },
+    {
+     "name": "Xiaomi"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11004.jpg",
+   "thumb_w": 640,
+   "thumb_h": 237,
+   "summary": {
+    "en": "AV-DuplexBench benchmarks full-duplex audio-visual interaction via a 2x2x2 taxonomy over assistant state, cue modality and expected behavior, instantiating nine tasks on 845 clips; existing real-time systems poorly ground decisions in continuous visual streams, especially while speaking.",
+    "zh": "AV-DuplexBench 构建全双工音视频交互基准，按助理状态、线索模态、期望行为组成 2x2x2 分类，实例化为 9 项任务与 845 段音视频片段，用谐均汇聚变与不变得分；现有实时系统难以在说话时依据持续视觉流做决策，及时转变与稳定保持难以兼顾。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.11280",
    "title": "Programmatic Discovery of Physical Dynamics",
    "authors": [
@@ -1465,60 +1519,6 @@
    "summary": {
     "en": "AutoSim has coding agents write, execute, and iteratively revise simulation programs to learn physical dynamics directly from data; it achieves the lowest median terminal prediction error on 9 of 20 physical datasets, producing readable, editable solvers.",
     "zh": "AutoSim 让 coding agents 编写、执行并迭代修订仿真程序，直接从数据中学习物理动力学（programmatic regression）；在 20 个物理数据集中的 9 个上取得最低的中位终端预测误差，生成的求解器可读、可执行、可编辑。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.11004",
-   "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
-   "authors": [
-    "Yijing Chen",
-    "Shaojie Zhang",
-    "Kaipeng Huang",
-    "Wenhui Tan",
-    "Ruoceng Zhang",
-    "Xin Cheng",
-    "Kaisi Guan",
-    "Pei Fu",
-    "Jian Luan",
-    "Ruihua Song"
-   ],
-   "abstract": "Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it. However, existing benchmarks capture only partial interaction dynamics and lack a unified evaluation of both behavioral change and preservation across assistant states and cue modalities. To address this gap, we introduce AV-DuplexBench, a unified benchmark for full-duplex audio-visual interaction. AV-DuplexBench organizes interactions along three orthogonal dimensions: assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), forming a 2x2x2 taxonomy. These eight combinations are further instantiated into nine interaction tasks across 845 curated audio-video clips. Across these tasks, our benchmark employs task-specific metrics to evaluate whether an assistant appropriately changes or preserves its behavior, and aggregates paired change-and-preservation performance via harmonic means into an overall interaction score. Comprehensive evaluations of existing real-time audio-visual interaction systems reveal substantial performance gaps: current models struggle to ground interaction decisions in continuous visual streams, especially while they are speaking, and fail to balance timely behavior change with robust behavior preservation. We hope AV-DuplexBench facilitates the development of more natural and capable full-duplex audio-visual interaction assistants.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-12-07T13:00:19Z",
-   "updated": "2026-12-16T09:09:42Z",
-   "comment": "Homepage: https://seerray-lab.github.io/AV-DuplexBench/",
-   "listed": "2026-12-08",
-   "listed_by": "arxiv",
-   "tags": [
-    "multimodal",
-    "speech",
-    "benchmark",
-    "LLM"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 105,
-   "heat": 56.5,
-   "sections": [],
-   "hf_upvotes": 41,
-   "orgs": [
-    {
-     "name": "Renmin University of China",
-     "ror": "041pakw92"
-    },
-    {
-     "name": "Xiaomi"
-    }
-   ],
-   "thumb": "data/thumbs/2612.11004.jpg",
-   "thumb_w": 640,
-   "thumb_h": 237,
-   "summary": {
-    "en": "AV-DuplexBench benchmarks full-duplex audio-visual interaction via a 2x2x2 taxonomy over assistant state, cue modality and expected behavior, instantiating nine tasks on 845 clips; existing real-time systems poorly ground decisions in continuous visual streams, especially while speaking.",
-    "zh": "AV-DuplexBench 构建全双工音视频交互基准，按助理状态、线索模态、期望行为组成 2x2x2 分类，实例化为 9 项任务与 845 段音视频片段，用谐均汇聚变与不变得分；现有实时系统难以在说话时依据持续视觉流做决策，及时转变与稳定保持难以兼顾。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -3126,6 +3126,40 @@
    "thumb_h": 294
   },
   {
+   "id": "2612.10899",
+   "title": "Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies for Agentic Single-view 3D Reconstruction",
+   "authors": [
+    "Cheng Wan",
+    "Yongsen Mao",
+    "Zhiyang Dou",
+    "Haiping Wang",
+    "Yiheng Zhang",
+    "Guanghui Ma",
+    "Minhua Xu",
+    "Yuanzhi Gan",
+    "Yuan Liu",
+    "Wenping Wang"
+   ],
+   "abstract": "Coding agents have demonstrated strong 3D generation capabilities, yet accurate single-view 3D scene reconstruction remains a challenge. Their reconstruction decisions primarily rely on 2D observations, leading to frequent spatial inconsistency, missing details, and physical implausibility. Specialized 3D modules can help bridge this 2D-3D gap. However, existing methods often confine coding agents to limited stages of predefined 3D pipelines, severely limiting agents' capability. To address these limitations, we propose Mathes, a multi-agent harness framework that enables coding agents to flexibly orchestrate 3D modules and improve their use through experience. Specifically, 3D subagents autonomously orchestrate standardized 3D tool bricks into executable pipelines, review their results, and return reliable 3D evidence to the main agent, reducing tool orchestration overhead. Meanwhile, we design an evolving advisor to abstract past reconstruction issues and repair outcomes into reusable strategies, guiding agents to prioritize promising repairs. Extensive experiments on Mathes-Bench demonstrate that Mathes outperforms GPT-6 Astra across multiple metrics and generalizes across foundation models and consistently outperforms different coding harnesses.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-07T11:59:22Z",
+   "updated": "2026-12-07T11:59:22Z",
+   "comment": "23 pages, 13 figures. Project page: https://adamcwan.github.io/mathes-page/",
+   "listed": "2026-12-08",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 63,
+   "heat": 19.3,
+   "sections": [],
+   "hf_upvotes": 13
+  },
+  {
    "id": "2612.08593",
    "title": "LiveWorldBench: Can Frontier Agents Operate in Live and Real-time Worlds?",
    "authors": [
@@ -3331,40 +3365,6 @@
    "ax_visits": 115,
    "heat": 17.5,
    "sections": []
-  },
-  {
-   "id": "2612.10899",
-   "title": "Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies for Agentic Single-view 3D Reconstruction",
-   "authors": [
-    "Cheng Wan",
-    "Yongsen Mao",
-    "Zhiyang Dou",
-    "Haiping Wang",
-    "Yiheng Zhang",
-    "Guanghui Ma",
-    "Minhua Xu",
-    "Yuanzhi Gan",
-    "Yuan Liu",
-    "Wenping Wang"
-   ],
-   "abstract": "Coding agents have demonstrated strong 3D generation capabilities, yet accurate single-view 3D scene reconstruction remains a challenge. Their reconstruction decisions primarily rely on 2D observations, leading to frequent spatial inconsistency, missing details, and physical implausibility. Specialized 3D modules can help bridge this 2D-3D gap. However, existing methods often confine coding agents to limited stages of predefined 3D pipelines, severely limiting agents' capability. To address these limitations, we propose Mathes, a multi-agent harness framework that enables coding agents to flexibly orchestrate 3D modules and improve their use through experience. Specifically, 3D subagents autonomously orchestrate standardized 3D tool bricks into executable pipelines, review their results, and return reliable 3D evidence to the main agent, reducing tool orchestration overhead. Meanwhile, we design an evolving advisor to abstract past reconstruction issues and repair outcomes into reusable strategies, guiding agents to prioritize promising repairs. Extensive experiments on Mathes-Bench demonstrate that Mathes outperforms GPT-6 Astra across multiple metrics and generalizes across foundation models and consistently outperforms different coding harnesses.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-07T11:59:22Z",
-   "updated": "2026-12-07T11:59:22Z",
-   "comment": "23 pages, 13 figures. Project page: https://adamcwan.github.io/mathes-page/",
-   "listed": "2026-12-08",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 63,
-   "heat": 17.3,
-   "sections": [],
-   "hf_upvotes": 11
   },
   {
    "id": "2612.10834",
@@ -6580,8 +6580,8 @@
     "cs.NE"
    ],
    "published": "2026-12-04T02:11:19Z",
-   "updated": "2026-12-04T02:11:19Z",
-   "comment": "10 pages, 4 figures, 3 tables. Zero-dependency Lean 4.21.0 formalization (27 theorems, 0 sorry, 0 warnings, 0 threshold bytes for 16/16 gates). Zenodo archive: https://doi.org/10.5281/zenodo.24808067 Code: https://github.com/pCwOrM/fractal-neural-synthesis",
+   "updated": "2026-12-17T12:16:51Z",
+   "comment": "10 pages, 4 figures. v2 (v1.0.1): updated corresponding email to ask@answerr.me, synchronized Constant-Storage terminology, added dblp: 117/8590, clarified 27 numbered main theorems + 2 internal helpers (29 raw Lean 4.21.0 theorem declarations under public green CI), and updated Zenodo v1.0.1 DOI: 10.5281/zenodo.25326149 (Concept DOI: 10.5281/zenodo.24808067)",
    "code_url": "https://github.com/pCwOrM/fractal-neural-synthesis",
    "listed": "2026-12-08",
    "listed_by": "hf",
