@@ -632,6 +632,76 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.06276",
+   "title": "Not Every Token Deserves Softmax",
+   "authors": [
+    "Aviv Bick",
+    "Arshia Afzal",
+    "Roger Waleffe",
+    "Aakash Lahoti",
+    "Mostofa Patwary",
+    "Mohammad Shoeybi",
+    "Bryan Catanzaro",
+    "Eric P. Xing",
+    "Albert Gu"
+   ],
+   "abstract": "Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The former uses an exponential kernel and caches every token, growing memory linearly with length; the latter uses a linear kernel, which factorizes so that the past compresses into a fixed-size recurrent state, at the cost of limited recall. In both cases the kernel is fixed, so neither adapts computation or memory to the input. We introduce Attention Routing Kernels (Ark), an architecture that chooses the kernel separately for each token, in every layer and KV group. A learned router sends each token to exactly one of two memories: tokens that need the exponential kernel stay in a KV cache, and the rest are folded into a fixed-size recurrent state. Every query reads both memories. The routing split governs cost: training combines a linear-time recurrent pass with pairwise attention over retained keys, while inference carries a fixed-size recurrent state plus the retained entries in the KV cache. Across 400M--2B parameters, Ark is competitive with Transformers and with hybrids that interleave softmax- and linear-attention layers, while storing about 90% and 25--53% less memory, respectively. Ark's smaller memory thus speeds up long-context decoding: at 64K, the 2B model is $1.8\\times$ faster than a GLA hybrid and $3.8\\times$ faster than FlashAttention-4. Code is available at https://github.com/goombalab/ark.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-03T18:52:12Z",
+   "updated": "2026-12-03T18:52:12Z",
+   "comment": "",
+   "code_url": "https://github.com/goombalab/ark",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "efficiency",
+    "LLM",
+    "interpretability"
+   ],
+   "ax_votes": 52,
+   "ax_visits": 535,
+   "heat": 106.5,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    },
+    {
+     "logo": "data/logos/epfl.ch.png",
+     "name": "EPFL",
+     "ror": "02s376052"
+    },
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    },
+    {
+     "logo": "data/logos/mbzuai.ac.ae.png",
+     "name": "Mohamed bin Zayed University of Artificial Intelligence",
+     "ror": "0258gkt32"
+    },
+    {
+     "logo": "data/logos/stanford.edu.png",
+     "name": "Stanford University",
+     "ror": "00f54p054"
+    }
+   ],
+   "thumb": "data/thumbs/2612.06276.jpg",
+   "thumb_w": 190,
+   "thumb_h": 67,
+   "hf_upvotes": 1,
+   "summary": {
+    "en": "Attention Routing Kernels (Ark) learns a per-token, per-layer router that keeps only exponential-kernel tokens in a KV cache and folds the rest into a fixed recurrent state; at 400M-2B it matches Transformers and softmax/linear hybrids while using ~90% and 25-53% less memory, and decodes 1.8x faster than a GLA hybrid and 3.8x faster than FlashAttention-4 at 64K.",
+    "zh": "Attention Routing Kernels (Ark) 让每个 token 在每层、每个 KV 组中由学习到的路由器选择 exponential kernel 或 linear kernel，需要精确召回的分到 KV cache，其余压入固定大小 recurrent state，查询同时读两处。400M–2B 规模下性能与 Transformer 及 softmax/linear 混合架构相当，内存分别少约 90% 和 25–53%；64K 长度时 2B 模型比 GLA 混合快 1.8 倍、比 FlashAttention-4 快 3.8 倍。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.05701",
    "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
    "authors": [
@@ -760,76 +830,6 @@
    "summary": {
     "en": "LoEI, a six-level embodied intelligence framework with a matched-control evaluation protocol and reporting template; auditing 24 public systems found none meeting full criteria for sustained autonomous improvement, mainly due to short physical runs or missing controls.",
     "zh": "六级的具身智能分级框架 LoEI，从预设程序控制到学习过程本身的改进，并配套带匹配对照的评测协议与报告模板；审计 24 个公开系统后未发现满足持续自主改进全部标准的证据，主因是物理运行时间短或缺少匹配对照。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.06276",
-   "title": "Not Every Token Deserves Softmax",
-   "authors": [
-    "Aviv Bick",
-    "Arshia Afzal",
-    "Roger Waleffe",
-    "Aakash Lahoti",
-    "Mostofa Patwary",
-    "Mohammad Shoeybi",
-    "Bryan Catanzaro",
-    "Eric P. Xing",
-    "Albert Gu"
-   ],
-   "abstract": "Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The former uses an exponential kernel and caches every token, growing memory linearly with length; the latter uses a linear kernel, which factorizes so that the past compresses into a fixed-size recurrent state, at the cost of limited recall. In both cases the kernel is fixed, so neither adapts computation or memory to the input. We introduce Attention Routing Kernels (Ark), an architecture that chooses the kernel separately for each token, in every layer and KV group. A learned router sends each token to exactly one of two memories: tokens that need the exponential kernel stay in a KV cache, and the rest are folded into a fixed-size recurrent state. Every query reads both memories. The routing split governs cost: training combines a linear-time recurrent pass with pairwise attention over retained keys, while inference carries a fixed-size recurrent state plus the retained entries in the KV cache. Across 400M--2B parameters, Ark is competitive with Transformers and with hybrids that interleave softmax- and linear-attention layers, while storing about 90% and 25--53% less memory, respectively. Ark's smaller memory thus speeds up long-context decoding: at 64K, the 2B model is $1.8\\times$ faster than a GLA hybrid and $3.8\\times$ faster than FlashAttention-4. Code is available at https://github.com/goombalab/ark.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-03T18:52:12Z",
-   "updated": "2026-12-03T18:52:12Z",
-   "comment": "",
-   "code_url": "https://github.com/goombalab/ark",
-   "listed": "2026-12-04",
-   "listed_by": "arxiv",
-   "tags": [
-    "efficiency",
-    "LLM",
-    "interpretability"
-   ],
-   "ax_votes": 52,
-   "ax_visits": 535,
-   "heat": 106.5,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    },
-    {
-     "logo": "data/logos/epfl.ch.png",
-     "name": "EPFL",
-     "ror": "02s376052"
-    },
-    {
-     "logo": "data/logos/nvidia.com.png",
-     "name": "NVIDIA"
-    },
-    {
-     "logo": "data/logos/mbzuai.ac.ae.png",
-     "name": "Mohamed bin Zayed University of Artificial Intelligence",
-     "ror": "0258gkt32"
-    },
-    {
-     "logo": "data/logos/stanford.edu.png",
-     "name": "Stanford University",
-     "ror": "00f54p054"
-    }
-   ],
-   "thumb": "data/thumbs/2612.06276.jpg",
-   "thumb_w": 190,
-   "thumb_h": 67,
-   "hf_upvotes": 1,
-   "summary": {
-    "en": "Attention Routing Kernels (Ark) learns a per-token, per-layer router that keeps only exponential-kernel tokens in a KV cache and folds the rest into a fixed recurrent state; at 400M-2B it matches Transformers and softmax/linear hybrids while using ~90% and 25-53% less memory, and decodes 1.8x faster than a GLA hybrid and 3.8x faster than FlashAttention-4 at 64K.",
-    "zh": "Attention Routing Kernels (Ark) 让每个 token 在每层、每个 KV 组中由学习到的路由器选择 exponential kernel 或 linear kernel，需要精确召回的分到 KV cache，其余压入固定大小 recurrent state，查询同时读两处。400M–2B 规模下性能与 Transformer 及 softmax/linear 混合架构相当，内存分别少约 90% 和 25–53%；64K 长度时 2B 模型比 GLA 混合快 1.8 倍、比 FlashAttention-4 快 3.8 倍。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1556,9 +1556,9 @@
    ],
    "ax_votes": 9,
    "ax_visits": 130,
-   "heat": 48.0,
+   "heat": 49.0,
    "sections": [],
-   "hf_upvotes": 26,
+   "hf_upvotes": 27,
    "orgs": [
     {
      "logo": "data/logos/cityu.edu.hk.png",
@@ -2098,64 +2098,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.06161",
-   "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
-   "authors": [
-    "Jonathan Liu",
-    "Alex L. Zhang",
-    "Seth Karten"
-   ],
-   "abstract": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL$_{min}$ to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL$_{min}$, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL$_{min}$ and 34.7% BAL$_{max}$, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL$_{min}$ and 30.9% BAL$_{max}$, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-12-03T17:48:01Z",
-   "updated": "2026-12-03T17:48:01Z",
-   "comment": "23 pages. Code: https://github.com/liujonathan24/NetHack-hub",
-   "code_url": "https://github.com/liujonathan24/NetHack-hub",
-   "listed": "2026-12-04",
-   "listed_by": "arxiv",
-   "tags": [
-    "agents",
-    "benchmark",
-    "RL",
-    "reasoning"
-   ],
-   "ax_votes": 12,
-   "ax_visits": 180,
-   "heat": 38.0,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 8,
-   "orgs": [
-    {
-     "logo": "data/logos/princeton.edu.png",
-     "name": "Princeton University",
-     "ror": "00hx57361"
-    },
-    {
-     "logo": "data/logos/primeintellect.ai.png",
-     "name": "Prime Intellect",
-     "ror": "012vbss82"
-    },
-    {
-     "logo": "data/logos/mit.edu.png",
-     "name": "MIT",
-     "ror": "042nb2s44"
-    }
-   ],
-   "thumb": "data/thumbs/2612.06161.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "NetHack+ refactors NLE with 17 difficulty settings, 2.1x throughput, Gym/Verifiers integration, and a BAL_min metric; checkpoint-search agent PAE reaches 11.4% BAL_min, 8.6x the single-life baseline.",
-    "zh": "NetHack+ 重构 NLE，提供 17 档难度设置、64 线程下 2.1 倍吞吐，并集成 Gym、Verifiers 与 LLM 工具；新增 BAL_min 平衡指标，PAE 检查点搜索在 30 次尝试下将该指标提升至 11.4%，较单命基线提升 8.6 倍。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.05675",
    "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
    "authors": [
@@ -2239,6 +2181,64 @@
    "summary": {
     "en": "Dream-Folding-Bench tasks 12 coding agents with all-atom protein structure prediction on CASP16 targets under fixed time budgets without auxiliary networks; best agent Fable 5.2 scores mean GDT_TS 56.9 open-book and 24.1 closed-book, under half of AlphaFold 3 on no-template targets.",
     "zh": "Dream-Folding-Bench 要求 12 个前沿编码代理在固定时间预算内、不借助辅助神经网络，从氨基酸序列预测 CASP16 靶标的 all-atom 结构；最佳 Fable 5.2 在 open-book 下平均 GDT_TS 为 56.9，在 closed-book 下为 24.1；在模板搜索找不到匹配的靶标上，其 GDT_TS 不足 AlphaFold 3 的一半。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.06161",
+   "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+   "authors": [
+    "Jonathan Liu",
+    "Alex L. Zhang",
+    "Seth Karten"
+   ],
+   "abstract": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL$_{min}$ to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL$_{min}$, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL$_{min}$ and 34.7% BAL$_{max}$, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL$_{min}$ and 30.9% BAL$_{max}$, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-03T17:48:01Z",
+   "updated": "2026-12-03T17:48:01Z",
+   "comment": "23 pages. Code: https://github.com/liujonathan24/NetHack-hub",
+   "code_url": "https://github.com/liujonathan24/NetHack-hub",
+   "listed": "2026-12-04",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "benchmark",
+    "RL",
+    "reasoning"
+   ],
+   "ax_votes": 12,
+   "ax_visits": 180,
+   "heat": 38.0,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 8,
+   "orgs": [
+    {
+     "logo": "data/logos/princeton.edu.png",
+     "name": "Princeton University",
+     "ror": "00hx57361"
+    },
+    {
+     "logo": "data/logos/primeintellect.ai.png",
+     "name": "Prime Intellect",
+     "ror": "012vbss82"
+    },
+    {
+     "logo": "data/logos/mit.edu.png",
+     "name": "MIT",
+     "ror": "042nb2s44"
+    }
+   ],
+   "thumb": "data/thumbs/2612.06161.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "NetHack+ refactors NLE with 17 difficulty settings, 2.1x throughput, Gym/Verifiers integration, and a BAL_min metric; checkpoint-search agent PAE reaches 11.4% BAL_min, 8.6x the single-life baseline.",
+    "zh": "NetHack+ 重构 NLE，提供 17 档难度设置、64 线程下 2.1 倍吞吐，并集成 Gym、Verifiers 与 LLM 工具；新增 BAL_min 平衡指标，PAE 检查点搜索在 30 次尝试下将该指标提升至 11.4%，较单命基线提升 8.6 倍。"
    },
    "summary_source": "deepseek-flash"
   },
