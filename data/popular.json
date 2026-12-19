@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T04:46:41+00:00",
+ "updated_at": "2026-12-19T09:27:08+00:00",
  "newest": "2026-12-18",
  "periods": {
   "7": {
@@ -89,8 +89,8 @@
       "interpretability"
      ],
      "ax_votes": 94,
-     "ax_visits": 2888,
-     "heat": 382.8,
+     "ax_visits": 2899,
+     "heat": 383.9,
      "sections": [],
      "orgs": [
       {
@@ -139,8 +139,8 @@
       "safety"
      ],
      "ax_votes": 2,
-     "ax_visits": 61,
-     "heat": 348.1,
+     "ax_visits": 68,
+     "heat": 350.8,
      "sections": [],
      "orgs": [
       {
@@ -150,7 +150,7 @@
      "thumb": "data/thumbs/2612.23279.jpg",
      "thumb_w": 602,
      "thumb_h": 440,
-     "hf_upvotes": 340,
+     "hf_upvotes": 342,
      "summary": {
       "en": "AASIST4 pairs a W2V-BERT 2.0 front-end with a deeper AASIST graph back-end, trained on 26,000 hours across 42 corpora, achieving 4.05% pooled EER on 15 speech deepfake benchmarks versus 16.3% for the best prior system.",
       "zh": "AASIST4 以 W2V-BERT 2.0 为前端、加深加宽的 AASIST 图后端为后端，在 42 个语料库、超 40 种语言的 26,000 小时数据上训练，在 15 个公开基准上取得 4.05% 的 pooled EER，优于此前最佳系统的 16.3%。"
@@ -195,8 +195,8 @@
       "benchmark"
      ],
      "ax_votes": 28,
-     "ax_visits": 432,
-     "heat": 343.2,
+     "ax_visits": 450,
+     "heat": 347.0,
      "sections": [],
      "orgs": [
       {
@@ -238,7 +238,7 @@
       "zh": "360°-JEPA 让预训练视觉编码器仅凭潜在预测适配全景：沿对齐物理射线预测动量教师表征，单次遍历 85k 全景仅耗 1.5 GPU 小时，在 DINOv3-L 上深度精度提升超 10 点，并在六种容量上把旋转 mIoU 提至 54.49。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 272
+     "hf_upvotes": 274
     },
     {
      "id": "2612.25599",
@@ -267,9 +267,9 @@
       "efficiency"
      ],
      "hf_upvotes": 5,
-     "ax_votes": 131,
-     "ax_visits": 1944,
-     "heat": 330.4,
+     "ax_votes": 132,
+     "ax_visits": 2010,
+     "heat": 338.0,
      "sections": [],
      "orgs": [
       {
@@ -320,8 +320,8 @@
       "benchmark"
      ],
      "ax_votes": 110,
-     "ax_visits": 2094,
-     "heat": 322.4,
+     "ax_visits": 2113,
+     "heat": 324.3,
      "sections": [],
      "hf_upvotes": 3,
      "orgs": [
@@ -376,8 +376,8 @@
      ],
      "hf_upvotes": 23,
      "ax_votes": 111,
-     "ax_visits": 1149,
-     "heat": 248.9,
+     "ax_visits": 1166,
+     "heat": 250.6,
      "sections": [
       "rl"
      ],
@@ -402,6 +402,61 @@
      "summary": {
       "en": "ArtRL lets a coding agent rewrite task instructions, environments, solutions and verifiers online based on rollouts, lifting Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1 with 1,235 seed tasks, beating fixed-task RL's 31.0%.",
       "zh": "ArtRL 让编码 agent 根据 rollout 在线重写任务的指令、环境、参考解和验证器，配合双层任务记忆与异步刷新，仅用 1,235 个种子任务就把 Qwen3.5-9B 在 Terminal-Bench 2.1 上从 22.2% 提升到 40.2%，高于固定任务 RL 的 31.0%。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.27713",
+     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+     "authors": [
+      "Jian Hu",
+      "Yifan Zhang",
+      "Binfeng Xu",
+      "Hao Zhang",
+      "Linglin Jing",
+      "Shaokun Zhang",
+      "Yunheng Zou",
+      "Huiying Li",
+      "Jan Kautz",
+      "Yi Dong"
+     ],
+     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-17T01:09:35Z",
+     "updated": "2026-12-17T01:09:35Z",
+     "comment": "",
+     "listed": "2026-12-18",
+     "listed_by": "hf",
+     "tags": [
+      "RL",
+      "LLM",
+      "reasoning",
+      "agents"
+     ],
+     "hf_upvotes": 13,
+     "ax_votes": 47,
+     "ax_visits": 1439,
+     "heat": 203.9,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.27713.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
+      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -442,8 +497,8 @@
       "multimodal"
      ],
      "ax_votes": 54,
-     "ax_visits": 636,
-     "heat": 193.6,
+     "ax_visits": 645,
+     "heat": 194.5,
      "sections": [],
      "orgs": [
       {
@@ -468,61 +523,6 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 76
-    },
-    {
-     "id": "2612.27713",
-     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
-     "authors": [
-      "Jian Hu",
-      "Yifan Zhang",
-      "Binfeng Xu",
-      "Hao Zhang",
-      "Linglin Jing",
-      "Shaokun Zhang",
-      "Yunheng Zou",
-      "Huiying Li",
-      "Jan Kautz",
-      "Yi Dong"
-     ],
-     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-12-17T01:09:35Z",
-     "updated": "2026-12-17T01:09:35Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "RL",
-      "LLM",
-      "reasoning",
-      "agents"
-     ],
-     "hf_upvotes": 12,
-     "ax_votes": 45,
-     "ax_visits": 1321,
-     "heat": 189.1,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2612.27713.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
-      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
-     },
-     "summary_source": "deepseek-flash"
     },
     {
      "id": "2612.18501",
@@ -618,8 +618,8 @@
       "reasoning"
      ],
      "ax_votes": 10,
-     "ax_visits": 111,
-     "heat": 183.1,
+     "ax_visits": 127,
+     "heat": 184.7,
      "sections": [],
      "hf_upvotes": 162,
      "orgs": [
@@ -759,8 +759,8 @@
      ],
      "hf_upvotes": 24,
      "ax_votes": 59,
-     "ax_visits": 627,
-     "heat": 145.7,
+     "ax_visits": 632,
+     "heat": 146.2,
      "sections": [
       "rl"
      ],
@@ -812,9 +812,9 @@
       "agents",
       "world model"
      ],
-     "ax_votes": 54,
-     "ax_visits": 651,
-     "heat": 119.1,
+     "ax_votes": 60,
+     "ax_visits": 725,
+     "heat": 132.5,
      "sections": [],
      "orgs": [
       {
@@ -856,10 +856,10 @@
       "RL",
       "LLM"
      ],
-     "hf_upvotes": 107,
+     "hf_upvotes": 108,
      "ax_votes": 4,
-     "ax_visits": 76,
-     "heat": 118.6,
+     "ax_visits": 81,
+     "heat": 120.1,
      "sections": [
       "rl"
      ],
@@ -923,10 +923,10 @@
       "agents",
       "diffusion"
      ],
-     "hf_upvotes": 104,
+     "hf_upvotes": 105,
      "ax_votes": 2,
-     "ax_visits": 55,
-     "heat": 111.5,
+     "ax_visits": 58,
+     "heat": 112.8,
      "sections": [
       "rl"
      ],
@@ -999,8 +999,8 @@
      ],
      "hf_upvotes": 58,
      "ax_votes": 18,
-     "ax_visits": 339,
-     "heat": 109.9,
+     "ax_visits": 343,
+     "heat": 110.3,
      "sections": [
       "rl"
      ],
@@ -1326,8 +1326,8 @@
       "LLM"
      ],
      "ax_votes": 25,
-     "ax_visits": 282,
-     "heat": 94.2,
+     "ax_visits": 285,
+     "heat": 94.5,
      "sections": [],
      "orgs": [
       {
@@ -1375,8 +1375,8 @@
       "reasoning"
      ],
      "ax_votes": 3,
-     "ax_visits": 148,
-     "heat": 90.8,
+     "ax_visits": 149,
+     "heat": 90.9,
      "sections": [],
      "orgs": [
       {
@@ -1398,81 +1398,72 @@
      "hf_upvotes": 73
     },
     {
-     "id": "2612.25958",
-     "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+     "id": "2612.29408",
+     "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
      "authors": [
-      "Lionel Deng",
-      "Muyuan Lin",
-      "Jason Chen",
-      "Muyao Chen",
-      "Xiran Chen",
-      "Yinuo Chen",
-      "Jingyi Chi",
-      "Xinyue Deng",
-      "Yuanshu Hu",
-      "Henry Huang",
-      "Yuchen Jia",
-      "Zeyu Jiang",
-      "Power Law",
-      "Nan Li",
-      "Wenxi Li",
-      "Xiaoyu Li",
-      "Jack Lin",
-      "Chengyu Liu",
-      "Ethan Liu",
-      "Jingyi Liu",
-      "Xiaoran Liu",
-      "Yiran Liu",
-      "Yuanxi Luo",
-      "Jensen Ma",
-      "Zhixia Pan",
-      "Zimo Qu",
-      "Yuchen Ren",
-      "Limpid Si",
-      "Jasper Tian",
-      "Ruoxi Tian",
-      "Chenyu Wang",
-      "Xuanchen Wang",
-      "Yiran Wang",
-      "Chenxi Xu",
-      "Zimo Xu",
-      "Yiran Ye",
-      "Kevin Zhang",
-      "Ryan Zhang",
-      "Zixuan Zhang",
-      "Jingran Zhou",
-      "Snow Yuri",
-      "Daquan Zhou",
-      "Changhu Wang"
+      "Hanoona Rasheed",
+      "Mohammed Irfan Kurpath",
+      "Mohamed Atef Abouelhadid",
+      "Ankan Deria",
+      "Diaa Addeen Abuhani",
+      "Mazen Hany",
+      "Jaseel Muhammad",
+      "Fadillah Adamsyah Maani",
+      "Md Haider Zama",
+      "Bin Ren",
+      "Mubarak Shah",
+      "Ming-Hsuan Yang",
+      "Hisham Cholakkal",
+      "Fahad Shahbaz Khan",
+      "Salman Khan"
      ],
-     "abstract": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models. PixVerse Omni-One, our multimodal architecture, runs on the OmniCore computational engine. For spatiotemporal contexts exceeding one million tokens, Flow-Adaptive Sparse Attention controls which tokens exchange information, while Pix-MoE selects experts for each visual token. A dual-branch design preserves local detail and global coherence at up to 99% video attention sparsity. Progressive multimodal training improves compositional control, perceptual fidelity, and preference alignment. A co-designed inference stack integrates hardware-native sparse kernels, statistically calibrated NVFP4 expert execution, and overlapped sequence parallelism, reducing serving compute cost by approximately 60% relative to the full-precision baseline while maintaining audiovisual quality. PixVerse-Omni supports up to 40 shots with sub-second temporal control and accepts up to 30 images, 5 video clips, and 5 audio clips as references. These controls combine detailed instruction following, character and product consistency, text rendering, and joint audiovisual generation with multilingual speech for cinematic and commercial creation. On the December 15, 2026 Artificial Analysis leaderboards, PixVerse-Omni, listed as PixVerse V7, ranks first in both text-to-video tracks and in the top two across all four video tracks. We introduce V-Pitfalls to evaluate physical plausibility and causal event progression. PixVerse-Omni ranks first on all six V-Pitfalls dimensions under the three-judge aggregate and achieves the highest overall score in the reported RBench comparison.",
+     "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
      "primary": "cs.CV",
      "categories": [
       "cs.CV"
      ],
-     "published": "2026-12-16T06:01:25Z",
-     "updated": "2026-12-16T06:01:25Z",
-     "comment": "PixVerse-Omni Technical Report. 29 pages, 29 figures, 4 tables. Project page: https://app.pixverse.ai/",
-     "listed": "2026-12-17",
+     "published": "2026-12-17T18:54:49Z",
+     "updated": "2026-12-17T18:54:49Z",
+     "comment": "",
+     "listed": "2026-12-18",
      "listed_by": "hf",
      "tags": [
-      "video generation",
-      "multimodal",
-      "efficiency",
-      "diffusion"
+      "VLM",
+      "benchmark",
+      "agents",
+      "multimodal"
      ],
-     "hf_upvotes": 58,
-     "ax_votes": 3,
-     "ax_visits": 144,
-     "heat": 75.4,
+     "hf_upvotes": 41,
+     "ax_votes": 20,
+     "ax_visits": 294,
+     "heat": 90.4,
      "sections": [],
-     "orgs": [],
-     "thumb": "data/thumbs/2612.25958.jpg",
+     "orgs": [
+      {
+       "logo": "data/logos/mbzuai.ac.ae.png",
+       "name": "Mohamed bin Zayed University of Artificial Intelligence",
+       "ror": "0258gkt32"
+      },
+      {
+       "logo": "data/logos/ucf.edu.png",
+       "name": "University of Central Florida",
+       "ror": "036nfer12"
+      },
+      {
+       "logo": "data/logos/ucmerced.edu.png",
+       "name": "University of California, Merced",
+       "ror": "00d9ah105"
+      },
+      {
+       "name": "Apertix"
+      }
+     ],
+     "thumb": "data/thumbs/2612.29408.jpg",
      "thumb_w": 640,
-     "thumb_h": 253,
+     "thumb_h": 273,
      "summary": {
-      "en": "PixVerse-Omni natively generates 90-second 2K videos with a single backbone, using Flow-Adaptive Sparse Attention, Pix-MoE and NVFP4 inference to cut serving cost ~60% while topping Artificial Analysis and V-Pitfalls rankings.",
-      "zh": "PixVerse-Omni 以单主干原生生成 90 秒 2K 视频，结合 Flow-Adaptive Sparse Attention、Pix-MoE 与 NVFP4 推理，服务算力降约 60%，在 Artificial Analysis 与 V-Pitfalls 榜单上居首。"
+      "en": "AutoCV-Bench tests 46 application-level CV tasks across six domains; four frontier models outperform a coding-agent baseline and match human references, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost.",
+      "zh": " AutoCV-Bench，涵盖 6 个领域 46 个应用级计算机视觉问题，评测 4 个前沿模型作为独立 CV Agent 或 CV Expert 的效果：整体超过 coding agent 基线并达到人类参考水平，委派模式使分数从 68.9 升至 69.5 且 token 成本降低 59%。"
      },
      "summary_source": "deepseek-flash"
     }
@@ -2225,9 +2216,9 @@
       "diffusion",
       "multimodal"
      ],
-     "ax_votes": 379,
+     "ax_votes": 380,
      "ax_visits": 3785,
-     "heat": 757.5,
+     "heat": 758.5,
      "sections": [],
      "orgs": [
       {
@@ -2289,9 +2280,9 @@
       "LLM",
       "pretraining"
      ],
-     "ax_votes": 359,
-     "ax_visits": 3748,
-     "heat": 733.8,
+     "ax_votes": 360,
+     "ax_visits": 3770,
+     "heat": 737.0,
      "sections": [
       "rl"
      ],
@@ -3019,8 +3010,8 @@
       "interpretability"
      ],
      "ax_votes": 94,
-     "ax_visits": 2888,
-     "heat": 382.8,
+     "ax_visits": 2899,
+     "heat": 383.9,
      "sections": [],
      "orgs": [
       {
