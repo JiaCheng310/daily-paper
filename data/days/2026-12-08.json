@@ -816,96 +816,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.11463",
-   "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
-   "authors": [
-    "Muxi Diao",
-    "Lele Yang",
-    "Jiankang Chen",
-    "Bin Wen",
-    "Jiapeng Chen",
-    "Xiaohui Chen",
-    "Yulong Chen",
-    "Yuzhe Chen",
-    "Anran Ding",
-    "Haonan Fan",
-    "Yiyang Fan",
-    "Hongyi Fu",
-    "Xujie Han",
-    "Yufei Han",
-    "Wentao Hong",
-    "Kaiyu Jiang",
-    "Shixin Jiang",
-    "Bingyi Li",
-    "Chunyang Li",
-    "Xiaowei Li",
-    "Yingxin Li",
-    "Zihan Lin",
-    "Changyi Liu",
-    "Mingqiao Liu",
-    "Xikai Liu",
-    "Xinwei Long",
-    "Yancheng Long",
-    "Zeyi Lu",
-    "Na Nie",
-    "Yijie Nie",
-    "Rui Peng",
-    "Qile Su",
-    "Jianxiong Wang",
-    "Xu Wang",
-    "Yunkun Wang",
-    "Zeyu Wang",
-    "Qingliu Wu",
-    "Yu Xia",
-    "Hanwei Xiao",
-    "Haoyang Xu",
-    "Wenbin Xu",
-    "Zhonghao Yan",
-    "Haoyu Zhang",
-    "Luoyuan Zhang",
-    "Qi Zhang",
-    "Tianke Zhang",
-    "Xuanyu Zheng",
-    "Lingzhi Zhou",
-    "Tingting Gao",
-    "Chengru Song"
-   ],
-   "abstract": "We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics. At its core lies a 3:1 hybrid spatiotemporal backbone pairing intra-frame bidirectional interaction with strict cross-frame causality: Kimi Delta Attention (KDA) propagates long-range temporal context through a fixed-size recurrent state, while Mixture-of-Time Attention (MoTA) provides direct access to bounded recent neighborhoods, backed by continuous-time encoding and bespoke hardware-efficient kernels. Pretrained in two stages---first on 20B image-text pairs, then on 5B image-text and 1M-hour video-text data (captions and QA)---CausalViT serves as a standalone, transferable visual backbone. To further cut downstream LLM prefill cost, we pair it with PatchSelector, a query-independent sparse token selector over CausalViT's contextualized features, and dense-to-sparse on-policy distillation (D2S-OPD). Under fair comparisons, CausalViT surpasses mainstream vision encoders across image retrieval, image understanding (+3.40 average), and frozen-encoder long-video benchmarks, while PatchSelector removes 60%-75% of visual tokens with near-lossless accuracy and delivers a 2.23x LLM prefill speedup at 256K context. These results establish CausalViT as a scalable, drop-in causal vision backbone for image understanding, hour-long video reasoning, live video streams, and multi-turn multimodal agents.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-07T16:52:05Z",
-   "updated": "2026-12-14T10:26:39Z",
-   "comment": "25 pages, 12 figures, 10 tables. Technical report",
-   "listed": "2026-12-08",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM",
-    "video generation",
-    "efficiency",
-    "multimodal"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 161,
-   "heat": 86.1,
-   "sections": [],
-   "hf_upvotes": 66,
-   "orgs": [
-    {
-     "name": "KlingAI Research"
-    }
-   ],
-   "thumb": "data/thumbs/2612.11463.jpg",
-   "thumb_w": 640,
-   "thumb_h": 373,
-   "summary": {
-    "en": "CausalViT pairs a 3:1 hybrid spatiotemporal backbone with Kimi Delta Attention and Mixture-of-Time Attention, scaling to millions of visual tokens at constant memory; image understanding rises 3.40 on average, and PatchSelector cuts 60%-75% of tokens for a 2.23x LLM prefill speedup at 256K context.",
-    "zh": "CausalViT 采用 3:1 混合时空骨干，结合 KDA 与 MoTA，以恒定历史内存扩展到百万级视觉 token；图像理解平均提升 3.40，PatchSelector 削减 60%-75% token 且近乎无损，256K 上下文下 LLM 预填充加速 2.23x。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.11712",
    "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
    "authors": [
@@ -1015,6 +925,59 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.10865",
+   "title": "Structure-from-Motion by Looping a Feedforward Transformer",
+   "authors": [
+    "Linfei Pan",
+    "Samuel Rota Bulò",
+    "Nikhil Keetha",
+    "Duncan Zauss",
+    "Yuchen Zhang",
+    "Manuel Lopez-Antequera",
+    "Peter Hedman",
+    "Peter Kontschieder",
+    "Johannes Schönberger"
+   ],
+   "abstract": "Feedforward 3D reconstruction models predict cameras and geometry in a single pass: unlike classical Structure-from-Motion, they cannot refine their estimates, and their accuracy drops on more difficult problems. We trace this degradation to their fixed depth: in a controlled study, trained transformers propagate pose information only locally through the graph of overlapping views, and the depth they need grows linearly with the view-graph radius. We propose a simple, architecture-agnostic recipe that loops a pretrained feedforward model, adding depth at test time by reusing its weights and letting the model correct its own estimate, with the image encodings re-injected at every iteration as an anchor. Trained at random depths with the memory of a single pass, it stays stable far beyond its training horizon and adapts its iterations to each input. Applied to VGGT-$Ω$, the recipe yields LoopMap, which outperforms all feedforward and optimization-based baselines in camera and geometry accuracy across 23 datasets on average, with margins that grow on hard view graphs and long sequences. Iterating improves accuracy even on the easiest view graphs, and the same model also reconstructs scenes incrementally, hierarchically, or across sessions without being trained for it. We release model weights and code.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-07T11:26:33Z",
+   "updated": "2026-12-07T11:26:33Z",
+   "comment": "Project page, code, and weights: https://facebookresearch.github.io/loopmap/",
+   "listed": "2026-12-08",
+   "listed_by": "arxiv",
+   "tags": [
+    "3D",
+    "multimodal",
+    "efficiency"
+   ],
+   "ax_votes": 46,
+   "ax_visits": 479,
+   "heat": 93.9,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/meta.com.png",
+     "name": "Meta"
+    },
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2612.10865.jpg",
+   "thumb_w": 640,
+   "thumb_h": 129,
+   "summary": {
+    "en": "LoopMap loops a pretrained feedforward reconstruction model VGGT-Ω at test time, reusing weights and re-injecting image encodings as anchors, outperforming all feedforward and optimization baselines on 23 datasets in camera and geometry accuracy.",
+    "zh": "将预训练前馈重建模型VGGT-Ω循环迭代得到LoopMap，测试时复用权重并重注入图像编码作锚点，在23个数据集上相机与几何精度平均超越所有前馈和优化基线，困难视图图上优势更明显。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.09310",
    "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
    "authors": [
@@ -1065,55 +1028,92 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.10865",
-   "title": "Structure-from-Motion by Looping a Feedforward Transformer",
+   "id": "2612.11463",
+   "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
    "authors": [
-    "Linfei Pan",
-    "Samuel Rota Bulò",
-    "Nikhil Keetha",
-    "Duncan Zauss",
-    "Yuchen Zhang",
-    "Manuel Lopez-Antequera",
-    "Peter Hedman",
-    "Peter Kontschieder",
-    "Johannes Schönberger"
+    "Muxi Diao",
+    "Lele Yang",
+    "Jiankang Chen",
+    "Bin Wen",
+    "Jiapeng Chen",
+    "Xiaohui Chen",
+    "Yulong Chen",
+    "Yuzhe Chen",
+    "Anran Ding",
+    "Haonan Fan",
+    "Yiyang Fan",
+    "Hongyi Fu",
+    "Xujie Han",
+    "Yufei Han",
+    "Wentao Hong",
+    "Kaiyu Jiang",
+    "Shixin Jiang",
+    "Bingyi Li",
+    "Chunyang Li",
+    "Xiaowei Li",
+    "Yingxin Li",
+    "Zihan Lin",
+    "Changyi Liu",
+    "Mingqiao Liu",
+    "Xikai Liu",
+    "Xinwei Long",
+    "Yancheng Long",
+    "Zeyi Lu",
+    "Na Nie",
+    "Yijie Nie",
+    "Rui Peng",
+    "Qile Su",
+    "Jianxiong Wang",
+    "Xu Wang",
+    "Yunkun Wang",
+    "Zeyu Wang",
+    "Qingliu Wu",
+    "Yu Xia",
+    "Hanwei Xiao",
+    "Haoyang Xu",
+    "Wenbin Xu",
+    "Zhonghao Yan",
+    "Haoyu Zhang",
+    "Luoyuan Zhang",
+    "Qi Zhang",
+    "Tianke Zhang",
+    "Xuanyu Zheng",
+    "Lingzhi Zhou",
+    "Tingting Gao",
+    "Chengru Song"
    ],
-   "abstract": "Feedforward 3D reconstruction models predict cameras and geometry in a single pass: unlike classical Structure-from-Motion, they cannot refine their estimates, and their accuracy drops on more difficult problems. We trace this degradation to their fixed depth: in a controlled study, trained transformers propagate pose information only locally through the graph of overlapping views, and the depth they need grows linearly with the view-graph radius. We propose a simple, architecture-agnostic recipe that loops a pretrained feedforward model, adding depth at test time by reusing its weights and letting the model correct its own estimate, with the image encodings re-injected at every iteration as an anchor. Trained at random depths with the memory of a single pass, it stays stable far beyond its training horizon and adapts its iterations to each input. Applied to VGGT-$Ω$, the recipe yields LoopMap, which outperforms all feedforward and optimization-based baselines in camera and geometry accuracy across 23 datasets on average, with margins that grow on hard view graphs and long sequences. Iterating improves accuracy even on the easiest view graphs, and the same model also reconstructs scenes incrementally, hierarchically, or across sessions without being trained for it. We release model weights and code.",
+   "abstract": "We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics. At its core lies a 3:1 hybrid spatiotemporal backbone pairing intra-frame bidirectional interaction with strict cross-frame causality: Kimi Delta Attention (KDA) propagates long-range temporal context through a fixed-size recurrent state, while Mixture-of-Time Attention (MoTA) provides direct access to bounded recent neighborhoods, backed by continuous-time encoding and bespoke hardware-efficient kernels. Pretrained in two stages---first on 20B image-text pairs, then on 5B image-text and 1M-hour video-text data (captions and QA)---CausalViT serves as a standalone, transferable visual backbone. To further cut downstream LLM prefill cost, we pair it with PatchSelector, a query-independent sparse token selector over CausalViT's contextualized features, and dense-to-sparse on-policy distillation (D2S-OPD). Under fair comparisons, CausalViT surpasses mainstream vision encoders across image retrieval, image understanding (+3.40 average), and frozen-encoder long-video benchmarks, while PatchSelector removes 60%-75% of visual tokens with near-lossless accuracy and delivers a 2.23x LLM prefill speedup at 256K context. These results establish CausalViT as a scalable, drop-in causal vision backbone for image understanding, hour-long video reasoning, live video streams, and multi-turn multimodal agents.",
    "primary": "cs.CV",
    "categories": [
     "cs.CV"
    ],
-   "published": "2026-12-07T11:26:33Z",
-   "updated": "2026-12-07T11:26:33Z",
-   "comment": "Project page, code, and weights: https://facebookresearch.github.io/loopmap/",
+   "published": "2026-12-07T16:52:05Z",
+   "updated": "2026-12-14T10:26:39Z",
+   "comment": "25 pages, 12 figures, 10 tables. Technical report",
    "listed": "2026-12-08",
    "listed_by": "arxiv",
    "tags": [
-    "3D",
-    "multimodal",
-    "efficiency"
+    "VLM",
+    "video generation",
+    "efficiency",
+    "multimodal"
    ],
-   "ax_votes": 46,
-   "ax_visits": 479,
-   "heat": 93.9,
+   "ax_votes": 4,
+   "ax_visits": 161,
+   "heat": 86.1,
    "sections": [],
+   "hf_upvotes": 66,
    "orgs": [
     {
-     "logo": "data/logos/meta.com.png",
-     "name": "Meta"
-    },
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
+     "name": "KlingAI Research"
     }
    ],
-   "thumb": "data/thumbs/2612.10865.jpg",
+   "thumb": "data/thumbs/2612.11463.jpg",
    "thumb_w": 640,
-   "thumb_h": 129,
+   "thumb_h": 373,
    "summary": {
-    "en": "LoopMap loops a pretrained feedforward reconstruction model VGGT-Ω at test time, reusing weights and re-injecting image encodings as anchors, outperforming all feedforward and optimization baselines on 23 datasets in camera and geometry accuracy.",
-    "zh": "将预训练前馈重建模型VGGT-Ω循环迭代得到LoopMap，测试时复用权重并重注入图像编码作锚点，在23个数据集上相机与几何精度平均超越所有前馈和优化基线，困难视图图上优势更明显。"
+    "en": "CausalViT pairs a 3:1 hybrid spatiotemporal backbone with Kimi Delta Attention and Mixture-of-Time Attention, scaling to millions of visual tokens at constant memory; image understanding rises 3.40 on average, and PatchSelector cuts 60%-75% of tokens for a 2.23x LLM prefill speedup at 256K context.",
+    "zh": "CausalViT 采用 3:1 混合时空骨干，结合 KDA 与 MoTA，以恒定历史内存扩展到百万级视觉 token；图像理解平均提升 3.40，PatchSelector 削减 60%-75% token 且近乎无损，256K 上下文下 LLM 预填充加速 2.23x。"
    },
    "summary_source": "deepseek-flash"
   },
