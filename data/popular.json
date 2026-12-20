@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T04:54:27+00:00",
+ "updated_at": "2026-12-20T09:27:03+00:00",
  "newest": "2026-12-18",
  "periods": {
   "7": {
@@ -88,9 +88,9 @@
       "theory",
       "interpretability"
      ],
-     "ax_votes": 95,
-     "ax_visits": 2928,
-     "heat": 387.8,
+     "ax_votes": 96,
+     "ax_visits": 2935,
+     "heat": 389.5,
      "sections": [],
      "orgs": [
       {
@@ -135,9 +135,9 @@
       "efficiency"
      ],
      "hf_upvotes": 5,
-     "ax_votes": 149,
-     "ax_visits": 2153,
-     "heat": 369.3,
+     "ax_votes": 150,
+     "ax_visits": 2204,
+     "heat": 375.4,
      "sections": [],
      "orgs": [
       {
@@ -198,8 +198,8 @@
       "benchmark"
      ],
      "ax_votes": 31,
-     "ax_visits": 491,
-     "heat": 356.1,
+     "ax_visits": 505,
+     "heat": 357.5,
      "sections": [],
      "orgs": [
       {
@@ -274,8 +274,8 @@
       "safety"
      ],
      "ax_votes": 2,
-     "ax_visits": 100,
-     "heat": 354.0,
+     "ax_visits": 108,
+     "heat": 354.8,
      "sections": [],
      "orgs": [
       {
@@ -320,8 +320,8 @@
       "benchmark"
      ],
      "ax_votes": 111,
-     "ax_visits": 2170,
-     "heat": 331.0,
+     "ax_visits": 2189,
+     "heat": 332.9,
      "sections": [],
      "hf_upvotes": 3,
      "orgs": [
@@ -337,6 +337,61 @@
      "summary": {
       "en": "OLM, a PDE world model trained with JEPA, learns an operator latent space and pairs fast prediction with solver correction, cutting error from a few percent to 10^-11 across 30 equation families.",
       "zh": "OLM 是 PDE 世界模型，用 JEPA 学习算子潜空间并联合经典求解器预测-校正，在 30 类方程上误差从数个百分点降至 10^-11。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.27713",
+     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+     "authors": [
+      "Jian Hu",
+      "Yifan Zhang",
+      "Binfeng Xu",
+      "Hao Zhang",
+      "Linglin Jing",
+      "Shaokun Zhang",
+      "Yunheng Zou",
+      "Huiying Li",
+      "Jan Kautz",
+      "Yi Dong"
+     ],
+     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-17T01:09:35Z",
+     "updated": "2026-12-17T01:09:35Z",
+     "comment": "",
+     "listed": "2026-12-18",
+     "listed_by": "hf",
+     "tags": [
+      "RL",
+      "LLM",
+      "reasoning",
+      "agents"
+     ],
+     "hf_upvotes": 13,
+     "ax_votes": 58,
+     "ax_visits": 1951,
+     "heat": 266.1,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.27713.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
+      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -376,8 +431,8 @@
      ],
      "hf_upvotes": 23,
      "ax_votes": 115,
-     "ax_visits": 1206,
-     "heat": 258.6,
+     "ax_visits": 1228,
+     "heat": 260.8,
      "sections": [
       "rl"
      ],
@@ -402,61 +457,6 @@
      "summary": {
       "en": "ArtRL lets a coding agent rewrite task instructions, environments, solutions and verifiers online based on rollouts, lifting Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1 with 1,235 seed tasks, beating fixed-task RL's 31.0%.",
       "zh": "ArtRL 让编码 agent 根据 rollout 在线重写任务的指令、环境、参考解和验证器，配合双层任务记忆与异步刷新，仅用 1,235 个种子任务就把 Qwen3.5-9B 在 Terminal-Bench 2.1 上从 22.2% 提升到 40.2%，高于固定任务 RL 的 31.0%。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.27713",
-     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
-     "authors": [
-      "Jian Hu",
-      "Yifan Zhang",
-      "Binfeng Xu",
-      "Hao Zhang",
-      "Linglin Jing",
-      "Shaokun Zhang",
-      "Yunheng Zou",
-      "Huiying Li",
-      "Jan Kautz",
-      "Yi Dong"
-     ],
-     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-12-17T01:09:35Z",
-     "updated": "2026-12-17T01:09:35Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "RL",
-      "LLM",
-      "reasoning",
-      "agents"
-     ],
-     "hf_upvotes": 13,
-     "ax_votes": 57,
-     "ax_visits": 1835,
-     "heat": 253.5,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2612.27713.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
-      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -497,8 +497,8 @@
       "multimodal"
      ],
      "ax_votes": 56,
-     "ax_visits": 670,
-     "heat": 199.0,
+     "ax_visits": 679,
+     "heat": 199.9,
      "sections": [],
      "orgs": [
       {
@@ -523,6 +523,76 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 76
+    },
+    {
+     "id": "2612.29408",
+     "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+     "authors": [
+      "Hanoona Rasheed",
+      "Mohammed Irfan Kurpath",
+      "Mohamed Atef Abouelhadid",
+      "Ankan Deria",
+      "Diaa Addeen Abuhani",
+      "Mazen Hany",
+      "Jaseel Muhammad",
+      "Fadillah Adamsyah Maani",
+      "Md Haider Zama",
+      "Bin Ren",
+      "Mubarak Shah",
+      "Ming-Hsuan Yang",
+      "Hisham Cholakkal",
+      "Fahad Shahbaz Khan",
+      "Salman Khan"
+     ],
+     "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-17T18:54:49Z",
+     "updated": "2026-12-17T18:54:49Z",
+     "comment": "",
+     "listed": "2026-12-18",
+     "listed_by": "hf",
+     "tags": [
+      "VLM",
+      "benchmark",
+      "agents",
+      "multimodal"
+     ],
+     "hf_upvotes": 47,
+     "ax_votes": 43,
+     "ax_visits": 1025,
+     "heat": 192.5,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/mbzuai.ac.ae.png",
+       "name": "Mohamed bin Zayed University of Artificial Intelligence",
+       "ror": "0258gkt32"
+      },
+      {
+       "logo": "data/logos/ucf.edu.png",
+       "name": "University of Central Florida",
+       "ror": "036nfer12"
+      },
+      {
+       "logo": "data/logos/ucmerced.edu.png",
+       "name": "University of California, Merced",
+       "ror": "00d9ah105"
+      },
+      {
+       "name": "Apertix"
+      }
+     ],
+     "thumb": "data/thumbs/2612.29408.jpg",
+     "thumb_w": 640,
+     "thumb_h": 273,
+     "summary": {
+      "en": "AutoCV-Bench tests 46 application-level CV tasks across six domains; four frontier models outperform a coding-agent baseline and match human references, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost.",
+      "zh": " AutoCV-Bench，涵盖 6 个领域 46 个应用级计算机视觉问题，评测 4 个前沿模型作为独立 CV Agent 或 CV Expert 的效果：整体超过 coding agent 基线并达到人类参考水平，委派模式使分数从 68.9 升至 69.5 且 token 成本降低 59%。"
+     },
+     "summary_source": "deepseek-flash"
     },
     {
      "id": "2612.18501",
@@ -618,8 +688,8 @@
       "reasoning"
      ],
      "ax_votes": 12,
-     "ax_visits": 139,
-     "heat": 187.9,
+     "ax_visits": 151,
+     "heat": 189.1,
      "sections": [],
      "hf_upvotes": 162,
      "orgs": [
@@ -674,76 +744,6 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.29408",
-     "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
-     "authors": [
-      "Hanoona Rasheed",
-      "Mohammed Irfan Kurpath",
-      "Mohamed Atef Abouelhadid",
-      "Ankan Deria",
-      "Diaa Addeen Abuhani",
-      "Mazen Hany",
-      "Jaseel Muhammad",
-      "Fadillah Adamsyah Maani",
-      "Md Haider Zama",
-      "Bin Ren",
-      "Mubarak Shah",
-      "Ming-Hsuan Yang",
-      "Hisham Cholakkal",
-      "Fahad Shahbaz Khan",
-      "Salman Khan"
-     ],
-     "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-17T18:54:49Z",
-     "updated": "2026-12-17T18:54:49Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "VLM",
-      "benchmark",
-      "agents",
-      "multimodal"
-     ],
-     "hf_upvotes": 47,
-     "ax_votes": 43,
-     "ax_visits": 954,
-     "heat": 185.4,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/mbzuai.ac.ae.png",
-       "name": "Mohamed bin Zayed University of Artificial Intelligence",
-       "ror": "0258gkt32"
-      },
-      {
-       "logo": "data/logos/ucf.edu.png",
-       "name": "University of Central Florida",
-       "ror": "036nfer12"
-      },
-      {
-       "logo": "data/logos/ucmerced.edu.png",
-       "name": "University of California, Merced",
-       "ror": "00d9ah105"
-      },
-      {
-       "name": "Apertix"
-      }
-     ],
-     "thumb": "data/thumbs/2612.29408.jpg",
-     "thumb_w": 640,
-     "thumb_h": 273,
-     "summary": {
-      "en": "AutoCV-Bench tests 46 application-level CV tasks across six domains; four frontier models outperform a coding-agent baseline and match human references, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost.",
-      "zh": " AutoCV-Bench，涵盖 6 个领域 46 个应用级计算机视觉问题，评测 4 个前沿模型作为独立 CV Agent 或 CV Expert 的效果：整体超过 coding agent 基线并达到人类参考水平，委派模式使分数从 68.9 升至 69.5 且 token 成本降低 59%。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
      "id": "2612.26114",
      "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
      "authors": [
@@ -777,9 +777,9 @@
       "agents",
       "world model"
      ],
-     "ax_votes": 83,
-     "ax_visits": 836,
-     "heat": 166.6,
+     "ax_votes": 86,
+     "ax_visits": 873,
+     "heat": 173.3,
      "sections": [],
      "orgs": [
       {
@@ -882,8 +882,8 @@
      ],
      "hf_upvotes": 24,
      "ax_votes": 59,
-     "ax_visits": 655,
-     "heat": 148.5,
+     "ax_visits": 664,
+     "heat": 149.4,
      "sections": [
       "rl"
      ],
@@ -928,8 +928,8 @@
      ],
      "hf_upvotes": 108,
      "ax_votes": 4,
-     "ax_visits": 86,
-     "heat": 120.6,
+     "ax_visits": 88,
+     "heat": 120.8,
      "sections": [
       "rl"
      ],
@@ -995,8 +995,8 @@
      ],
      "hf_upvotes": 106,
      "ax_votes": 2,
-     "ax_visits": 68,
-     "heat": 114.8,
+     "ax_visits": 72,
+     "heat": 115.2,
      "sections": [
       "rl"
      ],
@@ -1069,8 +1069,8 @@
      ],
      "hf_upvotes": 58,
      "ax_votes": 18,
-     "ax_visits": 365,
-     "heat": 112.5,
+     "ax_visits": 382,
+     "heat": 114.2,
      "sections": [
       "rl"
      ],
@@ -1133,10 +1133,10 @@
       "multimodal",
       "alignment"
      ],
-     "hf_upvotes": 105,
+     "hf_upvotes": 107,
      "ax_votes": 0,
      "ax_visits": 50,
-     "heat": 110.0,
+     "heat": 112.0,
      "sections": [],
      "orgs": [
       {
@@ -1396,8 +1396,8 @@
       "LLM"
      ],
      "ax_votes": 27,
-     "ax_visits": 292,
-     "heat": 97.2,
+     "ax_visits": 295,
+     "heat": 97.5,
      "sections": [],
      "orgs": [
       {
@@ -1445,8 +1445,8 @@
       "reasoning"
      ],
      "ax_votes": 4,
-     "ax_visits": 159,
-     "heat": 92.9,
+     "ax_visits": 165,
+     "heat": 93.5,
      "sections": [],
      "orgs": [
       {
@@ -1545,9 +1545,9 @@
       "LLM",
       "efficiency"
      ],
-     "ax_votes": 621,
+     "ax_votes": 622,
      "ax_visits": 11203,
-     "heat": 1741.3,
+     "heat": 1742.3,
      "sections": [],
      "orgs": [
       {
@@ -2281,8 +2281,8 @@
       "pretraining"
      ],
      "ax_votes": 365,
-     "ax_visits": 3825,
-     "heat": 747.5,
+     "ax_visits": 3839,
+     "heat": 748.9,
      "sections": [
       "rl"
      ],
@@ -3009,9 +3009,9 @@
       "theory",
       "interpretability"
      ],
-     "ax_votes": 95,
-     "ax_visits": 2928,
-     "heat": 387.8,
+     "ax_votes": 96,
+     "ax_visits": 2935,
+     "heat": 389.5,
      "sections": [],
      "orgs": [
       {
@@ -3067,9 +3067,9 @@
       "RL",
       "efficiency"
      ],
-     "ax_votes": 177,
+     "ax_votes": 178,
      "ax_visits": 1928,
-     "heat": 374.8,
+     "heat": 375.8,
      "sections": [
       "rl"
      ],
@@ -3115,9 +3115,9 @@
       "efficiency"
      ],
      "hf_upvotes": 5,
-     "ax_votes": 149,
-     "ax_visits": 2153,
-     "heat": 369.3,
+     "ax_votes": 150,
+     "ax_visits": 2204,
+     "heat": 375.4,
      "sections": [],
      "orgs": [
       {
