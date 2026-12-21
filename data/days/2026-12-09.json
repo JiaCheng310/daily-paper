@@ -71,9 +71,9 @@
     "diffusion",
     "multimodal"
    ],
-   "ax_votes": 385,
+   "ax_votes": 386,
    "ax_visits": 4007,
-   "heat": 785.7,
+   "heat": 786.7,
    "sections": [],
    "orgs": [
     {
@@ -117,9 +117,9 @@
     "pretraining",
     "agents"
    ],
-   "ax_votes": 224,
+   "ax_votes": 226,
    "ax_visits": 2437,
-   "heat": 475.7,
+   "heat": 477.7,
    "sections": [],
    "orgs": [
     {
@@ -238,9 +238,9 @@
     "VLA",
     "pretraining"
    ],
-   "ax_votes": 69,
+   "ax_votes": 70,
    "ax_visits": 773,
-   "heat": 164.3,
+   "heat": 165.3,
    "sections": [],
    "orgs": [
     {
@@ -427,9 +427,9 @@
     "reasoning"
    ],
    "hf_upvotes": 86,
-   "ax_votes": 26,
+   "ax_votes": 27,
    "ax_visits": 455,
-   "heat": 157.5,
+   "heat": 158.5,
    "sections": [],
    "orgs": [
     {
@@ -476,9 +476,9 @@
     "world model",
     "pretraining"
    ],
-   "ax_votes": 41,
+   "ax_votes": 42,
    "ax_visits": 479,
-   "heat": 105.9,
+   "heat": 106.9,
    "sections": [],
    "orgs": [
     {
@@ -1035,6 +1035,72 @@
     "zh": "AptMem 用 Summary Codec 压缩长程 KV、Exemplar Selector 保留代表性原始 KV，并按注意力头的响应误差为每个头分配示例、摘要或两者，在 WBench 上聚合质量超过所评的记忆压缩基线，接近全历史 KV，且延迟与显存峰值更低。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12272",
+   "title": "Demystifying Thinking With Images",
+   "authors": [
+    "Bingyang Wang",
+    "Xinyan Velocity Yu",
+    "Yunjie Tian",
+    "Haozheng Luo",
+    "Di Fu",
+    "Nuno Vasconcelos",
+    "Yijiang Li"
+   ],
+   "abstract": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate without TWI, and on high-resolution images it retains most of the gain from grounding alone, without depending on the content of focus. (ii) Given a minimum input resolution to locate grounding, the performance gain of TWI grows with the resolution gap between the input image and the maximum pixels the focus step can provide. (iii) Proper crop feedback after grounding during training is required to improve grounding ability and retain the comparative advantage of TWI on high-resolution benchmarks. (iv) Current models use grounding regardless of need, with most grounding done on questions that they already answer correctly. Finally, controlled changes to training, made one level at a time in Thyme SFT and in RL with a reduced input, show that training the model to use grounding only where the input lacks detail reduces grounding with little or no loss of accuracy. Together, these findings recast TWI as a learned resolution gap-filling strategy rather than a general reasoning scaffold.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-08T01:05:16Z",
+   "updated": "2026-12-08T01:05:16Z",
+   "comment": "Project page: https://irisicy4.github.io/DemistifyTWI/",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "reasoning",
+    "VLM",
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 115,
+   "heat": 45.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    },
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    },
+    {
+     "logo": "data/logos/northwestern.edu.png",
+     "name": "Northwestern University",
+     "ror": "000e0be47"
+    },
+    {
+     "logo": "data/logos/ucsd.edu.png",
+     "name": "University of California San Diego",
+     "ror": "0168r3w48"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12272.jpg",
+   "thumb_w": 544,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Ablating Thinking With Images components across test time, SFT, and RL on 13 benchmarks finds its gains come from filling resolution gaps on high-resolution inputs, not general reasoning; gating grounding on missing detail cuts calls with little accuracy loss.",
+    "zh": "系统消融 Thinking With Images 各组件在测试、SFT 与 RL 阶段的作用，覆盖 13 个基准及三种框架，发现其收益主要来自高分辨率下的分辨率差填补而非通用推理能力，仅在输入细节不足时触发 grounding 可减少调用且几乎不掉点。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 33
   },
   {
    "id": "2612.13496",
@@ -3440,71 +3506,6 @@
    "ax_visits": 77,
    "heat": 12.7,
    "sections": []
-  },
-  {
-   "id": "2612.12272",
-   "title": "Demystifying Thinking With Images",
-   "authors": [
-    "Bingyang Wang",
-    "Xinyan Velocity Yu",
-    "Yunjie Tian",
-    "Haozheng Luo",
-    "Di Fu",
-    "Nuno Vasconcelos",
-    "Yijiang Li"
-   ],
-   "abstract": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate without TWI, and on high-resolution images it retains most of the gain from grounding alone, without depending on the content of focus. (ii) Given a minimum input resolution to locate grounding, the performance gain of TWI grows with the resolution gap between the input image and the maximum pixels the focus step can provide. (iii) Proper crop feedback after grounding during training is required to improve grounding ability and retain the comparative advantage of TWI on high-resolution benchmarks. (iv) Current models use grounding regardless of need, with most grounding done on questions that they already answer correctly. Finally, controlled changes to training, made one level at a time in Thyme SFT and in RL with a reduced input, show that training the model to use grounding only where the input lacks detail reduces grounding with little or no loss of accuracy. Together, these findings recast TWI as a learned resolution gap-filling strategy rather than a general reasoning scaffold.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-08T01:05:16Z",
-   "updated": "2026-12-08T01:05:16Z",
-   "comment": "Project page: https://irisicy4.github.io/DemistifyTWI/",
-   "listed": "2026-12-09",
-   "listed_by": "arxiv",
-   "tags": [
-    "multimodal",
-    "reasoning",
-    "VLM",
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 115,
-   "heat": 12.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/gatech.edu.png",
-     "name": "Georgia Institute of Technology",
-     "ror": "01zkghx44"
-    },
-    {
-     "logo": "data/logos/usc.edu.png",
-     "name": "University of Southern California",
-     "ror": "03taz7m60"
-    },
-    {
-     "logo": "data/logos/northwestern.edu.png",
-     "name": "Northwestern University",
-     "ror": "000e0be47"
-    },
-    {
-     "logo": "data/logos/ucsd.edu.png",
-     "name": "University of California San Diego",
-     "ror": "0168r3w48"
-    }
-   ],
-   "thumb": "data/thumbs/2612.12272.jpg",
-   "thumb_w": 544,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Ablating Thinking With Images components across test time, SFT, and RL on 13 benchmarks finds its gains come from filling resolution gaps on high-resolution inputs, not general reasoning; gating grounding on missing detail cuts calls with little accuracy loss.",
-    "zh": "系统消融 Thinking With Images 各组件在测试、SFT 与 RL 阶段的作用，覆盖 13 个基准及三种框架，发现其收益主要来自高分辨率下的分辨率差填补而非通用推理能力，仅在输入细节不足时触发 grounding 可减少调用且几乎不掉点。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.12582",
