@@ -441,9 +441,9 @@
     "efficiency",
     "RL"
    ],
-   "ax_votes": 117,
+   "ax_votes": 118,
    "ax_visits": 1299,
-   "heat": 266.9,
+   "heat": 267.9,
    "sections": [
     "rl"
    ],
@@ -869,49 +869,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.11533",
-   "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
-   "authors": [
-    "Haiquan Lu",
-    "Zigeng Chen",
-    "Xinchao Wang"
-   ],
-   "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-07T17:23:36Z",
-   "updated": "2026-12-07T17:23:36Z",
-   "comment": "",
-   "listed": "2026-12-08",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "reasoning"
-   ],
-   "hf_upvotes": 48,
-   "ax_votes": 23,
-   "ax_visits": 300,
-   "heat": 101.0,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2612.11533.jpg",
-   "thumb_w": 640,
-   "thumb_h": 213,
-   "summary": {
-    "en": "LoopMax reuses the target model's pretrained weights and final-loop prefix KV cache to draft tokens at shallow depth and verifies them across recurrent depths, accelerating looped Transformer decoding 9.9x on average, 1.9x over DFlash and 2.8x over LoopSpec, with mean acceptance length above 16 tokens.",
-    "zh": "LoopMax 针对 looped Transformer 的循环解码延迟，复用目标模型预训练权重与最后一轮 prefix KV cache，在浅层并行草拟多个 token，并跨循环深度做投机验证；在 3 个模型、7 个基准上平均加速自回归解码 9.9x，为 DFlash 的 1.9x、LoopSpec 的 2.8x，平均接受长度超过 16 个 token。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.11712",
    "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
    "authors": [
@@ -974,6 +931,49 @@
    "summary": {
     "en": "Code-Any-Shape is a VLM that generates image-aligned 3D programs in one forward pass, using the GeoFunc geometry language and the 617K CAS-600K corpus; it beats frontier proprietary models on geometric accuracy and matches agent-based methods at ~200x lower cost.",
     "zh": "Code-Any-Shape 用视觉语言模型单次前向生成图像对齐的 3D 程序，配套统一几何语言 GeoFunc 与 617K 图像-3D-代码三元组数据集 CAS-600K，经监督微调与强化学习训练，几何精度超过前沿闭源模型，并以约 200 倍更低成本匹配智能体方法。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.11533",
+   "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+   "authors": [
+    "Haiquan Lu",
+    "Zigeng Chen",
+    "Xinchao Wang"
+   ],
+   "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size. Speculative decoding can mitigate this bottleneck by using a fast draft model whose outputs are verified in parallel by the target LLM, but mismatches between draft predictions and the full-depth target can shorten the accepted prefix and limit speedups. In this paper, we introduce LoopMax, a new speculative decoding framework designed specifically for looped Transformers. Our core idea is to reuse the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. We also introduce speculative verification across recurrent depths in looped transformers, which allows the drafter to propose several blocks for a single full-depth verification pass and substantially increases the mean acceptance length. Across three looped transformers and seven benchmarks, LoopMax accelerates auto-regressive decoding by 9.9x on average, achieving 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x and 3.5x those of DFlash and LoopSpec, respectively.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-07T17:23:36Z",
+   "updated": "2026-12-07T17:23:36Z",
+   "comment": "",
+   "listed": "2026-12-08",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "reasoning"
+   ],
+   "hf_upvotes": 49,
+   "ax_votes": 23,
+   "ax_visits": 300,
+   "heat": 102.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11533.jpg",
+   "thumb_w": 640,
+   "thumb_h": 213,
+   "summary": {
+    "en": "LoopMax reuses the target model's pretrained weights and final-loop prefix KV cache to draft tokens at shallow depth and verifies them across recurrent depths, accelerating looped Transformer decoding 9.9x on average, 1.9x over DFlash and 2.8x over LoopSpec, with mean acceptance length above 16 tokens.",
+    "zh": "LoopMax 针对 looped Transformer 的循环解码延迟，复用目标模型预训练权重与最后一轮 prefix KV cache，在浅层并行草拟多个 token，并跨循环深度做投机验证；在 3 个模型、7 个基准上平均加速自回归解码 9.9x，为 DFlash 的 1.9x、LoopSpec 的 2.8x，平均接受长度超过 16 个 token。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1656,10 +1656,10 @@
     "safety",
     "benchmark"
    ],
-   "hf_upvotes": 42,
+   "hf_upvotes": 43,
    "ax_votes": 1,
    "ax_visits": 103,
-   "heat": 53.3,
+   "heat": 54.3,
    "sections": [],
    "orgs": [
     {
@@ -3076,9 +3076,9 @@
     "RL",
     "reasoning"
    ],
-   "ax_votes": 5,
+   "ax_votes": 6,
    "ax_visits": 170,
-   "heat": 22.0,
+   "heat": 23.0,
    "sections": [
     "rl"
    ],
@@ -3225,6 +3225,40 @@
    "sections": []
   },
   {
+   "id": "2612.10899",
+   "title": "Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies for Agentic Single-view 3D Reconstruction",
+   "authors": [
+    "Cheng Wan",
+    "Yongsen Mao",
+    "Zhiyang Dou",
+    "Haiping Wang",
+    "Yiheng Zhang",
+    "Guanghui Ma",
+    "Minhua Xu",
+    "Yuanzhi Gan",
+    "Yuan Liu",
+    "Wenping Wang"
+   ],
+   "abstract": "Coding agents have demonstrated strong 3D generation capabilities, yet accurate single-view 3D scene reconstruction remains a challenge. Their reconstruction decisions primarily rely on 2D observations, leading to frequent spatial inconsistency, missing details, and physical implausibility. Specialized 3D modules can help bridge this 2D-3D gap. However, existing methods often confine coding agents to limited stages of predefined 3D pipelines, severely limiting agents' capability. To address these limitations, we propose Mathes, a multi-agent harness framework that enables coding agents to flexibly orchestrate 3D modules and improve their use through experience. Specifically, 3D subagents autonomously orchestrate standardized 3D tool bricks into executable pipelines, review their results, and return reliable 3D evidence to the main agent, reducing tool orchestration overhead. Meanwhile, we design an evolving advisor to abstract past reconstruction issues and repair outcomes into reusable strategies, guiding agents to prioritize promising repairs. Extensive experiments on Mathes-Bench demonstrate that Mathes outperforms GPT-6 Astra across multiple metrics and generalizes across foundation models and consistently outperforms different coding harnesses.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-07T11:59:22Z",
+   "updated": "2026-12-07T11:59:22Z",
+   "comment": "23 pages, 13 figures. Project page: https://adamcwan.github.io/mathes-page/",
+   "listed": "2026-12-08",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 63,
+   "heat": 20.3,
+   "sections": [],
+   "hf_upvotes": 14
+  },
+  {
    "id": "2612.11416",
    "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
    "authors": [
@@ -3262,40 +3296,6 @@
    "thumb": "data/thumbs/2612.11416.jpg",
    "thumb_w": 640,
    "thumb_h": 294
-  },
-  {
-   "id": "2612.10899",
-   "title": "Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies for Agentic Single-view 3D Reconstruction",
-   "authors": [
-    "Cheng Wan",
-    "Yongsen Mao",
-    "Zhiyang Dou",
-    "Haiping Wang",
-    "Yiheng Zhang",
-    "Guanghui Ma",
-    "Minhua Xu",
-    "Yuanzhi Gan",
-    "Yuan Liu",
-    "Wenping Wang"
-   ],
-   "abstract": "Coding agents have demonstrated strong 3D generation capabilities, yet accurate single-view 3D scene reconstruction remains a challenge. Their reconstruction decisions primarily rely on 2D observations, leading to frequent spatial inconsistency, missing details, and physical implausibility. Specialized 3D modules can help bridge this 2D-3D gap. However, existing methods often confine coding agents to limited stages of predefined 3D pipelines, severely limiting agents' capability. To address these limitations, we propose Mathes, a multi-agent harness framework that enables coding agents to flexibly orchestrate 3D modules and improve their use through experience. Specifically, 3D subagents autonomously orchestrate standardized 3D tool bricks into executable pipelines, review their results, and return reliable 3D evidence to the main agent, reducing tool orchestration overhead. Meanwhile, we design an evolving advisor to abstract past reconstruction issues and repair outcomes into reusable strategies, guiding agents to prioritize promising repairs. Extensive experiments on Mathes-Bench demonstrate that Mathes outperforms GPT-6 Astra across multiple metrics and generalizes across foundation models and consistently outperforms different coding harnesses.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-07T11:59:22Z",
-   "updated": "2026-12-07T11:59:22Z",
-   "comment": "23 pages, 13 figures. Project page: https://adamcwan.github.io/mathes-page/",
-   "listed": "2026-12-08",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 63,
-   "heat": 19.3,
-   "sections": [],
-   "hf_upvotes": 13
   },
   {
    "id": "2612.09450",
@@ -3880,6 +3880,38 @@
    "sections": []
   },
   {
+   "id": "2612.11030",
+   "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+   "authors": [
+    "Haoyu Wang",
+    "Zhiyu Yang",
+    "Zhen Wang",
+    "Hanqing Wang",
+    "Kaichen Huang",
+    "Shuo Wang",
+    "Bo An"
+   ],
+   "abstract": "Language agents are now given work that runs far longer than one context window. Such work depends on state, what has been received, decided and promised so far, and agent systems hold it by compacting the context and by letting the agent write files. Whether held state stays correct is hard to study: in existing long-horizon benchmarks a failure may come from a hard step or from wrong state, and worlds that react to the agent leave no matched runs to compare. We present Vendor Onboarding, a scalable, controllable testbed in which every step is easy on its own, the amount of state is set by parameters, and a fixed stream of events gives every action a reference. Evaluating four frontier models in four agent harnesses, we find two failure patterns: one model misses required actions as its context grows, and the others act on wrong values, some from records and programs they wrote themselves. Controlled interventions show that compaction ends the first pattern but leaves the second, and that an agent follows its own record even after the record is silently edited. These results indicate that harnesses should check the state an agent holds against its source, not only preserve it.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-07T13:16:19Z",
+   "updated": "2026-12-07T13:16:19Z",
+   "comment": "36 pages, 10 figures, 27 tables. Code: https://github.com/R0k1e/vendor-onboarding",
+   "code_url": "https://github.com/R0k1e/vendor-onboarding",
+   "listed": "2026-12-08",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 79,
+   "heat": 14.9,
+   "sections": [],
+   "hf_upvotes": 5
+  },
+  {
    "id": "2612.08668",
    "title": "Causilo 1.5 Technical Report",
    "authors": [
@@ -4145,38 +4177,6 @@
    "thumb_w": 640,
    "thumb_h": 334,
    "code_url": "https://github.com/DEEP-JLU/Awesome-Multi-Agent-Collaboration"
-  },
-  {
-   "id": "2612.11030",
-   "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
-   "authors": [
-    "Haoyu Wang",
-    "Zhiyu Yang",
-    "Zhen Wang",
-    "Hanqing Wang",
-    "Kaichen Huang",
-    "Shuo Wang",
-    "Bo An"
-   ],
-   "abstract": "Language agents are now given work that runs far longer than one context window. Such work depends on state, what has been received, decided and promised so far, and agent systems hold it by compacting the context and by letting the agent write files. Whether held state stays correct is hard to study: in existing long-horizon benchmarks a failure may come from a hard step or from wrong state, and worlds that react to the agent leave no matched runs to compare. We present Vendor Onboarding, a scalable, controllable testbed in which every step is easy on its own, the amount of state is set by parameters, and a fixed stream of events gives every action a reference. Evaluating four frontier models in four agent harnesses, we find two failure patterns: one model misses required actions as its context grows, and the others act on wrong values, some from records and programs they wrote themselves. Controlled interventions show that compaction ends the first pattern but leaves the second, and that an agent follows its own record even after the record is silently edited. These results indicate that harnesses should check the state an agent holds against its source, not only preserve it.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-12-07T13:16:19Z",
-   "updated": "2026-12-07T13:16:19Z",
-   "comment": "36 pages, 10 figures, 27 tables. Code: https://github.com/R0k1e/vendor-onboarding",
-   "code_url": "https://github.com/R0k1e/vendor-onboarding",
-   "listed": "2026-12-08",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 79,
-   "heat": 13.9,
-   "sections": [],
-   "hf_upvotes": 4
   },
   {
    "id": "2612.08420",
@@ -5574,9 +5574,9 @@
     "benchmark",
     "RL"
    ],
-   "ax_votes": 3,
+   "ax_votes": 4,
    "ax_visits": 77,
-   "heat": 10.7,
+   "heat": 11.7,
    "sections": [
     "rl"
    ],

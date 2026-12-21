@@ -36,9 +36,9 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 97,
-   "ax_votes": 695,
+   "ax_votes": 696,
    "ax_visits": 8306,
-   "heat": 1622.6,
+   "heat": 1623.6,
    "orgs": [
     {
      "name": "Huazhong University of Science & Technology",
@@ -290,10 +290,10 @@
     "zh": "用匹配预算的非重访对照组拆解 looped MoE，发现参数重访本身几乎没有收益，增益主要来自网络形状与残差缩放（相当于对重访层降低学习率），在 Muon 下残差缩放收益消失；据此提出无重访的 LoopTitan-Base，在 Muon 下匹配最强循环方案，并开源 17 个预训练模型。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 114,
+   "hf_upvotes": 115,
    "ax_votes": 32,
    "ax_visits": 592,
-   "heat": 205.2,
+   "heat": 206.2,
    "orgs": [
     {
      "name": "Shanghai AI Lab"
@@ -1752,70 +1752,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.34929",
-   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
-   "authors": [
-    "Baihan Yang",
-    "Xin Lin",
-    "Yufan Wei",
-    "Baiang Li",
-    "Yuheng Liu",
-    "Juanxi Tian",
-    "Xiaohui Xie",
-    "Truong Nguyen"
-   ],
-   "abstract": "Diffusion models have shown strong potential for image matting by transferring generative priors learned from large-scale pretraining. However, existing approaches largely rely on latent diffusion models, whose compressed representations and VAE-based reconstruction introduce a mismatch with the high-frequency precision required for matting. We present PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers for high-fidelity image matting. We show that strong image-conditioned matting capabilities can be acquired even from a pure text-to-image model without paired image-to-image pretraining. Our approach reuses the backbone's native patch embedding to jointly process the input image, trimap, and noisy alpha matte as spatially aligned tokens, enabling direct pixel-space prediction without additional condition encoders or adapters. With pixel-accurate synthetic supervision and real-image fine-tuning, PixelMatte predicts alpha mattes in a single forward pass. Two lightweight calibration modules, LayerShift and High-Pass Refiner, further improve regional opacity accuracy and boundary fidelity. Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K. These results demonstrate the effectiveness of pixel-space generative priors for precision-sensitive image matting. Project page: https://white-yc.github.io/pixelmatte/.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T18:59:12Z",
-   "updated": "2026-11-25T18:59:12Z",
-   "comment": "11 pages, 5 figures, 5 tables. Project page: https://white-yc.github.io/pixelmatte/",
-   "tags": [
-    "image generation",
-    "diffusion",
-    "segmentation",
-    "multimodal"
-   ],
-   "summary": {
-    "en": "PixelMatte adapts pretrained pixel-space diffusion transformers to high-fidelity matting, jointly processing image, trimap, and noisy alpha via native patch embedding and predicting alpha in one pass; LayerShift and High-Pass Refiner further refine results, cutting SAD and gradient errors by 24-44% versus RenderMatte on P3M-500-NP and AM-2K.",
-    "zh": "PixelMatte 把预训练的像素空间扩散 Transformer 用于高保真抠图，复用原生 patch embedding 将图像、trimap 和噪声 alpha 作为空间对齐 token 联合处理，单次前向即可预测 alpha，并用 LayerShift 与 High-Pass Refiner 提升区域不透明度与边界精度；在 P3M-500-NP 与 AM-2K 上相比 RenderMatte 降低 SAD 与梯度误差 24-44%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 24,
-   "ax_votes": 3,
-   "ax_visits": 248,
-   "heat": 51.8,
-   "orgs": [
-    {
-     "logo": "data/logos/ucsd.edu.png",
-     "name": "University of California San Diego",
-     "ror": "0168r3w48"
-    },
-    {
-     "logo": "data/logos/princeton.edu.png",
-     "name": "Princeton University",
-     "ror": "00hx57361"
-    },
-    {
-     "logo": "data/logos/uci.edu.png",
-     "name": "University of California, Irvine",
-     "ror": "04gyf1771"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34929.jpg",
-   "thumb_w": 640,
-   "thumb_h": 276,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.34043",
    "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
    "authors": [
@@ -1899,6 +1835,70 @@
     "zh": "WISER-RL 通过“清醒—睡眠”循环把单次人类演示的辅助练习转为自主控制：清醒时用 GPTDAgger 在扩散策略动作分歧超阈值时由冻结 GPT 控制器接管，睡眠时用 CAER 对视觉匹配的成功轨迹重加权并做优势引导离线 RL，最终在线 PPO 微调后在 6 个 LIBERO 任务和 2 个真机任务上均达 100% 成功率。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.34929",
+   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
+   "authors": [
+    "Baihan Yang",
+    "Xin Lin",
+    "Yufan Wei",
+    "Baiang Li",
+    "Yuheng Liu",
+    "Juanxi Tian",
+    "Xiaohui Xie",
+    "Truong Nguyen"
+   ],
+   "abstract": "Diffusion models have shown strong potential for image matting by transferring generative priors learned from large-scale pretraining. However, existing approaches largely rely on latent diffusion models, whose compressed representations and VAE-based reconstruction introduce a mismatch with the high-frequency precision required for matting. We present PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers for high-fidelity image matting. We show that strong image-conditioned matting capabilities can be acquired even from a pure text-to-image model without paired image-to-image pretraining. Our approach reuses the backbone's native patch embedding to jointly process the input image, trimap, and noisy alpha matte as spatially aligned tokens, enabling direct pixel-space prediction without additional condition encoders or adapters. With pixel-accurate synthetic supervision and real-image fine-tuning, PixelMatte predicts alpha mattes in a single forward pass. Two lightweight calibration modules, LayerShift and High-Pass Refiner, further improve regional opacity accuracy and boundary fidelity. Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K. These results demonstrate the effectiveness of pixel-space generative priors for precision-sensitive image matting. Project page: https://white-yc.github.io/pixelmatte/.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T18:59:12Z",
+   "updated": "2026-11-25T18:59:12Z",
+   "comment": "11 pages, 5 figures, 5 tables. Project page: https://white-yc.github.io/pixelmatte/",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "segmentation",
+    "multimodal"
+   ],
+   "summary": {
+    "en": "PixelMatte adapts pretrained pixel-space diffusion transformers to high-fidelity matting, jointly processing image, trimap, and noisy alpha via native patch embedding and predicting alpha in one pass; LayerShift and High-Pass Refiner further refine results, cutting SAD and gradient errors by 24-44% versus RenderMatte on P3M-500-NP and AM-2K.",
+    "zh": "PixelMatte 把预训练的像素空间扩散 Transformer 用于高保真抠图，复用原生 patch embedding 将图像、trimap 和噪声 alpha 作为空间对齐 token 联合处理，单次前向即可预测 alpha，并用 LayerShift 与 High-Pass Refiner 提升区域不透明度与边界精度；在 P3M-500-NP 与 AM-2K 上相比 RenderMatte 降低 SAD 与梯度误差 24-44%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 24,
+   "ax_votes": 3,
+   "ax_visits": 248,
+   "heat": 51.8,
+   "orgs": [
+    {
+     "logo": "data/logos/ucsd.edu.png",
+     "name": "University of California San Diego",
+     "ror": "0168r3w48"
+    },
+    {
+     "logo": "data/logos/princeton.edu.png",
+     "name": "Princeton University",
+     "ror": "00hx57361"
+    },
+    {
+     "logo": "data/logos/uci.edu.png",
+     "name": "University of California, Irvine",
+     "ror": "04gyf1771"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34929.jpg",
+   "thumb_w": 640,
+   "thumb_h": 276,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.34811",

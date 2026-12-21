@@ -237,9 +237,9 @@
     "efficiency"
    ],
    "hf_upvotes": 24,
-   "ax_votes": 59,
-   "ax_visits": 692,
-   "heat": 152.2,
+   "ax_votes": 60,
+   "ax_visits": 697,
+   "heat": 153.7,
    "sections": [
     "rl"
    ],
@@ -311,9 +311,9 @@
     "efficiency"
    ],
    "hf_upvotes": 60,
-   "ax_votes": 18,
-   "ax_visits": 416,
-   "heat": 119.6,
+   "ax_votes": 19,
+   "ax_visits": 424,
+   "heat": 121.4,
    "sections": [
     "rl"
    ],
@@ -578,8 +578,8 @@
     "reasoning"
    ],
    "ax_votes": 4,
-   "ax_visits": 172,
-   "heat": 94.2,
+   "ax_visits": 179,
+   "heat": 94.9,
    "sections": [],
    "orgs": [
     {
@@ -702,8 +702,8 @@
    ],
    "hf_upvotes": 39,
    "ax_votes": 7,
-   "ax_visits": 204,
-   "heat": 66.4,
+   "ax_visits": 206,
+   "heat": 66.6,
    "sections": [],
    "orgs": [
     {
@@ -779,9 +779,9 @@
     "reasoning"
    ],
    "hf_upvotes": 19,
-   "ax_votes": 10,
-   "ax_visits": 296,
-   "heat": 58.6,
+   "ax_votes": 11,
+   "ax_visits": 305,
+   "heat": 60.5,
    "sections": [],
    "orgs": [
     {
@@ -847,44 +847,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.18291",
-   "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
-   "authors": [
-    "Lejs Behric"
-   ],
-   "abstract": "Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer's forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer's full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-11T10:30:29Z",
-   "updated": "2026-12-11T10:30:29Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "LLM",
-    "efficiency"
-   ],
-   "ax_votes": 24,
-   "ax_visits": 261,
-   "heat": 52.1,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [],
-   "thumb": "data/thumbs/2612.18291.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "End-to-end low-precision RL post-training with stochastic rounding at weight sync keeps served weights close to masters; Inkling 2 Mini (26B) matches 16-bit training while cutting weight memory 2.75x and decoding about twice as fast.",
-    "zh": "在4-bit/8-bit等低精度下对模型做端到端RL后训练，用随机舍入替代权重同步时的就近舍入，使服务权重能跟上主权重；Inkling 2 Mini（26B）在终端智能体任务上与16位训练持平，推理显存降2.75倍、解码约快两倍。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 2
-  },
-  {
    "id": "2612.17776",
    "title": "Premix: Towards Optimal Caching for Hybrid LLM Serving",
    "authors": [
@@ -940,6 +902,44 @@
     "zh": "Premix 面向混合注意力 LLM 的 agentic 负载，在 RadixGraph 上协同调度 KV cache 与 recurrent state，实现近最优的缓存淘汰，并扩展到分层内存、请求调度和数据并行副本；在三个混合 LLM 上吞吐提升 2.8–7.1×，平均 TTFT 降低 1.9–2.0×，P99 TTFT 降低 2.2–3.5×，相比 vLLM 弥补 59–99% 的缓存未命中惩罚差距。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.18291",
+   "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+   "authors": [
+    "Lejs Behric"
+   ],
+   "abstract": "Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer's forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer's full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-11T10:30:29Z",
+   "updated": "2026-12-11T10:30:29Z",
+   "comment": "",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "LLM",
+    "efficiency"
+   ],
+   "ax_votes": 24,
+   "ax_visits": 261,
+   "heat": 52.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.18291.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "End-to-end low-precision RL post-training with stochastic rounding at weight sync keeps served weights close to masters; Inkling 2 Mini (26B) matches 16-bit training while cutting weight memory 2.75x and decoding about twice as fast.",
+    "zh": "在4-bit/8-bit等低精度下对模型做端到端RL后训练，用随机舍入替代权重同步时的就近舍入，使服务权重能跟上主权重；Inkling 2 Mini（26B）在终端智能体任务上与16位训练持平，推理显存降2.75倍、解码约快两倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2
   },
   {
    "id": "2612.18192",
@@ -1272,8 +1272,8 @@
     "efficiency"
    ],
    "ax_votes": 0,
-   "ax_visits": 75,
-   "heat": 29.5,
+   "ax_visits": 77,
+   "heat": 29.7,
    "sections": [],
    "hf_upvotes": 22,
    "orgs": [
@@ -1426,51 +1426,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.19018",
-   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-   "authors": [
-    "João Viterbo Vieira",
-    "José P. Carvalho",
-    "A. Pedro Aguiar"
-   ],
-   "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-11T18:56:09Z",
-   "updated": "2026-12-11T18:56:09Z",
-   "comment": "Extended version of the paper accepted at AAAI-27. 19 pages, 3 figures",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "retrieval",
-    "reasoning",
-    "efficiency"
-   ],
-   "ax_votes": 8,
-   "ax_visits": 161,
-   "heat": 25.1,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "University of Porto",
-     "ror": "043pwc612"
-    }
-   ],
-   "thumb": "data/thumbs/2612.19018.jpg",
-   "thumb_w": 640,
-   "thumb_h": 427,
-   "summary": {
-    "en": "HarnessKG evolves an LLM's external memory as a knowledge hypergraph via an evolutionary loop that keeps only empirically validated edits, outperforming prompting and evaluated retrieval and harness-optimization methods on medical, chemical, and legal benchmarks.",
-    "zh": "HarnessKG 将 LLM 外部记忆组织为知识超图，用进化循环修改候选记忆、由模型在验证集上评估并仅保留有实证提升的改动，在医疗、化学与法律基准上准确率超过无记忆提示及所比较的检索与 harness 优化方法。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
-  },
-  {
    "id": "2612.18207",
    "title": "MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction",
    "authors": [
@@ -1527,6 +1482,51 @@
    "summary": {
     "en": "MiroHand uses a Mixture-of-Transformers to jointly reason over RGB, depth, and camera parameters, predicting hands in a ray-aligned virtual camera for metric-scale egocentric reconstruction and state-of-the-art absolute accuracy.",
     "zh": "MiroHand 用 Mixture-of-Transformers 联合推理 RGB、深度与相机内外参，在射线对齐虚拟相机中预测双手，实现世界坐标度量尺度自视角手部重建，并在多个基准上取得最先进的绝对度量精度。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
+  },
+  {
+   "id": "2612.19018",
+   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+   "authors": [
+    "João Viterbo Vieira",
+    "José P. Carvalho",
+    "A. Pedro Aguiar"
+   ],
+   "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-11T18:56:09Z",
+   "updated": "2026-12-11T18:56:09Z",
+   "comment": "Extended version of the paper accepted at AAAI-27. 19 pages, 3 figures",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "retrieval",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 8,
+   "ax_visits": 164,
+   "heat": 25.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "University of Porto",
+     "ror": "043pwc612"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19018.jpg",
+   "thumb_w": 640,
+   "thumb_h": 427,
+   "summary": {
+    "en": "HarnessKG evolves an LLM's external memory as a knowledge hypergraph via an evolutionary loop that keeps only empirically validated edits, outperforming prompting and evaluated retrieval and harness-optimization methods on medical, chemical, and legal benchmarks.",
+    "zh": "HarnessKG 将 LLM 外部记忆组织为知识超图，用进化循环修改候选记忆、由模型在验证集上评估并仅保留有实证提升的改动，在医疗、化学与法律基准上准确率超过无记忆提示及所比较的检索与 harness 优化方法。"
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 1
@@ -1896,9 +1896,9 @@
     "agents",
     "manipulation"
    ],
-   "ax_votes": 3,
-   "ax_visits": 86,
-   "heat": 17.6,
+   "ax_votes": 4,
+   "ax_visits": 87,
+   "heat": 19.7,
    "sections": [],
    "orgs": [
     {
@@ -1922,7 +1922,7 @@
    "thumb": "data/thumbs/2612.19034.jpg",
    "thumb_w": 640,
    "thumb_h": 214,
-   "hf_upvotes": 6,
+   "hf_upvotes": 7,
    "summary": {
     "en": "PLAMI plans, monitors, and intervenes around a frozen VLA policy, using execution reports and visual summaries to diagnose failures, improving RoboCasa365 success by 16.7 points at 3.6x lower inference cost than a basic-tool agent.",
     "zh": "PLAMI 用代理进行规划、监控和干预，并把长时程子任务交给冻结的 VLA 策略执行，同时生成结构化执行报告与视觉摘要来诊断失败；在 RoboCasa365 上任务成功率比使用基础观察和控制的代理高 16.7 个百分点，推理成本降至其 1/3.6。"
@@ -1965,8 +1965,8 @@
     "manipulation"
    ],
    "ax_votes": 2,
-   "ax_visits": 154,
-   "heat": 17.4,
+   "ax_visits": 162,
+   "heat": 18.2,
    "sections": [
     "rl"
    ],
@@ -2012,8 +2012,8 @@
     "retrieval"
    ],
    "ax_votes": 1,
-   "ax_visits": 152,
-   "heat": 16.2,
+   "ax_visits": 154,
+   "heat": 16.4,
    "sections": [],
    "orgs": [
     {
@@ -2077,8 +2077,8 @@
     "multimodal"
    ],
    "ax_votes": 2,
-   "ax_visits": 138,
-   "heat": 15.8,
+   "ax_visits": 140,
+   "heat": 16.0,
    "sections": [],
    "orgs": [
     {
@@ -2389,8 +2389,8 @@
    ],
    "hf_upvotes": 9,
    "ax_votes": 0,
-   "ax_visits": 41,
-   "heat": 13.1,
+   "ax_visits": 42,
+   "heat": 13.2,
    "sections": [],
    "orgs": [
     {
@@ -2458,6 +2458,75 @@
    "thumb": "data/thumbs/2612.18102.jpg",
    "thumb_w": 388,
    "thumb_h": 440
+  },
+  {
+   "id": "2612.18832",
+   "title": "VoiceJudge: Human-Aligned Reward Models for Multidimensional Speech Evaluation and Post-Training",
+   "authors": [
+    "Jingbin Hu",
+    "Wenkang Hou",
+    "Jianguo Zheng",
+    "Haoyu Zhang",
+    "Qirui Zhan",
+    "Xiaming Ren",
+    "Zihang Yang",
+    "Shengming Ling",
+    "Bengu Wu",
+    "Guirong Chang",
+    "Yingying Sun",
+    "Yunxiang Chen",
+    "Houdun Liu",
+    "Su Feng",
+    "Liumeng Xue",
+    "Lei Xie"
+   ],
+   "abstract": "An utterance can reproduce the intended words and speaker identity yet sound unnatural. We present VoiceJudge, a family of audio-only reward models for nine perceptual dimensions of Chinese synthesized speech. We construct 90,667 unique audio pairs by comparing candidates generated for the same text and reference voice, both within and across synthesis systems. Each model learns a dimension-specific scalar reward from pairwise preferences. On 3,256 internal naturalness comparisons, VoiceJudge agrees with listeners on 67.35\\% of pairs, with higher accuracy across systems (76.40\\%) than within a system (55.80\\%). On 158 external pairs, it predicts 94 preferences correctly (59.49\\%), compared with 91 for SpeechJudge-GRM, and selects the same utterance on every input-order reversal. In an A/B naturalness test on Qwen3-TTS, the mean listener preference for the model trained with VoiceJudge-guided group relative policy optimization was 59.2\\%, with stronger preferences on difficult phrasing and narrative material. Our model will be open-sourced.",
+   "primary": "eess.AS",
+   "categories": [
+    "eess.AS",
+    "cs.SD"
+   ],
+   "published": "2026-12-11T17:01:28Z",
+   "updated": "2026-12-11T17:01:28Z",
+   "comment": "",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "speech",
+    "RL",
+    "alignment",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 102,
+   "heat": 12.2,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Northwestern Polytechnical University",
+     "ror": "01y0j0j86"
+    },
+    {
+     "name": "Yutu Zhineng"
+    },
+    {
+     "name": "Shenzhen Pimei Technology"
+    },
+    {
+     "name": "Nanjing University",
+     "ror": "01rxvg760"
+    }
+   ],
+   "thumb": "data/thumbs/2612.18832.jpg",
+   "thumb_w": 640,
+   "thumb_h": 390,
+   "summary": {
+    "en": "VoiceJudge is an audio-only reward-model family for nine perceptual dimensions of Chinese TTS, trained on 90,667 preference pairs; it matches listeners on 67.35% of 3,256 naturalness pairs and guides GRPO post-training of Qwen3-TTS to 59.2% listener preference.",
+    "zh": "VoiceJudge 是基于成对偏好训练的纯音频奖励模型，覆盖中文合成语音九项感知维度，在 3256 组自然度对比上与听者一致率 67.35%；外部 158 组预测 94 项正确、59.49%，高于 SpeechJudge-GRM 的 91；配合 GRPO 微调 Qwen3-TTS 后，平均听者偏好 59.2%。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.18022",
@@ -2642,75 +2711,6 @@
    "summary": {
     "en": "PowerRL adaptively reweights underperforming objectives via concave power utility in advantage computation, learning multiple preferences in one run and beating general and task-specific methods in Pareto hypervolume on seven benchmarks.",
     "zh": "PowerRL 基于凹幂效用最优化优势计算，自适应加权落后目标，使单模型一次训练学会多偏好，在推理努力控制、代码调试与智能体搜索共七个基准上，Pareto 超体积均优于通用和专用方法。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.18832",
-   "title": "VoiceJudge: Human-Aligned Reward Models for Multidimensional Speech Evaluation and Post-Training",
-   "authors": [
-    "Jingbin Hu",
-    "Wenkang Hou",
-    "Jianguo Zheng",
-    "Haoyu Zhang",
-    "Qirui Zhan",
-    "Xiaming Ren",
-    "Zihang Yang",
-    "Shengming Ling",
-    "Bengu Wu",
-    "Guirong Chang",
-    "Yingying Sun",
-    "Yunxiang Chen",
-    "Houdun Liu",
-    "Su Feng",
-    "Liumeng Xue",
-    "Lei Xie"
-   ],
-   "abstract": "An utterance can reproduce the intended words and speaker identity yet sound unnatural. We present VoiceJudge, a family of audio-only reward models for nine perceptual dimensions of Chinese synthesized speech. We construct 90,667 unique audio pairs by comparing candidates generated for the same text and reference voice, both within and across synthesis systems. Each model learns a dimension-specific scalar reward from pairwise preferences. On 3,256 internal naturalness comparisons, VoiceJudge agrees with listeners on 67.35\\% of pairs, with higher accuracy across systems (76.40\\%) than within a system (55.80\\%). On 158 external pairs, it predicts 94 preferences correctly (59.49\\%), compared with 91 for SpeechJudge-GRM, and selects the same utterance on every input-order reversal. In an A/B naturalness test on Qwen3-TTS, the mean listener preference for the model trained with VoiceJudge-guided group relative policy optimization was 59.2\\%, with stronger preferences on difficult phrasing and narrative material. Our model will be open-sourced.",
-   "primary": "eess.AS",
-   "categories": [
-    "eess.AS",
-    "cs.SD"
-   ],
-   "published": "2026-12-11T17:01:28Z",
-   "updated": "2026-12-11T17:01:28Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "speech",
-    "RL",
-    "alignment",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 101,
-   "heat": 12.1,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Northwestern Polytechnical University",
-     "ror": "01y0j0j86"
-    },
-    {
-     "name": "Yutu Zhineng"
-    },
-    {
-     "name": "Shenzhen Pimei Technology"
-    },
-    {
-     "name": "Nanjing University",
-     "ror": "01rxvg760"
-    }
-   ],
-   "thumb": "data/thumbs/2612.18832.jpg",
-   "thumb_w": 640,
-   "thumb_h": 390,
-   "summary": {
-    "en": "VoiceJudge is an audio-only reward-model family for nine perceptual dimensions of Chinese TTS, trained on 90,667 preference pairs; it matches listeners on 67.35% of 3,256 naturalness pairs and guides GRPO post-training of Qwen3-TTS to 59.2% listener preference.",
-    "zh": "VoiceJudge 是基于成对偏好训练的纯音频奖励模型，覆盖中文合成语音九项感知维度，在 3256 组自然度对比上与听者一致率 67.35%；外部 158 组预测 94 项正确、59.49%，高于 SpeechJudge-GRM 的 91；配合 GRPO 微调 Qwen3-TTS 后，平均听者偏好 59.2%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -3427,8 +3427,8 @@
     "world model"
    ],
    "ax_votes": 2,
-   "ax_visits": 73,
-   "heat": 9.3,
+   "ax_visits": 75,
+   "heat": 9.5,
    "sections": [
     "rl"
    ],
@@ -3443,6 +3443,53 @@
    "summary": {
     "en": "EmbodiChain unifies Real2Sim and Gen2Sim with DexSim multiphysics simulation and the DexUni Solver, providing a shared task layer that generates experience for imitation learning, RL, and dynamics modeling in manipulation and locomotion.",
     "zh": "EmbodiChain 将 Real2Sim 与 Gen2Sim 统一，借助 DexSim 多物理仿真与 DexUni Solver 构建可复用技能的任务执行层，支撑模仿学习、强化学习与动力学建模，面向操作与移动的仿真精度与跨本体执行评测。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.18534",
+   "title": "Agentic Artificial Intelligence for Distributed Large Multimodal Models",
+   "authors": [
+    "Zhuoyu Yao",
+    "Dong Yang",
+    "Yue Wang",
+    "Yingshu Li",
+    "Zhipeng Cai"
+   ],
+   "abstract": "The growing demand for AI assistants in Internet of Things systems is driving large multimodal models (LMMs) from the cloud to the network edge for low-latency, trustworthy, and personalized services. However, current LMM-based agents are not yet ready for such services, as their fixed, single-round workflows lack self-reflection and cannot optimize solutions in dynamic environments. Moreover, the largely increased number of model parameters, expanding key-value cache, and high-dimensional multimodal inputs of LMMs create computing, memory, and communication bottlenecks over resource-constrained networks. This article reviews the existing and potential solutions and technical challenges of edge LMM deployment and presents agentic reinforcement learning (RL) as a controller for accelerating LMM learning and inference. Through perception, reasoning, planning, memory, and self-reflection, distributed agentic RL who can learn from the outcomes of its own decisions, jointly coordinates multimodal encoding, model deployment, communication design, resource allocation, and task scheduling over dynamic, multi-agent, heterogeneous networks. We first introduce edge LMMs, next review the key deployment issues, then investigate agentic RL control schemes for improving LMMs and supporting their distributed implementation, and finally outline open challenges and future research opportunities.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-11T14:03:51Z",
+   "updated": "2026-12-11T14:03:51Z",
+   "comment": "",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "agents",
+    "RL",
+    "efficiency"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 85,
+   "heat": 9.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Georgia State University",
+     "ror": "03qt6ba18"
+    }
+   ],
+   "thumb": "data/thumbs/2612.18534.jpg",
+   "thumb_w": 640,
+   "thumb_h": 409,
+   "summary": {
+    "en": "Reviews edge deployment bottlenecks of distributed large multimodal models and proposes agentic reinforcement learning as a controller coordinating multimodal encoding, deployment, communication, resource allocation, and task scheduling.",
+    "zh": "综述边缘端分布式大型多模态模型的部署瓶颈，提出以agentic reinforcement learning作为控制器，通过感知、推理、规划、记忆与自反思联合协调多模态编码、模型部署、通信与资源调度。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -3627,53 +3674,6 @@
    "hf_upvotes": 3
   },
   {
-   "id": "2612.18534",
-   "title": "Agentic Artificial Intelligence for Distributed Large Multimodal Models",
-   "authors": [
-    "Zhuoyu Yao",
-    "Dong Yang",
-    "Yue Wang",
-    "Yingshu Li",
-    "Zhipeng Cai"
-   ],
-   "abstract": "The growing demand for AI assistants in Internet of Things systems is driving large multimodal models (LMMs) from the cloud to the network edge for low-latency, trustworthy, and personalized services. However, current LMM-based agents are not yet ready for such services, as their fixed, single-round workflows lack self-reflection and cannot optimize solutions in dynamic environments. Moreover, the largely increased number of model parameters, expanding key-value cache, and high-dimensional multimodal inputs of LMMs create computing, memory, and communication bottlenecks over resource-constrained networks. This article reviews the existing and potential solutions and technical challenges of edge LMM deployment and presents agentic reinforcement learning (RL) as a controller for accelerating LMM learning and inference. Through perception, reasoning, planning, memory, and self-reflection, distributed agentic RL who can learn from the outcomes of its own decisions, jointly coordinates multimodal encoding, model deployment, communication design, resource allocation, and task scheduling over dynamic, multi-agent, heterogeneous networks. We first introduce edge LMMs, next review the key deployment issues, then investigate agentic RL control schemes for improving LMMs and supporting their distributed implementation, and finally outline open challenges and future research opportunities.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-11T14:03:51Z",
-   "updated": "2026-12-11T14:03:51Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "multimodal",
-    "agents",
-    "RL",
-    "efficiency"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 81,
-   "heat": 9.1,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Georgia State University",
-     "ror": "03qt6ba18"
-    }
-   ],
-   "thumb": "data/thumbs/2612.18534.jpg",
-   "thumb_w": 640,
-   "thumb_h": 409,
-   "summary": {
-    "en": "Reviews edge deployment bottlenecks of distributed large multimodal models and proposes agentic reinforcement learning as a controller coordinating multimodal encoding, deployment, communication, resource allocation, and task scheduling.",
-    "zh": "综述边缘端分布式大型多模态模型的部署瓶颈，提出以agentic reinforcement learning作为控制器，通过感知、推理、规划、记忆与自反思联合协调多模态编码、模型部署、通信与资源调度。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.18685",
    "title": "Mosaic4D: Ray-Anchored 4D Mesh Generation",
    "authors": [
@@ -3740,6 +3740,41 @@
    "ax_visits": 85,
    "heat": 8.5,
    "sections": []
+  },
+  {
+   "id": "2612.18215",
+   "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design",
+   "authors": [
+    "Junyi Chen",
+    "Juntong Wu",
+    "Rui Yang",
+    "Benzhe Ning",
+    "Siqi Fan",
+    "Yifei Liu",
+    "Junbin Pan",
+    "Liujie Zhang",
+    "Weihang Chen"
+   ],
+   "abstract": "Recursive self-improvement (RSI) via coding agents offers a promising paradigm for automating ML infrastructure iteration. In our production post-training and reinforcement learning (RL) stack, tightly coupling distributed training (Megatron-LM), rollout sampling (SGLang), asynchronous orchestration (Ray), and online weight synchronization, deploying coding-agent RSI exposed two practical bottlenecks: (1) static, stateless workflows stall as bottlenecks shift across tasks and stages, while serial agents leave GPUs idle and uncoordinated parallel agents collide on shared code; and (2) static launch bindings waste 34%-86% of trial time on cold restarts and prevent live adaptation as sequence lengths and rollout loads drift mid-training. We introduce RedRSI-RL, an algorithm-system co-designed RSI framework unifying: (i) memory-driven self-evolving multi-agent workflows, backed by persistent cross-run infrastructure and orchestration memory to plan stages, enforce guarded verification, and allocate parallel specialist agents across disjoint code scopes and GPU slices; and (ii) in-engine hot-tuning, testing candidate operators or configurations directly inside a running job before committing, avoiding full-job restarts via multi-tier state residency while enabling online RL rollout co-adaptation (1.12x vs. static and 1.55x vs. cold search on 3-stage SFT; 6.09x wall-clock speedup on a 320-step MoE curriculum). Evaluated across four post-training scenarios on 24 GPUs, RedRSI-RL consistently outperforms InfraRSI and Codex(/goal), reaching 1.34x (46.8% Train MFU) on production 8xH800 RL (DAPO), 1.53x on Clip-Cov, and 3.18x higher throughput on Inkling-2-Mini. Moreover, extending RedRSI-RL to autonomous data construction and filtering inside the training loop lifts Qwen3-0.6B closed-book QA accuracy to 36.92% Val F1 (6.52x).",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-11T09:27:16Z",
+   "updated": "2026-12-11T09:27:16Z",
+   "comment": "23 pages, 15 figures, 8 tables. Technical report by RedRSI Team, RAI Studio (Xiaohongshu Inc.). Code: https://github.com/redai-studio/RedRSI-RL",
+   "code_url": "https://github.com/redai-studio/RedRSI-RL",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 75,
+   "heat": 8.5,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.17704",
@@ -4045,41 +4080,6 @@
     "zh": "FABLoc 将多智能体系统的在线审计分解为前向报警触发与后向错误定位两阶段：前向基于冻结文本编码器的状态表示，建模证据超过此前最大值的首次报警；后向在观测到的偏差与候选状态之间进行匹配并有选择地聚合支持以定位错误。在 AFTraj-2K 上，该框架的 Exact-F1 较 AgentForesight-7B 提升 7.89 点，ASS 降低约 51%，每步审计延迟 0.0147 秒，并在 Who&When 上取得最佳表现。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.18215",
-   "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design",
-   "authors": [
-    "Junyi Chen",
-    "Juntong Wu",
-    "Rui Yang",
-    "Benzhe Ning",
-    "Siqi Fan",
-    "Yifei Liu",
-    "Junbin Pan",
-    "Liujie Zhang",
-    "Weihang Chen"
-   ],
-   "abstract": "Recursive self-improvement (RSI) via coding agents offers a promising paradigm for automating ML infrastructure iteration. In our production post-training and reinforcement learning (RL) stack, tightly coupling distributed training (Megatron-LM), rollout sampling (SGLang), asynchronous orchestration (Ray), and online weight synchronization, deploying coding-agent RSI exposed two practical bottlenecks: (1) static, stateless workflows stall as bottlenecks shift across tasks and stages, while serial agents leave GPUs idle and uncoordinated parallel agents collide on shared code; and (2) static launch bindings waste 34%-86% of trial time on cold restarts and prevent live adaptation as sequence lengths and rollout loads drift mid-training. We introduce RedRSI-RL, an algorithm-system co-designed RSI framework unifying: (i) memory-driven self-evolving multi-agent workflows, backed by persistent cross-run infrastructure and orchestration memory to plan stages, enforce guarded verification, and allocate parallel specialist agents across disjoint code scopes and GPU slices; and (ii) in-engine hot-tuning, testing candidate operators or configurations directly inside a running job before committing, avoiding full-job restarts via multi-tier state residency while enabling online RL rollout co-adaptation (1.12x vs. static and 1.55x vs. cold search on 3-stage SFT; 6.09x wall-clock speedup on a 320-step MoE curriculum). Evaluated across four post-training scenarios on 24 GPUs, RedRSI-RL consistently outperforms InfraRSI and Codex(/goal), reaching 1.34x (46.8% Train MFU) on production 8xH800 RL (DAPO), 1.53x on Clip-Cov, and 3.18x higher throughput on Inkling-2-Mini. Moreover, extending RedRSI-RL to autonomous data construction and filtering inside the training loop lifts Qwen3-0.6B closed-book QA accuracy to 36.92% Val F1 (6.52x).",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-11T09:27:16Z",
-   "updated": "2026-12-11T09:27:16Z",
-   "comment": "23 pages, 15 figures, 8 tables. Technical report by RedRSI Team, RAI Studio (Xiaohongshu Inc.). Code: https://github.com/redai-studio/RedRSI-RL",
-   "code_url": "https://github.com/redai-studio/RedRSI-RL",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 75,
-   "heat": 8.5,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.18609",
@@ -4446,6 +4446,60 @@
    "sections": []
   },
   {
+   "id": "2612.18432",
+   "title": "LedgerSVG: Requirement-Ledger Evaluation for Broad-Coverage SVG Generation and Stateful Editing",
+   "authors": [
+    "Minrui Huang",
+    "Miuyi Chan",
+    "Jiaxin Li",
+    "Zhimeng Zhang",
+    "Haiyang Sun",
+    "Wenyou Yi",
+    "Hao Chen",
+    "Zhou Zhao"
+   ],
+   "abstract": "Multimodal large language models can generate Scalable Vector Graphics (SVG) from text or images and edit existing designs. In real design work, however, each new instruction must be applied without breaking the existing design or the requests made before it. Current SVG benchmarks focus on icons and single-turn tasks, and their similarity metrics and holistic scores can obscure unmet requirements. It therefore remains unclear whether models can satisfy new requests while preserving earlier ones. To fill this gap, we present LedgerSVG, a benchmark of 168 source designs from six families and 600 test tasks with 2,840 atomic goals over five task cells, including sequential editing on the model's own outputs. Scoring follows a requirement ledger that accepts a submission only when it meets every current goal and keeps every previously met requirement still in force. For affordable evaluation, we distill our human-validated teacher judge into a 4B student for single-request tasks. Across 20 methods, we find that even the strongest frontier models fail a large share of requests, open-weight models up to 31B parameters lag far behind, and few sequential-editing trajectories pass every step. Moreover, self-revision often breaks already accepted drafts. As a proof of concept, we use the student as the reward for reinforcement learning under teacher audits, which yields a small gain on Qwen3.8-27B. By constructing this requirement-grounded benchmark, we provide a testbed for evaluating and improving how SVG models follow instructions while preserving existing designs. Code, data, and the 4B student judge will be released upon acceptance.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-12-11T12:39:47Z",
+   "updated": "2026-12-11T12:39:47Z",
+   "comment": "27 pages, 9 figures, 18 tables. Includes supplementary material",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark",
+    "multimodal",
+    "image generation",
+    "RL"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 47,
+   "heat": 7.7,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "name": "Jinan University"
+    }
+   ],
+   "thumb": "data/thumbs/2612.18432.jpg",
+   "thumb_w": 600,
+   "thumb_h": 337,
+   "summary": {
+    "en": "LedgerSVG benchmarks SVG generation and stateful editing with a requirement ledger of 2,840 atomic goals, plus a distilled 4B judge; 20 methods show frontier models still fail many requests and self-revision breaks accepted drafts.",
+    "zh": "LedgerSVG 构建 168 个源设计、600 个任务、2840 个原子目标的 SVG 基准，按需求账本逐条计分，并蒸馏 4B 学生裁判；评测 20 种方法，最强前沿模型仍大量失败，自修订常破坏已通过草稿。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.18922",
    "title": "TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection",
    "authors": [
@@ -4506,60 +4560,6 @@
    "ax_visits": 57,
    "heat": 7.7,
    "sections": []
-  },
-  {
-   "id": "2612.18432",
-   "title": "LedgerSVG: Requirement-Ledger Evaluation for Broad-Coverage SVG Generation and Stateful Editing",
-   "authors": [
-    "Minrui Huang",
-    "Miuyi Chan",
-    "Jiaxin Li",
-    "Zhimeng Zhang",
-    "Haiyang Sun",
-    "Wenyou Yi",
-    "Hao Chen",
-    "Zhou Zhao"
-   ],
-   "abstract": "Multimodal large language models can generate Scalable Vector Graphics (SVG) from text or images and edit existing designs. In real design work, however, each new instruction must be applied without breaking the existing design or the requests made before it. Current SVG benchmarks focus on icons and single-turn tasks, and their similarity metrics and holistic scores can obscure unmet requirements. It therefore remains unclear whether models can satisfy new requests while preserving earlier ones. To fill this gap, we present LedgerSVG, a benchmark of 168 source designs from six families and 600 test tasks with 2,840 atomic goals over five task cells, including sequential editing on the model's own outputs. Scoring follows a requirement ledger that accepts a submission only when it meets every current goal and keeps every previously met requirement still in force. For affordable evaluation, we distill our human-validated teacher judge into a 4B student for single-request tasks. Across 20 methods, we find that even the strongest frontier models fail a large share of requests, open-weight models up to 31B parameters lag far behind, and few sequential-editing trajectories pass every step. Moreover, self-revision often breaks already accepted drafts. As a proof of concept, we use the student as the reward for reinforcement learning under teacher audits, which yields a small gain on Qwen3.8-27B. By constructing this requirement-grounded benchmark, we provide a testbed for evaluating and improving how SVG models follow instructions while preserving existing designs. Code, data, and the 4B student judge will be released upon acceptance.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CV"
-   ],
-   "published": "2026-12-11T12:39:47Z",
-   "updated": "2026-12-11T12:39:47Z",
-   "comment": "27 pages, 9 figures, 18 tables. Includes supplementary material",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark",
-    "multimodal",
-    "image generation",
-    "RL"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 47,
-   "heat": 7.7,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "name": "Jinan University"
-    }
-   ],
-   "thumb": "data/thumbs/2612.18432.jpg",
-   "thumb_w": 600,
-   "thumb_h": 337,
-   "summary": {
-    "en": "LedgerSVG benchmarks SVG generation and stateful editing with a requirement ledger of 2,840 atomic goals, plus a distilled 4B judge; 20 methods show frontier models still fail many requests and self-revision breaks accepted drafts.",
-    "zh": "LedgerSVG 构建 168 个源设计、600 个任务、2840 个原子目标的 SVG 基准，按需求账本逐条计分，并蒸馏 4B 学生裁判；评测 20 种方法，最强前沿模型仍大量失败，自修订常破坏已通过草稿。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.18672",
@@ -5119,6 +5119,40 @@
    "sections": []
   },
   {
+   "id": "2612.19224",
+   "title": "Forward Proposals, Backward Anchors: Bidirectional Planning in Hierarchical World Models",
+   "authors": [
+    "Yican Zhao",
+    "Haoyu Liu",
+    "Ruizhe Wang",
+    "Bolin Yang",
+    "Miao Xu",
+    "Fuji Yang",
+    "Bingo Wing-Kuen Ling",
+    "Zelin Zang"
+   ],
+   "abstract": "Hierarchical world models plan from pixels by searching for action sequences whose predicted outcome matches a goal. Every plan grows forward from the current state, so when the direct route is blocked the most promising candidates all lead into the obstacle. We introduce FoBA, a planner for frozen hierarchical JEPA models that pairs learned forward proposals with a backward module. The module generates backward anchors, candidate plan endings conditioned on the goal that are spliced onto forward prefixes, and a reachability head that rejects splices moving away from the goal and ranks all candidates with a penalty calibrated to its held-out error. Without fine-tuning the world model, FoBA beats every released LeWM, H-JEPA and HWM model with its official planner on all seven standard and hard tasks of Push-T, Cube, AntMaze and FourRoom. On the same frozen model it lifts the official planner's success rate by up to 47 percentage points (pp), from 56.5% to 96.8% on Cube, 68.7% to 96.3% on AntMaze, 55.0% to 95.8% on a hard FourRoom layout and 3.5% to 50.5% on the hardest one, using no more model FLOPs per episode than the official planner (63% of them on AntMaze). With search budgets of up to eight times the default, the official planner's best tested configuration stays 5 to 39 pp below FoBA. On harder task variants the backward module adds up to 12.7 pp and cuts closed-door stalls by a quarter.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-11T11:40:24Z",
+   "updated": "2026-12-11T11:40:24Z",
+   "comment": "18 pages, 5 figures, 14 tables",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 42,
+   "heat": 6.2,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.17983",
    "title": "C2F-GRPO: Coarse-to-Fine Prompt Exploration and Selective Trajectory Projection for Diverse Text-to-Image Generation",
    "authors": [
@@ -5195,40 +5229,6 @@
    "ax_visits": 50,
    "heat": 6.0,
    "sections": []
-  },
-  {
-   "id": "2612.19224",
-   "title": "Forward Proposals, Backward Anchors: Bidirectional Planning in Hierarchical World Models",
-   "authors": [
-    "Yican Zhao",
-    "Haoyu Liu",
-    "Ruizhe Wang",
-    "Bolin Yang",
-    "Miao Xu",
-    "Fuji Yang",
-    "Bingo Wing-Kuen Ling",
-    "Zelin Zang"
-   ],
-   "abstract": "Hierarchical world models plan from pixels by searching for action sequences whose predicted outcome matches a goal. Every plan grows forward from the current state, so when the direct route is blocked the most promising candidates all lead into the obstacle. We introduce FoBA, a planner for frozen hierarchical JEPA models that pairs learned forward proposals with a backward module. The module generates backward anchors, candidate plan endings conditioned on the goal that are spliced onto forward prefixes, and a reachability head that rejects splices moving away from the goal and ranks all candidates with a penalty calibrated to its held-out error. Without fine-tuning the world model, FoBA beats every released LeWM, H-JEPA and HWM model with its official planner on all seven standard and hard tasks of Push-T, Cube, AntMaze and FourRoom. On the same frozen model it lifts the official planner's success rate by up to 47 percentage points (pp), from 56.5% to 96.8% on Cube, 68.7% to 96.3% on AntMaze, 55.0% to 95.8% on a hard FourRoom layout and 3.5% to 50.5% on the hardest one, using no more model FLOPs per episode than the official planner (63% of them on AntMaze). With search budgets of up to eight times the default, the official planner's best tested configuration stays 5 to 39 pp below FoBA. On harder task variants the backward module adds up to 12.7 pp and cuts closed-door stalls by a quarter.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-12-11T11:40:24Z",
-   "updated": "2026-12-11T11:40:24Z",
-   "comment": "18 pages, 5 figures, 14 tables",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "world model"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 42,
-   "heat": 6.2,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2612.17570",
@@ -5368,62 +5368,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.17691",
-   "title": "HArMo: Keypose-Guided Hand Articulated Motion Forecasting in Egocentric Views",
-   "authors": [
-    "Ahmad Yehia",
-    "Kun Qian",
-    "Abduallah Mohamed",
-    "Christian Claudel"
-   ],
-   "abstract": "Forecasting 5 s of bimanual MANO motion from one egocentric frame and a caption supports mixed-reality assistance and robot learning. However, VLM-based forecasters condition motion on VLM features or plan tokens, leaving the target location and scene geometry implicit. Most also train end-to-end, allowing motion gradients to disturb the pretrained VLM. We address these limitations with HArMo, which steers each hand toward image-grounded goal keyposes. Step Tuning first trains a VLM Step Writer to generate hand steps. Goal-Motion Training then freezes the writer and trains two modules on its Full-Token Memory, which retains all final-layer tokens. Using this memory, the Keypose Head grounds goal keyposes in image patches, lifts them to 3D and predicts interaction states. A flow-matching Motion Decoder then moves both hands toward these goals. We further curate 417,288 bimanual manipulation windows (580 h) from EgoDex, each labeled with a hand-specific caption, hand steps, goal keyposes and interaction states. HArMo leads on all four in-domain metrics, achieving a best-of-8 MPJPE of 62.56 mm, 23% below the 15.4B-parameter Being-H0 and 28% below EMPIRE. It also generalizes zero-shot to HOT3D and HoloAssist, with 34% and 31% lower error than EMPIRE, respectively. Ablations further show that freezing the Step Writer matters most and that the Keypose Head's gain increases with how far the hands move.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-10T21:25:11Z",
-   "updated": "2026-12-10T21:25:11Z",
-   "comment": "24 pages, including supplementary material",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "manipulation",
-    "VLM/LLM"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 47,
-   "heat": 5.7,
-   "sections": []
-  },
-  {
-   "id": "2612.18307",
-   "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
-   "authors": [
-    "Samson Umezulike",
-    "Fabian Bäumer",
-    "Sebastian Strasda",
-    "Sebastian Schinzel",
-    "Marcus Brinkmann",
-    "Fabian Ising"
-   ],
-   "abstract": "Commonly deployed elliptic curve signature schemes require a unique per-signature ephemeral secret, called a nonce, that must remain unpredictable to an attacker. Revealing or reusing a nonce directly exposes the private key, while partially predictable nonces or nonces with fixed bits can enable key recovery from only a few signatures. Standards warn of these dangers and prescribe randomness, deterministic generation from secret values, or a combination of both---but the mathematical constructions do not prevent implementations from reusing nonces or generating predictable ones, and signatures with such nonces remain valid. We evaluated over 10 billion ECDSA, Schnorr, and EdDSA signatures from seven sources, spanning blockchains and network security protocols. To our knowledge, this is the first study to analyze Schnorr and EdDSA signatures at this scale. Beyond biased nonces, we find cross-key nonce reuse: wherever a single operator signs for many keys in one operation, a shared nonce exposes all of them. In total, we recover 410,566 private keys holding about 6.6 million USD, mostly from 678 Bitcoin Taproot keys whose wallets hold 98% of the funds. Our findings show that silent but exploitable nonce-generation failures persist in active real-world deployments, even for schemes with well-specified nonce-generation procedures.",
-   "primary": "cs.CR",
-   "categories": [
-    "cs.CR"
-   ],
-   "published": "2026-12-11T10:37:30Z",
-   "updated": "2026-12-11T10:37:30Z",
-   "comment": "18 pages, 2 figures, submission version, accepted at NDSS 2027",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 0,
-   "ax_visits": 57,
-   "heat": 5.7,
-   "sections": []
-  },
-  {
    "id": "2612.18892",
    "title": "No More Half Measures: CT Report Generation Needs Location, Size, and Better Baselines",
    "authors": [
@@ -5451,9 +5395,9 @@
     "benchmark",
     "safety"
    ],
-   "ax_votes": 1,
-   "ax_visits": 48,
-   "heat": 5.8,
+   "ax_votes": 2,
+   "ax_visits": 52,
+   "heat": 7.2,
    "sections": [
     "rl"
    ],
@@ -5492,6 +5436,35 @@
     "zh": "对 3D 胸部 CT 报告生成增加病灶位置与大小评测，并设错患者报告下界与模块化基线，在 CT-RATE（n=1,564）和德语外部队列（n=2,953）上评测 11/10 个开源模型，发现约半数未超过下界、仅 3 个模型稳定超过基线，且无模型可靠报告病灶尺寸。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.17691",
+   "title": "HArMo: Keypose-Guided Hand Articulated Motion Forecasting in Egocentric Views",
+   "authors": [
+    "Ahmad Yehia",
+    "Kun Qian",
+    "Abduallah Mohamed",
+    "Christian Claudel"
+   ],
+   "abstract": "Forecasting 5 s of bimanual MANO motion from one egocentric frame and a caption supports mixed-reality assistance and robot learning. However, VLM-based forecasters condition motion on VLM features or plan tokens, leaving the target location and scene geometry implicit. Most also train end-to-end, allowing motion gradients to disturb the pretrained VLM. We address these limitations with HArMo, which steers each hand toward image-grounded goal keyposes. Step Tuning first trains a VLM Step Writer to generate hand steps. Goal-Motion Training then freezes the writer and trains two modules on its Full-Token Memory, which retains all final-layer tokens. Using this memory, the Keypose Head grounds goal keyposes in image patches, lifts them to 3D and predicts interaction states. A flow-matching Motion Decoder then moves both hands toward these goals. We further curate 417,288 bimanual manipulation windows (580 h) from EgoDex, each labeled with a hand-specific caption, hand steps, goal keyposes and interaction states. HArMo leads on all four in-domain metrics, achieving a best-of-8 MPJPE of 62.56 mm, 23% below the 15.4B-parameter Being-H0 and 28% below EMPIRE. It also generalizes zero-shot to HOT3D and HoloAssist, with 34% and 31% lower error than EMPIRE, respectively. Ablations further show that freezing the Step Writer matters most and that the Keypose Head's gain increases with how far the hands move.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-10T21:25:11Z",
+   "updated": "2026-12-10T21:25:11Z",
+   "comment": "24 pages, including supplementary material",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "manipulation",
+    "VLM/LLM"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 47,
+   "heat": 5.7,
+   "sections": []
   },
   {
    "id": "2612.18140",
@@ -5540,6 +5513,33 @@
     "zh": "将主动聆听定义为控制麦克风阵列位姿以提升目标语音提取，用AL-PPO强化学习框架（专家引导行为克隆后PPO微调）训练离散运动策略；相同录音预算下，目标语音质量持续优于静态阵列基线。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.18307",
+   "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
+   "authors": [
+    "Samson Umezulike",
+    "Fabian Bäumer",
+    "Sebastian Strasda",
+    "Sebastian Schinzel",
+    "Marcus Brinkmann",
+    "Fabian Ising"
+   ],
+   "abstract": "Commonly deployed elliptic curve signature schemes require a unique per-signature ephemeral secret, called a nonce, that must remain unpredictable to an attacker. Revealing or reusing a nonce directly exposes the private key, while partially predictable nonces or nonces with fixed bits can enable key recovery from only a few signatures. Standards warn of these dangers and prescribe randomness, deterministic generation from secret values, or a combination of both---but the mathematical constructions do not prevent implementations from reusing nonces or generating predictable ones, and signatures with such nonces remain valid. We evaluated over 10 billion ECDSA, Schnorr, and EdDSA signatures from seven sources, spanning blockchains and network security protocols. To our knowledge, this is the first study to analyze Schnorr and EdDSA signatures at this scale. Beyond biased nonces, we find cross-key nonce reuse: wherever a single operator signs for many keys in one operation, a shared nonce exposes all of them. In total, we recover 410,566 private keys holding about 6.6 million USD, mostly from 678 Bitcoin Taproot keys whose wallets hold 98% of the funds. Our findings show that silent but exploitable nonce-generation failures persist in active real-world deployments, even for schemes with well-specified nonce-generation procedures.",
+   "primary": "cs.CR",
+   "categories": [
+    "cs.CR"
+   ],
+   "published": "2026-12-11T10:37:30Z",
+   "updated": "2026-12-11T10:37:30Z",
+   "comment": "18 pages, 2 figures, submission version, accepted at NDSS 2027",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 0,
+   "ax_visits": 57,
+   "heat": 5.7,
+   "sections": []
   },
   {
    "id": "2612.18634",
@@ -5961,34 +5961,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.19029",
-   "title": "Paradifferential Neural Operators: Better Call Bony for Non-Linear PDEs",
-   "authors": [
-    "Daniel Sanchez",
-    "Tolga Birdal",
-    "Stefanos Zafeiriou",
-    "Simone Foti",
-    "Massimiliano Esposito"
-   ],
-   "abstract": "Neural Operators have emerged as powerful architectures for learning mappings between infinite-dimensional function spaces. While predominantly deployed as PDE surrogates, their broader promise in data-driven AI for Science requires models capable of rigorously resolving complex non-linear interactions. To address this, we introduce ParaNO, a Fourier-based neural operator grounded in paradifferential calculus. Crucially, ParaNO leverages Bony's decomposition to efficiently learn the cross-scale frequency interactions caused by non-linearities. Alongside our method, we introduce The Non-Linear Six (The NL6), a curated benchmark designed to systematically isolate distinct classes of algebraic non-linearities without geometric confounding. ParaNO improves over SotA baselines by $23\\%$ on Navier-Stokes, by $13\\%$ and $22\\%$ on two benchmarks from The Well, and reduces errors by factors of $1.6\\times$ to $3.7\\times$ on five of the six PDEs in the NL6. Project page at circle-group.github.io/research/ParaNO.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-11T18:59:04Z",
-   "updated": "2026-12-11T18:59:04Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 50,
-   "heat": 5.0,
-   "sections": []
-  },
-  {
    "id": "2612.18362",
    "title": "Language Models Monitor but Avoid Epistemic Uncertainty Mediated by Instruction",
    "authors": [
@@ -6032,6 +6004,34 @@
    "thumb": "data/thumbs/2612.18362.jpg",
    "thumb_w": 480,
    "thumb_h": 440
+  },
+  {
+   "id": "2612.19029",
+   "title": "Paradifferential Neural Operators: Better Call Bony for Non-Linear PDEs",
+   "authors": [
+    "Daniel Sanchez",
+    "Tolga Birdal",
+    "Stefanos Zafeiriou",
+    "Simone Foti",
+    "Massimiliano Esposito"
+   ],
+   "abstract": "Neural Operators have emerged as powerful architectures for learning mappings between infinite-dimensional function spaces. While predominantly deployed as PDE surrogates, their broader promise in data-driven AI for Science requires models capable of rigorously resolving complex non-linear interactions. To address this, we introduce ParaNO, a Fourier-based neural operator grounded in paradifferential calculus. Crucially, ParaNO leverages Bony's decomposition to efficiently learn the cross-scale frequency interactions caused by non-linearities. Alongside our method, we introduce The Non-Linear Six (The NL6), a curated benchmark designed to systematically isolate distinct classes of algebraic non-linearities without geometric confounding. ParaNO improves over SotA baselines by $23\\%$ on Navier-Stokes, by $13\\%$ and $22\\%$ on two benchmarks from The Well, and reduces errors by factors of $1.6\\times$ to $3.7\\times$ on five of the six PDEs in the NL6. Project page at circle-group.github.io/research/ParaNO.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-11T18:59:04Z",
+   "updated": "2026-12-11T18:59:04Z",
+   "comment": "",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 50,
+   "heat": 5.0,
+   "sections": []
   },
   {
    "id": "2612.18683",
@@ -6331,6 +6331,36 @@
    "sections": []
   },
   {
+   "id": "2612.18158",
+   "title": "ActiViM: From Visual Compression to Active Memory for Long-Horizon Agents",
+   "authors": [
+    "Jinyu Li",
+    "Chenhao Hu",
+    "Hao Fang",
+    "Bin Chen",
+    "Shu-Tao Xia"
+   ],
+   "abstract": "Long-horizon agents need to retain evidence from earlier interactions for later decisions while limiting the cost of repeatedly processing their growing history. Optical memory offers a compact visual representation of this history, but existing pipelines rely on prescribed compression schedules. We introduce ActiViM, an active visual-memory framework that aligns memory use with task progress. ActiViM retains summaries and an archive directory in working context while preserving source details in external visual archives. This separation lets the agent choose when to remove selected history from its input and when to read its details again. After dual-role SFT, online GRPO jointly trains the agent and compressor. It uses task success and cumulative token cost over complete trajectories to capture how memory decisions affect later inputs. Experiments across five benchmarks on Qwen3.5-4B and Qwen3.5-9B show that ActiViM improves task accuracy while reducing cumulative token use and prefix-reuse FLOPs.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-11T08:34:28Z",
+   "updated": "2026-12-11T08:34:28Z",
+   "comment": "",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 44,
+   "heat": 4.4,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2612.18220",
    "title": "Kin-$Π$: Physics-Normalized Policies for Zero-Shot Humanoid Control",
    "authors": [
@@ -6416,36 +6446,6 @@
    "sections": []
   },
   {
-   "id": "2612.18158",
-   "title": "ActiViM: From Visual Compression to Active Memory for Long-Horizon Agents",
-   "authors": [
-    "Jinyu Li",
-    "Chenhao Hu",
-    "Hao Fang",
-    "Bin Chen",
-    "Shu-Tao Xia"
-   ],
-   "abstract": "Long-horizon agents need to retain evidence from earlier interactions for later decisions while limiting the cost of repeatedly processing their growing history. Optical memory offers a compact visual representation of this history, but existing pipelines rely on prescribed compression schedules. We introduce ActiViM, an active visual-memory framework that aligns memory use with task progress. ActiViM retains summaries and an archive directory in working context while preserving source details in external visual archives. This separation lets the agent choose when to remove selected history from its input and when to read its details again. After dual-role SFT, online GRPO jointly trains the agent and compressor. It uses task success and cumulative token cost over complete trajectories to capture how memory decisions affect later inputs. Experiments across five benchmarks on Qwen3.5-4B and Qwen3.5-9B show that ActiViM improves task accuracy while reducing cumulative token use and prefix-reuse FLOPs.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-11T08:34:28Z",
-   "updated": "2026-12-11T08:34:28Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 44,
-   "heat": 4.4,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2612.18257",
    "title": "Micro-Level Inductive Bias Enables Macro-Level Learning of Neural Agent-Based Models",
    "authors": [
@@ -6472,6 +6472,37 @@
    "ax_visits": 33,
    "heat": 4.3,
    "sections": []
+  },
+  {
+   "id": "2612.18632",
+   "title": "Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization",
+   "authors": [
+    "Alinjar Dan",
+    "Iryna Hurova",
+    "Arun Kumar Singh",
+    "Karl Kruusamäe"
+   ],
+   "abstract": "Trajectory optimization is a powerful tool for bimanual manipulation, yet its effectiveness depends critically on the cost function. Existing imitation- and reinforcement-learning approaches remain restrictive: tuning weights over predefined terms barely reduces manual feature engineering, whereas black-box neural costs sacrifice interpretability and training stability. We instead leverage the mathematical reasoning and coding capabilities of frontier large language models (LLMs) in an iterative, closed-loop framework where GPT-Astra synthesizes executable symbolic cost functions for a sampling-based planner, evaluates closed-loop rollouts, and refines the objectives accordingly. This automates cost learning end-to-end---removing manual design effort while retaining physically grounded interpretability. Through controlled ablations, we also study how a prior cost, video demonstrations, and execution videos shape iterative cost learning. Across cooperative box lifting, box pushing, and object handover, learned symbolic costs outperform handcrafted baselines even when synthesized from scratch, achieving held-out gains of 72, 42, and 26 percentage points over those baselines at the 500-trajectory design budget that persist across planning budgets.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-11T15:00:03Z",
+   "updated": "2026-12-11T15:00:03Z",
+   "comment": "6 pages, 5 figures, 4 tables",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "manipulation",
+    "imitation",
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 45,
+   "heat": 4.5,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2612.18928",
@@ -6520,67 +6551,6 @@
    "thumb": "data/thumbs/2612.18928.jpg",
    "thumb_w": 640,
    "thumb_h": 360
-  },
-  {
-   "id": "2612.18632",
-   "title": "Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization",
-   "authors": [
-    "Alinjar Dan",
-    "Iryna Hurova",
-    "Arun Kumar Singh",
-    "Karl Kruusamäe"
-   ],
-   "abstract": "Trajectory optimization is a powerful tool for bimanual manipulation, yet its effectiveness depends critically on the cost function. Existing imitation- and reinforcement-learning approaches remain restrictive: tuning weights over predefined terms barely reduces manual feature engineering, whereas black-box neural costs sacrifice interpretability and training stability. We instead leverage the mathematical reasoning and coding capabilities of frontier large language models (LLMs) in an iterative, closed-loop framework where GPT-Astra synthesizes executable symbolic cost functions for a sampling-based planner, evaluates closed-loop rollouts, and refines the objectives accordingly. This automates cost learning end-to-end---removing manual design effort while retaining physically grounded interpretability. Through controlled ablations, we also study how a prior cost, video demonstrations, and execution videos shape iterative cost learning. Across cooperative box lifting, box pushing, and object handover, learned symbolic costs outperform handcrafted baselines even when synthesized from scratch, achieving held-out gains of 72, 42, and 26 percentage points over those baselines at the 500-trajectory design budget that persist across planning budgets.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-11T15:00:03Z",
-   "updated": "2026-12-11T15:00:03Z",
-   "comment": "6 pages, 5 figures, 4 tables",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "manipulation",
-    "imitation",
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 43,
-   "heat": 4.3,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2612.18297",
-   "title": "ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detection",
-   "authors": [
-    "Guangpin Tao",
-    "Kangxin Yin",
-    "Shirong Zou",
-    "Yixuan Wang",
-    "Tong Lu",
-    "Ying Tai"
-   ],
-   "abstract": "Vision-language models (VLMs) show great potential for industrial anomaly detection, yet anomaly cues can become less accessible in intermediate multimodal representations, a phenomenon we term visual anomaly-prior dilution. To address this issue, we propose ViPDA, a parameter-efficient framework that explicitly extracts and routes anomaly visual priors within frozen VLMs. ViPDA derives reference-conditioned visual differences between query images and normal references, and aggregates them into compact anomaly queries via Visual Anomaly Retriever (VAR). These priors are delivered through two complementary pathways: Visual Prefix Reasoning (VPR), which injects anomaly cues into selected language-decoder layers for anomaly-aware reasoning, and Visual Residual Decision (VRD), which calibrates answer logits based on visual--option compatibility. We optimize only the lightweight routing modules and keep the VLM backbone frozen. Experiments on MMAD and AnomalyCoT with 10 representative VLMs demonstrate the effectiveness and generality of ViPDA. With an average of 0.682M trainable parameters, ViPDA improves average accuracy over LoRA across in-domain, cross-domain, and cross-benchmark settings. These results demonstrate that explicitly preserving and routing anomaly visual priors provides an effective paradigm for adapting pretrained VLMs to industrial anomaly detection.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-11T10:32:19Z",
-   "updated": "2026-12-11T10:32:19Z",
-   "comment": "Accepted for AAAI2027",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 41,
-   "heat": 4.1,
-   "sections": []
   },
   {
    "id": "2612.18506",
@@ -6669,6 +6639,66 @@
    "tags": [
     "RL",
     "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 43,
+   "heat": 4.3,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2612.18297",
+   "title": "ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detection",
+   "authors": [
+    "Guangpin Tao",
+    "Kangxin Yin",
+    "Shirong Zou",
+    "Yixuan Wang",
+    "Tong Lu",
+    "Ying Tai"
+   ],
+   "abstract": "Vision-language models (VLMs) show great potential for industrial anomaly detection, yet anomaly cues can become less accessible in intermediate multimodal representations, a phenomenon we term visual anomaly-prior dilution. To address this issue, we propose ViPDA, a parameter-efficient framework that explicitly extracts and routes anomaly visual priors within frozen VLMs. ViPDA derives reference-conditioned visual differences between query images and normal references, and aggregates them into compact anomaly queries via Visual Anomaly Retriever (VAR). These priors are delivered through two complementary pathways: Visual Prefix Reasoning (VPR), which injects anomaly cues into selected language-decoder layers for anomaly-aware reasoning, and Visual Residual Decision (VRD), which calibrates answer logits based on visual--option compatibility. We optimize only the lightweight routing modules and keep the VLM backbone frozen. Experiments on MMAD and AnomalyCoT with 10 representative VLMs demonstrate the effectiveness and generality of ViPDA. With an average of 0.682M trainable parameters, ViPDA improves average accuracy over LoRA across in-domain, cross-domain, and cross-benchmark settings. These results demonstrate that explicitly preserving and routing anomaly visual priors provides an effective paradigm for adapting pretrained VLMs to industrial anomaly detection.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-11T10:32:19Z",
+   "updated": "2026-12-11T10:32:19Z",
+   "comment": "Accepted for AAAI2027",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 41,
+   "heat": 4.1,
+   "sections": []
+  },
+  {
+   "id": "2612.18798",
+   "title": "SLEEVE: Robot-Gated Interventions from Critic Value Trends in Reinforcement Learning",
+   "authors": [
+    "Karyna Volokhatiuk",
+    "Miguel Angel Rogel Garcia",
+    "Nicholas A. Rhinehart",
+    "Jonathan Kelly"
+   ],
+   "abstract": "In reinforcement learning (RL) from demonstrations, training a policy on a real robot often involves unproductive exploration in parts of the state space. One way to mitigate this problem is through human intervention. An operator can take over mid-episode to help the robot make progress, then return control to the policy to complete the task. Such interventions can be human-gated, where the operator decides when to step in, or robot-gated, where the robot decides when to ask for help. Human gating requires the operator to watch the entire training run, whereas robot gating requires attention only when an intervention is requested. Most existing robot-gated methods have been developed for imitation learning (IL), or use a separate model to decide when to intervene. We propose SLEEVE (SLopE-based Evaluation of Value Estimates), a robot-gated method that applies linear regression to estimate the temporal trend in the Q-values of the policy's actions over a sliding window. A non-positive slope triggers a request for human help. The intervention criterion uses the existing RL critic without requiring a separate model or additional training data. Across four simulated robosuite tasks and two real-world assembly tasks, SLEEVE matches or exceeds the success rate of human-gated fine-tuning on all but one task. We ablate intervention timing, duration, and necessity, showing how each affects learning.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-11T16:35:06Z",
+   "updated": "2026-12-11T16:35:06Z",
+   "comment": "In Proceedings of the Conference on Robot Learning (CoRL) Workshop on Learning from Corrections and Interventions, Austin, Texas, US, November 12, 2026. 4 pages, 1 figure",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "imitation",
+    "RL"
    ],
    "ax_votes": 0,
    "ax_visits": 42,
@@ -6875,31 +6905,31 @@
    "sections": []
   },
   {
-   "id": "2612.18798",
-   "title": "SLEEVE: Robot-Gated Interventions from Critic Value Trends in Reinforcement Learning",
+   "id": "2612.18466",
+   "title": "Active Preference Learning Under Deployment Shift and Ties",
    "authors": [
-    "Karyna Volokhatiuk",
-    "Miguel Angel Rogel Garcia",
-    "Nicholas A. Rhinehart",
-    "Jonathan Kelly"
+    "Anass Al ammiri",
+    "Sebastian Schmidt",
+    "Stephan Günnemann"
    ],
-   "abstract": "In reinforcement learning (RL) from demonstrations, training a policy on a real robot often involves unproductive exploration in parts of the state space. One way to mitigate this problem is through human intervention. An operator can take over mid-episode to help the robot make progress, then return control to the policy to complete the task. Such interventions can be human-gated, where the operator decides when to step in, or robot-gated, where the robot decides when to ask for help. Human gating requires the operator to watch the entire training run, whereas robot gating requires attention only when an intervention is requested. Most existing robot-gated methods have been developed for imitation learning (IL), or use a separate model to decide when to intervene. We propose SLEEVE (SLopE-based Evaluation of Value Estimates), a robot-gated method that applies linear regression to estimate the temporal trend in the Q-values of the policy's actions over a sliding window. A non-positive slope triggers a request for human help. The intervention criterion uses the existing RL critic without requiring a separate model or additional training data. Across four simulated robosuite tasks and two real-world assembly tasks, SLEEVE matches or exceeds the success rate of human-gated fine-tuning on all but one task. We ablate intervention timing, duration, and necessity, showing how each affects learning.",
-   "primary": "cs.RO",
+   "abstract": "Preference labels are expensive in LLM post-training, motivating active methods that select the most informative comparisons. Many such methods assume a single, well-specified binary preference model. In practice, feedback sources, such as task domains or rater groups, may disagree, their proportions may differ between collection and deployment, and raters may report ties. When one reward model cannot represent all source preferences, changing where labels come from can change the learned reward model, even with unlimited data. We use a local bias-variance analysis to separate this persistent effect from estimation error. We derive the variance-minimizing source allocation among designs that use exact importance weights to preserve the deployment objective, and extend the approach to jointly select sources and response pairs. For tied feedback, we characterize a transition in the Rao-Kupper model with a fixed tie parameter: when ties are sufficiently likely, comparisons with equal predicted rewards no longer maximize information about the reward difference. Estimating the tie parameter from the same comparisons can reduce the information available about the reward margin. Across three datasets with source shift, optimized source allocation with importance weighting improves accuracy over pool-proportional allocation with the same weighting, while log-loss results depend on calibration and the choice of regularization. Matching source counts to deployment proportions as closely as possible, without importance weighting, remains competitive. On datasets with ties, selecting comparisons near the predicted information peaks does not reliably outperform uniform sampling. Together, these findings show that active preference collection should account for both where feedback comes from and how preferences are expressed.",
+   "primary": "cs.LG",
    "categories": [
-    "cs.RO"
+    "cs.LG",
+    "cs.CL",
+    "stat.ML"
    ],
-   "published": "2026-12-11T16:35:06Z",
-   "updated": "2026-12-11T16:35:06Z",
-   "comment": "In Proceedings of the Conference on Robot Learning (CoRL) Workshop on Learning from Corrections and Interventions, Austin, Texas, US, November 12, 2026. 4 pages, 1 figure",
+   "published": "2026-12-11T13:05:57Z",
+   "updated": "2026-12-11T13:05:57Z",
+   "comment": "Accepted at the NeurIPS 2026 Workshop on Foundations of LLM Post-Training in Changing Environments (FLLMPT). Project page: https://randomanass.github.io/active-learning-shift-tie/",
    "listed": "2026-12-14",
    "listed_by": "arxiv",
    "tags": [
-    "imitation",
-    "RL"
+    "VLM/LLM"
    ],
    "ax_votes": 0,
-   "ax_visits": 41,
-   "heat": 4.1,
+   "ax_visits": 39,
+   "heat": 3.9,
    "sections": [
     "rl"
    ]
@@ -6990,34 +7020,52 @@
    "sections": []
   },
   {
-   "id": "2612.18466",
-   "title": "Active Preference Learning Under Deployment Shift and Ties",
+   "id": "2612.18134",
+   "title": "From Critique to Credit: Grounding VLM Feedback for Image Editing",
    "authors": [
-    "Anass Al ammiri",
-    "Sebastian Schmidt",
-    "Stephan Günnemann"
+    "Jicai Pan",
+    "Yingguo Gao",
+    "Bingcan Wang",
+    "Jingting Ding",
+    "Jinjie Gu"
    ],
-   "abstract": "Preference labels are expensive in LLM post-training, motivating active methods that select the most informative comparisons. Many such methods assume a single, well-specified binary preference model. In practice, feedback sources, such as task domains or rater groups, may disagree, their proportions may differ between collection and deployment, and raters may report ties. When one reward model cannot represent all source preferences, changing where labels come from can change the learned reward model, even with unlimited data. We use a local bias-variance analysis to separate this persistent effect from estimation error. We derive the variance-minimizing source allocation among designs that use exact importance weights to preserve the deployment objective, and extend the approach to jointly select sources and response pairs. For tied feedback, we characterize a transition in the Rao-Kupper model with a fixed tie parameter: when ties are sufficiently likely, comparisons with equal predicted rewards no longer maximize information about the reward difference. Estimating the tie parameter from the same comparisons can reduce the information available about the reward margin. Across three datasets with source shift, optimized source allocation with importance weighting improves accuracy over pool-proportional allocation with the same weighting, while log-loss results depend on calibration and the choice of regularization. Matching source counts to deployment proportions as closely as possible, without importance weighting, remains competitive. On datasets with ties, selecting comparisons near the predicted information peaks does not reliably outperform uniform sampling. Together, these findings show that active preference collection should account for both where feedback comes from and how preferences are expressed.",
-   "primary": "cs.LG",
+   "abstract": "While reinforcement learning (RL) is increasingly applied to post-train image editing models, fine-grained spatial credit assignment remains challenging, as successful semantic edits and localized artifacts frequently coexist in a single output. Prior methods either apply credit over rigid, predefined regions without localizing actual defects, or depend on specialized spatial reward models trained with costly dense annotations. Instead, we observe that vision-language model (VLM) judges already encode rich spatial cues aligned with their textual critiques. Motivated by this insight, we propose Critique-to-Credit (C2C), a framework that grounds VLM textual critiques into dense spatial credit for RL-based image editing. Specifically, C2C extracts attention maps of defect-describing tokens over the source and edited images, filters out noisy activations, and aggregates them into refined defect heatmaps. For underperforming samples, C2C uses these heatmaps to redistribute negative credit toward defect-associated regions while mitigating over-suppression elsewhere through an auxiliary patch-level objective. C2C operates without ground-truth masks, region annotations, or auxiliary localization models. Qualitative visualizations show that the resulting maps highlight visual evidence matching the judge's diagnoses. Experiments on GEdit-Bench and ImgEdit-Bench with Qwen-Image-Edit-2511 and FLUX.2-klein-9B demonstrate gains over standard Flow-GRPO, with pairwise evaluations and visual comparisons further highlighting improvements in local detail preservation and edit completeness.",
+   "primary": "cs.CV",
    "categories": [
-    "cs.LG",
-    "cs.CL",
-    "stat.ML"
+    "cs.CV",
+    "cs.AI"
    ],
-   "published": "2026-12-11T13:05:57Z",
-   "updated": "2026-12-11T13:05:57Z",
-   "comment": "Accepted at the NeurIPS 2026 Workshop on Foundations of LLM Post-Training in Changing Environments (FLLMPT). Project page: https://randomanass.github.io/active-learning-shift-tie/",
+   "published": "2026-12-11T08:15:58Z",
+   "updated": "2026-12-11T08:15:58Z",
+   "comment": "",
    "listed": "2026-12-14",
    "listed_by": "arxiv",
    "tags": [
-    "VLM/LLM"
+    "image generation",
+    "RL",
+    "multimodal",
+    "VLM"
    ],
    "ax_votes": 0,
-   "ax_visits": 39,
-   "heat": 3.9,
+   "ax_visits": 38,
+   "heat": 3.8,
    "sections": [
     "rl"
-   ]
+   ],
+   "orgs": [
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2612.18134.jpg",
+   "thumb_w": 640,
+   "thumb_h": 311,
+   "summary": {
+    "en": "Critique-to-Credit (C2C) grounds VLM textual critiques into dense spatial credit via defect-token attention maps, redistributing negative credit to defect regions without ground-truth masks, improving over Flow-GRPO on GEdit-Bench and ImgEdit-Bench.",
+    "zh": "Critique-to-Credit (C2C) 将 VLM 的文本批评通过缺陷描述 token 的注意力图定位为空间热图，在 RL 后训练中把负向 credit 重新分配到缺陷区域，无需真值掩码；在 GEdit-Bench 和 ImgEdit-Bench 上相比 Flow-GRPO 提升了局部细节与编辑完整性。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.18873",
@@ -7106,54 +7154,6 @@
    "ax_visits": 37,
    "heat": 3.7,
    "sections": []
-  },
-  {
-   "id": "2612.18134",
-   "title": "From Critique to Credit: Grounding VLM Feedback for Image Editing",
-   "authors": [
-    "Jicai Pan",
-    "Yingguo Gao",
-    "Bingcan Wang",
-    "Jingting Ding",
-    "Jinjie Gu"
-   ],
-   "abstract": "While reinforcement learning (RL) is increasingly applied to post-train image editing models, fine-grained spatial credit assignment remains challenging, as successful semantic edits and localized artifacts frequently coexist in a single output. Prior methods either apply credit over rigid, predefined regions without localizing actual defects, or depend on specialized spatial reward models trained with costly dense annotations. Instead, we observe that vision-language model (VLM) judges already encode rich spatial cues aligned with their textual critiques. Motivated by this insight, we propose Critique-to-Credit (C2C), a framework that grounds VLM textual critiques into dense spatial credit for RL-based image editing. Specifically, C2C extracts attention maps of defect-describing tokens over the source and edited images, filters out noisy activations, and aggregates them into refined defect heatmaps. For underperforming samples, C2C uses these heatmaps to redistribute negative credit toward defect-associated regions while mitigating over-suppression elsewhere through an auxiliary patch-level objective. C2C operates without ground-truth masks, region annotations, or auxiliary localization models. Qualitative visualizations show that the resulting maps highlight visual evidence matching the judge's diagnoses. Experiments on GEdit-Bench and ImgEdit-Bench with Qwen-Image-Edit-2511 and FLUX.2-klein-9B demonstrate gains over standard Flow-GRPO, with pairwise evaluations and visual comparisons further highlighting improvements in local detail preservation and edit completeness.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-12-11T08:15:58Z",
-   "updated": "2026-12-11T08:15:58Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "image generation",
-    "RL",
-    "multimodal",
-    "VLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 38,
-   "heat": 3.8,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
-    }
-   ],
-   "thumb": "data/thumbs/2612.18134.jpg",
-   "thumb_w": 640,
-   "thumb_h": 311,
-   "summary": {
-    "en": "Critique-to-Credit (C2C) grounds VLM textual critiques into dense spatial credit via defect-token attention maps, redistributing negative credit to defect regions without ground-truth masks, improving over Flow-GRPO on GEdit-Bench and ImgEdit-Bench.",
-    "zh": "Critique-to-Credit (C2C) 将 VLM 的文本批评通过缺陷描述 token 的注意力图定位为空间热图，在 RL 后训练中把负向 credit 重新分配到缺陷区域，无需真值掩码；在 GEdit-Bench 和 ImgEdit-Bench 上相比 Flow-GRPO 提升了局部细节与编辑完整性。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.18548",
