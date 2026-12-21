@@ -1303,6 +1303,125 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.32736",
+   "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
+   "authors": [
+    "Zihao Liu",
+    "Zekai Zhang",
+    "Shengming Yin",
+    "Zikai Zhou",
+    "Donghao Zhou",
+    "Chenyang Zhu",
+    "Lihan Jiang",
+    "Ningyuan Tang",
+    "Bingxuan Zhao",
+    "Yanran Zhang",
+    "Yan Shu",
+    "Zhening Liu",
+    "Jiahao Li",
+    "Jie Zhang",
+    "Kaiyuan Gao",
+    "Kun Yan",
+    "Qihang Ai",
+    "Rui Song",
+    "Shuo Cao",
+    "Xiao Xu",
+    "Xiaoyue Chen",
+    "Yuxiang Chen",
+    "Zhendong Wang",
+    "Zhouyang Li",
+    "Bo Zheng",
+    "Jun Zhou",
+    "Xiu Li",
+    "Chenfei Wu"
+   ],
+   "abstract": "Fine-tuning a generator on a complete high-resolution canvas requires long image sequences and substantial computation, yet local regions can still exhibit unnatural repetitive stripes when training resources are limited. We introduce Qwen-Image-HD, which adapts Qwen-Image 2.0 to high-resolution synthesis through local training and blockwise autoregressive generation. Each prediction covers a target tile at 1K scale, conditioned on high-resolution upper and left neighbors and a compressed historical thumbnail. These conditions provide adjacent fine-scale structures and an overview of the scene generated so far. To integrate these complementary cues, we map both forms of history and the target to a shared canvas coordinate system to express their spatial relationships and scale differences. On Qwen-Image-Bench at 4K, Qwen-Image-HD achieves stronger overall evaluation performance than direct 4K generation with FLUX-3-Image-Klein. Compared with full-image 4K supervised fine-tuning of the same backbone, it achieves better generation quality with lower training compute and higher inference efficiency, while exhibiting fewer unnatural repetitive stripes in original-resolution comparisons. We further introduce a Wavefront-AutoRegressive inference schedule that generates tiles on the same anti-diagonal concurrently across GPUs to reduce single-image latency.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T14:52:10Z",
+   "updated": "2026-11-24T14:52:10Z",
+   "comment": "",
+   "tags": [
+    "image generation",
+    "diffusion",
+    "efficiency"
+   ],
+   "summary": {
+    "en": "Qwen-Image-HD adapts Qwen-Image 2.0 to high-resolution synthesis via local training and blockwise autoregressive generation, each 1K tile conditioned on high-res upper/left neighbors and a compressed thumbnail; it outperforms FLUX-3-Image-Klein direct 4K generation on Qwen-Image-Bench with lower training compute and faster inference.",
+    "zh": "Qwen-Image-HD 通过局部训练与分块自回归生成，将 Qwen-Image 2.0 适配到高分辨率合成，每个 1K 目标块以高分辨率上邻、左邻和压缩历史缩略图为条件，在 Qwen-Image-Bench 4K 上整体优于 FLUX-3-Image-Klein 直接生成，且训练算力更低、推理更快、重复条纹更少。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 25,
+   "ax_votes": 6,
+   "ax_visits": 312,
+   "heat": 62.2,
+   "orgs": [
+    {
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32736.jpg",
+   "thumb_w": 640,
+   "thumb_h": 343,
+   "listed": "2026-11-25",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.31184",
+   "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
+   "authors": [
+    "Boyang Wang",
+    "Kevin Blackburn-Matzen",
+    "Oindrila Saha",
+    "Matheus Gadelha",
+    "Zezhou Cheng"
+   ],
+   "abstract": "Modern visual generative models operate on tokens, and every visual asset they receive, whether an identity, a scribble, a depth map, or a motion video, is tokenized and appended to the input token sequence. Consequently, conditioning quickly dominates the computation cost. Yet most of these tokens carry redundant spatiotemporal information. Our key insight is that identifying what is genuinely new is exactly the problem that classical video codecs have long solved. Thus, we first introduce a codec-based token pruning method that discards redundant tokens. Then, we propose an on-policy self-distillation (OPSD) strategy to train a DiT adapter capable of learning the codec pruning pattern well without quality degradation. Together, they form On-Policy Codec Distillation (CodecOPSD). We scale CodecOPSD to 16 condition modalities on our own video diffusion model, where it prunes 66% of the condition tokens on average with almost no quality drop. Therefore, denoising becomes 2x faster, and the cache memory shrinks by up to 73% in KV cache mode. CodecOPSD also extends to other state-of-the-art pretrained image and video generative models, where its benefit grows further with more conditions, longer frames, and higher resolution.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-23T18:38:20Z",
+   "updated": "2026-11-23T18:38:20Z",
+   "comment": "Project page: https://kiteretsu77.github.io/CodecOPSD_website/",
+   "tags": [
+    "video generation",
+    "efficiency",
+    "multimodal",
+    "diffusion"
+   ],
+   "hf_upvotes": 19,
+   "ax_votes": 12,
+   "ax_visits": 306,
+   "heat": 61.6,
+   "orgs": [
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    },
+    {
+     "logo": "data/logos/virginia.edu.png",
+     "name": "University of Virginia",
+     "ror": "0153tk833"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31184.jpg",
+   "thumb_w": 395,
+   "thumb_h": 334,
+   "listed": "2026-11-25",
+   "summary": {
+    "en": "CodecOPSD prunes redundant condition tokens via video-codec cues and trains a DiT adapter with on-policy self-distillation, cutting 66% of condition tokens on 16 modalities for 2x faster denoising and up to 73% smaller KV cache.",
+    "zh": "CodecOPSD 用视频编解码思路剪除条件 token 中的冗余时空信息，并以 on-policy 自蒸馏训练 DiT adapter 保持质量，在 16 种条件模态下平均剪掉 66% 条件 token，去噪提速 2 倍，KV cache 内存最多缩小 73%。"
+   },
+   "summary_source": "deepseek-flash",
+   "sections": [],
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.32233",
    "title": "Roboclock: A Unified Benchmark for Time-Aware Robotic Intelligence",
    "authors": [
@@ -1424,125 +1543,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.32736",
-   "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
-   "authors": [
-    "Zihao Liu",
-    "Zekai Zhang",
-    "Shengming Yin",
-    "Zikai Zhou",
-    "Donghao Zhou",
-    "Chenyang Zhu",
-    "Lihan Jiang",
-    "Ningyuan Tang",
-    "Bingxuan Zhao",
-    "Yanran Zhang",
-    "Yan Shu",
-    "Zhening Liu",
-    "Jiahao Li",
-    "Jie Zhang",
-    "Kaiyuan Gao",
-    "Kun Yan",
-    "Qihang Ai",
-    "Rui Song",
-    "Shuo Cao",
-    "Xiao Xu",
-    "Xiaoyue Chen",
-    "Yuxiang Chen",
-    "Zhendong Wang",
-    "Zhouyang Li",
-    "Bo Zheng",
-    "Jun Zhou",
-    "Xiu Li",
-    "Chenfei Wu"
-   ],
-   "abstract": "Fine-tuning a generator on a complete high-resolution canvas requires long image sequences and substantial computation, yet local regions can still exhibit unnatural repetitive stripes when training resources are limited. We introduce Qwen-Image-HD, which adapts Qwen-Image 2.0 to high-resolution synthesis through local training and blockwise autoregressive generation. Each prediction covers a target tile at 1K scale, conditioned on high-resolution upper and left neighbors and a compressed historical thumbnail. These conditions provide adjacent fine-scale structures and an overview of the scene generated so far. To integrate these complementary cues, we map both forms of history and the target to a shared canvas coordinate system to express their spatial relationships and scale differences. On Qwen-Image-Bench at 4K, Qwen-Image-HD achieves stronger overall evaluation performance than direct 4K generation with FLUX-3-Image-Klein. Compared with full-image 4K supervised fine-tuning of the same backbone, it achieves better generation quality with lower training compute and higher inference efficiency, while exhibiting fewer unnatural repetitive stripes in original-resolution comparisons. We further introduce a Wavefront-AutoRegressive inference schedule that generates tiles on the same anti-diagonal concurrently across GPUs to reduce single-image latency.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T14:52:10Z",
-   "updated": "2026-11-24T14:52:10Z",
-   "comment": "",
-   "tags": [
-    "image generation",
-    "diffusion",
-    "efficiency"
-   ],
-   "summary": {
-    "en": "Qwen-Image-HD adapts Qwen-Image 2.0 to high-resolution synthesis via local training and blockwise autoregressive generation, each 1K tile conditioned on high-res upper/left neighbors and a compressed thumbnail; it outperforms FLUX-3-Image-Klein direct 4K generation on Qwen-Image-Bench with lower training compute and faster inference.",
-    "zh": "Qwen-Image-HD 通过局部训练与分块自回归生成，将 Qwen-Image 2.0 适配到高分辨率合成，每个 1K 目标块以高分辨率上邻、左邻和压缩历史缩略图为条件，在 Qwen-Image-Bench 4K 上整体优于 FLUX-3-Image-Klein 直接生成，且训练算力更低、推理更快、重复条纹更少。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 25,
-   "ax_votes": 6,
-   "ax_visits": 312,
-   "heat": 62.2,
-   "orgs": [
-    {
-     "logo": "data/logos/alibaba.com.png",
-     "name": "Alibaba"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32736.jpg",
-   "thumb_w": 640,
-   "thumb_h": 343,
-   "listed": "2026-11-25",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31184",
-   "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
-   "authors": [
-    "Boyang Wang",
-    "Kevin Blackburn-Matzen",
-    "Oindrila Saha",
-    "Matheus Gadelha",
-    "Zezhou Cheng"
-   ],
-   "abstract": "Modern visual generative models operate on tokens, and every visual asset they receive, whether an identity, a scribble, a depth map, or a motion video, is tokenized and appended to the input token sequence. Consequently, conditioning quickly dominates the computation cost. Yet most of these tokens carry redundant spatiotemporal information. Our key insight is that identifying what is genuinely new is exactly the problem that classical video codecs have long solved. Thus, we first introduce a codec-based token pruning method that discards redundant tokens. Then, we propose an on-policy self-distillation (OPSD) strategy to train a DiT adapter capable of learning the codec pruning pattern well without quality degradation. Together, they form On-Policy Codec Distillation (CodecOPSD). We scale CodecOPSD to 16 condition modalities on our own video diffusion model, where it prunes 66% of the condition tokens on average with almost no quality drop. Therefore, denoising becomes 2x faster, and the cache memory shrinks by up to 73% in KV cache mode. CodecOPSD also extends to other state-of-the-art pretrained image and video generative models, where its benefit grows further with more conditions, longer frames, and higher resolution.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-23T18:38:20Z",
-   "updated": "2026-11-23T18:38:20Z",
-   "comment": "Project page: https://kiteretsu77.github.io/CodecOPSD_website/",
-   "tags": [
-    "video generation",
-    "efficiency",
-    "multimodal",
-    "diffusion"
-   ],
-   "hf_upvotes": 19,
-   "ax_votes": 12,
-   "ax_visits": 306,
-   "heat": 61.6,
-   "orgs": [
-    {
-     "logo": "data/logos/adobe.com.png",
-     "name": "Adobe"
-    },
-    {
-     "logo": "data/logos/virginia.edu.png",
-     "name": "University of Virginia",
-     "ror": "0153tk833"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31184.jpg",
-   "thumb_w": 395,
-   "thumb_h": 334,
-   "listed": "2026-11-25",
-   "summary": {
-    "en": "CodecOPSD prunes redundant condition tokens via video-codec cues and trains a DiT adapter with on-policy self-distillation, cutting 66% of condition tokens on 16 modalities for 2x faster denoising and up to 73% smaller KV cache.",
-    "zh": "CodecOPSD 用视频编解码思路剪除条件 token 中的冗余时空信息，并以 on-policy 自蒸馏训练 DiT adapter 保持质量，在 16 种条件模态下平均剪掉 66% 条件 token，去噪提速 2 倍，KV cache 内存最多缩小 73%。"
-   },
-   "summary_source": "deepseek-flash",
-   "sections": [],
-   "listed_by": "hf"
-  },
-  {
    "id": "2611.32973",
    "title": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
    "authors": [
@@ -1651,59 +1651,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.31397",
-   "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
-   "authors": [
-    "Hangke Sui",
-    "Chang Li",
-    "Yuyan Li",
-    "Mohammad Haris Baig",
-    "Daniel Ulbricht"
-   ],
-   "abstract": "We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained components. In controlled comparisons at equal data and architecture, CoRe generates better in both directions (text to image and image to text) than a representation shaped by understanding alone and then frozen, and follows prompts better than generating in a space that understanding does not shape. In the other direction, with an attentive segmentation probe, on monocular depth, and when read by a frozen language model, CoRe surpasses the contrastive-only baseline: generation adds information that stronger readouts reach. Because generation runs inside the understanding representation, frozen real-image probes read and steer intermediate states and the model ranks its own samples without extra training. Because both modalities use continuous flows, both also distill to a few steps. Our controls indicate why one representation suffices: understanding organizes the representation semantically, while generation makes it retain more information.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.CL",
-    "cs.LG"
-   ],
-   "published": "2026-11-23T19:01:16Z",
-   "updated": "2026-11-23T19:01:16Z",
-   "comment": "",
-   "tags": [
-    "multimodal",
-    "image generation",
-    "pretraining",
-    "interpretability"
-   ],
-   "hf_upvotes": 21,
-   "ax_votes": 10,
-   "ax_visits": 243,
-   "heat": 55.3,
-   "listed": "2026-11-25",
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/apple.com.png",
-     "name": "Apple"
-    },
-    {
-     "logo": "data/logos/illinois.edu.png",
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31397.jpg",
-   "thumb_w": 640,
-   "thumb_h": 210,
-   "listed_by": "arxiv",
-   "summary": {
-    "en": "CoRe trains one contextual representation per modality to jointly support understanding and generation via continuous flows from Gaussian noise; with 383M parameters on CC12M and no pretrained LM, text encoder, or VAE at inference, it matches a same-data contrastive-only baseline and reaches COCO-30K FID 10.10.",
-    "zh": "CoRe 用同一套从零训练的上下文表示同时支撑理解与生成：每个表示既被读取用于理解，又作为另一模态的条件，并以从高斯噪声出发的连续流在该空间内生成；383M 参数在 CC12M 上训练、推理不用预训练语言模型/文本编码器/VAE，COCO-30K 上 FID 达 10.10，理解性能追平同数据对比学习基线。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.32554",
    "title": "PartAgent: Agentic 3D Part Segmentation via Expert Integration and Closed-Loop Refinement",
    "authors": [
@@ -1764,6 +1711,59 @@
    "listed": "2026-11-25",
    "sections": [],
    "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.31397",
+   "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
+   "authors": [
+    "Hangke Sui",
+    "Chang Li",
+    "Yuyan Li",
+    "Mohammad Haris Baig",
+    "Daniel Ulbricht"
+   ],
+   "abstract": "We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained components. In controlled comparisons at equal data and architecture, CoRe generates better in both directions (text to image and image to text) than a representation shaped by understanding alone and then frozen, and follows prompts better than generating in a space that understanding does not shape. In the other direction, with an attentive segmentation probe, on monocular depth, and when read by a frozen language model, CoRe surpasses the contrastive-only baseline: generation adds information that stronger readouts reach. Because generation runs inside the understanding representation, frozen real-image probes read and steer intermediate states and the model ranks its own samples without extra training. Because both modalities use continuous flows, both also distill to a few steps. Our controls indicate why one representation suffices: understanding organizes the representation semantically, while generation makes it retain more information.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-11-23T19:01:16Z",
+   "updated": "2026-11-23T19:01:16Z",
+   "comment": "",
+   "tags": [
+    "multimodal",
+    "image generation",
+    "pretraining",
+    "interpretability"
+   ],
+   "hf_upvotes": 21,
+   "ax_votes": 10,
+   "ax_visits": 243,
+   "heat": 55.3,
+   "listed": "2026-11-25",
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/apple.com.png",
+     "name": "Apple"
+    },
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31397.jpg",
+   "thumb_w": 640,
+   "thumb_h": 210,
+   "listed_by": "arxiv",
+   "summary": {
+    "en": "CoRe trains one contextual representation per modality to jointly support understanding and generation via continuous flows from Gaussian noise; with 383M parameters on CC12M and no pretrained LM, text encoder, or VAE at inference, it matches a same-data contrastive-only baseline and reaches COCO-30K FID 10.10.",
+    "zh": "CoRe 用同一套从零训练的上下文表示同时支撑理解与生成：每个表示既被读取用于理解，又作为另一模态的条件，并以从高斯噪声出发的连续流在该空间内生成；383M 参数在 CC12M 上训练、推理不用预训练语言模型/文本编码器/VAE，COCO-30K 上 FID 达 10.10，理解性能追平同数据对比学习基线。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.27962",
@@ -2310,6 +2310,54 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.32617",
+   "title": "VenusOCR2.0: Towards Efficient and Effective Document Parsing",
+   "authors": [
+    "Lei Li",
+    "Zheng Wei",
+    "Yi Yuan",
+    "Qingbin Liu",
+    "Jiang Bian",
+    "Zang Li"
+   ],
+   "abstract": "We present VenusOCR2.0, a compact 1B-parameter vision-language recognizer designed for both high-accuracy and high-throughput document parsing across text, tables, and formulas. To continuously improve recognition quality without self-training collapse, we build a bounded recursive self-improvement (RSI) data engine where the model acts strictly as a weakness probe, while external multi-expert medoid consensus, VLM visual verification, and factorized synthesis supply reliable supervision across pretraining, curated SFT, and RLVR. VenusOCR2.0 couples a dynamic-resolution SigLIP2 encoder and 2x2 spatial token merging with a Qwen3-0.6B decoder, adopting compact atomic OTSL tokens to shorten table sequences and reduce structural errors. To further eliminate the autoregressive decoding bottleneck, we introduce PTPv2, a lightweight ($\\sim$67M) decoupled parallel draft module that combines frozen multi-layer verifier conditioning, a standalone learned mask, and block-causal all-position next-token prediction. On OmniDocBenchv1.6, VenusOCR2.0 achieves an overall score of 96.45 and a state-of-the-art 98.57 formula CDM, substantially outperforming massive general-purpose VLMs such as Gemini-3-Pro (92.91) and Qwen3-VL-235B (89.78). Deployed in vLLM on a single H20 GPU, PTPv2 delivers a 2.96x single-request speedup and up to 2.36x higher batched throughput while guaranteeing lossless, token-for-token equivalence with standard autoregressive decoding.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-24T13:46:00Z",
+   "updated": "2026-11-24T13:46:00Z",
+   "comment": "",
+   "tags": [
+    "multimodal",
+    "efficiency",
+    "VLM"
+   ],
+   "summary": {
+    "en": "VenusOCR2.0 pairs a SigLIP2 encoder with a Qwen3-0.6B decoder, bounded recursive self-improvement data engine, and atomic OTSL tokens, scoring 96.45 overall and 98.57 formula CDM on OmniDocBenchv1.6; its PTPv2 parallel draft module gives 2.96x lossless single-request speedup on H20.",
+    "zh": "VenusOCR2.0 以 1B 参数的 SigLIP2 编码器加 Qwen3-0.6B 解码器构建文档解析器，配合有界递归自改进数据引擎与 OTSL 原子 token，在 OmniDocBenchv1.6 上总分 96.45、公式 CDM 98.57，超过 Gemini-3-Pro 的 92.91；并行草稿模块 PTPv2 在 H20 上带来 2.96 倍单请求加速且无损。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 11,
+   "ax_votes": 6,
+   "ax_visits": 207,
+   "heat": 37.7,
+   "orgs": [
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32617.jpg",
+   "thumb_w": 640,
+   "thumb_h": 298,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.32660",
    "title": "Bathys: Advancing Deep Search Agents",
    "authors": [
@@ -2488,54 +2536,6 @@
    "thumb": "data/thumbs/2611.33141.jpg",
    "thumb_w": 640,
    "thumb_h": 361,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.32617",
-   "title": "VenusOCR2.0: Towards Efficient and Effective Document Parsing",
-   "authors": [
-    "Lei Li",
-    "Zheng Wei",
-    "Yi Yuan",
-    "Qingbin Liu",
-    "Jiang Bian",
-    "Zang Li"
-   ],
-   "abstract": "We present VenusOCR2.0, a compact 1B-parameter vision-language recognizer designed for both high-accuracy and high-throughput document parsing across text, tables, and formulas. To continuously improve recognition quality without self-training collapse, we build a bounded recursive self-improvement (RSI) data engine where the model acts strictly as a weakness probe, while external multi-expert medoid consensus, VLM visual verification, and factorized synthesis supply reliable supervision across pretraining, curated SFT, and RLVR. VenusOCR2.0 couples a dynamic-resolution SigLIP2 encoder and 2x2 spatial token merging with a Qwen3-0.6B decoder, adopting compact atomic OTSL tokens to shorten table sequences and reduce structural errors. To further eliminate the autoregressive decoding bottleneck, we introduce PTPv2, a lightweight ($\\sim$67M) decoupled parallel draft module that combines frozen multi-layer verifier conditioning, a standalone learned mask, and block-causal all-position next-token prediction. On OmniDocBenchv1.6, VenusOCR2.0 achieves an overall score of 96.45 and a state-of-the-art 98.57 formula CDM, substantially outperforming massive general-purpose VLMs such as Gemini-3-Pro (92.91) and Qwen3-VL-235B (89.78). Deployed in vLLM on a single H20 GPU, PTPv2 delivers a 2.96x single-request speedup and up to 2.36x higher batched throughput while guaranteeing lossless, token-for-token equivalence with standard autoregressive decoding.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-24T13:46:00Z",
-   "updated": "2026-11-24T13:46:00Z",
-   "comment": "",
-   "tags": [
-    "multimodal",
-    "efficiency",
-    "VLM"
-   ],
-   "summary": {
-    "en": "VenusOCR2.0 pairs a SigLIP2 encoder with a Qwen3-0.6B decoder, bounded recursive self-improvement data engine, and atomic OTSL tokens, scoring 96.45 overall and 98.57 formula CDM on OmniDocBenchv1.6; its PTPv2 parallel draft module gives 2.96x lossless single-request speedup on H20.",
-    "zh": "VenusOCR2.0 以 1B 参数的 SigLIP2 编码器加 Qwen3-0.6B 解码器构建文档解析器，配合有界递归自改进数据引擎与 OTSL 原子 token，在 OmniDocBenchv1.6 上总分 96.45、公式 CDM 98.57，超过 Gemini-3-Pro 的 92.91；并行草稿模块 PTPv2 在 H20 上带来 2.96 倍单请求加速且无损。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 11,
-   "ax_votes": 6,
-   "ax_visits": 207,
-   "heat": 37.7,
-   "orgs": [
-    {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32617.jpg",
-   "thumb_w": 640,
-   "thumb_h": 298,
    "listed": "2026-11-25",
    "sections": [
     "rl"
@@ -2943,6 +2943,47 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.31258",
+   "title": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
+   "authors": [
+    "Yulun Jiang",
+    "Maria Brbic",
+    "Michael Moor"
+   ],
+   "abstract": "Context compaction enables large language model agents to tackle long-horizon tasks within limited context budgets by replacing interaction histories with compressed summaries. However, learning effective compaction jointly with the agent policy remains challenging, as summaries affect task success over many subsequent interactions. We introduce RECAP, a reinforcement learning (RL) framework based on the principle that a summary should preserve the behavior induced by the original interaction history. We formalize this principle with a behavior distortion objective that measures the divergence between the agent's subsequent behavior under compressed and original contexts. We show that the gradient of the distortion objective decomposes into two complementary learning signals: distortion-based reward for summary generation and self-distillation for subsequent actions. Experiments on Qwen3.5-4B show that RECAP consistently outperforms the task-reward-only RL baselines on both environments, leading to an absolute improvement of 4.6% and 4.3% on BrowseComp-plus and SWE-bench Verified, respectively. Ablations further highlight the value of jointly supervising summary generation and post-compaction behavior for RECAP.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-10-19T09:30:37Z",
+   "updated": "2026-10-19T09:30:37Z",
+   "comment": "",
+   "listed": "2026-11-25",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "hf_upvotes": 7,
+   "ax_votes": 0,
+   "ax_visits": 186,
+   "heat": 25.6,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/ethz.ch.png",
+     "name": "ETH Zurich",
+     "ror": "05a28rw58"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31258.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.25595",
    "title": "LoopedWAM: Looped World Action Models for Elastic Inference",
    "authors": [
@@ -3038,47 +3079,6 @@
    },
    "summary_source": "deepseek-flash",
    "sections": [],
-   "listed_by": "hf"
-  },
-  {
-   "id": "2611.31258",
-   "title": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
-   "authors": [
-    "Yulun Jiang",
-    "Maria Brbic",
-    "Michael Moor"
-   ],
-   "abstract": "Context compaction enables large language model agents to tackle long-horizon tasks within limited context budgets by replacing interaction histories with compressed summaries. However, learning effective compaction jointly with the agent policy remains challenging, as summaries affect task success over many subsequent interactions. We introduce RECAP, a reinforcement learning (RL) framework based on the principle that a summary should preserve the behavior induced by the original interaction history. We formalize this principle with a behavior distortion objective that measures the divergence between the agent's subsequent behavior under compressed and original contexts. We show that the gradient of the distortion objective decomposes into two complementary learning signals: distortion-based reward for summary generation and self-distillation for subsequent actions. Experiments on Qwen3.5-4B show that RECAP consistently outperforms the task-reward-only RL baselines on both environments, leading to an absolute improvement of 4.6% and 4.3% on BrowseComp-plus and SWE-bench Verified, respectively. Ablations further highlight the value of jointly supervising summary generation and post-compaction behavior for RECAP.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI"
-   ],
-   "published": "2026-10-19T09:30:37Z",
-   "updated": "2026-10-19T09:30:37Z",
-   "comment": "",
-   "listed": "2026-11-25",
-   "tags": [
-    "RL",
-    "VLM/LLM"
-   ],
-   "hf_upvotes": 7,
-   "ax_votes": 0,
-   "ax_visits": 186,
-   "heat": 25.6,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/ethz.ch.png",
-     "name": "ETH Zurich",
-     "ror": "05a28rw58"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31258.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
    "listed_by": "hf"
   },
   {
@@ -3291,6 +3291,65 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.32639",
+   "title": "ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning",
+   "authors": [
+    "Haoyuan Li",
+    "Wei Huang",
+    "Jiehong Lin",
+    "Shengrong Zhang",
+    "Chenzhi Liu",
+    "Shengchao Zhou",
+    "Hehe Fan",
+    "Xiaojuan Qi",
+    "Yi Yang"
+   ],
+   "abstract": "Online reinforcement learning (RL) enables vision-language-action policies to improve through environmental interaction. However, in long-horizon manipulation, sparse success/failure feedback provides little information about where policies encounter bottlenecks. Moreover, repeated full-task rollouts also leave these bottlenecks weakly analyzed and insufficiently practiced. To this end, we introduce ReFocus, a progress-guided multi-round RL framework that alternates between Global and Local RL to identify task-specific bottlenecks and allocate additional practice to them. Specifically, during Global RL, we decompose each task into a Directed Acyclic Graph (DAG) of subtasks. Then a DAG-based Progress Reward is leveraged for both policy training and bottleneck diagnosis. Based on the identified bottlenecks, ReFocus selects Adaptive Practice Windows, defining task segments from an entry stage to a target stage. It allocates additional interaction to these segments during Local RL while updating the entire policy. After that, it evaluates the policy to perform the full task for the next round of RL, forming an iteration between Global and Local RL. Experiments on LIBERO-Long and RoboCasa365 show that ReFocus achieves success rates of 97.8% and 51.3%, respectively, compared with 90.6% and 39.3% for the $π_{0.5}$ baseline. Furthermore, we evaluate a real-world adaptation on three long-horizon tasks. On BreadBaker, ReFocus achieves 95% success, compared with 30% for the $π_{0.5}$. Project page: https://refocus-robotics.github.io.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-11-24T14:00:18Z",
+   "updated": "2026-11-24T14:00:18Z",
+   "comment": "27 pages, 15 figures",
+   "tags": [
+    "robotics",
+    "RL",
+    "manipulation",
+    "VLA"
+   ],
+   "summary": {
+    "en": "ReFocus alternates Global and Local RL: it decomposes tasks into a subtask DAG, uses progress rewards to diagnose bottlenecks, and practices bottleneck windows locally, reaching 97.8% and 51.3% on LIBERO-Long and RoboCasa365.",
+    "zh": "ReFocus 用进度引导的多轮强化学习框架，在 Global RL 中将任务分解为子任务 DAG 并用进度奖励诊断瓶颈，再在 Local RL 中对瓶颈片段分配额外交互练习，在 LIBERO-Long 和 RoboCasa365 上成功率分别达 97.8% 和 51.3%，超过 π0.5 的 90.6% 和 39.3%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 3,
+   "ax_votes": 2,
+   "ax_visits": 176,
+   "heat": 22.6,
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    }
+   ],
+   "thumb": "data/thumbs/2611.32639.jpg",
+   "thumb_w": 640,
+   "thumb_h": 317,
+   "listed": "2026-11-25",
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.31969",
    "title": "DexOPD: Dual-Extrapolation On-Policy Distillation for Diffusion Models",
    "authors": [
@@ -3371,65 +3430,6 @@
    "thumb_h": 256,
    "listed": "2026-11-25",
    "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.32639",
-   "title": "ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning",
-   "authors": [
-    "Haoyuan Li",
-    "Wei Huang",
-    "Jiehong Lin",
-    "Shengrong Zhang",
-    "Chenzhi Liu",
-    "Shengchao Zhou",
-    "Hehe Fan",
-    "Xiaojuan Qi",
-    "Yi Yang"
-   ],
-   "abstract": "Online reinforcement learning (RL) enables vision-language-action policies to improve through environmental interaction. However, in long-horizon manipulation, sparse success/failure feedback provides little information about where policies encounter bottlenecks. Moreover, repeated full-task rollouts also leave these bottlenecks weakly analyzed and insufficiently practiced. To this end, we introduce ReFocus, a progress-guided multi-round RL framework that alternates between Global and Local RL to identify task-specific bottlenecks and allocate additional practice to them. Specifically, during Global RL, we decompose each task into a Directed Acyclic Graph (DAG) of subtasks. Then a DAG-based Progress Reward is leveraged for both policy training and bottleneck diagnosis. Based on the identified bottlenecks, ReFocus selects Adaptive Practice Windows, defining task segments from an entry stage to a target stage. It allocates additional interaction to these segments during Local RL while updating the entire policy. After that, it evaluates the policy to perform the full task for the next round of RL, forming an iteration between Global and Local RL. Experiments on LIBERO-Long and RoboCasa365 show that ReFocus achieves success rates of 97.8% and 51.3%, respectively, compared with 90.6% and 39.3% for the $π_{0.5}$ baseline. Furthermore, we evaluate a real-world adaptation on three long-horizon tasks. On BreadBaker, ReFocus achieves 95% success, compared with 30% for the $π_{0.5}$. Project page: https://refocus-robotics.github.io.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.CV"
-   ],
-   "published": "2026-11-24T14:00:18Z",
-   "updated": "2026-11-24T14:00:18Z",
-   "comment": "27 pages, 15 figures",
-   "tags": [
-    "robotics",
-    "RL",
-    "manipulation",
-    "VLA"
-   ],
-   "summary": {
-    "en": "ReFocus alternates Global and Local RL: it decomposes tasks into a subtask DAG, uses progress rewards to diagnose bottlenecks, and practices bottleneck windows locally, reaching 97.8% and 51.3% on LIBERO-Long and RoboCasa365.",
-    "zh": "ReFocus 用进度引导的多轮强化学习框架，在 Global RL 中将任务分解为子任务 DAG 并用进度奖励诊断瓶颈，再在 Local RL 中对瓶颈片段分配额外交互练习，在 LIBERO-Long 和 RoboCasa365 上成功率分别达 97.8% 和 51.3%，超过 π0.5 的 90.6% 和 39.3%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 3,
-   "ax_votes": 2,
-   "ax_visits": 176,
-   "heat": 22.6,
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    }
-   ],
-   "thumb": "data/thumbs/2611.32639.jpg",
-   "thumb_w": 640,
-   "thumb_h": 317,
-   "listed": "2026-11-25",
-   "sections": [
-    "rl"
-   ],
    "listed_by": "arxiv"
   },
   {
