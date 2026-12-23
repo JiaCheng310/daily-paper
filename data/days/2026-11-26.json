@@ -99,9 +99,9 @@
     "zh": "X-Harness 通过策略框架把 VLM 推理与 VLA/WAM 精确控制结合，基于 47 万余次 rollout、8 个仿真基准、6 个 VLM 和 15 个 VLA/WAM 检查点的七项受控实验，揭示框架需适配双方能力，在记忆、推理与域偏移任务上无需权重更新即提升基线最高 42.8 个点。"
    },
    "summary_source": "deepseek-flash",
-   "ax_votes": 99,
+   "ax_votes": 100,
    "ax_visits": 1660,
-   "heat": 277.0,
+   "heat": 278.0,
    "orgs": [
     {
      "logo": "data/logos/emory.edu.png",
@@ -1368,116 +1368,6 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.34776",
-   "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
-   "authors": [
-    "Hong Liu",
-    "Rui Cen",
-    "Junhan Shi",
-    "Lin Niu",
-    "Runzhi Fan",
-    "Zhaojing Zhou",
-    "Haodi Lei",
-    "Jiebin Zhang",
-    "Saiyong Yang",
-    "Junqiang Zheng",
-    "Zhenghai Xue",
-    "Guanghua Yu",
-    "Jianchen Zhu"
-   ],
-   "abstract": "To avoid the quadratic cost of dense attention over long contexts, models such as DeepSeek-V4 and Hy4 have turned natively sparse, and speculative decoding, which matters most where decoding is slowest, increasingly runs on them. Their drafters, however, still keep a context cache of their own, over the whole prompt or a sliding window. Beyond memory, such a cache costs prefill time, prefix-cache hits and decode concurrency. Drafters that read the target's cache avoid one of their own, but settle only which cache, not which positions, and still read everything or a recent window. Neither rule is made for the query at hand, and computing a selection per query in the drafter would cost more as the context grows. Yet a natively sparse target already picks positions for each query, over a cache it keeps anyway. Both of the drafter's choices are therefore already made, and paid for, by the target: its cache and its selection. We measure how far one selection carries: made a step early, it still covers close to nine tenths of what each later token selects on DS-V4.1-Flash. We present DFly2, a block-parallel drafter that shares the target's sparsity. Each draft layer reads the KV its paired target layer cached (KV sharing), at the positions that layer's indexer selected, a fixed number anywhere in the context (Index sharing). DFly2 thus runs no scoring pass and keeps no cache of its own. On DS-V4.1-Flash, GLM-5.3-Flash and Hy4~flash, whose sparse attention and architecture differ, it accepts more tokens per step than DFlash and DSpark trained on the same recipe, over general, long-context and agentic benchmarks. Its margin over the stronger baseline widens from 3.9%-10.5% on general workloads to 10.0%-31.5% on long-context and agentic ones. At high concurrency on DS-V4.1-Flash, at matched per-user decode speed, its throughput is 62% and 81% higher on two 64K sets.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-11-25T17:37:49Z",
-   "updated": "2026-11-25T17:37:49Z",
-   "comment": "20 pages, 8 figures",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "retrieval"
-   ],
-   "hf_upvotes": 3,
-   "ax_votes": 14,
-   "ax_visits": 396,
-   "heat": 56.6,
-   "orgs": [
-    {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34776.jpg",
-   "thumb_w": 433,
-   "thumb_h": 440,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv",
-   "summary": {
-    "en": "DFly2 is a block-parallel speculative decoding drafter that reuses the target's cached KV and indexer-selected sparse positions, eliminating its own cache and scoring pass; it accepts more tokens per step than DFlash and DSpark, leading by 10.0%–31.5% on long-context and agentic tasks.",
-    "zh": "DFly2 是块并行投机解码草稿模型，直接复用目标模型缓存的 KV 及其 indexer 选出的稀疏位置，无需自建缓存与打分，在 DS-V4.1-Flash 等三个模型上相比 DFlash、DSpark 每步接受更多 token，长上下文与 agent 任务领先 10.0%–31.5%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.33925",
-   "title": "Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures",
-   "authors": [
-    "Zhiyue Zhao",
-    "Mingyu Liu",
-    "Bolin Zhang",
-    "Liyang Li",
-    "Guangyu Huang",
-    "Canyu Zhao",
-    "Jinchuan Shi",
-    "Haokai Zhang",
-    "Hao Chen",
-    "Chunhua Shen"
-   ],
-   "abstract": "Robot world models are increasingly used to evaluate and plan policies, yet robot training data are dominated by successful demonstrations. Off the happy path, when a grasp is misaligned or mistimed and the object is pushed, tilted, or slips, their predictions break down. Across five pretrained action-conditioned models, object-motion error is at most 10.4% lower than that of a static baseline that copies the first frame, and two models are worse than this baseline. We present WorldReforge, which teaches world models what happens when manipulation goes wrong. We construct the Reforge dataset of 62k simulated trajectories by perturbing reference grasps in position, orientation, and closure timing, recording each resulting push, slip, or failed pickup with ground-truth object pose, contact, and surface points. WorldReforge turns this ground truth into two training signals without additional inference cost. Interaction Alignment focuses reconstruction on the small object and contact regions that a global loss underweights, and Surface Correspondence trains backbone features to follow the same physical surface points across frames. On Cosmos3 Nano, WorldReforge reduces object trajectory error by 28.2% overall and by 35.0% on unseen objects, and it lowers the error in predicting how two actions' outcomes diverge by 43.3%. Although trained only in simulation, it also improves reconstruction on DROID and on real failure videos. Controlled data studies show that failed contact and successful holding teach complementary physics: failed contact teaches how objects respond, and holding teaches how a grasped state persists. Our code, data, and models are available at aim-uofa.github.io/WorldReforge/.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-25T07:45:51Z",
-   "updated": "2026-11-25T07:45:51Z",
-   "comment": "",
-   "tags": [
-    "world model",
-    "robotics",
-    "manipulation",
-    "dataset"
-   ],
-   "summary": {
-    "en": "WorldReforge builds the 62k-trajectory Reforge dataset by perturbing reference grasps and adds Interaction Alignment and Surface Correspondence training signals, cutting Cosmos3 Nano's object-trajectory error by 35.0% on unseen objects and action-divergence error by 43.3%.",
-    "zh": "WorldReforge 用扰动参考抓取得到的 62k 条模拟轨迹构建 Reforge 数据集，并引入 Interaction Alignment 与 Surface Correspondence 两种训练信号，使 Cosmos3 Nano 在未见物体上的物体轨迹误差降低 35.0%，两动作结果差异预测误差降低 43.3%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 14,
-   "ax_votes": 13,
-   "ax_visits": 289,
-   "heat": 55.9,
-   "orgs": [
-    {
-     "name": "Zhejiang University",
-     "ror": "00a2xv884"
-    },
-    {
-     "logo": "data/logos/sii.edu.cn.png",
-     "name": "Shanghai Innovation Institute",
-     "ror": "01fatbw66"
-    }
-   ],
-   "thumb": "data/thumbs/2611.33925.jpg",
-   "thumb_w": 513,
-   "thumb_h": 440,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.34750",
    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
    "authors": [
@@ -1598,6 +1488,116 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34776",
+   "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+   "authors": [
+    "Hong Liu",
+    "Rui Cen",
+    "Junhan Shi",
+    "Lin Niu",
+    "Runzhi Fan",
+    "Zhaojing Zhou",
+    "Haodi Lei",
+    "Jiebin Zhang",
+    "Saiyong Yang",
+    "Junqiang Zheng",
+    "Zhenghai Xue",
+    "Guanghua Yu",
+    "Jianchen Zhu"
+   ],
+   "abstract": "To avoid the quadratic cost of dense attention over long contexts, models such as DeepSeek-V4 and Hy4 have turned natively sparse, and speculative decoding, which matters most where decoding is slowest, increasingly runs on them. Their drafters, however, still keep a context cache of their own, over the whole prompt or a sliding window. Beyond memory, such a cache costs prefill time, prefix-cache hits and decode concurrency. Drafters that read the target's cache avoid one of their own, but settle only which cache, not which positions, and still read everything or a recent window. Neither rule is made for the query at hand, and computing a selection per query in the drafter would cost more as the context grows. Yet a natively sparse target already picks positions for each query, over a cache it keeps anyway. Both of the drafter's choices are therefore already made, and paid for, by the target: its cache and its selection. We measure how far one selection carries: made a step early, it still covers close to nine tenths of what each later token selects on DS-V4.1-Flash. We present DFly2, a block-parallel drafter that shares the target's sparsity. Each draft layer reads the KV its paired target layer cached (KV sharing), at the positions that layer's indexer selected, a fixed number anywhere in the context (Index sharing). DFly2 thus runs no scoring pass and keeps no cache of its own. On DS-V4.1-Flash, GLM-5.3-Flash and Hy4~flash, whose sparse attention and architecture differ, it accepts more tokens per step than DFlash and DSpark trained on the same recipe, over general, long-context and agentic benchmarks. Its margin over the stronger baseline widens from 3.9%-10.5% on general workloads to 10.0%-31.5% on long-context and agentic ones. At high concurrency on DS-V4.1-Flash, at matched per-user decode speed, its throughput is 62% and 81% higher on two 64K sets.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-25T17:37:49Z",
+   "updated": "2026-11-25T17:37:49Z",
+   "comment": "20 pages, 8 figures",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "retrieval"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 14,
+   "ax_visits": 396,
+   "heat": 56.6,
+   "orgs": [
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34776.jpg",
+   "thumb_w": 433,
+   "thumb_h": 440,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv",
+   "summary": {
+    "en": "DFly2 is a block-parallel speculative decoding drafter that reuses the target's cached KV and indexer-selected sparse positions, eliminating its own cache and scoring pass; it accepts more tokens per step than DFlash and DSpark, leading by 10.0%–31.5% on long-context and agentic tasks.",
+    "zh": "DFly2 是块并行投机解码草稿模型，直接复用目标模型缓存的 KV 及其 indexer 选出的稀疏位置，无需自建缓存与打分，在 DS-V4.1-Flash 等三个模型上相比 DFlash、DSpark 每步接受更多 token，长上下文与 agent 任务领先 10.0%–31.5%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.33925",
+   "title": "Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures",
+   "authors": [
+    "Zhiyue Zhao",
+    "Mingyu Liu",
+    "Bolin Zhang",
+    "Liyang Li",
+    "Guangyu Huang",
+    "Canyu Zhao",
+    "Jinchuan Shi",
+    "Haokai Zhang",
+    "Hao Chen",
+    "Chunhua Shen"
+   ],
+   "abstract": "Robot world models are increasingly used to evaluate and plan policies, yet robot training data are dominated by successful demonstrations. Off the happy path, when a grasp is misaligned or mistimed and the object is pushed, tilted, or slips, their predictions break down. Across five pretrained action-conditioned models, object-motion error is at most 10.4% lower than that of a static baseline that copies the first frame, and two models are worse than this baseline. We present WorldReforge, which teaches world models what happens when manipulation goes wrong. We construct the Reforge dataset of 62k simulated trajectories by perturbing reference grasps in position, orientation, and closure timing, recording each resulting push, slip, or failed pickup with ground-truth object pose, contact, and surface points. WorldReforge turns this ground truth into two training signals without additional inference cost. Interaction Alignment focuses reconstruction on the small object and contact regions that a global loss underweights, and Surface Correspondence trains backbone features to follow the same physical surface points across frames. On Cosmos3 Nano, WorldReforge reduces object trajectory error by 28.2% overall and by 35.0% on unseen objects, and it lowers the error in predicting how two actions' outcomes diverge by 43.3%. Although trained only in simulation, it also improves reconstruction on DROID and on real failure videos. Controlled data studies show that failed contact and successful holding teach complementary physics: failed contact teaches how objects respond, and holding teaches how a grasped state persists. Our code, data, and models are available at aim-uofa.github.io/WorldReforge/.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-11-25T07:45:51Z",
+   "updated": "2026-11-25T07:45:51Z",
+   "comment": "",
+   "tags": [
+    "world model",
+    "robotics",
+    "manipulation",
+    "dataset"
+   ],
+   "summary": {
+    "en": "WorldReforge builds the 62k-trajectory Reforge dataset by perturbing reference grasps and adds Interaction Alignment and Surface Correspondence training signals, cutting Cosmos3 Nano's object-trajectory error by 35.0% on unseen objects and action-divergence error by 43.3%.",
+    "zh": "WorldReforge 用扰动参考抓取得到的 62k 条模拟轨迹构建 Reforge 数据集，并引入 Interaction Alignment 与 Surface Correspondence 两种训练信号，使 Cosmos3 Nano 在未见物体上的物体轨迹误差降低 35.0%，两动作结果差异预测误差降低 43.3%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 14,
+   "ax_votes": 13,
+   "ax_visits": 289,
+   "heat": 55.9,
+   "orgs": [
+    {
+     "name": "Zhejiang University",
+     "ror": "00a2xv884"
+    },
+    {
+     "logo": "data/logos/sii.edu.cn.png",
+     "name": "Shanghai Innovation Institute",
+     "ror": "01fatbw66"
+    }
+   ],
+   "thumb": "data/thumbs/2611.33925.jpg",
+   "thumb_w": 513,
+   "thumb_h": 440,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.31237",
    "title": "Let Vision-Language Models Generate Images through Their Representations",
    "authors": [
@@ -1693,60 +1693,6 @@
    "thumb": "data/thumbs/2611.34420.jpg",
    "thumb_w": 640,
    "thumb_h": 260,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.34944",
-   "title": "AnyCam: Anything Can Represent Camera for Video Generation",
-   "authors": [
-    "Weijie Lyu",
-    "Zhixin Shu",
-    "Yuntian Ke",
-    "Ming-Hsuan Yang"
-   ],
-   "abstract": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult. Existing methods condition either on camera parameters, which are scale-ambiguous in monocular video, or on explicit geometry such as warped point clouds or depth, which breaks down under large viewpoint changes. We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object. A video diffusion model transfers the content and dynamics of the source video to the new viewpoint. Its H-Concat layout aligns source and target frames in time, so the model can be distilled into AnyCam-AR, a streaming few-step generator for on-the-fly camera control. Both models are trained on paired videos with pixel-aligned anchor renderings from multi-camera videos and static-scene captures. Experiments on diverse datasets and trajectories show that AnyCam performs favorably against camera-controlled video generation and 3D reconstruction methods in camera control and visual quality.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T18:59:59Z",
-   "updated": "2026-11-25T18:59:59Z",
-   "comment": "Project page: https://weijielyu.github.io/AnyCam/",
-   "tags": [
-    "video generation",
-    "diffusion",
-    "3D",
-    "world model"
-   ],
-   "summary": {
-    "en": "AnyCam represents the camera via a reconstructed anchor object rendered along the target trajectory, then transfers source video content and dynamics with a video diffusion model; its H-Concat layout enables a streaming few-step generator and outperforms camera-controlled video generation and 3D reconstruction baselines.",
-    "zh": "AnyCam 以场景中的锚定物体来表示相机：先重建该物体的 3D 模型并沿目标轨迹渲染，得到尺度明确、视角完整且易于指定的相机信号，再用视频扩散模型将源视频的内容与动态迁移到新视角；H-Concat 布局对齐源帧与目标帧的时间，模型可蒸馏为流式少步生成器 AnyCam-AR。在多数据集与轨迹上，相机控制与视觉质量优于相机控制视频生成和 3D 重建方法。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 17,
-   "ax_visits": 355,
-   "heat": 52.5,
-   "orgs": [
-    {
-     "logo": "data/logos/ucmerced.edu.png",
-     "name": "University of California, Merced",
-     "ror": "00d9ah105"
-    },
-    {
-     "logo": "data/logos/adobe.com.png",
-     "name": "Adobe"
-    },
-    {
-     "logo": "data/logos/upenn.edu.png",
-     "name": "University of Pennsylvania",
-     "ror": "00b30xv10"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34944.jpg",
-   "thumb_w": 449,
-   "thumb_h": 440,
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
@@ -1901,6 +1847,60 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34944",
+   "title": "AnyCam: Anything Can Represent Camera for Video Generation",
+   "authors": [
+    "Weijie Lyu",
+    "Zhixin Shu",
+    "Yuntian Ke",
+    "Ming-Hsuan Yang"
+   ],
+   "abstract": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult. Existing methods condition either on camera parameters, which are scale-ambiguous in monocular video, or on explicit geometry such as warped point clouds or depth, which breaks down under large viewpoint changes. We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object. A video diffusion model transfers the content and dynamics of the source video to the new viewpoint. Its H-Concat layout aligns source and target frames in time, so the model can be distilled into AnyCam-AR, a streaming few-step generator for on-the-fly camera control. Both models are trained on paired videos with pixel-aligned anchor renderings from multi-camera videos and static-scene captures. Experiments on diverse datasets and trajectories show that AnyCam performs favorably against camera-controlled video generation and 3D reconstruction methods in camera control and visual quality.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T18:59:59Z",
+   "updated": "2026-11-25T18:59:59Z",
+   "comment": "Project page: https://weijielyu.github.io/AnyCam/",
+   "tags": [
+    "video generation",
+    "diffusion",
+    "3D",
+    "world model"
+   ],
+   "summary": {
+    "en": "AnyCam represents the camera via a reconstructed anchor object rendered along the target trajectory, then transfers source video content and dynamics with a video diffusion model; its H-Concat layout enables a streaming few-step generator and outperforms camera-controlled video generation and 3D reconstruction baselines.",
+    "zh": "AnyCam 以场景中的锚定物体来表示相机：先重建该物体的 3D 模型并沿目标轨迹渲染，得到尺度明确、视角完整且易于指定的相机信号，再用视频扩散模型将源视频的内容与动态迁移到新视角；H-Concat 布局对齐源帧与目标帧的时间，模型可蒸馏为流式少步生成器 AnyCam-AR。在多数据集与轨迹上，相机控制与视觉质量优于相机控制视频生成和 3D 重建方法。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 17,
+   "ax_visits": 355,
+   "heat": 52.5,
+   "orgs": [
+    {
+     "logo": "data/logos/ucmerced.edu.png",
+     "name": "University of California, Merced",
+     "ror": "00d9ah105"
+    },
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    },
+    {
+     "logo": "data/logos/upenn.edu.png",
+     "name": "University of Pennsylvania",
+     "ror": "00b30xv10"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34944.jpg",
+   "thumb_w": 449,
+   "thumb_h": 440,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
    "id": "2611.34811",
    "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
    "authors": [
@@ -1953,6 +1953,60 @@
    "thumb": "data/thumbs/2611.34811.jpg",
    "thumb_w": 640,
    "thumb_h": 256,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.34912",
+   "title": "LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE",
+   "authors": [
+    "Jiachen An",
+    "Sijie Zhao",
+    "Le Li",
+    "Hongyu Liu",
+    "Zhiyuan Li",
+    "Tianyu Yang",
+    "Xiaoyu Kong",
+    "Xunliang Cai",
+    "Yong Zhang",
+    "Chi-Man Pun",
+    "Xiaoming Wei",
+    "Xiaodong Cun"
+   ],
+   "abstract": "While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines. Existing VAEs and their acceleration methods rely mainly on heavy convolutions or full frame attention, and most focus only on decoding, leaving encoding costly for streaming conditional generation and editing. This raises a natural question: Do video VAE encoding and decoding actually require such global spatiotemporal modeling? By analyzing the effective receptive fields of pretrained video VAEs, we find that both encoding and decoding a patch rely almost entirely on its spatial and temporal neighbors. To exploit this strong locality, we introduce LiveVAE, a streaming encoder and decoder built on causal window attention, which cuts per frame compute while keeping the temporal KV cache bounded for streaming. Decoupled encoder/decoder distillation followed by joint finetuning preserves the pretrained latent space, making LiveVAE a drop-in replacement for the original VAE. On MiniMax-H3, LiveVAE achieves 5.2-6.2x faster encoding and 3.0-3.3x faster decoding than the official VAE with higher PSNR. Paired with our dedicated inference infrastructure, LiveVAE pushes the speedup to 13.4x with almost no quality loss. Code and models will be released.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T18:57:14Z",
+   "updated": "2026-11-25T18:57:14Z",
+   "comment": "Project page: https://livevae.github.io/ Code: https://github.com/MeiGen-AI/LiveVAE",
+   "code_url": "https://github.com/MeiGen-AI/LiveVAE",
+   "tags": [],
+   "hf_upvotes": 4,
+   "ax_votes": 15,
+   "ax_visits": 297,
+   "heat": 48.7,
+   "orgs": [
+    {
+     "name": "Great Bay University",
+     "ror": "01hdgge16"
+    },
+    {
+     "logo": "data/logos/um.edu.mo.png",
+     "name": "University of Macau",
+     "ror": "01r4q9n85"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34912.jpg",
+   "thumb_w": 640,
+   "thumb_h": 371,
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
@@ -2031,58 +2085,68 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.34912",
-   "title": "LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE",
+   "id": "2611.29259",
+   "title": "Look Back: Reinforcement Learning with Counterfactual World Models",
    "authors": [
-    "Jiachen An",
-    "Sijie Zhao",
-    "Le Li",
-    "Hongyu Liu",
-    "Zhiyuan Li",
-    "Tianyu Yang",
-    "Xiaoyu Kong",
-    "Xunliang Cai",
-    "Yong Zhang",
-    "Chi-Man Pun",
-    "Xiaoming Wei",
-    "Xiaodong Cun"
+    "Jinwoo Kim",
+    "Toghrul Abbasov",
+    "Lucius E. J. Bynum",
+    "Aahlad Puli",
+    "Stephanie Milani",
+    "Hyunwoo Ryu",
+    "Seunghoon Hong",
+    "Kyunghyun Cho",
+    "Rajesh Ranganath"
    ],
-   "abstract": "While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines. Existing VAEs and their acceleration methods rely mainly on heavy convolutions or full frame attention, and most focus only on decoding, leaving encoding costly for streaming conditional generation and editing. This raises a natural question: Do video VAE encoding and decoding actually require such global spatiotemporal modeling? By analyzing the effective receptive fields of pretrained video VAEs, we find that both encoding and decoding a patch rely almost entirely on its spatial and temporal neighbors. To exploit this strong locality, we introduce LiveVAE, a streaming encoder and decoder built on causal window attention, which cuts per frame compute while keeping the temporal KV cache bounded for streaming. Decoupled encoder/decoder distillation followed by joint finetuning preserves the pretrained latent space, making LiveVAE a drop-in replacement for the original VAE. On MiniMax-H3, LiveVAE achieves 5.2-6.2x faster encoding and 3.0-3.3x faster decoding than the official VAE with higher PSNR. Paired with our dedicated inference infrastructure, LiveVAE pushes the speedup to 13.4x with almost no quality loss. Code and models will be released.",
-   "primary": "cs.CV",
+   "abstract": "Agents in complex, stochastic environments must contend with dynamics that can exceed their world models' predictive capacity and randomness that obscure the consequences of their actions. We hypothesize that, compared to imagining entirely new trajectories in such complex environments, it can be easier to transform observed trajectories with alternative actions. Counterfactual world models condition on observations to predict alternative outcomes under the same underlying environmental randomness, using experience as a reference for predicting action-dependent changes. We present a policy gradient estimator, REINFORCE Look Back (RLB), that uses counterfactual returns as baselines to distinguish action effects from environmental luck, and prove conditions for unbiasedness and variance reduction. In settings where environmental evolution is harder to predict than action-induced changes, we show that counterfactual world models are easier to learn and support better policy learning than ordinary world models. Our findings suggest that counterfactual thinking can help agents learn effective behavior without independently reproducing the full complexity of their worlds.",
+   "primary": "cs.LG",
    "categories": [
-    "cs.CV"
+    "cs.LG",
+    "cs.AI"
    ],
-   "published": "2026-11-25T18:57:14Z",
-   "updated": "2026-11-25T18:57:14Z",
-   "comment": "Project page: https://livevae.github.io/ Code: https://github.com/MeiGen-AI/LiveVAE",
-   "code_url": "https://github.com/MeiGen-AI/LiveVAE",
-   "tags": [],
-   "hf_upvotes": 4,
-   "ax_votes": 15,
-   "ax_visits": 297,
-   "heat": 48.7,
+   "published": "2026-11-22T05:57:36Z",
+   "updated": "2026-11-22T05:57:36Z",
+   "comment": "Code available at: https://github.com/ToghrulAbbasov19/look-back",
+   "code_url": "https://github.com/ToghrulAbbasov19/look-back",
+   "tags": [
+    "RL",
+    "world model",
+    "agents",
+    "reasoning"
+   ],
+   "summary": {
+    "en": "REINFORCE Look Back (RLB) uses counterfactual world models to predict outcomes under alternative actions and counterfactual returns as baselines, provably reducing variance and separating action effects from environmental luck.",
+    "zh": " REINFORCE Look Back (RLB) 策略梯度估计器，用反事实世界模型预测同一环境随机性下替换动作后的结果，并以反事实回报作为基线分离动作效应与环境运气，证明其无偏性与方差缩减条件。在环境演化比动作影响更难预测时，反事实世界模型比普通世界模型更易学习并带来更好的策略学习。"
+   },
+   "summary_source": "deepseek-flash",
+   "ax_votes": 13,
+   "ax_visits": 318,
+   "heat": 46.8,
    "orgs": [
     {
-     "name": "Great Bay University",
-     "ror": "01hdgge16"
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
     },
     {
-     "logo": "data/logos/um.edu.mo.png",
-     "name": "University of Macau",
-     "ror": "01r4q9n85"
+     "name": "New York University",
+     "ror": "0190ak572"
     },
     {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
+     "logo": "data/logos/mit.edu.png",
+     "name": "MIT",
+     "ror": "042nb2s44"
     }
    ],
-   "thumb": "data/thumbs/2611.34912.jpg",
-   "thumb_w": 640,
-   "thumb_h": 371,
+   "thumb": "data/thumbs/2611.29259.jpg",
+   "thumb_w": 489,
+   "thumb_h": 440,
    "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
+   "sections": [
+    "rl"
+   ],
+   "listed_by": "hf",
+   "hf_upvotes": 2
   },
   {
    "id": "2611.34115",
@@ -2193,70 +2257,6 @@
     "rl"
    ],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.29259",
-   "title": "Look Back: Reinforcement Learning with Counterfactual World Models",
-   "authors": [
-    "Jinwoo Kim",
-    "Toghrul Abbasov",
-    "Lucius E. J. Bynum",
-    "Aahlad Puli",
-    "Stephanie Milani",
-    "Hyunwoo Ryu",
-    "Seunghoon Hong",
-    "Kyunghyun Cho",
-    "Rajesh Ranganath"
-   ],
-   "abstract": "Agents in complex, stochastic environments must contend with dynamics that can exceed their world models' predictive capacity and randomness that obscure the consequences of their actions. We hypothesize that, compared to imagining entirely new trajectories in such complex environments, it can be easier to transform observed trajectories with alternative actions. Counterfactual world models condition on observations to predict alternative outcomes under the same underlying environmental randomness, using experience as a reference for predicting action-dependent changes. We present a policy gradient estimator, REINFORCE Look Back (RLB), that uses counterfactual returns as baselines to distinguish action effects from environmental luck, and prove conditions for unbiasedness and variance reduction. In settings where environmental evolution is harder to predict than action-induced changes, we show that counterfactual world models are easier to learn and support better policy learning than ordinary world models. Our findings suggest that counterfactual thinking can help agents learn effective behavior without independently reproducing the full complexity of their worlds.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-11-22T05:57:36Z",
-   "updated": "2026-11-22T05:57:36Z",
-   "comment": "Code available at: https://github.com/ToghrulAbbasov19/look-back",
-   "code_url": "https://github.com/ToghrulAbbasov19/look-back",
-   "tags": [
-    "RL",
-    "world model",
-    "agents",
-    "reasoning"
-   ],
-   "summary": {
-    "en": "REINFORCE Look Back (RLB) uses counterfactual world models to predict outcomes under alternative actions and counterfactual returns as baselines, provably reducing variance and separating action effects from environmental luck.",
-    "zh": " REINFORCE Look Back (RLB) 策略梯度估计器，用反事实世界模型预测同一环境随机性下替换动作后的结果，并以反事实回报作为基线分离动作效应与环境运气，证明其无偏性与方差缩减条件。在环境演化比动作影响更难预测时，反事实世界模型比普通世界模型更易学习并带来更好的策略学习。"
-   },
-   "summary_source": "deepseek-flash",
-   "ax_votes": 13,
-   "ax_visits": 318,
-   "heat": 46.8,
-   "orgs": [
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    },
-    {
-     "name": "New York University",
-     "ror": "0190ak572"
-    },
-    {
-     "logo": "data/logos/mit.edu.png",
-     "name": "MIT",
-     "ror": "042nb2s44"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29259.jpg",
-   "thumb_w": 489,
-   "thumb_h": 440,
-   "listed": "2026-11-26",
-   "sections": [
-    "rl"
-   ],
-   "listed_by": "hf",
-   "hf_upvotes": 2
   },
   {
    "id": "2611.34671",
@@ -2987,6 +2987,86 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.31895",
+   "title": "Loupe: Reinforcing Knowledge-Intensive Video Generation Agents",
+   "authors": [
+    "Kai Zeng",
+    "Ruichuan An",
+    "Zhen Fang",
+    "Xi Fang",
+    "Han Lyu",
+    "Moran Li",
+    "Yingchen Yu",
+    "Yifan Dai",
+    "Bohan Zeng",
+    "Quanqing Xu",
+    "Zhengzhou Zhu",
+    "Wentao Zhang"
+   ],
+   "abstract": "Knowledge-intensive video generation remains challenging because prompts often omit the facts, appearances, and temporal relationships required for accurate generation. While search-based workflows can retrieve missing evidence, manually designed strategies limit adaptive planning, and conventional training suffers from costly video-level feedback and coarse trajectory-level credit assignment. In this paper, we present Loupe, a video generation agent that retrieves and verifies textual and visual evidence to construct evidence-grounded temporal video prompts with reference images. We further introduce Rubric-Based Credit (RBC), which leverages prompt-specific factual, visual, and temporal requirements to evaluate intermediate search and planning decisions before video rendering. Building on RBC, RBC-SFT reweights assistant-token learning by step quality, while RBC-GRPO incorporates step-level credits alongside a final planning reward, without rendering videos during RL. To address the lack of dedicated search-oriented evaluation, we construct Search-VBench, which contains 150 held-out prompts across seven categories. Experiments show that Loupe improves all four evaluation dimensions across three video generators, raising the overall score of MiniMax-H3 from 32.80 to 70.67 and outperforming an untrained search workflow. Ablation experiments show that full RBC training outperforms standard SFT followed by trajectory-level GRPO by 5.27 points. Human evaluations and results on Sci-VBench and KIVI-Bench further demonstrate improved generation quality, scientific grounding, factual precision, and helpfulness. Our project page is available at https://zengkaiya.github.io/Loupe/.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-11-24T03:55:04Z",
+   "updated": "2026-11-24T03:55:04Z",
+   "comment": "",
+   "tags": [
+    "video generation",
+    "agents",
+    "retrieval",
+    "RL"
+   ],
+   "hf_upvotes": 10,
+   "ax_votes": 1,
+   "ax_visits": 149,
+   "heat": 25.9,
+   "orgs": [
+    {
+     "name": "DP Technology"
+    },
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "name": "Huazhong University of Science and Technology",
+     "ror": "00p991c53"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Ant Group",
+     "ror": "00g5w7n47"
+    }
+   ],
+   "thumb": "data/thumbs/2611.31895.jpg",
+   "thumb_w": 640,
+   "thumb_h": 316,
+   "listed": "2026-11-26",
+   "sections": [
+    "rl"
+   ],
+   "summary": {
+    "en": "Loupe is a video generation agent that retrieves and verifies textual and visual evidence to build evidence-grounded temporal prompts with reference images. Rubric-Based Credit scores intermediate search and planning steps, enabling RBC-SFT and render-free RBC-GRPO; it raises MiniMax-H3's overall score from 32.80 to 70.67.",
+    "zh": "Loupe 是一个知识密集型视频生成 agent，通过检索并核验文本与视觉证据来构建带参考图、基于证据的时序提示词；其 Rubric-Based Credit 按提示词的事实、视觉和时序要求为中间搜索与规划步骤打分，RBC-SFT 与 RBC-GRPO 据此训练且 RL 阶段无需渲染视频，使 MiniMax-H3 总体得分从 32.80 提升至 70.67。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.34943",
    "title": "Tracking Any Point with Agentic Visual Reasoning",
    "authors": [
@@ -3081,86 +3161,6 @@
    ],
    "listed_by": "arxiv",
    "hf_upvotes": 1
-  },
-  {
-   "id": "2611.31895",
-   "title": "Loupe: Reinforcing Knowledge-Intensive Video Generation Agents",
-   "authors": [
-    "Kai Zeng",
-    "Ruichuan An",
-    "Zhen Fang",
-    "Xi Fang",
-    "Han Lyu",
-    "Moran Li",
-    "Yingchen Yu",
-    "Yifan Dai",
-    "Bohan Zeng",
-    "Quanqing Xu",
-    "Zhengzhou Zhu",
-    "Wentao Zhang"
-   ],
-   "abstract": "Knowledge-intensive video generation remains challenging because prompts often omit the facts, appearances, and temporal relationships required for accurate generation. While search-based workflows can retrieve missing evidence, manually designed strategies limit adaptive planning, and conventional training suffers from costly video-level feedback and coarse trajectory-level credit assignment. In this paper, we present Loupe, a video generation agent that retrieves and verifies textual and visual evidence to construct evidence-grounded temporal video prompts with reference images. We further introduce Rubric-Based Credit (RBC), which leverages prompt-specific factual, visual, and temporal requirements to evaluate intermediate search and planning decisions before video rendering. Building on RBC, RBC-SFT reweights assistant-token learning by step quality, while RBC-GRPO incorporates step-level credits alongside a final planning reward, without rendering videos during RL. To address the lack of dedicated search-oriented evaluation, we construct Search-VBench, which contains 150 held-out prompts across seven categories. Experiments show that Loupe improves all four evaluation dimensions across three video generators, raising the overall score of MiniMax-H3 from 32.80 to 70.67 and outperforming an untrained search workflow. Ablation experiments show that full RBC training outperforms standard SFT followed by trajectory-level GRPO by 5.27 points. Human evaluations and results on Sci-VBench and KIVI-Bench further demonstrate improved generation quality, scientific grounding, factual precision, and helpfulness. Our project page is available at https://zengkaiya.github.io/Loupe/.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-24T03:55:04Z",
-   "updated": "2026-11-24T03:55:04Z",
-   "comment": "",
-   "tags": [
-    "video generation",
-    "agents",
-    "retrieval",
-    "RL"
-   ],
-   "hf_upvotes": 10,
-   "ax_votes": 1,
-   "ax_visits": 149,
-   "heat": 25.9,
-   "orgs": [
-    {
-     "name": "DP Technology"
-    },
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "name": "Huazhong University of Science and Technology",
-     "ror": "00p991c53"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Ant Group",
-     "ror": "00g5w7n47"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31895.jpg",
-   "thumb_w": 640,
-   "thumb_h": 316,
-   "listed": "2026-11-26",
-   "sections": [
-    "rl"
-   ],
-   "summary": {
-    "en": "Loupe is a video generation agent that retrieves and verifies textual and visual evidence to build evidence-grounded temporal prompts with reference images. Rubric-Based Credit scores intermediate search and planning steps, enabling RBC-SFT and render-free RBC-GRPO; it raises MiniMax-H3's overall score from 32.80 to 70.67.",
-    "zh": "Loupe 是一个知识密集型视频生成 agent，通过检索并核验文本与视觉证据来构建带参考图、基于证据的时序提示词；其 Rubric-Based Credit 按提示词的事实、视觉和时序要求为中间搜索与规划步骤打分，RBC-SFT 与 RBC-GRPO 据此训练且 RL 阶段无需渲染视频，使 MiniMax-H3 总体得分从 32.80 提升至 70.67。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "hf"
   },
   {
    "id": "2611.34509",
@@ -5000,6 +5000,56 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.29969",
+   "title": "CARE-3D: Reinforcement Learning for Evidence Grounded Agentic Reasoning in Situated 3D Scenes",
+   "authors": [
+    "Xiaoqian Hu",
+    "Ruihong Qiu",
+    "Yanran Tang",
+    "Sen Wang"
+   ],
+   "abstract": "Situated 3D reasoning requires embodied agents to interpret objects, scene geometry, and viewpoint dependent spatial relations. Existing methods learn grounded interactions from supervised traces, but largely imitate prescribed evidence acquisition patterns rather than optimizing the support that the returned evidence provides for the correct answer. Moreover, outcome rewards provide limited credit for intermediate tool choices and may leave infrequent tools underexplored. An effective agent should instead adaptively decide what to ground, which tool to invoke, and how to assess the utility of returned evidence. To this end, this paper presents CARE-3D, a reinforcement post-training framework for adaptive grounded reasoning. Supervised fine-tuning (SFT) on grounding instructions first establishes valid interactions, after which Group Relative Policy Optimization (GRPO) optimizes the agent while keeping the 3D grounding module frozen. CARE-3D combines Counterfactual Attribution of Returned Evidence for evidence sensitive credit assignment, and Group Coverage Sampling to preserve tool coverage. Experiments on MSQA and Beacon3D show consistent gains over SFT and GRPO using only answer and format rewards, especially in spatial reasoning and grounding answer coherence. Our code is available at \\href{https://github.com/xiaoqian-UQ/CARE-3D}{CARE-3D}.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-11-23T03:36:02Z",
+   "updated": "2026-11-23T03:36:02Z",
+   "comment": "",
+   "code_url": "https://github.com/xiaoqian-UQ/CARE-3D",
+   "tags": [
+    "reasoning",
+    "RL",
+    "3D",
+    "multimodal"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 0,
+   "ax_visits": 119,
+   "heat": 14.9,
+   "listed": "2026-11-26",
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/uq.edu.au.png",
+     "name": "University of Queensland",
+     "ror": "00rqy9422"
+    }
+   ],
+   "thumb": "data/thumbs/2611.29969.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "summary": {
+    "en": "CARE-3D combines SFT on grounding instructions with GRPO, counterfactual attribution of returned evidence, and group coverage sampling; it consistently outperforms answer-and-format-reward SFT and GRPO on MSQA and Beacon3D, especially in spatial reasoning and grounding coherence.",
+    "zh": "CARE-3D 先用 SFT 建立有效的 3D grounding 交互，再用 GRPO 微调 agent 并冻结 3D grounding 模块，结合返回证据的反事实归因与分组覆盖采样；在 MSQA 和 Beacon3D 上相比仅使用答案与格式奖励的 SFT 和 GRPO 稳定提升，尤其改善空间推理和 grounding 答案一致性。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "hf"
+  },
+  {
    "id": "2611.34067",
    "title": "When to Respond, Where to Ground: Streaming 3D Affordance Grounding",
    "authors": [
@@ -5115,56 +5165,6 @@
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.29969",
-   "title": "CARE-3D: Reinforcement Learning for Evidence Grounded Agentic Reasoning in Situated 3D Scenes",
-   "authors": [
-    "Xiaoqian Hu",
-    "Ruihong Qiu",
-    "Yanran Tang",
-    "Sen Wang"
-   ],
-   "abstract": "Situated 3D reasoning requires embodied agents to interpret objects, scene geometry, and viewpoint dependent spatial relations. Existing methods learn grounded interactions from supervised traces, but largely imitate prescribed evidence acquisition patterns rather than optimizing the support that the returned evidence provides for the correct answer. Moreover, outcome rewards provide limited credit for intermediate tool choices and may leave infrequent tools underexplored. An effective agent should instead adaptively decide what to ground, which tool to invoke, and how to assess the utility of returned evidence. To this end, this paper presents CARE-3D, a reinforcement post-training framework for adaptive grounded reasoning. Supervised fine-tuning (SFT) on grounding instructions first establishes valid interactions, after which Group Relative Policy Optimization (GRPO) optimizes the agent while keeping the 3D grounding module frozen. CARE-3D combines Counterfactual Attribution of Returned Evidence for evidence sensitive credit assignment, and Group Coverage Sampling to preserve tool coverage. Experiments on MSQA and Beacon3D show consistent gains over SFT and GRPO using only answer and format rewards, especially in spatial reasoning and grounding answer coherence. Our code is available at \\href{https://github.com/xiaoqian-UQ/CARE-3D}{CARE-3D}.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CV"
-   ],
-   "published": "2026-11-23T03:36:02Z",
-   "updated": "2026-11-23T03:36:02Z",
-   "comment": "",
-   "code_url": "https://github.com/xiaoqian-UQ/CARE-3D",
-   "tags": [
-    "reasoning",
-    "RL",
-    "3D",
-    "multimodal"
-   ],
-   "hf_upvotes": 3,
-   "ax_votes": 0,
-   "ax_visits": 119,
-   "heat": 14.9,
-   "listed": "2026-11-26",
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/uq.edu.au.png",
-     "name": "University of Queensland",
-     "ror": "00rqy9422"
-    }
-   ],
-   "thumb": "data/thumbs/2611.29969.jpg",
-   "thumb_w": 640,
-   "thumb_h": 240,
-   "summary": {
-    "en": "CARE-3D combines SFT on grounding instructions with GRPO, counterfactual attribution of returned evidence, and group coverage sampling; it consistently outperforms answer-and-format-reward SFT and GRPO on MSQA and Beacon3D, especially in spatial reasoning and grounding coherence.",
-    "zh": "CARE-3D 先用 SFT 建立有效的 3D grounding 交互，再用 GRPO 微调 agent 并冻结 3D grounding 模块，结合返回证据的反事实归因与分组覆盖采样；在 MSQA 和 Beacon3D 上相比仅使用答案与格式奖励的 SFT 和 GRPO 稳定提升，尤其改善空间推理和 grounding 答案一致性。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "hf"
   },
   {
    "id": "2611.33817",
