@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T09:27:19+00:00",
+ "updated_at": "2026-12-24T17:27:09+00:00",
  "newest": "2026-12-24",
  "periods": {
   "7": {
@@ -36,8 +36,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8668,
-     "heat": 1177.8,
+     "ax_visits": 8674,
+     "heat": 1178.4,
      "sections": [
       "rl"
      ],
@@ -53,61 +53,6 @@
      "summary": {
       "en": "Skill2Env converts 3.4k web-crawled Agent Skills into 8k executable terminal environments with tests and rubrics; 150 steps of RL with a FlashREINFORCE variant raise Qwen-3.8 27B by 9.0 points on Terminal-Bench 2.1 and 7.1 on S2EBench.",
       "zh": "Skill2Env 将 3.4k 个网页爬取的 Agent Skills 转成 8k 个带程序化测试与行为准则的可执行终端环境，用 FlashREINFORCE 变体对 Qwen-3.8 27B 进行仅 150 步 RL 训练，在 Terminal-Bench 2.1 上提升 9.0 个百分点、私有 S2EBench 上提升 7.1 个百分点。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.27713",
-     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
-     "authors": [
-      "Jian Hu",
-      "Yifan Zhang",
-      "Binfeng Xu",
-      "Hao Zhang",
-      "Linglin Jing",
-      "Shaokun Zhang",
-      "Yunheng Zou",
-      "Huiying Li",
-      "Jan Kautz",
-      "Yi Dong"
-     ],
-     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-12-17T01:09:35Z",
-     "updated": "2026-12-18T22:57:57Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "RL",
-      "LLM",
-      "reasoning",
-      "agents"
-     ],
-     "hf_upvotes": 16,
-     "ax_votes": 99,
-     "ax_visits": 2632,
-     "heat": 378.2,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2612.27713.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
-      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -172,9 +117,9 @@
       "pretraining"
      ],
      "hf_upvotes": 36,
-     "ax_votes": 126,
-     "ax_visits": 2084,
-     "heat": 370.4,
+     "ax_votes": 235,
+     "ax_visits": 2313,
+     "heat": 502.3,
      "sections": [
       "rl"
      ],
@@ -191,6 +136,61 @@
      "summary": {
       "en": "INTELLECT-4, a 284B-parameter MoE post-trained from DeepSeek-V4-Flash-Base with async RL and the prime-agent harness, runs natively as a recursive language model, beats DeepSeek-V4-Flash-0731 on 13 of 14 agentic benchmarks, and ranks first among six open-weight models.",
       "zh": "INTELLECT-4 是在 DeepSeek-V4-Flash-Base 上后训练出的 284B 参数 MoE 模型，采用 prime-rl、verifiers、prime-agent 统一栈进行异步 RL 训练，可直接作为递归语言模型运行，在 14 个 agentic 基准中 13 个超过 DeepSeek-V4-Flash-0731 并位居六个开源模型首位。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.27713",
+     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+     "authors": [
+      "Jian Hu",
+      "Yifan Zhang",
+      "Binfeng Xu",
+      "Hao Zhang",
+      "Linglin Jing",
+      "Shaokun Zhang",
+      "Yunheng Zou",
+      "Huiying Li",
+      "Jan Kautz",
+      "Yi Dong"
+     ],
+     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-17T01:09:35Z",
+     "updated": "2026-12-18T22:57:57Z",
+     "comment": "",
+     "listed": "2026-12-18",
+     "listed_by": "hf",
+     "tags": [
+      "RL",
+      "LLM",
+      "reasoning",
+      "agents"
+     ],
+     "hf_upvotes": 16,
+     "ax_votes": 102,
+     "ax_visits": 2651,
+     "heat": 383.1,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.27713.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
+      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -231,9 +231,9 @@
       "multimodal"
      ],
      "hf_upvotes": 51,
-     "ax_votes": 103,
-     "ax_visits": 2029,
-     "heat": 356.9,
+     "ax_votes": 106,
+     "ax_visits": 2036,
+     "heat": 360.6,
      "sections": [],
      "orgs": [
       {
@@ -293,9 +293,9 @@
       "code"
      ],
      "hf_upvotes": 203,
-     "ax_votes": 36,
-     "ax_visits": 342,
-     "heat": 273.2,
+     "ax_votes": 37,
+     "ax_visits": 370,
+     "heat": 277.0,
      "sections": [],
      "orgs": [
       {
@@ -353,9 +353,9 @@
       "diffusion",
       "world model"
      ],
-     "ax_votes": 59,
-     "ax_visits": 1582,
-     "heat": 217.2,
+     "ax_votes": 78,
+     "ax_visits": 1736,
+     "heat": 251.6,
      "sections": [],
      "orgs": [
       {
@@ -417,9 +417,9 @@
       "robotics",
       "manipulation"
      ],
-     "ax_votes": 76,
-     "ax_visits": 1064,
-     "heat": 204.4,
+     "ax_votes": 79,
+     "ax_visits": 1077,
+     "heat": 208.7,
      "sections": [
       "rl"
      ],
@@ -513,9 +513,9 @@
       "robotics",
       "world model"
      ],
-     "ax_votes": 51,
-     "ax_visits": 534,
-     "heat": 193.4,
+     "ax_votes": 52,
+     "ax_visits": 540,
+     "heat": 195.0,
      "sections": [],
      "orgs": [
       {
@@ -598,8 +598,8 @@
      ],
      "hf_upvotes": 36,
      "ax_votes": 49,
-     "ax_visits": 524,
-     "heat": 137.4,
+     "ax_visits": 527,
+     "heat": 137.7,
      "sections": [],
      "orgs": [
       {
@@ -613,6 +613,187 @@
      "summary": {
       "en": "Web2LongTraj mines 317M web records into 1.15M audited trajectories, expands them to 10.6B tokens via AnchorStretch and ArtifactStitch, and mid-trains Olmo-3 models for averaged gains of 4.7–9.9 points on agent benchmarks.",
       "zh": "Web2LongTraj 从 3.17 亿条网页记录中筛出 115 万条审计轨迹，并用 AnchorStretch 与 ArtifactStitch 扩充至 106 亿 token；对 Olmo-3-7B/32B 做 mid-training 后，在工具调用、长程记忆与代码基准上平均提升 4.7–9.9 分。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.39766",
+     "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+     "authors": [
+      "Yuxuan Zhang",
+      "Yiwen Xie",
+      "Haoxiang Cao",
+      "Shaoyong Li",
+      "Hao Zhang",
+      "Dingjie Song",
+      "Junwen Miao",
+      "Tianlin Qu",
+      "Xinyang Bai",
+      "Yuxuan Wu",
+      "Jiarong Liang",
+      "Songcheng Cai",
+      "Qiulin Shang",
+      "Qiqi Lin",
+      "Rui-Jie Zhu",
+      "Cong Wei",
+      "Ruoxi Ning",
+      "Ziyang Wu",
+      "Yubo Wang",
+      "Cheng Luo",
+      "Haowen Xue",
+      "Yanfu Chen",
+      "Yulin Qiu",
+      "Liya Zhu",
+      "Zonglin Wu",
+      "Yipeng Zhu",
+      "Xinrui Qin",
+      "Xiangchao Chen",
+      "Zelin Zhao",
+      "Zining Huang",
+      "Yueyang Wang",
+      "Zehao Jin",
+      "Wenlong Deng",
+      "Jingyuan Zhang",
+      "Mingyang Gao",
+      "Jingzhe Ding",
+      "Xingwei Qu",
+      "Jiajun Shi",
+      "Keming Wu",
+      "Ziyan Jiang",
+      "Weicheng Gu",
+      "Xian Wu",
+      "Xueguang Ma",
+      "Wentao Ma",
+      "Yi Lu",
+      "Yuyu Zhang",
+      "Jimmy Lin",
+      "Haodong Duan",
+      "Rui Meng",
+      "Ge Zhang",
+      "Dongfu Jiang",
+      "Wenhu Chen",
+      "Ping Nie",
+      "Shen Yan",
+      "Kelsey R. Allen"
+     ],
+     "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL",
+      "cs.SE"
+     ],
+     "published": "2026-12-23T18:59:41Z",
+     "updated": "2026-12-23T18:59:41Z",
+     "comment": "Project page: https://website-bench.com/",
+     "listed": "2026-12-24",
+     "listed_by": "hf",
+     "tags": [
+      "agents",
+      "benchmark",
+      "code"
+     ],
+     "hf_upvotes": 134,
+     "ax_votes": 1,
+     "ax_visits": 18,
+     "heat": 136.8,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/ubc.ca.png",
+       "name": "University of British Columbia",
+       "ror": "03rmrcq20"
+      },
+      {
+       "name": "Vector Institute",
+       "ror": "03kqdja62"
+      },
+      {
+       "name": "Canada CIFAR AI Chair"
+      },
+      {
+       "logo": "data/logos/cmu.edu.png",
+       "name": "Carnegie Mellon University",
+       "ror": "05x2bcf33"
+      },
+      {
+       "logo": "data/logos/berkeley.edu.png",
+       "name": "University of California, Berkeley",
+       "ror": "01an7q238"
+      },
+      {
+       "logo": "data/logos/uwaterloo.ca.png",
+       "name": "University of Waterloo",
+       "ror": "01aff2v68"
+      },
+      {
+       "logo": "data/logos/caltech.edu.png",
+       "name": "Caltech",
+       "ror": "05dxps055"
+      },
+      {
+       "logo": "data/logos/ox.ac.uk.png",
+       "name": "University of Oxford",
+       "ror": "052gg0110"
+      }
+     ],
+     "thumb": "data/thumbs/2612.39766.jpg",
+     "thumb_w": 640,
+     "thumb_h": 425,
+     "summary": {
+      "en": "WebsiteBench tasks agents with rebuilding 70 full-stack websites via browser exploration; hidden tests show frontier models pass only 7.3%–26.1%, failing 89.7% of stateful workflows.",
+      "zh": "WebsiteBench 构建 70 个全栈网站任务，让 AI 代理通过浏览器探索重建离线网站，46,916 个隐藏测试显示八个前沿模型总通过率仅 7.3%–26.1%，交互工作流失败率达 89.7%。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.37536",
+     "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+     "authors": [
+      "Heng You",
+      "Jinyi Liu",
+      "Haoran Li",
+      "Yuanliang Zhu",
+      "Hao Wei",
+      "Xiaoyong Chen",
+      "Qiyu Wu",
+      "Dong Li",
+      "Yan Zheng",
+      "Jianye Hao"
+     ],
+     "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-22T17:26:59Z",
+     "updated": "2026-12-22T17:26:59Z",
+     "comment": "MemoraX-Text-Writer-1.0 (MemoraX W1) Technical Report. 28 pages, 6 figures, 4 tables. Project page: https://www.memoraxai.com/",
+     "listed": "2026-12-23",
+     "listed_by": "arxiv",
+     "tags": [
+      "agents",
+      "LLM",
+      "RL",
+      "efficiency"
+     ],
+     "ax_votes": 1,
+     "ax_visits": 45,
+     "heat": 130.5,
+     "sections": [
+      "rl"
+     ],
+     "hf_upvotes": 125,
+     "orgs": [
+      {
+       "name": "MemoraX AI"
+      }
+     ],
+     "thumb": "data/thumbs/2612.37536.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "MemoraX W1, built on Qwen3.5-9B with SFT and two-stage RL, trains dedicated memory writers; its Efficient Writer cuts serialized memory tokens by 52.1% versus Quality Writer while offline QA drops 3.13 points.",
+      "zh": "MemoraX W1 基于 Qwen3.5-9B 训练专用记忆写入模型，经 SFT 与两阶段 RL 侧重回答质量与输出长度，Efficient Writer 相比 Quality Writer 序列化记忆 token 减少 52.1%，离线 QA 均分下降 3.13。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -657,8 +838,8 @@
      ],
      "hf_upvotes": 61,
      "ax_votes": 27,
-     "ax_visits": 319,
-     "heat": 119.9,
+     "ax_visits": 322,
+     "heat": 120.2,
      "sections": [
       "rl"
      ],
@@ -673,6 +854,106 @@
      "summary": {
       "en": "WorldAtlas is a unified world-generation benchmark of 5,000 specifications, 960 memory inputs and 4,961 reference videos, evaluated across 44 models; results show visual fidelity often conflicts with spatiotemporal consistency and controllability.",
       "zh": "WorldAtlas 构建统一的世界生成基准，包含 5000 条图像条件世界规格、960 条时长相关记忆输入和 4961 条参考视频，通过共享 next-state 协议跨范式评估 44 个模型变体。结果显示视觉逼真度与时空一致性、可控性常相互矛盾，19 个模型中 18 个在 30s 到 60s 时严格动作准确率下降。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.33656",
+     "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+     "authors": [
+      "Maria Ivanova",
+      "Vitaly Kadulin",
+      "Dmitrii Babaev"
+     ],
+     "abstract": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured performance. In a six-benchmark audit of 11{,}861 sampled query-code pairs, between 58.9% and 92.6% of candidates marked as relevant by GPT-5.4 are absent from the original positive labels. To address this evaluation inconsistency, we adopt a unified protocol in which a single LLM judge re-annotates the top-10 retrieved candidates for every model under a fixed prompt, replacing heterogeneous annotation protocols with a consistent semantic standard. Applying a related idea at training time, we use a smaller LLM-supervised reranker to construct MegaCode, the largest semantically curated dataset for code search to date, with 193M positive (text, code) pairs, roughly an order of magnitude larger than prior curated corpora, and train a family of embedding models on it at four scales (0.5B-7B) with contrastive learning. Under the unified LLM-judged protocol, our fine-tuned 0.5B model achieves a higher average MRR@10 than the evaluated prior open code-retrieval embeddings with up to 8B parameters, while the fine-tuned 7B model outperforms the strongest baseline by 4.6 points.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI",
+      "cs.SE"
+     ],
+     "published": "2026-12-20T20:59:06Z",
+     "updated": "2026-12-20T20:59:06Z",
+     "comment": "NeurIPS 2026 Evaluations and Datasets Track",
+     "listed": "2026-12-22",
+     "listed_by": "hf",
+     "tags": [
+      "code",
+      "retrieval",
+      "LLM",
+      "benchmark"
+     ],
+     "hf_upvotes": 115,
+     "ax_votes": 0,
+     "ax_visits": 19,
+     "heat": 116.9,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "YSDA"
+      },
+      {
+       "logo": "data/logos/rai-inst.com.png",
+       "name": "Applied AI Institute",
+       "ror": "00kqcs728"
+      },
+      {
+       "name": "GigaCode Research Center"
+      }
+     ],
+     "thumb": "data/thumbs/2612.33656.jpg",
+     "thumb_w": 346,
+     "thumb_h": 440,
+     "summary": {
+      "en": "Auditing six code retrieval benchmarks found 58.9%–92.6% of GPT-5.4-judged relevant candidates mislabeled; using a unified LLM-judge protocol and the 193M-pair MegaCode dataset, a 0.5B model beats 8B open baselines and the 7B model surpasses the strongest baseline by 4.6 points.",
+      "zh": "六基准审计发现 58.9%–92.6% 的 GPT-5.4 判定相关候选未被标为正例；用统一 LLM 评审协议重标并构建 193M 正例的 MegaCode 数据集，0.5B 微调模型平均 MRR@10 超过 8B 开源模型，7B 比最强基线高 4.6 点。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.35593",
+     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+     "authors": [
+      "Chang Nie",
+      "Xiaoyu Liu",
+      "Yuhao Ji",
+      "Shaoqi Dong",
+      "Yuxuan Du",
+      "Chaoyou Fu"
+     ],
+     "abstract": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-21T18:59:32Z",
+     "updated": "2026-12-21T18:59:32Z",
+     "comment": "Project Page: https://github.com/MiG-NJU/MiniSkydive",
+     "code_url": "https://github.com/MiG-NJU/MiniSkydive",
+     "listed": "2026-12-23",
+     "listed_by": "hf",
+     "tags": [
+      "agents",
+      "multimodal",
+      "efficiency",
+      "reasoning"
+     ],
+     "hf_upvotes": 91,
+     "ax_votes": 9,
+     "ax_visits": 88,
+     "heat": 108.8,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Nanjing University",
+       "ror": "01rxvg760"
+      }
+     ],
+     "thumb": "data/thumbs/2612.35593.jpg",
+     "thumb_w": 640,
+     "thumb_h": 333,
+     "summary": {
+      "en": "MiniSkydive is a training-free full-duplex agent that decouples perception from execution, unifies fast and slow reasoning, and uses rolling context with on-demand recall. On OSWorld-Verified it matches deliberative CUAs with 18.4% fewer steps, and surpasses baselines on Skydive-Arena and OmniInteract.",
+      "zh": "MiniSkydive 是一个无需训练的全双工 agent：它把连续视听感知与动作执行解耦，并在共享上下文中统一快速执行与慢速推理，再配合滚动上下文与按需召回原始交互历史。在 OSWorld-Verified 上，它以少 18.4% 的步数追平深思型 CUA，比实时 CUA Freefall 高 28.1%；在 Skydive-Arena 上，其归一化得分比 Open-Skydive 高 22.6%；在 OmniInteract 的 Global IA-QTF1 上，它领先所有全双工与全模态基线至少 12.9%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -710,8 +991,8 @@
      ],
      "hf_upvotes": 86,
      "ax_votes": 7,
-     "ax_visits": 108,
-     "heat": 103.8,
+     "ax_visits": 110,
+     "heat": 104.0,
      "sections": [],
      "orgs": [
       {
@@ -791,8 +1072,8 @@
       "VLM"
      ],
      "ax_votes": 0,
-     "ax_visits": 136,
-     "heat": 103.6,
+     "ax_visits": 138,
+     "heat": 103.8,
      "sections": [
       "rl"
      ],
@@ -842,106 +1123,6 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.35593",
-     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-     "authors": [
-      "Chang Nie",
-      "Xiaoyu Liu",
-      "Yuhao Ji",
-      "Shaoqi Dong",
-      "Yuxuan Du",
-      "Chaoyou Fu"
-     ],
-     "abstract": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL"
-     ],
-     "published": "2026-12-21T18:59:32Z",
-     "updated": "2026-12-21T18:59:32Z",
-     "comment": "Project Page: https://github.com/MiG-NJU/MiniSkydive",
-     "code_url": "https://github.com/MiG-NJU/MiniSkydive",
-     "listed": "2026-12-23",
-     "listed_by": "hf",
-     "tags": [
-      "agents",
-      "multimodal",
-      "efficiency",
-      "reasoning"
-     ],
-     "hf_upvotes": 90,
-     "ax_votes": 5,
-     "ax_visits": 78,
-     "heat": 102.8,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Nanjing University",
-       "ror": "01rxvg760"
-      }
-     ],
-     "thumb": "data/thumbs/2612.35593.jpg",
-     "thumb_w": 640,
-     "thumb_h": 333,
-     "summary": {
-      "en": "MiniSkydive is a training-free full-duplex agent that decouples perception from execution, unifies fast and slow reasoning, and uses rolling context with on-demand recall. On OSWorld-Verified it matches deliberative CUAs with 18.4% fewer steps, and surpasses baselines on Skydive-Arena and OmniInteract.",
-      "zh": "MiniSkydive 是一个无需训练的全双工 agent：它把连续视听感知与动作执行解耦，并在共享上下文中统一快速执行与慢速推理，再配合滚动上下文与按需召回原始交互历史。在 OSWorld-Verified 上，它以少 18.4% 的步数追平深思型 CUA，比实时 CUA Freefall 高 28.1%；在 Skydive-Arena 上，其归一化得分比 Open-Skydive 高 22.6%；在 OmniInteract 的 Global IA-QTF1 上，它领先所有全双工与全模态基线至少 12.9%。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.33656",
-     "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-     "authors": [
-      "Maria Ivanova",
-      "Vitaly Kadulin",
-      "Dmitrii Babaev"
-     ],
-     "abstract": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured performance. In a six-benchmark audit of 11{,}861 sampled query-code pairs, between 58.9% and 92.6% of candidates marked as relevant by GPT-5.4 are absent from the original positive labels. To address this evaluation inconsistency, we adopt a unified protocol in which a single LLM judge re-annotates the top-10 retrieved candidates for every model under a fixed prompt, replacing heterogeneous annotation protocols with a consistent semantic standard. Applying a related idea at training time, we use a smaller LLM-supervised reranker to construct MegaCode, the largest semantically curated dataset for code search to date, with 193M positive (text, code) pairs, roughly an order of magnitude larger than prior curated corpora, and train a family of embedding models on it at four scales (0.5B-7B) with contrastive learning. Under the unified LLM-judged protocol, our fine-tuned 0.5B model achieves a higher average MRR@10 than the evaluated prior open code-retrieval embeddings with up to 8B parameters, while the fine-tuned 7B model outperforms the strongest baseline by 4.6 points.",
-     "primary": "cs.AI",
-     "categories": [
-      "cs.AI",
-      "cs.SE"
-     ],
-     "published": "2026-12-20T20:59:06Z",
-     "updated": "2026-12-20T20:59:06Z",
-     "comment": "NeurIPS 2026 Evaluations and Datasets Track",
-     "listed": "2026-12-22",
-     "listed_by": "hf",
-     "tags": [
-      "code",
-      "retrieval",
-      "LLM",
-      "benchmark"
-     ],
-     "hf_upvotes": 101,
-     "ax_votes": 0,
-     "ax_visits": 18,
-     "heat": 102.8,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "YSDA"
-      },
-      {
-       "logo": "data/logos/rai-inst.com.png",
-       "name": "Applied AI Institute",
-       "ror": "00kqcs728"
-      },
-      {
-       "name": "GigaCode Research Center"
-      }
-     ],
-     "thumb": "data/thumbs/2612.33656.jpg",
-     "thumb_w": 346,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Auditing six code retrieval benchmarks found 58.9%–92.6% of GPT-5.4-judged relevant candidates mislabeled; using a unified LLM-judge protocol and the 193M-pair MegaCode dataset, a 0.5B model beats 8B open baselines and the 7B model surpasses the strongest baseline by 4.6 points.",
-      "zh": "六基准审计发现 58.9%–92.6% 的 GPT-5.4 判定相关候选未被标为正例；用统一 LLM 评审协议重标并构建 193M 正例的 MegaCode 数据集，0.5B 微调模型平均 MRR@10 超过 8B 开源模型，7B 比最强基线高 4.6 点。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
      "id": "2612.36899",
      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
      "authors": [
@@ -977,10 +1158,10 @@
       "LLM",
       "multimodal"
      ],
-     "hf_upvotes": 98,
-     "ax_votes": 0,
-     "ax_visits": 23,
-     "heat": 100.3,
+     "hf_upvotes": 100,
+     "ax_votes": 1,
+     "ax_visits": 24,
+     "heat": 103.4,
      "sections": [],
      "orgs": [
       {
@@ -1022,9 +1203,9 @@
       "agents",
       "manipulation"
      ],
-     "ax_votes": 3,
-     "ax_visits": 142,
-     "heat": 96.2,
+     "ax_votes": 4,
+     "ax_visits": 158,
+     "heat": 98.8,
      "sections": [],
      "hf_upvotes": 79,
      "orgs": [
@@ -1051,56 +1232,57 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.37536",
-     "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+     "id": "2612.37079",
+     "title": "Parallelizing Flows for One-Pass Action Generation",
      "authors": [
-      "Heng You",
-      "Jinyi Liu",
-      "Haoran Li",
-      "Yuanliang Zhu",
-      "Hao Wei",
-      "Xiaoyong Chen",
-      "Qiyu Wu",
-      "Dong Li",
-      "Yan Zheng",
-      "Jianye Hao"
+      "Kangye Ji",
+      "Yanze Zou",
+      "Hanyun Cui",
+      "Zhijian Fang",
+      "Yuzhi Huang",
+      "Jingyan Jiang",
+      "Chenglei Wu",
+      "Yuan Meng",
+      "Zhi Wang"
      ],
-     "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
-     "primary": "cs.AI",
+     "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30$\\times$ end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+     "primary": "cs.RO",
      "categories": [
-      "cs.AI"
+      "cs.RO"
      ],
-     "published": "2026-12-22T17:26:59Z",
-     "updated": "2026-12-22T17:26:59Z",
-     "comment": "MemoraX-Text-Writer-1.0 (MemoraX W1) Technical Report. 28 pages, 6 figures, 4 tables. Project page: https://www.memoraxai.com/",
+     "published": "2026-12-22T13:51:49Z",
+     "updated": "2026-12-22T13:51:49Z",
+     "comment": "",
      "listed": "2026-12-23",
      "listed_by": "arxiv",
      "tags": [
-      "agents",
-      "LLM",
-      "RL",
-      "efficiency"
+      "robotics",
+      "efficiency",
+      "diffusion",
+      "VLA"
      ],
-     "ax_votes": 0,
-     "ax_visits": 34,
-     "heat": 91.4,
-     "sections": [
-      "rl"
-     ],
-     "hf_upvotes": 88,
+     "ax_votes": 2,
+     "ax_visits": 57,
+     "heat": 98.7,
+     "sections": [],
      "orgs": [
       {
-       "name": "MemoraX AI"
+       "name": "Tsinghua University",
+       "ror": "03cve4549"
+      },
+      {
+       "name": "Velabot AI"
       }
      ],
-     "thumb": "data/thumbs/2612.37536.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
+     "thumb": "data/thumbs/2612.37079.jpg",
+     "thumb_w": 640,
+     "thumb_h": 342,
      "summary": {
-      "en": "MemoraX W1, built on Qwen3.5-9B with SFT and two-stage RL, trains dedicated memory writers; its Efficient Writer cuts serialized memory tokens by 52.1% versus Quality Writer while offline QA drops 3.13 points.",
-      "zh": "MemoraX W1 基于 Qwen3.5-9B 训练专用记忆写入模型，经 SFT 与两阶段 RL 侧重回答质量与输出长度，Efficient Writer 相比 Quality Writer 序列化记忆 token 减少 52.1%，离线 QA 均分下降 3.13。"
+      "en": "OneFlow amortizes sequential denoising across replanning steps, generating staggered action chunks in one forward pass; it matches or beats multi-step policies on RoboTwin, SimplerEnv and RoboMimic, with up to 30x speedup and 9.77 ms latency for GR00T N1.7.",
+      "zh": "OneFlow 将流式去噪摊到重规划步上，用单次前向并行生成多个噪声水平错开的动作块，在 RoboTwin、SimplerEnv、RoboMimic 上匹配或超越多步性能，端到端提速达 30 倍，GR00T N1.7 延迟降至 9.77 ms。"
      },
-     "summary_source": "deepseek-flash"
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 91
     },
     {
      "id": "2612.29072",
@@ -1130,8 +1312,8 @@
      ],
      "hf_upvotes": 50,
      "ax_votes": 16,
-     "ax_visits": 244,
-     "heat": 90.4,
+     "ax_visits": 256,
+     "heat": 91.6,
      "sections": [
       "rl"
      ],
@@ -1147,152 +1329,6 @@
      "summary": {
       "en": "PEAR-Go post-trains robot-use agents with atomic-task training, a thinking-allowance reward and action-aware context dropping, cutting LIBERO training cost over 80% and inference tokens 78% while raising success from 73.4% to 76.5%.",
       "zh": "PEAR-Go 用 Atomic-Task Training、Thinking Allowance Reward 与 Action-aware Context Dropping 后训练机器人使用代理，在 LIBERO 上训练成本降超 80%、推理 token 降 78%、成功率从 73.4% 升至 76.5%，RoboLab 零样本成功率从 20.4% 升至 26.8%。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.29160",
-     "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
-     "authors": [
-      "Zhixuan Liu",
-      "Ziyue Xu",
-      "Yixing Zhang",
-      "Zhuoyu Wu",
-      "Yufan Deng",
-      "Ruiyang Si",
-      "Kewei Zhang",
-      "Zhen Dong",
-      "Yuqi Su",
-      "Daquan Zhou"
-     ],
-     "abstract": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1$\\times$ and 16$\\times$ larger than prior local systems, respectively. It achieves up to 15$\\times$ faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3$\\times$. These results show that large-scale personal AI can run locally while users retain control of their data.",
-     "primary": "cs.AI",
-     "categories": [
-      "cs.AI"
-     ],
-     "published": "2026-12-17T17:08:15Z",
-     "updated": "2026-12-17T17:08:15Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "agents",
-      "retrieval"
-     ],
-     "hf_upvotes": 72,
-     "ax_votes": 8,
-     "ax_visits": 100,
-     "heat": 90.0,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/pku.edu.cn.png",
-       "name": "Peking University",
-       "ror": "02v51f717"
-      },
-      {
-       "logo": "data/logos/monash.edu.png",
-       "name": "Monash University",
-       "ror": "02bfwt286"
-      },
-      {
-       "name": "UC Santa Barbara",
-       "ror": "02t274463"
-      }
-     ],
-     "thumb": "data/thumbs/2612.29160.jpg",
-     "thumb_w": 640,
-     "thumb_h": 226,
-     "summary": {
-      "en": "ESPA combines hierarchical expert caching (LUMI), incremental context reuse, and FusedSearch to run 1.6T-parameter models on a 24 GB laptop and 748B models on 12 GB phones, decoding up to 15x faster than oMLX.",
-      "zh": "ESPA 通过 LUMI 分层专家缓存、Log-Structured Context 增量复用与 FusedSearch 合并检索，在 24 GB GPU 笔记本上运行 1.6T 参数模型、12 GB 手机上运行 748B 模型，解码较 oMLX 快 15 倍，首 token 延迟从 3 s 降至 0.1 s 以下。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.29132",
-     "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
-     "authors": [
-      "Yilong Xu",
-      "Zilin Wang",
-      "Hangyu Ran",
-      "Shuangjie Fan",
-      "Zhuang Yu",
-      "Minrui Xu",
-      "Jiaqi Yuan",
-      "Haochen Tan",
-      "Zhong-Zhi Li",
-      "Chang Shu",
-      "Zihao Zhou",
-      "Xiao Liang",
-      "Shiyu Ni",
-      "Jingzhe Zhu",
-      "Shijie Zhang",
-      "Qingqing Sun",
-      "Yinhong Liu",
-      "Zhijiang Guo"
-     ],
-     "abstract": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver, gains are hard to attribute when system states, tasks, and budgets vary, and feedback consumed during optimization can mask poor generalization. We introduce Recurva, an infrastructure for designing, executing, debugging, and auditing RSI algorithms. At its core is an algorithm-independent nested-loops protocol: each layer encapsulates a self-contained self-improvement loop, while an outer layer optimizes the improvement mechanism beneath it and evaluates each candidate by executing that inner loop. Recurva realizes this protocol through modular loop layers that separate method-visible feedback (X) from sealed held-out evaluation (Y), paired with cross-layer nesting policies, hierarchical resource accounting, immutable snapshots, and persistent event logs. As a case study, we instantiate Harness$^2$, a two-layer harness-improvement algorithm, on Recurva: it raises the reproduction rate on CyberGym from 28.47% to 42.87%, yet yields no significant gain on Harvey LAB, where objective online feedback is absent and baseline headroom is scarce. A/B testing a held-out retention rule reveals that the filtering threshold falls within measurement noise and inner-loop updates overfit visible feedback without generalizing to held-out tasks, illustrating how Recurva turns RSI from an implicit aspiration into an explicit, diagnosable experiment. Recurva will be open-sourced to support systematic and transparent RSI research.",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL"
-     ],
-     "published": "2026-12-17T16:56:37Z",
-     "updated": "2026-12-19T07:14:16Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "LLM",
-      "agents",
-      "benchmark",
-      "efficiency"
-     ],
-     "hf_upvotes": 64,
-     "ax_votes": 12,
-     "ax_visits": 137,
-     "heat": 89.7,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/hkust.edu.hk.png",
-       "name": "HKUST",
-       "ror": "00q4vv597"
-      },
-      {
-       "logo": "data/logos/cityu.edu.hk.png",
-       "name": "City University of Hong Kong",
-       "ror": "03q8dnn23"
-      },
-      {
-       "logo": "data/logos/cas.cn.png",
-       "name": "Chinese Academy of Sciences",
-       "ror": "034t30j35"
-      },
-      {
-       "name": "University of Cambridge",
-       "ror": "013meh722"
-      },
-      {
-       "logo": "data/logos/liverpool.ac.uk.png",
-       "name": "University of Liverpool",
-       "ror": "04xs57h96"
-      },
-      {
-       "name": "UCLA"
-      },
-      {
-       "name": "Ant International"
-      }
-     ],
-     "thumb": "data/thumbs/2612.29132.jpg",
-     "thumb_w": 640,
-     "thumb_h": 215,
-     "summary": {
-      "en": "Recurva is an algorithm-independent nested-loops infrastructure that separates visible feedback from sealed held-out evaluation to audit recursive self-improvement; its Harness^2 layer raises CyberGym reproduction rate from 28.47% to 42.87% but adds no significant gain on Harvey LAB.",
-      "zh": "Recurva 提出一种与算法无关的嵌套循环协议，将各层自改进循环与外层机制优化解耦，并通过 X/Y 反馈隔离、跨层嵌套与资源核算支持 RSI 设计审计；其 Harness^2 使 CyberGym 复现率从 28.47% 升至 42.87%，而 Harvey LAB 无显著提升。"
      },
      "summary_source": "deepseek-flash"
     }
@@ -1328,9 +1364,9 @@
       "LLM",
       "efficiency"
      ],
-     "ax_votes": 628,
+     "ax_votes": 629,
      "ax_visits": 12773,
-     "heat": 1905.3,
+     "heat": 1906.3,
      "sections": [],
      "orgs": [
       {
@@ -1900,8 +1936,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8668,
-     "heat": 1177.8,
+     "ax_visits": 8674,
+     "heat": 1178.4,
      "sections": [
       "rl"
      ],
@@ -2113,9 +2149,9 @@
       "LLM",
       "pretraining"
      ],
-     "ax_votes": 382,
+     "ax_votes": 383,
      "ax_visits": 3860,
-     "heat": 768.0,
+     "heat": 769.0,
      "sections": [
       "rl"
      ],
@@ -2183,8 +2219,8 @@
      ],
      "hf_upvotes": 5,
      "ax_votes": 147,
-     "ax_visits": 6083,
-     "heat": 760.3,
+     "ax_visits": 6103,
+     "heat": 762.3,
      "sections": [],
      "orgs": [
       {
@@ -2637,9 +2673,9 @@
       "efficiency"
      ],
      "hf_upvotes": 5,
-     "ax_votes": 201,
-     "ax_visits": 2926,
-     "heat": 498.6,
+     "ax_votes": 218,
+     "ax_visits": 2960,
+     "heat": 519.0,
      "sections": [],
      "orgs": [
       {
@@ -2659,6 +2695,89 @@
      "summary": {
       "en": "Pretrained looped LMs refine existing next-token predictions rather than perform reasoning steps: later loops raise probability for 42%–68% of tokens and replace only 3%–22%; accuracy saturates near default loops, and early-loop speculative decoding and cross-loop KV sharing improve efficiency.",
       "zh": "分析预训练循环语言模型发现循环与推理步骤并非一一对应：后续循环在42%–68%的token上提高已有预测概率，仅3%–22%替换；推理准确率在默认循环数附近饱和，CoT比加循环更有效，早期循环可用于投机解码和KV共享。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.35428",
+     "title": "INTELLECT-4: Technical Report",
+     "authors": [
+      "Prime Intellect",
+      ":",
+      "Konstantin Dunas",
+      "Mika Senghaas",
+      "Daniel Auras",
+      "Xuan-Phi Nguyen",
+      "Fares Obeid",
+      "Garrett Goon",
+      "Florian Brand",
+      "Seth Karten",
+      "Sebastian Müller",
+      "Elie Bakouch",
+      "Mario Sieg",
+      "Alex Zhang",
+      "Radhika Gaonkar",
+      "Eli Gottlieb",
+      "Kyle Wong",
+      "Parker Pettit",
+      "Anirudh Ravichandran",
+      "Brendan Rappazzo",
+      "Ilija Lichkovski",
+      "Hubert Pyskło",
+      "Christian Reetz",
+      "Will Brown",
+      "Damian Barabonkov",
+      "Stu Cao",
+      "Andrew Kirillov",
+      "Simon Kirsten",
+      "Aiman Ismail",
+      "Sai Krishna",
+      "Scott Cabrinha",
+      "Minh Hoang",
+      "Kevin Thomas",
+      "Chi McIsaac",
+      "Jannik Straube",
+      "Johannes Hagemann",
+      "Vincent Weisser",
+      "Sami Jaghouar"
+     ],
+     "abstract": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-12-21T18:33:03Z",
+     "updated": "2026-12-22T18:56:49Z",
+     "comment": "53 pages, 24 figures, 12 tables. Model weights: https://huggingface.co/PrimeIntellect/INTELLECT-4",
+     "listed": "2026-12-22",
+     "listed_by": "hf",
+     "tags": [
+      "LLM",
+      "agents",
+      "RL",
+      "pretraining"
+     ],
+     "hf_upvotes": 36,
+     "ax_votes": 235,
+     "ax_visits": 2313,
+     "heat": 502.3,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/primeintellect.ai.png",
+       "name": "Prime Intellect",
+       "ror": "012vbss82"
+      }
+     ],
+     "thumb": "data/thumbs/2612.35428.jpg",
+     "thumb_w": 640,
+     "thumb_h": 407,
+     "summary": {
+      "en": "INTELLECT-4, a 284B-parameter MoE post-trained from DeepSeek-V4-Flash-Base with async RL and the prime-agent harness, runs natively as a recursive language model, beats DeepSeek-V4-Flash-0731 on 13 of 14 agentic benchmarks, and ranks first among six open-weight models.",
+      "zh": "INTELLECT-4 是在 DeepSeek-V4-Flash-Base 上后训练出的 284B 参数 MoE 模型，采用 prime-rl、verifiers、prime-agent 统一栈进行异步 RL 训练，可直接作为递归语言模型运行，在 14 个 agentic 基准中 13 个超过 DeepSeek-V4-Flash-0731 并位居六个开源模型首位。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -2751,7 +2870,7 @@
      ],
      "ax_votes": 231,
      "ax_visits": 2437,
-     "heat": 482.7,
+     "heat": 483.7,
      "sections": [],
      "orgs": [
       {
@@ -2770,7 +2889,7 @@
       "zh": "在700B参数的HySparse2 MoE模型上做循环深度：对22层自解码器块加二次前向，仅共享专家的expert-tied loop称为MiMiMo，仅增0.74%参数，验证与留出损失最低，在三个agentic基准上与增参38%的depth upcycling持平，通过率比非循环模型高8.5–20.9分且生成token少11%–36%。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 8
+     "hf_upvotes": 9
     },
     {
      "id": "2612.22573",
@@ -2810,8 +2929,8 @@
       "benchmark"
      ],
      "ax_votes": 46,
-     "ax_visits": 1297,
-     "heat": 462.7,
+     "ax_visits": 1306,
+     "heat": 465.6,
      "sections": [],
      "orgs": [
       {
@@ -2853,7 +2972,7 @@
       "zh": "360°-JEPA 让预训练视觉编码器仅凭潜在预测适配全景：沿对齐物理射线预测动量教师表征，单次遍历 85k 全景仅耗 1.5 GPU 小时，在 DINOv3-L 上深度精度提升超 10 点，并在六种容量上把旋转 mIoU 提至 54.49。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 287
+     "hf_upvotes": 289
     },
     {
      "id": "2612.19381",
@@ -2880,8 +2999,8 @@
       "interpretability"
      ],
      "ax_votes": 97,
-     "ax_visits": 3037,
-     "heat": 400.7,
+     "ax_visits": 3039,
+     "heat": 400.9,
      "sections": [],
      "orgs": [
       {
@@ -2896,54 +3015,6 @@
      "summary": {
       "en": "For a substrate-bonded atomic chain under undamped Newtonian dynamics and a bilinear potential, a supersonic steady crack faster than the rear stretched material's sound speed is proven, with speed limited by the stiff tip bonds, and all results machine-checked in Lean 4.",
       "zh": "对由双线性原子间势与无阻尼牛顿动力学支配、键合到基底的原子链，证明存在速度超过后方拉伸材料声速的稳态超音速裂纹，其速度由裂尖刚性键的声速限制；结论以 Lean 4 形式化定理库完成无未证步骤的机器验证。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.22806",
-     "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
-     "authors": [
-      "Juan Diego Toscano",
-      "Qile Jiang",
-      "George Em Karniadakis"
-     ],
-     "abstract": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as $10^{-11}$. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never observed, and reconstructs experimental flows, from the wake of a cylinder to the motion of cerebrospinal fluid in the brain of a living mouse. These results suggest that AI for the physical world should embed its equations rather than only describe them, combining the reliability of numerical solvers with the accessibility of written descriptions and measurements.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "math.NA",
-      "physics.comp-ph"
-     ],
-     "published": "2026-12-14T17:57:26Z",
-     "updated": "2026-12-14T17:57:26Z",
-     "comment": "",
-     "listed": "2026-12-15",
-     "listed_by": "arxiv",
-     "tags": [
-      "world model",
-      "theory",
-      "efficiency",
-      "benchmark"
-     ],
-     "ax_votes": 128,
-     "ax_visits": 2493,
-     "heat": 380.3,
-     "sections": [],
-     "hf_upvotes": 3,
-     "orgs": [
-      {
-       "logo": "data/logos/brown.edu.png",
-       "name": "Brown University",
-       "ror": "05gq02987"
-      }
-     ],
-     "thumb": "data/thumbs/2612.22806.jpg",
-     "thumb_w": 602,
-     "thumb_h": 440,
-     "summary": {
-      "en": "OLM, a PDE world model trained with JEPA, learns an operator latent space and pairs fast prediction with solver correction, cutting error from a few percent to 10^-11 across 30 equation families.",
-      "zh": "OLM 是 PDE 世界模型，用 JEPA 学习算子潜空间并联合经典求解器预测-校正，在 30 类方程上误差从数个百分点降至 10^-11。"
      },
      "summary_source": "deepseek-flash"
     }

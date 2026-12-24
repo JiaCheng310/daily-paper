@@ -41568,6 +41568,22 @@
   ],
   "v": "0c11df7a6ae8"
  },
+ "2612.30355": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [],
+  "summary": {
+   "en": "Native Sparse DeltaNet organizes recurrent memory into hardware-aligned 4 KiB pages; its 1.3B model lifts RULER accuracy from 20.9% to 53.0%, speeds training 5.9x, and cuts GPU memory up to 85%.",
+   "zh": "Native Sparse DeltaNet 将循环记忆组织为硬件对齐的 4 KiB 矩阵页并共享页内更新方向，配合只读预训练记忆与写时复制会话记忆；1.3B 模型在 RULER 上把准确率从 20.9% 提到 53.0%，PG19 困惑度降为 40.52，并把训练加速 5.9 倍、GPU 内存最高降低 85%。"
+  },
+  "tags": [
+   "LLM",
+   "efficiency",
+   "retrieval",
+   "pretraining"
+  ],
+  "v": "0c11df7a6ae8"
+ },
  "2612.30388": {
   "affils": true,
   "model": "deepseek-flash",
@@ -43623,6 +43639,31 @@
    "robotics",
    "VLA",
    "benchmark"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2612.34004": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "China",
+    "name": "Meituan"
+   },
+   {
+    "country": "China",
+    "name": "Beihang University"
+   }
+  ],
+  "summary": {
+   "en": "EmbodiGrade decomposes embodied generalization into 10 controlled dimensions and benchmarks 21 models across few-shot, zero-shot, and in-context learning tracks using 568 lab tasks and 50 real-world tasks, showing novel object positions and actions are hardest.",
+   "zh": "EmbodiGrade 将具身泛化分解为 10 个受控维度，构建含 568 个实验室任务与 50 个真实工作任务、覆盖 45 种动作和 416 个物体的评测集，并设置 few-shot、zero-shot、ICL 三条评测赛道；评测 21 个模型发现新物体位置与动作最难，真实任务对 VLM 智能体仍具挑战。"
+  },
+  "tags": [
+   "VLA",
+   "benchmark",
+   "robotics",
+   "multimodal"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -46178,6 +46219,26 @@
   ],
   "v": "0c11df7a6ae8"
  },
+ "2612.37755": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "United States",
+    "name": "Johns Hopkins University"
+   }
+  ],
+  "summary": {
+   "en": "Looped ConvNeXt loops local ConvNeXt V2 blocks instead of self-attention, reaching 81.53% ImageNet-1K top-1 at 12M params versus a looped ViT's 79.50%, with better DINO k-NN and ImageNet generation.",
+   "zh": "Looped ConvNeXt 通过逐阶段决定不同卷积块的数量和重复次数，以循环替代自注意力；在约 10 GFLOPs、12M 参数下单次通过即达 ImageNet-1K 81.53% top-1，高于循环 ViT 的 79.50%，DINO 下 3.39M 参数 k-NN 为 67.72% 且推理 FLOPs 少 38%，类条件生成 FID 也更优。"
+  },
+  "tags": [
+   "image generation",
+   "efficiency",
+   "VLM"
+  ],
+  "v": "0c11df7a6ae8"
+ },
  "2612.37828": {
   "affils": true,
   "model": "deepseek-flash",
@@ -46818,6 +46879,34 @@
   ],
   "v": "0c11df7a6ae8"
  },
+ "2612.38661": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "United States",
+    "name": "University of Washington"
+   },
+   {
+    "country": "United States",
+    "name": "Northwestern University"
+   },
+   {
+    "country": "China",
+    "name": "Tsinghua University"
+   }
+  ],
+  "summary": {
+   "en": "Robo-Pi runs model-written code in a persistent Python workspace, scheduling controllers to correct robot actions between model calls and checking plans for collisions; it matches Codex on 481 EFE Standard tasks with 48.8% fewer input tokens.",
+   "zh": "Robo-Pi 是一个可扩展的 harness，在持久 Python 工作区中运行模型代码，可调度控制器在模型推理间隙读取传感器并调整指令、用深度图与相机标定做碰撞检查；在 481 个 EFE Standard 核心任务上与 Codex 成功率接近，单次试验输入 token 减少 48.8%。"
+  },
+  "tags": [
+   "robotics",
+   "agents",
+   "code"
+  ],
+  "v": "0c11df7a6ae8"
+ },
  "2612.38695": {
   "affils": true,
   "model": "deepseek-flash",
@@ -46868,6 +46957,68 @@
    "agents",
    "safety",
    "RL"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2612.38820": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "United States",
+    "name": "University of Notre Dame"
+   }
+  ],
+  "summary": {
+   "en": "Fine-tuning world models on unrecorded external forces makes them attribute pulls to the robot: on a simulated Unitree G1, 20 N tug detection drops from 98% to 2%, restored to 100% by feeding the original model's force estimate as an auxiliary input.",
+   "zh": "微调世界模型时若未记录外力，模型会把被拉扯的运动误当成自身运动：在模拟 Unitree G1 人形机器人上检测 20 N 拉力的比例从 98% 降至 2%，将原模型自身力估计作为额外输入后检测率达 100%。"
+  },
+  "tags": [
+   "world model",
+   "robotics",
+   "manipulation",
+   "efficiency"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2612.38888": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "Italy",
+    "name": "University of Trento"
+   },
+   {
+    "country": "Germany",
+    "name": "University of Technology Nuremberg"
+   },
+   {
+    "country": "France",
+    "name": "Inria"
+   },
+   {
+    "country": "France",
+    "name": "Université Grenoble Alpes"
+   },
+   {
+    "country": "France",
+    "name": "CNRS"
+   },
+   {
+    "country": "Italy",
+    "name": "Fondazione Bruno Kessler"
+   }
+  ],
+  "summary": {
+   "en": "Repeated rollouts across intermediate post-training checkpoints reveal that individual facts' recall probabilities fluctuate widely even when aggregate accuracy is stable, and sampling variability inflates apparent forgetting; a certified bit-level lower bound on factual knowledge loss is derived.",
+   "zh": "通过在多个中间checkpoint上重复采样rollout，追踪单条事实回忆概率在后训练全程的波动，发现聚合准确率稳定时单事实仍反复升降，采样随机性造成大量“消失再现”，先前方法会高估持久知识遗忘，并给出以比特计的遗忘下界。"
+  },
+  "tags": [
+   "LLM",
+   "pretraining",
+   "efficiency",
+   "interpretability"
   ],
   "v": "0c11df7a6ae8"
  },
@@ -46969,6 +47120,31 @@
   ],
   "v": "0c11df7a6ae8"
  },
+ "2612.39090": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "United States",
+    "name": "NVIDIA Research"
+   },
+   {
+    "country": "United Kingdom",
+    "name": "Imperial College London"
+   }
+  ],
+  "summary": {
+   "en": "StreamRender-H3 decouples a code game engine's flat semantic map simulation from a streaming diffusion renderer fine-tuned from MiniMax-H3 Ref2VA, reaching two-step streaming at 218ms per step with a 13.7x faster 720p decoder.",
+   "zh": "StreamRender-H3用代码游戏引擎维护语义地图与物理状态，交由基于MiniMax-H3 Ref2VA的流式扩散渲染器实时生成画面，经DMD蒸馏两步去噪，在单张GB200上720p解码23.8ms，较原解码器快13.7x。"
+  },
+  "tags": [
+   "world model",
+   "video generation",
+   "diffusion",
+   "efficiency"
+  ],
+  "v": "0c11df7a6ae8"
+ },
  "2612.39124": {
   "affils": true,
   "model": "deepseek-flash",
@@ -46991,6 +47167,47 @@
    "pretraining",
    "dataset",
    "LLM"
+  ],
+  "v": "0c11df7a6ae8"
+ },
+ "2612.39173": {
+  "affils": true,
+  "model": "deepseek-flash",
+  "orgs": [
+   {
+    "country": "China",
+    "name": "Shanghai Jiao Tong University"
+   },
+   {
+    "country": "China",
+    "name": "Ant Group"
+   },
+   {
+    "country": "China",
+    "name": "Nanjing University"
+   },
+   {
+    "country": "China",
+    "name": "South China University of Technology"
+   },
+   {
+    "country": "China",
+    "name": "Huazhong University of Science and Technology"
+   },
+   {
+    "country": "China",
+    "name": "Zhejiang University"
+   }
+  ],
+  "summary": {
+   "en": "DreamTamer uses RL post-training focusing on early denoising steps with visual-similarity plus motion rewards to stabilize action-conditioned world model predictions, lifting real-robot success recall to 90.6% from 72.7% and 81.3% baselines.",
+   "zh": "针对预训练 action-conditioned world model 中不同采样种子会导致预测交互结果不同的现象，发现差异源于早期去噪步骤，DreamTamer 在该阶段用视觉相似度加运动奖励强化学习后训练，在 Ctrl-World 等上将真实执行成功召回从 72.7%/81.3% 提升至 90.6%。"
+  },
+  "tags": [
+   "world model",
+   "RL",
+   "robotics",
+   "video generation"
   ],
   "v": "0c11df7a6ae8"
  },
