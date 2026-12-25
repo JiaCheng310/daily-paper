@@ -123,9 +123,9 @@
     "RL",
     "agents"
    ],
-   "ax_votes": 88,
+   "ax_votes": 89,
    "ax_visits": 973,
-   "heat": 185.3,
+   "heat": 186.3,
    "sections": [
     "rl"
    ],
@@ -4243,6 +4243,57 @@
    ]
   },
   {
+   "id": "2612.14423",
+   "title": "NablaEngine: Efficient Differentiable Simulation with Exact Gradients of Convex Soft-Contact Dynamics for Robotics",
+   "authors": [
+    "Weyl Lu",
+    "Shaoxiong Yao",
+    "Gao Zhu",
+    "Weijie Lai",
+    "Yubei Chen"
+   ],
+   "abstract": "Differentiable simulation promises to make robot learning, planning and system identification more efficient by optimizing directly through dynamics. In practice, contact gradients can be expensive to compute, computed for a different contact model than the one used for simulation, uninformative before contact, and difficult to use through stiff dynamics or contact transitions. These challenges have motivated smoothed models and sampling-based methods. We introduce NablaEngine, a GPU physics engine for MuJoCo's convex soft-contact dynamics. We combine implicit differentiation of the converged contact solve with bitwise replay of collision geometry, a one-warp-per-world forward pass, and a single kernel that runs the adjoint of a whole control step. The exact backward pass differentiates the forward dynamics with respect to states, controls and physical parameters, and supported MuJoCo models run unchanged. On a humanoid benchmark, forward simulation is about five times as fast as MuJoCo Warp on the same GPU at matched batch sizes up to 4,096 worlds, and the backward pass takes less time than one forward step. Across the tested contact regimes, the dynamics closely match float64 MuJoCo and the gradients agree with float64 finite differences. These gradients enable planning through frictional contact (90% success on cube carrying within 0.6 s of optimization; 17% lower in-hand reorientation error than the best sampling planner by refining its plans with the gradient), fast training of humanoid tracking and in-hand reorientation policies (whole-body tracking in under 6 minutes on one GPU), trajectory correction through contact (a humanoid onto a 0.86 m platform in 16 of 18 trials, versus none for the policy alone), and accurate system identification (40 humanoid parameters to 0.16% error in 8 s).",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-12-09T06:26:09Z",
+   "updated": "2026-12-09T06:26:09Z",
+   "comment": "6 pages, 2 figures, 4 tables",
+   "listed": "2026-12-10",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "humanoid"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 85,
+   "heat": 10.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of California, Davis",
+     "ror": "05rrcem69"
+    },
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    }
+   ],
+   "thumb": "data/thumbs/2612.14423.jpg",
+   "thumb_w": 640,
+   "thumb_h": 289,
+   "summary": {
+    "en": "NablaEngine is a GPU engine for MuJoCo convex soft-contact dynamics, using implicit differentiation and bitwise geometry replay for exact gradients; it runs about 5x faster than MuJoCo Warp and enables contact-based planning, policy training and system identification.",
+    "zh": "NablaEngine 是面向 MuJoCo 凸软接触动力学的 GPU 物理引擎，通过隐式微分、位级碰撞几何重放和单核伴随步实现精确梯度；在人形机器人基准上，其前向仿真速度约为 MuJoCo Warp 的 5 倍，反向传播耗时不到一步前向，并用于规划、策略训练与系统辨识。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.14193",
    "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
    "authors": [
@@ -4523,57 +4574,6 @@
    "sections": [
     "rl"
    ]
-  },
-  {
-   "id": "2612.14423",
-   "title": "NablaEngine: Efficient Differentiable Simulation with Exact Gradients of Convex Soft-Contact Dynamics for Robotics",
-   "authors": [
-    "Weyl Lu",
-    "Shaoxiong Yao",
-    "Gao Zhu",
-    "Weijie Lai",
-    "Yubei Chen"
-   ],
-   "abstract": "Differentiable simulation promises to make robot learning, planning and system identification more efficient by optimizing directly through dynamics. In practice, contact gradients can be expensive to compute, computed for a different contact model than the one used for simulation, uninformative before contact, and difficult to use through stiff dynamics or contact transitions. These challenges have motivated smoothed models and sampling-based methods. We introduce NablaEngine, a GPU physics engine for MuJoCo's convex soft-contact dynamics. We combine implicit differentiation of the converged contact solve with bitwise replay of collision geometry, a one-warp-per-world forward pass, and a single kernel that runs the adjoint of a whole control step. The exact backward pass differentiates the forward dynamics with respect to states, controls and physical parameters, and supported MuJoCo models run unchanged. On a humanoid benchmark, forward simulation is about five times as fast as MuJoCo Warp on the same GPU at matched batch sizes up to 4,096 worlds, and the backward pass takes less time than one forward step. Across the tested contact regimes, the dynamics closely match float64 MuJoCo and the gradients agree with float64 finite differences. These gradients enable planning through frictional contact (90% success on cube carrying within 0.6 s of optimization; 17% lower in-hand reorientation error than the best sampling planner by refining its plans with the gradient), fast training of humanoid tracking and in-hand reorientation policies (whole-body tracking in under 6 minutes on one GPU), trajectory correction through contact (a humanoid onto a 0.86 m platform in 16 of 18 trials, versus none for the policy alone), and accurate system identification (40 humanoid parameters to 0.16% error in 8 s).",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-12-09T06:26:09Z",
-   "updated": "2026-12-09T06:26:09Z",
-   "comment": "6 pages, 2 figures, 4 tables",
-   "listed": "2026-12-10",
-   "listed_by": "arxiv",
-   "tags": [
-    "robotics",
-    "humanoid"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 85,
-   "heat": 10.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "University of California, Davis",
-     "ror": "05rrcem69"
-    },
-    {
-     "logo": "data/logos/illinois.edu.png",
-     "name": "University of Illinois Urbana-Champaign",
-     "ror": "047426m28"
-    }
-   ],
-   "thumb": "data/thumbs/2612.14423.jpg",
-   "thumb_w": 640,
-   "thumb_h": 289,
-   "summary": {
-    "en": "NablaEngine is a GPU engine for MuJoCo convex soft-contact dynamics, using implicit differentiation and bitwise geometry replay for exact gradients; it runs about 5x faster than MuJoCo Warp and enables contact-based planning, policy training and system identification.",
-    "zh": "NablaEngine 是面向 MuJoCo 凸软接触动力学的 GPU 物理引擎，通过隐式微分、位级碰撞几何重放和单核伴随步实现精确梯度；在人形机器人基准上，其前向仿真速度约为 MuJoCo Warp 的 5 倍，反向传播耗时不到一步前向，并用于规划、策略训练与系统辨识。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.15210",
