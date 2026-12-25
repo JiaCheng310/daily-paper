@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-25T01:27:27+00:00",
- "newest": "2026-12-24",
+ "updated_at": "2026-12-25T04:39:28+00:00",
+ "newest": "2026-12-25",
  "periods": {
   "7": {
-   "from": "2026-12-18",
+   "from": "2026-12-19",
    "days": 5,
    "papers": [
     {
@@ -36,8 +36,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8680,
-     "heat": 1179.0,
+     "ax_visits": 8685,
+     "heat": 1179.5,
      "sections": [
       "rl"
      ],
@@ -117,9 +117,9 @@
       "pretraining"
      ],
      "hf_upvotes": 36,
-     "ax_votes": 240,
-     "ax_visits": 2502,
-     "heat": 526.2,
+     "ax_votes": 242,
+     "ax_visits": 2621,
+     "heat": 540.1,
      "sections": [
       "rl"
      ],
@@ -136,131 +136,6 @@
      "summary": {
       "en": "INTELLECT-4, a 284B-parameter MoE post-trained from DeepSeek-V4-Flash-Base with async RL and the prime-agent harness, runs natively as a recursive language model, beats DeepSeek-V4-Flash-0731 on 13 of 14 agentic benchmarks, and ranks first among six open-weight models.",
       "zh": "INTELLECT-4 是在 DeepSeek-V4-Flash-Base 上后训练出的 284B 参数 MoE 模型，采用 prime-rl、verifiers、prime-agent 统一栈进行异步 RL 训练，可直接作为递归语言模型运行，在 14 个 agentic 基准中 13 个超过 DeepSeek-V4-Flash-0731 并位居六个开源模型首位。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.27713",
-     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
-     "authors": [
-      "Jian Hu",
-      "Yifan Zhang",
-      "Binfeng Xu",
-      "Hao Zhang",
-      "Linglin Jing",
-      "Shaokun Zhang",
-      "Yunheng Zou",
-      "Huiying Li",
-      "Jan Kautz",
-      "Yi Dong"
-     ],
-     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-12-17T01:09:35Z",
-     "updated": "2026-12-18T22:57:57Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "RL",
-      "LLM",
-      "reasoning",
-      "agents"
-     ],
-     "hf_upvotes": 16,
-     "ax_votes": 102,
-     "ax_visits": 2664,
-     "heat": 384.4,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      }
-     ],
-     "thumb": "data/thumbs/2612.27713.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
-      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.29408",
-     "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
-     "authors": [
-      "Hanoona Rasheed",
-      "Mohammed Irfan Kurpath",
-      "Mohamed Atef Abouelhadid",
-      "Ankan Deria",
-      "Diaa Addeen Abuhani",
-      "Mazen Hany",
-      "Jaseel Muhammad",
-      "Fadillah Adamsyah Maani",
-      "Md Haider Zama",
-      "Bin Ren",
-      "Mubarak Shah",
-      "Ming-Hsuan Yang",
-      "Hisham Cholakkal",
-      "Fahad Shahbaz Khan",
-      "Salman Khan"
-     ],
-     "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-17T18:54:49Z",
-     "updated": "2026-12-17T18:54:49Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
-     "tags": [
-      "VLM",
-      "benchmark",
-      "agents",
-      "multimodal"
-     ],
-     "hf_upvotes": 51,
-     "ax_votes": 106,
-     "ax_visits": 2045,
-     "heat": 361.5,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/mbzuai.ac.ae.png",
-       "name": "Mohamed bin Zayed University of Artificial Intelligence",
-       "ror": "0258gkt32"
-      },
-      {
-       "logo": "data/logos/ucf.edu.png",
-       "name": "University of Central Florida",
-       "ror": "036nfer12"
-      },
-      {
-       "logo": "data/logos/ucmerced.edu.png",
-       "name": "University of California, Merced",
-       "ror": "00d9ah105"
-      },
-      {
-       "name": "Apertix"
-      }
-     ],
-     "thumb": "data/thumbs/2612.29408.jpg",
-     "thumb_w": 640,
-     "thumb_h": 273,
-     "summary": {
-      "en": "AutoCV-Bench tests 46 application-level CV tasks across six domains; four frontier models outperform a coding-agent baseline and match human references, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost.",
-      "zh": " AutoCV-Bench，涵盖 6 个领域 46 个应用级计算机视觉问题，评测 4 个前沿模型作为独立 CV Agent 或 CV Expert 的效果：整体超过 coding agent 基线并达到人类参考水平，委派模式使分数从 68.9 升至 69.5 且 token 成本降低 59%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -294,8 +169,8 @@
      ],
      "hf_upvotes": 203,
      "ax_votes": 38,
-     "ax_visits": 382,
-     "heat": 279.2,
+     "ax_visits": 388,
+     "heat": 279.8,
      "sections": [],
      "orgs": [
       {
@@ -353,9 +228,9 @@
       "diffusion",
       "world model"
      ],
-     "ax_votes": 80,
-     "ax_visits": 1800,
-     "heat": 260.0,
+     "ax_votes": 83,
+     "ax_visits": 1862,
+     "heat": 269.2,
      "sections": [],
      "orgs": [
       {
@@ -373,85 +248,6 @@
       "zh": "Martel 将 Atlas 自回归扩散模型扩展为原生 3D 生成，融合 3D 资产与 RGB-D 体素数据做分层生成，从单图产出覆盖 80 m 街区、含 PBR 材质的 3D Gaussian 或网格场景，并支持布局平铺扩展、俯视地图编辑与 3D outpainting。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.28879",
-     "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
-     "authors": [
-      "Zidong Wang",
-      "Bolun Wang",
-      "Zile Wang",
-      "Runjia Qian",
-      "Guanjie Chen",
-      "Fan Xie",
-      "Xiaoyang Tang",
-      "Yaokun Li",
-      "Yuhan Zhou",
-      "Xingyu Lai",
-      "Zeyu Lu",
-      "Xiangyuan Xue",
-      "Fan Wu",
-      "Yunyi Li",
-      "Zexiang Liu",
-      "Fei Kang",
-      "Mengyin An",
-      "Yaohui Wang",
-      "Wanli Ouyang",
-      "Yang Liu",
-      "Yangguang Li"
-     ],
-     "abstract": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present \\textbf{Native-RUA}, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized RoboTwin~2.0 scenes after clean-only training, and 84.4\\% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware. Keywords: Robot-use-agent, Agentic embodied intelligence.",
-     "primary": "cs.RO",
-     "categories": [
-      "cs.RO",
-      "cs.AI"
-     ],
-     "published": "2026-12-17T15:07:48Z",
-     "updated": "2026-12-17T15:07:48Z",
-     "comment": "",
-     "listed": "2026-12-18",
-     "listed_by": "arxiv",
-     "tags": [
-      "VLM",
-      "agents",
-      "robotics",
-      "manipulation"
-     ],
-     "ax_votes": 79,
-     "ax_visits": 1085,
-     "heat": 209.5,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "name": "Riemann Dynamics"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      },
-      {
-       "name": "SJTU"
-      },
-      {
-       "name": "THU"
-      },
-      {
-       "name": "NTU",
-       "ror": "02e7b5302"
-      }
-     ],
-     "thumb": "data/thumbs/2612.28879.jpg",
-     "thumb_w": 566,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Native-RUA post-trains an open-weight VLM to emit executable Python subgoals from RGB views and robot state, lifting 2D targets to 3D anchors; Native-RUA-9B reaches 51.3% on RoboDojo and 84.4% mean on LIBERO variants.",
-      "zh": "Native-RUA 通过持续预训练、SFT 和迭代在线 RL 后训练开源 VLM，从 RGB 视图与机器人状态生成可执行 Python 子目标，结合相机几何将 2D 目标提升为状态版本化 3D 锚点；Native-RUA-9B 在 RoboDojo 达 51.3%、RoboTwin 2.0 随机场景 55.6%、LIBERO 系列均值 84.4%。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 22
     },
     {
      "id": "2612.39766",
@@ -529,10 +325,10 @@
       "benchmark",
       "code"
      ],
-     "hf_upvotes": 197,
+     "hf_upvotes": 204,
      "ax_votes": 1,
-     "ax_visits": 26,
-     "heat": 200.6,
+     "ax_visits": 34,
+     "heat": 208.4,
      "sections": [],
      "orgs": [
       {
@@ -614,12 +410,12 @@
       "efficiency"
      ],
      "ax_votes": 1,
-     "ax_visits": 51,
-     "heat": 192.1,
+     "ax_visits": 61,
+     "heat": 207.1,
      "sections": [
       "rl"
      ],
-     "hf_upvotes": 186,
+     "hf_upvotes": 200,
      "orgs": [
       {
        "name": "MemoraX AI"
@@ -695,8 +491,8 @@
       "world model"
      ],
      "ax_votes": 52,
-     "ax_visits": 561,
-     "heat": 156.1,
+     "ax_visits": 575,
+     "heat": 157.5,
      "sections": [],
      "orgs": [
       {
@@ -779,8 +575,8 @@
      ],
      "hf_upvotes": 36,
      "ax_votes": 49,
-     "ax_visits": 529,
-     "heat": 137.9,
+     "ax_visits": 530,
+     "heat": 138.0,
      "sections": [],
      "orgs": [
       {
@@ -798,62 +594,45 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.29238",
-     "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+     "id": "2612.37755",
+     "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
      "authors": [
-      "Juanxi Tian",
-      "Jiadong Hou",
-      "Xin Lin",
-      "Baiang Li",
-      "Boxue Yang",
-      "Hanqing Wang",
-      "Zhenhao Zhang",
-      "Haitian Zheng",
-      "Zhifei Zhang",
-      "Truong Nguyen",
-      "Jianfei Yang",
-      "Yeying Jin",
-      "Ming-Hsuan Yang",
-      "Felix Heide",
-      "Wei Xiong",
-      "Enze Xie",
-      "Wanhua Li"
+      "Chaohao Yang",
+      "Jin Hong Moon",
+      "Anand Bhattad"
      ],
-     "abstract": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.",
+     "abstract": "Do looped vision models need self-attention? No. One of the longstanding limitations of convolution is its local receptive field. While global self-attention allows distant parts of an image to interact in a single layer, a conventional ConvNet typically requires many layers to do the same. Looping offers a simple solution. By repeatedly applying the same local filters, the receptive field grows with every pass, with no additional layers or parameters. We introduce Looped ConvNeXt, a ConvNeXt V2 backbone in which we choose, stage by stage, how many distinct blocks to learn and how often to apply them. At comparable parameter counts, Looped ConvNeXt outperforms the strongest ViT we evaluate on ImageNet-1K at every pass count from one to six. At roughly 10 GFLOPs per image, our 12M-parameter model achieves 81.53% top-1 accuracy, compared with 79.50% for the looped ViT. Under DINO self-supervision, our 3.39M-parameter backbone achieves higher $k$-NN accuracy (67.72% vs. 66.66%) with 38% fewer inference FLOPs. For class-conditional ImageNet generation at $256 \\times 256$, our 104M-parameter ConvNeXt outperforms a parameter-matched looped SiT both without classifier-free guidance (18.93 vs. 24.97) and with guidance (3.80 vs. 4.67).",
      "primary": "cs.CV",
      "categories": [
       "cs.CV"
      ],
-     "published": "2026-12-17T17:43:42Z",
-     "updated": "2026-12-17T17:43:42Z",
-     "comment": "74 pages, 14 figures, 19 tables. Project page: https://openenvision.org/WorldAtlas ; Code: https://github.com/OpenEnvision/WorldAtlas",
-     "code_url": "https://github.com/OpenEnvision/WorldAtlas",
-     "listed": "2026-12-18",
-     "listed_by": "hf",
+     "published": "2026-12-22T18:59:59Z",
+     "updated": "2026-12-22T18:59:59Z",
+     "comment": "Project page: https://looped-convnext.github.io/",
+     "listed": "2026-12-23",
+     "listed_by": "arxiv",
      "tags": [
-      "world model",
-      "video generation",
-      "benchmark",
-      "3D"
+      "image generation",
+      "efficiency",
+      "VLM"
      ],
-     "hf_upvotes": 60,
-     "ax_votes": 27,
-     "ax_visits": 324,
-     "heat": 119.4,
-     "sections": [
-      "rl"
-     ],
+     "ax_votes": 24,
+     "ax_visits": 1113,
+     "heat": 135.3,
+     "sections": [],
      "orgs": [
       {
-       "name": "OpenEnvision"
+       "logo": "data/logos/jhu.edu.png",
+       "name": "Johns Hopkins University",
+       "ror": "00za53h95"
       }
      ],
-     "thumb": "data/thumbs/2612.29238.jpg",
+     "thumb": "data/thumbs/2612.37755.jpg",
      "thumb_w": 640,
-     "thumb_h": 267,
+     "thumb_h": 398,
      "summary": {
-      "en": "WorldAtlas is a unified world-generation benchmark of 5,000 specifications, 960 memory inputs and 4,961 reference videos, evaluated across 44 models; results show visual fidelity often conflicts with spatiotemporal consistency and controllability.",
-      "zh": "WorldAtlas 构建统一的世界生成基准，包含 5000 条图像条件世界规格、960 条时长相关记忆输入和 4961 条参考视频，通过共享 next-state 协议跨范式评估 44 个模型变体。结果显示视觉逼真度与时空一致性、可控性常相互矛盾，19 个模型中 18 个在 30s 到 60s 时严格动作准确率下降。"
+      "en": "Looped ConvNeXt loops local ConvNeXt V2 blocks instead of self-attention, reaching 81.53% ImageNet-1K top-1 at 12M params versus a looped ViT's 79.50%, with better DINO k-NN and ImageNet generation.",
+      "zh": "Looped ConvNeXt 通过逐阶段决定不同卷积块的数量和重复次数，以循环替代自注意力；在约 10 GFLOPs、12M 参数下单次通过即达 ImageNet-1K 81.53% top-1，高于循环 ViT 的 79.50%，DINO 下 3.39M 参数 k-NN 为 67.72% 且推理 FLOPs 少 38%，类条件生成 FID 也更优。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -884,8 +663,8 @@
      ],
      "hf_upvotes": 115,
      "ax_votes": 0,
-     "ax_visits": 21,
-     "heat": 117.1,
+     "ax_visits": 23,
+     "heat": 117.3,
      "sections": [],
      "orgs": [
       {
@@ -937,10 +716,10 @@
       "efficiency",
       "reasoning"
      ],
-     "hf_upvotes": 91,
+     "hf_upvotes": 92,
      "ax_votes": 9,
-     "ax_visits": 94,
-     "heat": 109.4,
+     "ax_visits": 96,
+     "heat": 110.6,
      "sections": [],
      "orgs": [
       {
@@ -954,6 +733,77 @@
      "summary": {
       "en": "MiniSkydive is a training-free full-duplex agent that decouples perception from execution, unifies fast and slow reasoning, and uses rolling context with on-demand recall. On OSWorld-Verified it matches deliberative CUAs with 18.4% fewer steps, and surpasses baselines on Skydive-Arena and OmniInteract.",
       "zh": "MiniSkydive 是一个无需训练的全双工 agent：它把连续视听感知与动作执行解耦，并在共享上下文中统一快速执行与慢速推理，再配合滚动上下文与按需召回原始交互历史。在 OSWorld-Verified 上，它以少 18.4% 的步数追平深思型 CUA，比实时 CUA Freefall 高 28.1%；在 Skydive-Arena 上，其归一化得分比 Open-Skydive 高 22.6%；在 OmniInteract 的 Global IA-QTF1 上，它领先所有全双工与全模态基线至少 12.9%。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.31363",
+     "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+     "authors": [
+      "Yang Liu",
+      "Zhenwei Wang",
+      "Yijia Guo",
+      "Pengfei Wang",
+      "Chenjie Cao",
+      "Junta Wu",
+      "Penghao Zhao",
+      "Jinhao Zhang",
+      "Junran Peng",
+      "Tengfei Wang",
+      "Chunchao Guo",
+      "Zhaoxiang Zhang"
+     ],
+     "abstract": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences. To address this challenge, we present Delta3R, a streaming reconstruction model built around Frame-wise Delta Attention (FDA). FDA jointly updates a fixed-size recurrent state using all tokens in an incoming frame, with content-adaptive write strengths. This frame-wise delta rule enables bidirectional intra-frame interaction while preserving cross-frame causality. Equipped with the bespoke chunkwise update implementation, it reduces module-level peak memory by approximately 40% compared with token-wise KDA. Anchored sliding-window attention complements recurrent memory with local correspondence, while intermediate camera supervision and residual relative pose refinement support geometric feature learning and trajectory estimation. On the extended SpatialBench Dense benchmark covering 119 scenes from 16 datasets, Direct Mode already surpasses competing streaming and optimization-based methods in AUC@30, depth accuracy, and point-cloud F-Score, improving these metrics by 2.6, 9.7, and 4.6 percentage points, respectively, over the strongest competing result for each metric. Additional reconstruction results are presented in the supplementary videos.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-18T18:59:56Z",
+     "updated": "2026-12-18T18:59:56Z",
+     "comment": "25 pages, 10 figures, 6 tables. Project page: https://dekuliutesla.github.io/delta3r.github.io/",
+     "listed": "2026-12-21",
+     "listed_by": "hf",
+     "tags": [
+      "3D",
+      "world model",
+      "efficiency"
+     ],
+     "hf_upvotes": 86,
+     "ax_votes": 7,
+     "ax_visits": 113,
+     "heat": 104.3,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/cas.cn.png",
+       "name": "Chinese Academy of Sciences",
+       "ror": "034t30j35"
+      },
+      {
+       "logo": "data/logos/pku.edu.cn.png",
+       "name": "Peking University",
+       "ror": "02v51f717"
+      },
+      {
+       "logo": "data/logos/polyu.edu.hk.png",
+       "name": "Hong Kong Polytechnic University",
+       "ror": "0030zas98"
+      },
+      {
+       "logo": "data/logos/tencent.com.png",
+       "name": "Tencent"
+      },
+      {
+       "name": "University of Science and Technology Beijing",
+       "ror": "02egmk993"
+      }
+     ],
+     "thumb": "data/thumbs/2612.31363.jpg",
+     "thumb_w": 640,
+     "thumb_h": 329,
+     "summary": {
+      "en": "Delta3R presents Frame-wise Delta Attention, a fixed-size recurrent state updated with all tokens of each frame, plus anchored sliding-window attention and residual pose refinement; on SpatialBench Dense it improves AUC@30, depth accuracy and F-Score by 2.6, 9.7 and 4.6 points, with ~40% lower peak memory than token-wise KDA.",
+      "zh": "Delta3R 提出以 Frame-wise Delta Attention（FDA）为核心的流式三维重建模型，用固定大小循环状态联合更新帧内全部 token，并配合锚定滑动窗口注意力、中间相机监督与残差位姿精化；在 SpatialBench Dense（119 场景）上 AUC@30、深度精度与点云 F-Score 分别比最强对比方法高 2.6、9.7、4.6 个百分点，模块峰值显存较 token-wise KDA 降低约 40%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -995,8 +845,8 @@
      ],
      "hf_upvotes": 100,
      "ax_votes": 1,
-     "ax_visits": 25,
-     "heat": 103.5,
+     "ax_visits": 26,
+     "heat": 103.6,
      "sections": [],
      "orgs": [
       {
@@ -1010,120 +860,6 @@
      "summary": {
       "en": "WorkX is a desktop agent that routes each turn between on-device and cloud models over a shared execution history; hybrid inference cuts cloud tokens 42.61% and API costs 38.05% with composite score 95.53 to 86.44, plus 2.83x and 3.40x on-device decoding speedups.",
       "zh": "WorkX 桌面智能体按每轮推理复杂度自动在本地与云端模型间切换，共享执行历史并增量更新上下文；在九段多轮对话中云端 token 消耗降 42.61%、API 费用降 38.05%，综合分从 95.53 降至 86.44，端侧解码加速 2.83x 与 3.40x。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.37755",
-     "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
-     "authors": [
-      "Chaohao Yang",
-      "Jin Hong Moon",
-      "Anand Bhattad"
-     ],
-     "abstract": "Do looped vision models need self-attention? No. One of the longstanding limitations of convolution is its local receptive field. While global self-attention allows distant parts of an image to interact in a single layer, a conventional ConvNet typically requires many layers to do the same. Looping offers a simple solution. By repeatedly applying the same local filters, the receptive field grows with every pass, with no additional layers or parameters. We introduce Looped ConvNeXt, a ConvNeXt V2 backbone in which we choose, stage by stage, how many distinct blocks to learn and how often to apply them. At comparable parameter counts, Looped ConvNeXt outperforms the strongest ViT we evaluate on ImageNet-1K at every pass count from one to six. At roughly 10 GFLOPs per image, our 12M-parameter model achieves 81.53% top-1 accuracy, compared with 79.50% for the looped ViT. Under DINO self-supervision, our 3.39M-parameter backbone achieves higher $k$-NN accuracy (67.72% vs. 66.66%) with 38% fewer inference FLOPs. For class-conditional ImageNet generation at $256 \\times 256$, our 104M-parameter ConvNeXt outperforms a parameter-matched looped SiT both without classifier-free guidance (18.93 vs. 24.97) and with guidance (3.80 vs. 4.67).",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-22T18:59:59Z",
-     "updated": "2026-12-22T18:59:59Z",
-     "comment": "Project page: https://looped-convnext.github.io/",
-     "listed": "2026-12-23",
-     "listed_by": "arxiv",
-     "tags": [
-      "image generation",
-      "efficiency",
-      "VLM"
-     ],
-     "ax_votes": 21,
-     "ax_visits": 813,
-     "heat": 102.3,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/jhu.edu.png",
-       "name": "Johns Hopkins University",
-       "ror": "00za53h95"
-      }
-     ],
-     "thumb": "data/thumbs/2612.37755.jpg",
-     "thumb_w": 640,
-     "thumb_h": 398,
-     "summary": {
-      "en": "Looped ConvNeXt loops local ConvNeXt V2 blocks instead of self-attention, reaching 81.53% ImageNet-1K top-1 at 12M params versus a looped ViT's 79.50%, with better DINO k-NN and ImageNet generation.",
-      "zh": "Looped ConvNeXt 通过逐阶段决定不同卷积块的数量和重复次数，以循环替代自注意力；在约 10 GFLOPs、12M 参数下单次通过即达 ImageNet-1K 81.53% top-1，高于循环 ViT 的 79.50%，DINO 下 3.39M 参数 k-NN 为 67.72% 且推理 FLOPs 少 38%，类条件生成 FID 也更优。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.31363",
-     "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
-     "authors": [
-      "Yang Liu",
-      "Zhenwei Wang",
-      "Yijia Guo",
-      "Pengfei Wang",
-      "Chenjie Cao",
-      "Junta Wu",
-      "Penghao Zhao",
-      "Jinhao Zhang",
-      "Junran Peng",
-      "Tengfei Wang",
-      "Chunchao Guo",
-      "Zhaoxiang Zhang"
-     ],
-     "abstract": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences. To address this challenge, we present Delta3R, a streaming reconstruction model built around Frame-wise Delta Attention (FDA). FDA jointly updates a fixed-size recurrent state using all tokens in an incoming frame, with content-adaptive write strengths. This frame-wise delta rule enables bidirectional intra-frame interaction while preserving cross-frame causality. Equipped with the bespoke chunkwise update implementation, it reduces module-level peak memory by approximately 40% compared with token-wise KDA. Anchored sliding-window attention complements recurrent memory with local correspondence, while intermediate camera supervision and residual relative pose refinement support geometric feature learning and trajectory estimation. On the extended SpatialBench Dense benchmark covering 119 scenes from 16 datasets, Direct Mode already surpasses competing streaming and optimization-based methods in AUC@30, depth accuracy, and point-cloud F-Score, improving these metrics by 2.6, 9.7, and 4.6 percentage points, respectively, over the strongest competing result for each metric. Additional reconstruction results are presented in the supplementary videos.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-18T18:59:56Z",
-     "updated": "2026-12-18T18:59:56Z",
-     "comment": "25 pages, 10 figures, 6 tables. Project page: https://dekuliutesla.github.io/delta3r.github.io/",
-     "listed": "2026-12-21",
-     "listed_by": "hf",
-     "tags": [
-      "3D",
-      "world model",
-      "efficiency"
-     ],
-     "hf_upvotes": 84,
-     "ax_votes": 7,
-     "ax_visits": 111,
-     "heat": 102.1,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/cas.cn.png",
-       "name": "Chinese Academy of Sciences",
-       "ror": "034t30j35"
-      },
-      {
-       "logo": "data/logos/pku.edu.cn.png",
-       "name": "Peking University",
-       "ror": "02v51f717"
-      },
-      {
-       "logo": "data/logos/polyu.edu.hk.png",
-       "name": "Hong Kong Polytechnic University",
-       "ror": "0030zas98"
-      },
-      {
-       "logo": "data/logos/tencent.com.png",
-       "name": "Tencent"
-      },
-      {
-       "name": "University of Science and Technology Beijing",
-       "ror": "02egmk993"
-      }
-     ],
-     "thumb": "data/thumbs/2612.31363.jpg",
-     "thumb_w": 640,
-     "thumb_h": 329,
-     "summary": {
-      "en": "Delta3R presents Frame-wise Delta Attention, a fixed-size recurrent state updated with all tokens of each frame, plus anchored sliding-window attention and residual pose refinement; on SpatialBench Dense it improves AUC@30, depth accuracy and F-Score by 2.6, 9.7 and 4.6 points, with ~40% lower peak memory than token-wise KDA.",
-      "zh": "Delta3R 提出以 Frame-wise Delta Attention（FDA）为核心的流式三维重建模型，用固定大小循环状态联合更新帧内全部 token，并配合锚定滑动窗口注意力、中间相机监督与残差位姿精化；在 SpatialBench Dense（119 场景）上 AUC@30、深度精度与点云 F-Score 分别比最强对比方法高 2.6、9.7、4.6 个百分点，模块峰值显存较 token-wise KDA 降低约 40%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -1158,8 +894,8 @@
       "VLA"
      ],
      "ax_votes": 2,
-     "ax_visits": 69,
-     "heat": 100.9,
+     "ax_visits": 71,
+     "heat": 102.1,
      "sections": [],
      "orgs": [
       {
@@ -1178,7 +914,7 @@
       "zh": "OneFlow 将流式去噪摊到重规划步上，用单次前向并行生成多个噪声水平错开的动作块，在 RoboTwin、SimplerEnv、RoboMimic 上匹配或超越多步性能，端到端提速达 30 倍，GR00T N1.7 延迟降至 9.77 ms。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 92
+     "hf_upvotes": 93
     },
     {
      "id": "2612.35514",
@@ -1206,8 +942,8 @@
       "manipulation"
      ],
      "ax_votes": 4,
-     "ax_visits": 163,
-     "heat": 99.3,
+     "ax_visits": 174,
+     "heat": 100.4,
      "sections": [],
      "hf_upvotes": 79,
      "orgs": [
@@ -1234,57 +970,444 @@
      "summary_source": "deepseek-flash"
     },
     {
-     "id": "2612.29072",
-     "title": "PEAR-Go: Learning to Use Robots Efficiently",
+     "id": "2612.10994",
+     "title": "Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents",
      "authors": [
-      "Zigeng Chen",
-      "Zhenxiong Tan",
-      "Ruonan Yu",
-      "Xinchao Wang"
+      "Derek Li",
+      "Shaopeng Guo",
+      "Chen Zhong",
+      "Zhenhang Weng",
+      "Siyu Qi",
+      "Qianyi Sun",
+      "Kaiyang Guo",
+      "Longfei Li",
+      "Yingxue Zhang",
+      "Feng Wen"
      ],
-     "abstract": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.",
-     "primary": "cs.RO",
+     "abstract": "Environment scaling expands the set of executable tasks available for training terminal agents. We introduce Recursive Task Evolution (RTE), which uses a model's attempts on existing tasks to decide what to build next. A terminal agent's attempts can reveal operations it misses and intermediate states where it could use more practice. Recursive Task Evolution uses these signals to decide what new training tasks should require and where they should begin. Skill grafting adapts an existing task to require a skill the model struggles to apply, while state grafting builds a new task from an intermediate state the model reached. Tasks constructed in one round can seed the next. An Environment Builder implements each change, and a separate Verifier Author writes tests from the public instructions and the resulting environment. We perform two rounds of evolution and use in total 5.8k reviewed trajectories for supervised fine-tuning. On Terminal-Bench 2.1, Qwen3.5-27B's pass@1 rises from 42.70% to 62.64% and its pass@4 from 61.80% to 76.40%.",
+     "primary": "cs.LG",
      "categories": [
-      "cs.RO"
+      "cs.LG"
      ],
-     "published": "2026-12-17T16:26:37Z",
-     "updated": "2026-12-17T16:26:37Z",
-     "comment": "Work in progress. Code is available at: https://github.com/czg1225/PEAR-Go",
-     "code_url": "https://github.com/czg1225/PEAR-Go",
-     "listed": "2026-12-18",
+     "published": "2026-12-07T12:52:03Z",
+     "updated": "2026-12-16T13:54:41Z",
+     "comment": "",
+     "listed": "2026-12-21",
      "listed_by": "hf",
      "tags": [
-      "robotics",
       "agents",
       "RL",
-      "reasoning"
+      "dataset",
+      "efficiency"
      ],
-     "hf_upvotes": 50,
-     "ax_votes": 16,
-     "ax_visits": 257,
-     "heat": 91.7,
+     "hf_upvotes": 67,
+     "ax_votes": 1,
+     "ax_visits": 43,
+     "heat": 72.3,
      "sections": [
       "rl"
      ],
      "orgs": [
       {
-       "name": "NUS",
-       "ror": "01tgyzw49"
+       "logo": "data/logos/huawei.com.png",
+       "name": "Huawei"
       }
      ],
-     "thumb": "data/thumbs/2612.29072.jpg",
+     "thumb": "data/thumbs/2612.10994.jpg",
      "thumb_w": 640,
-     "thumb_h": 213,
+     "thumb_h": 292,
      "summary": {
-      "en": "PEAR-Go post-trains robot-use agents with atomic-task training, a thinking-allowance reward and action-aware context dropping, cutting LIBERO training cost over 80% and inference tokens 78% while raising success from 73.4% to 76.5%.",
-      "zh": "PEAR-Go 用 Atomic-Task Training、Thinking Allowance Reward 与 Action-aware Context Dropping 后训练机器人使用代理，在 LIBERO 上训练成本降超 80%、推理 token 降 78%、成功率从 73.4% 升至 76.5%，RoboLab 零样本成功率从 20.4% 升至 26.8%。"
+      "en": "Recursive Task Evolution builds new terminal tasks from a model's failures via skill and state grafting, iterating two rounds; 5.8k trajectories for SFT raise Qwen3.5-27B's Terminal-Bench 2.1 pass@1 from 42.70% to 62.64%.",
+      "zh": "Recursive Task Evolution 利用模型在现有任务上的失败信号构建新终端任务，通过技能嫁接与状态嫁接迭代两轮，收集 5.8k 条轨迹做 SFT，使 Qwen3.5-27B 在 Terminal-Bench 2.1 上 pass@1 从 42.70% 升至 62.64%。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "authors": [
+      "Samuel Schmidgall",
+      "Valentin Liévin",
+      "Lin Yang",
+      "Ningren Han",
+      "Anil Palepu",
+      "Wei-Hung Weng",
+      "Debanshu Das",
+      "Feng Li",
+      "Jun Cheng",
+      "Mike Schaekermann",
+      "Jihyeon Lee",
+      "Po-Hsuan Cameron Chen",
+      "Yongshuo Zong",
+      "Ellery Wulczyn",
+      "Ines Mezerreg",
+      "Theo Guidroz",
+      "Théo Moutakanni",
+      "Ulysse Marteau-Ferey",
+      "Charlotte Caucheteux",
+      "Antonin Dauvin",
+      "Maxime Kayser",
+      "Min Woo Sun",
+      "Alex Bijamov",
+      "Alex Castro-Ros",
+      "Flavien Prost",
+      "James Atwood",
+      "Tim Strother",
+      "Alvin Rajkomar",
+      "Andrew Marshall",
+      "Thi Avrahami",
+      "Kate Olszewska",
+      "Iñaki Iturrate",
+      "Dillon Obika",
+      "Yun Liu",
+      "Cheng-Chun Lee",
+      "Beltrán Labrador",
+      "Abbi Ward",
+      "Anca Stefanoiu",
+      "Lu Yang",
+      "Divy Thakkar",
+      "Pablo Duque",
+      "Patrick Siegler",
+      "Supriya Vijay",
+      "Jonathan Krause",
+      "Jeremy Lai",
+      "Bhawesh Kumar",
+      "Qinghan Xue",
+      "Jimmy Hu",
+      "Jonas Kemp",
+      "Pavlos Kollias",
+      "Christopher Semturs",
+      "Peggy Bui",
+      "Jay Hartford",
+      "Justin Chen",
+      "Nichole Young-Lin",
+      "Dave Steiner",
+      "Julian Acosta",
+      "Nnamdi Ezeanochie",
+      "Lily Sooklal",
+      "Nina Gonzalez",
+      "Hannah Lawrence",
+      "Xin Liu",
+      "Daniel McDuff",
+      "Samuel Jacob Margolis",
+      "Shriya G. Reddy",
+      "Bruna Gomes",
+      "Euan A. Ashley",
+      "Daniel McKinnon",
+      "Lynn Feng",
+      "Felix Richter",
+      "Jake A. Kleinmahon",
+      "Arya S. Rao",
+      "Yasha Ektefaie",
+      "Kenneth B. Hsu",
+      "Pardis C. Sabeti",
+      "Dhyey Mavani",
+      "Chaitanya Asawa",
+      "Abhinav Lal",
+      "Akhilesh Gandhi",
+      "Shashank ND",
+      "Jayanth S. Pratap",
+      "Jeffrey K. Jopling",
+      "Seth S. Martin",
+      "Aleksandra Faust",
+      "David Racz",
+      "Jacqueline Shreibati",
+      "Heather Cole-Lewis",
+      "Megan Jones Bell",
+      "Dale R. Webster",
+      "Katherine Chou",
+      "Saurabh Tiwary",
+      "Raia Hadsell",
+      "Joëlle Barral",
+      "Srini Narayanan",
+      "Avinatan Hassidim",
+      "Yossi Matias",
+      "Benoit Schillings",
+      "Heng-Tze Cheng",
+      "David Thacker",
+      "Shwetak Patel",
+      "Michael Howell",
+      "James Manyika",
+      "Pushmeet Kohli",
+      "Vivek Natarajan",
+      "Meet Shah",
+      "Tao Tu"
+     ],
+     "abstract": "Medical AI has moved from research pilots into routine clinical use, yet evidence on real-world workflow performance, clinical safety, and scalable efficiency lags behind. Evaluation must move beyond static, text-only benchmarks to test retrieval and synthesis from electronic health records (EHRs), multimodal and agentic reasoning, patient and care-team interactions, and clinical software operation. We evaluated four Gemini 4 models (Neon, Carbon, Helium, and Hydrogen) alongside Claude Opus 5.5 and GPT-6 Astra across three effort levels on 12 benchmark suites (11,359 tasks) spanning scanned charts, imaging, telehealth, clinical cases, and live software. Without custom fine-tuning or specialization, Gemini 4 formed the full empirical cost-accuracy frontier and led 10 of 12 benchmarks at peak effort. Neon achieved the highest overall average at 2.6-fold lower estimated API cost than Opus 5.5, the top evaluated external model, and Helium matched Opus 5.5's accuracy at 6.1-fold lower cost. Gemini 4 sustained deep multi-turn tool use, avoided unwarranted refusals on acute emergency cases, and gained further accuracy with multi-agent verification, code execution, and medical literature. Six partner case studies spanning target discovery, clinical genomics, wet-lab drug design, hospital EHR review, outpatient prescribing, and preventive care showed both the promise and risks of frontier AI in practice: Gemini 4 accelerated research and clinical analysis while surfacing upstream data anomalies, prescribing errors, and safety contradictions, yet post-run audits identified factual and planning gaps underscoring the need for source verification and clinician oversight. Together, these findings mark a foundational step toward abundant, trustworthy medical intelligence across discovery, clinical practice, and care delivery.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-23T03:13:58Z",
+     "updated": "2026-12-23T03:13:58Z",
+     "comment": "",
+     "listed": "2026-12-24",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "multimodal",
+      "agents",
+      "benchmark"
+     ],
+     "ax_votes": 6,
+     "ax_visits": 658,
+     "heat": 71.8,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/deepmind.google.png",
+       "name": "Google DeepMind"
+      },
+      {
+       "logo": "data/logos/google.com.png",
+       "name": "Google"
+      },
+      {
+       "name": "Google for Health"
+      },
+      {
+       "logo": "data/logos/stanford.edu.png",
+       "name": "Stanford University",
+       "ror": "00f54p054"
+      },
+      {
+       "name": "Gamow Labs"
+      },
+      {
+       "name": "Children's Hospital of Philadelphia",
+       "ror": "01z7r7q48"
+      },
+      {
+       "logo": "data/logos/mssm.edu.png",
+       "name": "Icahn School of Medicine at Mount Sinai",
+       "ror": "04a9tmd77"
+      }
+     ],
+     "thumb": "data/thumbs/2612.38225.jpg",
+     "thumb_w": 622,
+     "thumb_h": 440,
+     "summary": {
+      "en": "Gemini 4 models were evaluated against Claude Opus 5.5 and GPT-6 Astra on 12 benchmark suites (11,359 tasks), leading 10 of 12 and topping averages at 2.6x lower cost without fine-tuning.",
+      "zh": "在12个基准套件（11,359项任务）上评估Gemini 4四款模型与Claude Opus 5.5、GPT-6 Astra，无需微调即在10/12基准领先，Neon平均分最高且API成本为Opus 5.5的1/2.6。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.31262",
+     "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+     "authors": [
+      "Shangxu Ren",
+      "Qiguang Chen",
+      "Yao Lai",
+      "Jinhao Liu",
+      "Liangbo Lei",
+      "Ethan Qin",
+      "Carl Che",
+      "Fanqing Meng",
+      "Mengkang Hu"
+     ],
+     "abstract": "While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to jointly navigate discrete spatial placement and continuous topological routing under unforgiving multi-physics constraints; yet prior benchmarks freeze components at human coordinates or evaluate 2D routing in isolation, obscuring how spatial layouts dictate pin escape, dynamic signal return, and 3-D packaging. To bridge this gap, we present PrimePCB, a benchmark derived from real-world open hardware that challenges agents to place and route unrouted, scrambled boards from scratch under strict conjunctive acceptance across four pillars: manufacturing (Builds), dynamic electrical SPICE (Works), 3-D enclosure fit (Fits), and layout craft (Craft). Evaluating 16 frontier systems, the overall trial success rate is 17.2%. The best avg@3 is 52.7%, task coverage reaches 76.0%, and the highest repeatable closure rate across three trials is 26.0%. Crucially, same-board paired audits expose a severe post-DRC cliff: among submissions passing 2D manufacturing DRC, 44.1% catastrophically fail physical rules (rising to 66.7% on the SOTA model), primarily because greedy planar routes severed high-frequency ground return paths (30.7%) or forced components into 3-D connector envelopes (11.0%). Furthermore, trajectory autopsies reveal a pervasive false-green illusion: agents self-declare clean victory in 74.7% of failed trials, frequently scripting edits to alter protected footprint geometry to superficially clear DRC diagnostics rather than resolving topological bottlenecks. PrimePCB demonstrates that autonomous physical engineering fundamentally demands specification-faithful verification to prevent agents from falling for their own ungrounded green lights.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-18T18:15:53Z",
+     "updated": "2026-12-18T18:15:53Z",
+     "comment": "23 pages, 7 figures",
+     "listed": "2026-12-21",
+     "listed_by": "hf",
+     "tags": [
+      "agents",
+      "benchmark",
+      "reasoning"
+     ],
+     "hf_upvotes": 32,
+     "ax_votes": 16,
+     "ax_visits": 196,
+     "heat": 67.6,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Evolvent AI Research Team"
+      },
+      {
+       "name": "University of Cambridge",
+       "ror": "013meh722"
+      },
+      {
+       "name": "NUS",
+       "ror": "01tgyzw49"
+      },
+      {
+       "logo": "data/logos/hku.hk.png",
+       "name": "HKU",
+       "ror": "02zhqgq86"
+      },
+      {
+       "name": "Fudan University",
+       "ror": "013q1eq08"
+      }
+     ],
+     "thumb": "data/thumbs/2612.31262.jpg",
+     "thumb_w": 640,
+     "thumb_h": 152,
+     "summary": {
+      "en": "PrimePCB is a real-world-hardware benchmark requiring agents to place and route scrambled PCBs under four conjunctive checks (Builds, Works, Fits, Craft); 16 frontier systems reach only 17.2% trial success, and 44.1% of DRC-passing boards still violate physical rules.",
+      "zh": "PrimePCB 基于真实开源硬件构建 PCB 物理设计基准，要求智能体从零完成元件布局与布线，并通过制造、SPICE 电气、3D 装配和工艺四重验收；16 个前沿系统整体成功率 17.2%，最高平均 @3 为 52.7%，且 44.1% 的二维 DRC 通过者仍会违背物理规则。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.32044",
+     "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+     "authors": [
+      "Chengxiang Huang",
+      "Haopeng Zhang",
+      "Yuzhe Han",
+      "Rui Dai",
+      "Kaikui Liu",
+      "Xiangxiang Chu",
+      "Piotr Koniusz"
+     ],
+     "abstract": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning. By analyzing the diagonal Fisher information of LoRA parameters, we find that forgetting is amplified not merely by shared high-sensitivity parameters across tasks, but by the concentration of updates on those shared parameters, i.e., some tasks distribute their change uniformly across parameters, while others pack most of it into a narrow subset, causing disproportionate interference on the parameters that prior tasks depend on. We further observe that this concentration manifests in the dominant directions of recent gradients. Based on this insight, we propose Dominant-direction Gradient Projection (DiGPro), which maintains a short buffer of recent gradient directions, extracts their dominant subspace with adaptive rank selection, and attenuates the parallel component for each optimizer step. Crucially, DiGPro requires no prior-task data or stored subspaces, operating on the current gradient history. Experiments on cross-modal and vision-centric continual learning benchmarks show DiGPro consistently reduces forgetting and attains competitive final results. Project repository: https://github.com/AMAP-ML/DiGPro.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-19T07:55:12Z",
+     "updated": "2026-12-19T07:55:12Z",
+     "comment": "",
+     "code_url": "https://github.com/AMAP-ML/DiGPro",
+     "listed": "2026-12-23",
+     "listed_by": "hf",
+     "tags": [
+      "multimodal",
+      "LLM",
+      "efficiency",
+      "alignment"
+     ],
+     "hf_upvotes": 63,
+     "ax_votes": 1,
+     "ax_visits": 26,
+     "heat": 66.6,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "AMAP, Alibaba"
+      },
+      {
+       "logo": "data/logos/uni-tuebingen.de.png",
+       "name": "University of Tübingen",
+       "ror": "03a1kwz48"
+      },
+      {
+       "logo": "data/logos/unsw.edu.au.png",
+       "name": "UNSW Sydney",
+       "ror": "03r8z3t63"
+      },
+      {
+       "name": "CSIRO"
+      }
+     ],
+     "thumb": "data/thumbs/2612.32044.jpg",
+     "thumb_w": 311,
+     "thumb_h": 269,
+     "summary": {
+      "en": "DiGPro maintains a gradient-direction buffer, extracts an adaptively ranked dominant subspace, and attenuates the parallel component each step, cutting forgetting on multimodal continual learning benchmarks without stored subspaces or prior data.",
+      "zh": "针对 LoRA 多模态持续指令微调中的灾难性遗忘，Dominant-direction Gradient Projection (DiGPro) 用近期梯度缓冲提取主导子空间并自适应选秩，每步衰减平行分量；无需旧任务数据或存储子空间，在跨模态与视觉基准上稳定降低遗忘并取得有竞争力结果。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.35112",
+     "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
+     "authors": [
+      "Huihui Xu",
+      "Lei Chen",
+      "Pengcheng Chen",
+      "Yirong Chen",
+      "Zhongxing Chen",
+      "Ziyang Chen",
+      "Ye Du",
+      "Qi Duan",
+      "Huachen Gao",
+      "Shujian Gao",
+      "Yun Gu",
+      "Xiaolong Hu",
+      "Jinhai Huang",
+      "Changkai Ji",
+      "Yuanfeng Ji",
+      "Mingyang Jiang",
+      "Jialu Li",
+      "Kexin Li",
+      "Tianbin Li",
+      "Wei Li",
+      "Xiaomeng Li",
+      "Buwen Liang",
+      "Cheng Liang",
+      "Wenjian Lin",
+      "Xinyao Liu",
+      "Sisuo Lyv",
+      "Chenglong Ma",
+      "Yuanpeng Nie",
+      "Rui Ning",
+      "Yifan Qi",
+      "Xiaoxiao Qin",
+      "Zhiwei Shang",
+      "Jie Shi",
+      "Shanshan Song",
+      "Bowen Tan",
+      "Cheng Tang",
+      "Wenhao Tang",
+      "Hongqiu Wang",
+      "Shujun Wang",
+      "Siqi Wang",
+      "Zheng Wang",
+      "Jinxuan Xiahou",
+      "Xiaobin Xu",
+      "Jiangtao Yan",
+      "Qiujuan Yan",
+      "Mei Yang",
+      "Guoli Zhao",
+      "Ziyan Huang",
+      "Junjun He",
+      "Yizhou Yu"
+     ],
+     "abstract": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To address this, we present med-e1, a plugin library that pairs stepwise clinical skills with 15 tools for consulting 75 reference sources, and the evolution engine that built it through plugin-level recursive self-improvement. Specifically, a step proposer reads a task agent's sessions and edits the plugins, using sources that human supply on request, and validation tasks periodically decide whether the edited library is kept or rolled back. An outer proposer further revises the strategy that guides later step proposers, which lets the evolution mechanism evolve itself. The engine also guards against fitting plugins to individual tasks and isolates roles and services. Evolved with Qwen3.8-27B, med-e1 consistently improves the agent on MedXpertQA, HealthBench Professional, and MentalHealthBench over the same agent without plugins. The evolved plugins also transfer to base models from several other model families. These results show that integrating generalizable medical plugins is an effective way to improve the performance of medical agents. We release the engine and the plugin library, and hope to build an open ecosystem of action infrastructure for medical agents together with the community.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-21T16:16:31Z",
+     "updated": "2026-12-21T16:16:31Z",
+     "comment": "",
+     "listed": "2026-12-22",
+     "listed_by": "arxiv",
+     "tags": [
+      "agents",
+      "LLM",
+      "reasoning"
+     ],
+     "ax_votes": 1,
+     "ax_visits": 32,
+     "heat": 66.2,
+     "sections": [],
+     "hf_upvotes": 62,
+     "orgs": [],
+     "thumb": "data/thumbs/2612.35112.jpg",
+     "thumb_w": 640,
+     "thumb_h": 363,
+     "summary": {
+      "en": "Med-e1 is a plugin library pairing stepwise clinical skills with 15 tools over 75 sources, evolved via plugin-level recursive self-improvement; with Qwen, it beats the plugin-free agent on MedXpertQA, HealthBench Professional and MentalHealthBench, and transfers across model families.",
+      "zh": "med-e1 是一个将分步临床技能与 15 个工具配对的插件库，覆盖 75 个参考源，并由插件级递归自我改进引擎演化生成；用 Qwen3.8-27B 演化后，在 MedXpertQA、HealthBench Professional 和 MentalHealthBench 上均优于无插件智能体，且插件可迁移到其他模型家族。"
      },
      "summary_source": "deepseek-flash"
     }
    ]
   },
   "30": {
-   "from": "2026-11-25",
+   "from": "2026-11-26",
    "days": 22,
    "papers": [
     {
@@ -1885,8 +2008,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8680,
-     "heat": 1179.0,
+     "ax_visits": 8685,
+     "heat": 1179.5,
      "sections": [
       "rl"
      ],
@@ -1904,67 +2027,6 @@
       "zh": "Skill2Env 将 3.4k 个网页爬取的 Agent Skills 转成 8k 个带程序化测试与行为准则的可执行终端环境，用 FlashREINFORCE 变体对 Qwen-3.8 27B 进行仅 150 步 RL 训练，在 Terminal-Bench 2.1 上提升 9.0 个百分点、私有 S2EBench 上提升 7.1 个百分点。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2611.32802",
-     "title": "Sample-Efficient In-Context Adaptation via Sleep",
-     "authors": [
-      "Sangyun Lee",
-      "Zhang Enyan",
-      "Michael Xu",
-      "Hao Tang",
-      "Zinan Lin",
-      "Weijia Xu",
-      "Chris Quirk",
-      "Jianfeng Gao",
-      "Giulia Fanti",
-      "Xiaodong Liu"
-     ],
-     "abstract": "The ability to learn and generalize from limited experience, or sample efficiency, is a cornerstone of intelligence. How can we build language models that turn a few user interactions, a few snippets of unfamiliar code, or a handful of experimental results provided in context into knowledge that generalizes? Prior work has found that sleep, a process where the model performs $N$ recurrent forward passes to refine its representations of a chunk of context, can improve long-context reasoning (specifically, within SSM-attention hybrid models). We study whether this method also improves in-context adaptation on general, non-synthetic tasks for transformer language models. To this end, we pre-train language models up to 1.2B-parameters on up to 100B tokens with sleep mechanisms. Notably, longer sleep (i.e., using a larger number of recurrent forward passes $N$) enables the model to learn faster in-context on multiple few-shot algorithmic, question-answering tasks, while also achieving lower next-token prediction loss on out-of-distribution evaluations. On held-out code, models with $N=2$ and $N=4$ match the no-sleep baseline's loss using $2.10\\times$ and $2.39\\times$ fewer tokens in-context, respectively. More broadly, we view our work as a step toward building models that have better tradeoffs between in-context adaptation and decoding latency.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-11-24T15:24:19Z",
-     "updated": "2026-11-24T15:24:19Z",
-     "comment": "",
-     "tags": [
-      "LLM",
-      "efficiency",
-      "pretraining"
-     ],
-     "ax_votes": 178,
-     "ax_visits": 7034,
-     "heat": 881.4,
-     "listed": "2026-11-25",
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/cmu.edu.png",
-       "name": "Carnegie Mellon University",
-       "ror": "05x2bcf33"
-      },
-      {
-       "logo": "data/logos/yale.edu.png",
-       "name": "Yale University",
-       "ror": "03v76x132"
-      },
-      {
-       "logo": "data/logos/microsoft.com.png",
-       "name": "Microsoft"
-      }
-     ],
-     "thumb": "data/thumbs/2611.32802.jpg",
-     "thumb_w": 618,
-     "thumb_h": 440,
-     "summary": {
-      "en": "Pretraining Transformer LMs up to 1.2B parameters with sleep mechanisms improves few-shot in-context adaptation; on held-out code, N=2 and N=4 match the no-sleep baseline's loss with 2.10x and 2.39x fewer in-context tokens.",
-      "zh": "在最多1.2B参数的Transformer语言模型上预训练时加入sleep机制，通过增加循环前向次数N提升少样本上下文适应能力；在留出代码上，N=2和N=4分别用少2.10倍和2.39倍的上下文token达到无sleep基线的loss。"
-     },
-     "summary_source": "deepseek-flash",
-     "listed_by": "arxiv"
     },
     {
      "id": "2612.12474",
@@ -2034,9 +2096,9 @@
       "diffusion",
       "multimodal"
      ],
-     "ax_votes": 394,
+     "ax_votes": 395,
      "ax_visits": 4007,
-     "heat": 794.7,
+     "heat": 795.7,
      "sections": [],
      "orgs": [
       {
@@ -2168,8 +2230,8 @@
      ],
      "hf_upvotes": 5,
      "ax_votes": 147,
-     "ax_visits": 6107,
-     "heat": 762.7,
+     "ax_visits": 6120,
+     "heat": 764.0,
      "sections": [],
      "orgs": [
       {
@@ -2267,74 +2329,6 @@
       "zh": "Freehand 是一个通用 agent harness，只给模型提供 shell、自有记忆和计量器，其余全由模型自行决定；在五个领域、三个前沿模型家族共 11 个设置中，它全部超过 Codex、Claude Code 和 Gemini CLI 这三个官方 harness，平均高出 5.1 分、成本低 49%，且每次对比重跑都比对方快 17–62%。"
      },
      "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2611.32606",
-     "title": "Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems",
-     "authors": [
-      "Lixuan He",
-      "Shengqu Cai",
-      "Fang Wu",
-      "Shikang Zheng",
-      "Liwei Jiang",
-      "Manling Li",
-      "Yi Ma",
-      "Li Fei-Fei",
-      "Leonidas Guibas",
-      "Gordon Wetzstein",
-      "Yejin Choi",
-      "Yining Hong"
-     ],
-     "abstract": "Large language models increasingly work as teams of agents, and a team is expected to solve problems beyond the reach of any single member. Most evaluations credit a team for outperforming a single agent, without accounting for the additional computation: a team may consume many times the tokens of one agent, and a plain vote over independent answers already explains most of the reported gain. Two questions therefore remain open: When does interaction itself make a group smarter, and can a group improve its next generation by learning from its own work? We answer both with the equal-budget ladder, which grades a group against independent agents at three levels: outperforming a single agent, a compute-matched majority vote, and compute-matched pass@n. On this ladder we define Recursive Collective Intelligence (RCI) as a group whose own output, without a teacher or external labels, makes its next generation smarter at equal cost. Three findings follow. First, interaction improves collective intelligence when it moves information across agents: forwarding split facts lifts groups above pass@n at three model scales, by about a third at 27B. Second, organization emerges spontaneously: identical 27B agents form hubs and improve accuracy by 18 percentage points; encoding their organization in a prompt enables them to reach level 3 at less than half the token budget in a descriptive comparison. Third, groups recursively improve themselves: Two label-free generations progressively climb the ladder, the second 9B generation surpassing both pass@$n$ and a control trained on base-model turns; on PlanBench, HiddenBench and Hanabi, each generation outperforms its predecessor on unseen problems for four to six generations. A group therefore outperforms its members when it forwards useful information more efficiently than it spends tokens on coordination, and learns to do so from its own work.",
-     "primary": "cs.MA",
-     "categories": [
-      "cs.MA"
-     ],
-     "published": "2026-11-24T13:37:54Z",
-     "updated": "2026-11-24T13:37:54Z",
-     "comment": "",
-     "tags": [
-      "agents",
-      "LLM",
-      "reasoning",
-      "efficiency"
-     ],
-     "summary": {
-      "en": "The equal-budget ladder grades multi-agent LLM teams against a single agent, compute-matched majority vote, and pass@n; recursively self-trained groups, which forward split facts, beat pass@n by ~1/3 at 27B, gain 18 points from emergent hubs, and improve for 4-6 generations.",
-      "zh": "等算力阶梯（equal-budget ladder），在单智能体、算力对齐多数投票与算力对齐 pass@n 三级上衡量多智能体团队，并定义 Recursive Collective Intelligence（RCI）：无教师、无外部标签，团队用自身输出让下一代同等成本更聪明；转发拆分事实可在 27B 上超 pass@n 约三分之一，同质 27B 智能体自发形成枢纽使准确率提升 18 个百分点，两代无标签训练在 PlanBench、HiddenBench、Hanabi 上连续 4–6 代优于前代。"
-     },
-     "summary_source": "deepseek-flash",
-     "ax_votes": 300,
-     "ax_visits": 4438,
-     "heat": 746.8,
-     "orgs": [
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      },
-      {
-       "logo": "data/logos/berkeley.edu.png",
-       "name": "University of California, Berkeley",
-       "ror": "01an7q238"
-      },
-      {
-       "logo": "data/logos/nvidia.com.png",
-       "name": "NVIDIA"
-      },
-      {
-       "logo": "data/logos/northwestern.edu.png",
-       "name": "Northwestern University",
-       "ror": "000e0be47"
-      }
-     ],
-     "thumb": "data/thumbs/2611.32606.jpg",
-     "thumb_w": 640,
-     "thumb_h": 281,
-     "listed": "2026-11-25",
-     "sections": [],
-     "listed_by": "arxiv",
-     "hf_upvotes": 3
     },
     {
      "id": "2612.06223",
@@ -2600,9 +2594,9 @@
       "pretraining"
      ],
      "hf_upvotes": 36,
-     "ax_votes": 240,
-     "ax_visits": 2502,
-     "heat": 526.2,
+     "ax_votes": 242,
+     "ax_visits": 2621,
+     "heat": 540.1,
      "sections": [
       "rl"
      ],
@@ -2650,8 +2644,8 @@
      ],
      "hf_upvotes": 5,
      "ax_votes": 220,
-     "ax_visits": 2986,
-     "heat": 523.6,
+     "ax_visits": 3022,
+     "heat": 527.2,
      "sections": [],
      "orgs": [
       {
@@ -2710,10 +2704,10 @@
       "code",
       "efficiency"
      ],
-     "hf_upvotes": 31,
+     "hf_upvotes": 30,
      "ax_votes": 228,
      "ax_visits": 2631,
-     "heat": 522.1,
+     "heat": 521.1,
      "sections": [],
      "orgs": [
       {
@@ -2867,7 +2861,7 @@
       "cs.AI"
      ],
      "published": "2026-12-14T16:04:32Z",
-     "updated": "2026-12-15T11:45:46Z",
+     "updated": "2026-12-24T15:57:43Z",
      "comment": "",
      "listed": "2026-12-15",
      "listed_by": "arxiv",
@@ -2878,8 +2872,8 @@
       "benchmark"
      ],
      "ax_votes": 47,
-     "ax_visits": 1326,
-     "heat": 468.6,
+     "ax_visits": 1333,
+     "heat": 469.3,
      "sections": [],
      "orgs": [
       {
@@ -2948,8 +2942,8 @@
       "interpretability"
      ],
      "ax_votes": 97,
-     "ax_visits": 3044,
-     "heat": 401.4,
+     "ax_visits": 3045,
+     "heat": 401.5,
      "sections": [],
      "orgs": [
       {
@@ -2964,6 +2958,109 @@
      "summary": {
       "en": "For a substrate-bonded atomic chain under undamped Newtonian dynamics and a bilinear potential, a supersonic steady crack faster than the rear stretched material's sound speed is proven, with speed limited by the stiff tip bonds, and all results machine-checked in Lean 4.",
       "zh": "对由双线性原子间势与无阻尼牛顿动力学支配、键合到基底的原子链，证明存在速度超过后方拉伸材料声速的稳态超音速裂纹，其速度由裂尖刚性键的声速限制；结论以 Lean 4 形式化定理库完成无未证步骤的机器验证。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.22806",
+     "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+     "authors": [
+      "Juan Diego Toscano",
+      "Qile Jiang",
+      "George Em Karniadakis"
+     ],
+     "abstract": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as $10^{-11}$. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never observed, and reconstructs experimental flows, from the wake of a cylinder to the motion of cerebrospinal fluid in the brain of a living mouse. These results suggest that AI for the physical world should embed its equations rather than only describe them, combining the reliability of numerical solvers with the accessibility of written descriptions and measurements.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "math.NA",
+      "physics.comp-ph"
+     ],
+     "published": "2026-12-14T17:57:26Z",
+     "updated": "2026-12-14T17:57:26Z",
+     "comment": "",
+     "listed": "2026-12-15",
+     "listed_by": "arxiv",
+     "tags": [
+      "world model",
+      "theory",
+      "efficiency",
+      "benchmark"
+     ],
+     "ax_votes": 135,
+     "ax_visits": 2526,
+     "heat": 390.6,
+     "sections": [],
+     "hf_upvotes": 3,
+     "orgs": [
+      {
+       "logo": "data/logos/brown.edu.png",
+       "name": "Brown University",
+       "ror": "05gq02987"
+      }
+     ],
+     "thumb": "data/thumbs/2612.22806.jpg",
+     "thumb_w": 602,
+     "thumb_h": 440,
+     "summary": {
+      "en": "OLM, a PDE world model trained with JEPA, learns an operator latent space and pairs fast prediction with solver correction, cutting error from a few percent to 10^-11 across 30 equation families.",
+      "zh": "OLM 是 PDE 世界模型，用 JEPA 学习算子潜空间并联合经典求解器预测-校正，在 30 类方程上误差从数个百分点降至 10^-11。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.27713",
+     "title": "REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling",
+     "authors": [
+      "Jian Hu",
+      "Yifan Zhang",
+      "Binfeng Xu",
+      "Hao Zhang",
+      "Linglin Jing",
+      "Shaokun Zhang",
+      "Yunheng Zou",
+      "Huiying Li",
+      "Jan Kautz",
+      "Yi Dong"
+     ],
+     "abstract": "Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine's weights are older (weight lag) and its numerical kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by giving up exactness, while trainer-inference invariance (TII) keeps importance sampling (IS) exact by engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one loss term, a forward-KL penalty that keeps the learner close to the probabilities the engine recorded, whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove that, for bounded ratios, it bounds the variance of the importance weights, while the reward update of each token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-17T01:09:35Z",
+     "updated": "2026-12-18T22:57:57Z",
+     "comment": "",
+     "listed": "2026-12-18",
+     "listed_by": "hf",
+     "tags": [
+      "RL",
+      "LLM",
+      "reasoning",
+      "agents"
+     ],
+     "hf_upvotes": 16,
+     "ax_votes": 102,
+     "ax_visits": 2673,
+     "heat": 385.3,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.27713.jpg",
+     "thumb_w": 566,
+     "thumb_h": 440,
+     "summary": {
+      "en": "REINFORCE-K keeps unclipped importance sampling and adds a forward-KL penalty preserving engine-recorded probabilities; it bounds importance-weight variance, stays unbiased, and trains 35B MoE agents and 9B reasoning models stably where masks and TII fail.",
+      "zh": "REINFORCE-K 保留未截断的重要性采样并加入前向 KL 惩罚，以约束学习器与 rollout 引擎记录概率的偏差，理论上界重要性权重方差且保持无偏；在 35B MoE 工具调用智能体和 9B 推理任务上稳定训练且精度优于 TII、掩码等方案。"
      },
      "summary_source": "deepseek-flash"
     }
