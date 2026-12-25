@@ -319,56 +319,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.02036",
-   "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
-   "authors": [
-    "Lijie Yang",
-    "Tri Dao",
-    "Ravi Netravali",
-    "Rajarshi Saha",
-    "Muhammed Fatih Balın"
-   ],
-   "abstract": "Long-context reasoning and agentic workloads have made the key-value (KV) cache the dominant cost of LLM serving: it is re-read at every decoding step and grows with every generated token, bounding both decoding speed and concurrency. Compressing it pays off only if it combines high quality, low memory use, and fast serving, yet existing quantization methods sacrifice at least one: they require offline calibration, lose accuracy at low bit widths, or save memory without a measured speedup. We introduce SealKV, the first KV-cache compression method that achieves all three, by bringing trellis-coded quantization to a cache that grows continuously. Our key insight is that quantization can take place in sealed blocks, each coded only once all its tokens have arrived; sealing decouples trellis encoding from the newest token and exposes a subtractable per-channel offset, shared by neighboring tokens, that rotation alone cannot remove; subtracting it also lifts three existing quantizers by up to 32 points on GPT-OSS-120B retrieval. We also observe that a shorter trellis is affordable online at little loss: the code's quality depends far less on its window size than its encoding cost does. Co-designed fused dequantization-attention kernels read the codes directly and reconstruct values in registers without writing them back to memory. Without calibration, SealKV is effectively lossless at three bits and above and state-of-the-art at two, where it shrinks KV cache memory by 6.6x while losing as little as 0.37 points on Qwen3-14B and outscoring all evaluated baselines. Integrated end to end into vLLM, SealKV raises peak decode throughput at 64K context to 2.81x that of BF16 at 4 bits and 3.44x at 2 bits, ahead of all evaluated baselines.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-12-01T15:32:00Z",
-   "updated": "2026-12-01T15:32:00Z",
-   "comment": "29 pages, 14 figures, 23 tables",
-   "listed": "2026-12-02",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "efficiency"
-   ],
-   "ax_votes": 50,
-   "ax_visits": 696,
-   "heat": 120.6,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/princeton.edu.png",
-     "name": "Princeton University",
-     "ror": "00hx57361"
-    },
-    {
-     "logo": "data/logos/amazon.com.png",
-     "name": "Amazon"
-    }
-   ],
-   "thumb": "data/thumbs/2612.02036.jpg",
-   "thumb_w": 345,
-   "thumb_h": 130,
-   "summary": {
-    "en": "SealKV brings trellis-coded quantization to growing KV caches via sealed-block coding and fused dequantization-attention kernels, cutting KV memory 6.6x at 2 bits and boosting vLLM decode throughput up to 3.44x over BF16 at 64K context.",
-    "zh": "SealKV 将 trellis 编码量化引入持续增长的 KV cache，采用 token 到齐后一次性封块编码并配合融合反量化-attention kernel，无需校准即在 3-bit 以上近乎无损、2-bit 下 KV 显存缩减 6.6x 且 Qwen3-14B 仅掉 0.37 分，集成 vLLM 后 64K 上下文 4-bit/2-bit 峰值解码吞吐达 BF16 的 2.81x/3.44x。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
-  },
-  {
    "id": "2612.02084",
    "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
    "authors": [
@@ -424,6 +374,56 @@
     "zh": "Sage-Interaction 是一个结合全双工对话与异步后台任务委派的交互全模态模型，通过角色扮演多智能体系统生成交互数据，并采用音视频非对称监督目标训练；在 FD-Bench V1.5 上以 80.73 综合分和 1.29 秒轮次切换延迟达到 SOTA，Daily Delegation 委派 F1 也达 SOTA。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.02036",
+   "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
+   "authors": [
+    "Lijie Yang",
+    "Tri Dao",
+    "Ravi Netravali",
+    "Rajarshi Saha",
+    "Muhammed Fatih Balın"
+   ],
+   "abstract": "Long-context reasoning and agentic workloads have made the key-value (KV) cache the dominant cost of LLM serving: it is re-read at every decoding step and grows with every generated token, bounding both decoding speed and concurrency. Compressing it pays off only if it combines high quality, low memory use, and fast serving, yet existing quantization methods sacrifice at least one: they require offline calibration, lose accuracy at low bit widths, or save memory without a measured speedup. We introduce SealKV, the first KV-cache compression method that achieves all three, by bringing trellis-coded quantization to a cache that grows continuously. Our key insight is that quantization can take place in sealed blocks, each coded only once all its tokens have arrived; sealing decouples trellis encoding from the newest token and exposes a subtractable per-channel offset, shared by neighboring tokens, that rotation alone cannot remove; subtracting it also lifts three existing quantizers by up to 32 points on GPT-OSS-120B retrieval. We also observe that a shorter trellis is affordable online at little loss: the code's quality depends far less on its window size than its encoding cost does. Co-designed fused dequantization-attention kernels read the codes directly and reconstruct values in registers without writing them back to memory. Without calibration, SealKV is effectively lossless at three bits and above and state-of-the-art at two, where it shrinks KV cache memory by 6.6x while losing as little as 0.37 points on Qwen3-14B and outscoring all evaluated baselines. Integrated end to end into vLLM, SealKV raises peak decode throughput at 64K context to 2.81x that of BF16 at 4 bits and 3.44x at 2 bits, ahead of all evaluated baselines.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-01T15:32:00Z",
+   "updated": "2026-12-01T15:32:00Z",
+   "comment": "29 pages, 14 figures, 23 tables",
+   "listed": "2026-12-02",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "efficiency"
+   ],
+   "ax_votes": 50,
+   "ax_visits": 696,
+   "heat": 120.6,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/princeton.edu.png",
+     "name": "Princeton University",
+     "ror": "00hx57361"
+    },
+    {
+     "logo": "data/logos/amazon.com.png",
+     "name": "Amazon"
+    }
+   ],
+   "thumb": "data/thumbs/2612.02036.jpg",
+   "thumb_w": 345,
+   "thumb_h": 130,
+   "summary": {
+    "en": "SealKV brings trellis-coded quantization to growing KV caches via sealed-block coding and fused dequantization-attention kernels, cutting KV memory 6.6x at 2 bits and boosting vLLM decode throughput up to 3.44x over BF16 at 64K context.",
+    "zh": "SealKV 将 trellis 编码量化引入持续增长的 KV cache，采用 token 到齐后一次性封块编码并配合融合反量化-attention kernel，无需校准即在 3-bit 以上近乎无损、2-bit 下 KV 显存缩减 6.6x 且 Qwen3-14B 仅掉 0.37 分，集成 vLLM 后 64K 上下文 4-bit/2-bit 峰值解码吞吐达 BF16 的 2.81x/3.44x。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
   },
   {
    "id": "2612.01881",

@@ -36,9 +36,9 @@
     "efficiency",
     "video generation"
    ],
-   "ax_votes": 326,
+   "ax_votes": 327,
    "ax_visits": 4143,
-   "heat": 742.3,
+   "heat": 743.3,
    "sections": [],
    "orgs": [
     {
@@ -178,7 +178,7 @@
    ],
    "ax_votes": 30,
    "ax_visits": 614,
-   "heat": 276.4,
+   "heat": 275.4,
    "sections": [],
    "orgs": [
     {
@@ -192,7 +192,7 @@
    "thumb": "data/thumbs/2612.05429.jpg",
    "thumb_w": 640,
    "thumb_h": 246,
-   "hf_upvotes": 185,
+   "hf_upvotes": 184,
    "summary": {
     "en": "Vidu S3 uses large mixture-of-experts backbones to generate 1080p video in real time on consumer GPUs, covering speech-driven character interaction, streaming video editing, and code-driven playable games with synchronized stereo views.",
     "zh": "Vidu S3 系列基于大规模 MoE 骨干，可在消费级 GPU 上实时输出 1080p 视频，含语音驱动的角色交互、流式视频编辑与代码驱动游戏三款模型，均支持左右眼同步视角。"
@@ -361,7 +361,7 @@
    ],
    "ax_votes": 114,
    "ax_visits": 1388,
-   "heat": 262.8,
+   "heat": 261.8,
    "sections": [],
    "orgs": [
     {
@@ -402,7 +402,7 @@
     "zh": "ViewNeXt 沿用冻结视频扩散主干，只训练将相机条件精确路由到目标帧的模块，统一稀疏视角与连续轨迹新视角合成，在多项基准上取得最佳感知质量，相机控制优于几何条件方法，训练仅耗 650 GPU 小时。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 10
+   "hf_upvotes": 9
   },
   {
    "id": "2612.06252",
@@ -549,7 +549,7 @@
    ],
    "ax_votes": 55,
    "ax_visits": 669,
-   "heat": 175.9,
+   "heat": 173.9,
    "sections": [],
    "orgs": [
     {
@@ -565,7 +565,7 @@
     "zh": "AnyFlow 2.0 是单阶段扩散蒸馏框架，采用分布轨迹回归（DTR），在同一 on-policy 学生状态的连续轨迹上联合施加轨迹与分布监督，并引入参数化 fake score 减少分布混合；在 5.6B–33B 的文生图、文生视频和全模态扩散模型上取得无数据蒸馏 SOTA。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 54
+   "hf_upvotes": 52
   },
   {
    "id": "2612.05086",
@@ -1032,9 +1032,9 @@
    ],
    "ax_votes": 41,
    "ax_visits": 514,
-   "heat": 107.4,
+   "heat": 108.4,
    "sections": [],
-   "hf_upvotes": 15,
+   "hf_upvotes": 16,
    "orgs": [
     {
      "name": "Black Forest Labs"
@@ -1384,9 +1384,9 @@
    ],
    "ax_votes": 13,
    "ax_visits": 266,
-   "heat": 61.6,
+   "heat": 60.6,
    "sections": [],
-   "hf_upvotes": 22,
+   "hf_upvotes": 21,
    "orgs": [
     {
      "name": "Zhejiang University",
@@ -3388,6 +3388,56 @@
    "hf_upvotes": 17
   },
   {
+   "id": "2612.05654",
+   "title": "TensorLean: Formal Verification of Production GPU Kernels",
+   "authors": [
+    "Wei Qiang",
+    "Ganxiang Yang",
+    "Yi Rong",
+    "Ronghui Gu"
+   ],
+   "abstract": "GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel's compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel's PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel's actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.",
+   "primary": "cs.PL",
+   "categories": [
+    "cs.PL",
+    "cs.DC",
+    "cs.LG"
+   ],
+   "published": "2026-12-03T13:13:12Z",
+   "updated": "2026-12-03T13:13:12Z",
+   "comment": "Wei Qiang and Ganxiang Yang contributed equally",
+   "listed": "2026-12-04",
+   "listed_by": "hf",
+   "tags": [
+    "math",
+    "benchmark",
+    "theory"
+   ],
+   "hf_upvotes": 13,
+   "ax_votes": 1,
+   "ax_visits": 106,
+   "heat": 24.6,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/columbia.edu.png",
+     "name": "Columbia University",
+     "ror": "00hj8s172"
+    },
+    {
+     "name": "CertiK"
+    }
+   ],
+   "thumb": "data/thumbs/2612.05654.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "TensorLean formally verifies compiled PTX against tensor-level specs via a symbolic happens-before graph, SMT proofs, and round-off inference; it proves 1,180 of 2,078 instances across 143 kernels correct and finds 66 unknown bugs.",
+    "zh": "TensorLean 将内核编译后的 PTX 与张量级规格进行形式化验证，构建符号 happens-before 图检查数据竞争与终止性，并用 SMT 证明内存更新的功能正确性；在 FlashAttention-2/-3/-4、DeepSeek DeepGEMM 和 LinkedIn Liger Kernel 的 143 个内核共 2,078 个实例上证明 1,180 个正确，并发现 66 个未知缺陷。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.04657",
    "title": "PixelProof: Visual Question Generation through Forward-Inverse Agreement",
    "authors": [
@@ -3443,56 +3493,6 @@
    "summary": {
     "en": "PixelProof self-supervises visual question generation via agreement between a Forward program mapping scene specs to answers, a renderer, and an Inverse program; coding agents produced 850,000+ image-question pairs, improving fine-tuned models by +10.7 points on held-out questions and +1.3 on 15 external benchmarks.",
     "zh": "PixelProof 用 Forward 程序（把场景规格映射为预期答案）、渲染器和 Inverse 程序（用图像处理工具独立推出验证答案）三方一致性来自监督生成视觉问答数据，经五个编码智能体在九个视觉推理方向生成超 2,400 个问题世界、超 850,000 个图像-问题对；微调三个开源模型后在留出问题上平均提升 +10.7 分，在 15 个外部基准上平均 +1.3 分。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.05654",
-   "title": "TensorLean: Formal Verification of Production GPU Kernels",
-   "authors": [
-    "Wei Qiang",
-    "Ganxiang Yang",
-    "Yi Rong",
-    "Ronghui Gu"
-   ],
-   "abstract": "GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel's compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel's PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel's actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.",
-   "primary": "cs.PL",
-   "categories": [
-    "cs.PL",
-    "cs.DC",
-    "cs.LG"
-   ],
-   "published": "2026-12-03T13:13:12Z",
-   "updated": "2026-12-03T13:13:12Z",
-   "comment": "Wei Qiang and Ganxiang Yang contributed equally",
-   "listed": "2026-12-04",
-   "listed_by": "hf",
-   "tags": [
-    "math",
-    "benchmark",
-    "theory"
-   ],
-   "hf_upvotes": 13,
-   "ax_votes": 1,
-   "ax_visits": 106,
-   "heat": 24.6,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/columbia.edu.png",
-     "name": "Columbia University",
-     "ror": "00hj8s172"
-    },
-    {
-     "name": "CertiK"
-    }
-   ],
-   "thumb": "data/thumbs/2612.05654.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "TensorLean formally verifies compiled PTX against tensor-level specs via a symbolic happens-before graph, SMT proofs, and round-off inference; it proves 1,180 of 2,078 instances across 143 kernels correct and finds 66 unknown bugs.",
-    "zh": "TensorLean 将内核编译后的 PTX 与张量级规格进行形式化验证，构建符号 happens-before 图检查数据竞争与终止性，并用 SMT 证明内存更新的功能正确性；在 FlashAttention-2/-3/-4、DeepSeek DeepGEMM 和 LinkedIn Liger Kernel 的 143 个内核共 2,078 个实例上证明 1,180 个正确，并发现 66 个未知缺陷。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -6208,9 +6208,9 @@
    "listed": "2026-12-04",
    "listed_by": "arxiv",
    "tags": [],
-   "ax_votes": 1,
+   "ax_votes": 2,
    "ax_visits": 96,
-   "heat": 10.6,
+   "heat": 11.6,
    "sections": [
     "rl"
    ]
