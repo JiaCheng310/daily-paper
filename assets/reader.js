@@ -27,6 +27,7 @@
   let lib = null;
   let findTimer = null;
   let notesTimer = null;
+  let citeTimer = null;
   const root = () => $('#reader');
   const narrow = () => root().clientWidth < 900;
 
@@ -46,6 +47,17 @@
     })();
     lib.catch(() => { lib = null; });  // try the CDN again next time
     return lib;
+  }
+
+  // Fetch the PDF code while the pointer is still on its way to the title.
+  function warm() {
+    if (lib) return;
+    for (const [rel, href] of [['preconnect', 'https://arxiv.org'], ['modulepreload', `${PDFJS}build/pdf.worker.min.mjs`]]) {
+      const link = document.createElement('link');
+      Object.assign(link, { rel, href, crossOrigin: 'anonymous' });
+      document.head.append(link);
+    }
+    loadLib();
   }
 
   // ---------- frame ----------
@@ -94,6 +106,7 @@
     <div class="r-scroll" tabindex="0"><div class="pdfViewer"></div></div>
     <div class="r-progress" role="status">${esc(t('loading'))}</div>
     <button type="button" class="r-return btn" data-r="return" hidden>↩ ${esc(t('returnTo'))}</button>
+    <div class="r-cite" hidden></div>
     <div class="r-select" hidden>
       <button type="button" data-r="copy-text">${esc(t('copyTitle'))}</button>
       <button type="button" data-r="quote">${esc(t('toNotes'))}</button>
@@ -134,6 +147,7 @@
     saveNotes();
     savePosition();
     clearTimeout(findTimer);
+    clearTimeout(citeTimer);
     session?.abort.abort();
     session?.viewer?.setDocument(null);
     session?.task?.destroy();
@@ -157,13 +171,13 @@
       const findController = new ui.PDFFindController({ eventBus, linkService });
       const viewer = new ui.PDFViewer({
         container: box, eventBus, linkService, findController,
-        annotationMode: core.AnnotationMode.ENABLE, abortSignal: s.abort.signal,
+        annotationMode: core.AnnotationMode.ENABLE, removePageBorders: narrow(), abortSignal: s.abort.signal,
       });
       linkService.setViewer(viewer);
       Object.assign(s, { eventBus, viewer, linkService });
       eventBus.on('pagesinit', () => {
         if (session !== s) return;
-        const zoom = app.store.get('dp-zoom', 'page-width');
+        const zoom = app.store.get('dp-zoom', 'auto');  // page width, at most 125 %
         viewer.currentScaleValue = narrow() ? 'page-width' : String(zoom);
         const page = app.store.get('dp-positions', {})[id]?.page;
         if (page > 1 && page <= viewer.pagesCount) viewer.currentPageNumber = page;
@@ -217,7 +231,7 @@
       width = box.clientWidth;
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (session === s && s.viewer.pagesCount && s.viewer.currentScaleValue === 'page-width') s.viewer.currentScaleValue = 'page-width';
+        if (session === s && s.viewer.pagesCount && ['auto', 'page-width'].includes(s.viewer.currentScaleValue)) s.viewer.currentScaleValue = s.viewer.currentScaleValue;
       }, 80);
     });
     ro.observe(box);
@@ -261,6 +275,36 @@
     const box = $('.r-scroll', root());
     if (session?.returnTo) box.scrollTop = session.returnTo.top * box.scrollHeight;
     $('.r-return', root()).hidden = true;
+  }
+
+  // ---------- citations ----------
+  // Resting the pointer on a citation, or tapping it, shows the reference without leaving the page.
+  function showCitation(link, tapped = false) {
+    clearTimeout(citeTimer);
+    citeTimer = setTimeout(async () => {
+      const s = session;
+      const ref = await globalThis.DPReferences.find(s.doc, link.getAttribute('href')).catch(() => null);
+      if (session !== s) return;
+      if (!ref && tapped) { rememberPlace(); link.onclick?.(); }
+      if (!ref || (!tapped && !link.matches(':hover'))) return;
+      const { t, esc } = app;
+      const card = $('.r-cite', root());
+      const query = ref.text.replace(/^\[[^\]]*\]\s*/, '').slice(0, 250);
+      card.innerHTML = `<p>${esc(ref.text)}</p><div>${ref.arxiv ? `<a class="link" href="${esc(app.paperUrl(ref.arxiv))}" data-open="${esc(ref.arxiv)}">${esc(t('readHere'))}</a>` : ''}<a class="link" href="https://scholar.google.com/scholar?q=${encodeURIComponent(query)}" target="_blank" rel="noopener">Google Scholar ↗</a>${tapped ? `<button type="button" class="link" data-r="to-ref">${esc(t('toRef'))}</button>` : ''}</div>`;
+      s.toRef = link;
+      card.hidden = false;
+      const box = $('.r-doc', root()).getBoundingClientRect();
+      const at = link.getBoundingClientRect();
+      const left = at.left + at.width / 2 - box.left - card.offsetWidth / 2;
+      const above = at.top - box.top - card.offsetHeight - 6;
+      card.style.left = `${Math.max(8, Math.min(left, box.width - card.offsetWidth - 8))}px`;
+      card.style.top = `${above > 4 ? above : at.bottom - box.top + 6}px`;
+    }, tapped ? 0 : 180);
+  }
+
+  function hideCitation(delay = 0) {
+    clearTimeout(citeTimer);
+    citeTimer = setTimeout(() => { const card = $('.r-cite', root()); if (card) card.hidden = true; }, delay);
   }
 
   // ---------- find ----------
@@ -495,11 +539,45 @@ ${related.length ? `<h3>${esc(t('relatedPapers'))}</h3><ul class="r-related">${r
       }
       case 'side': toggleSide($('.r-side', root()).hidden); break;
       case 'return': goBackInDoc(); break;
+      case 'to-ref': rememberPlace(); hideCitation(); session.toRef.onclick?.(); break;
       case 'copy-text': case 'quote': onSelectionAction(act); break;
       case 'copy-notes': copy(`## [${paper.title}](https://arxiv.org/abs/${paper.id})\n\n${$('#r-note').value.trim()}\n`); break;
       case 'bibtex': copy(bibtex()); break;
       default: break;
     }
+  }
+
+  // Two fingers zoom the pages, not the whole site; a double tap zooms in there and back out.
+  function bindTouchZoom(el) {
+    let last = 0;  // distance of the two fingers
+    let tap = null;
+    const ready = (ev) => ev.target.closest('.r-scroll') && session?.viewer?.pagesCount;
+    const gap = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    el.addEventListener('touchstart', (ev) => {
+      last = ev.touches.length === 2 && ready(ev) ? gap(ev.touches) : 0;
+      if (ev.touches.length !== 1) tap = null;
+    }, { passive: true });
+    el.addEventListener('touchmove', (ev) => {
+      if (!last || ev.touches.length !== 2) return;
+      ev.preventDefault();
+      const now = gap(ev.touches);
+      if (Math.abs(now / last - 1) < 0.03) return;  // PDF.js rounds the scale; smaller steps would get lost
+      const [a, b] = ev.touches;
+      session.viewer.updateScale({ scaleFactor: now / last, drawingDelay: 300, origin: [(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2] });
+      last = now;
+    }, { passive: false });
+    el.addEventListener('touchend', (ev) => {
+      last = 0;
+      const [at] = ev.changedTouches;
+      if (ev.touches.length || !ready(ev) || ev.target.closest('a')) { tap = null; return; }
+      if (tap && ev.timeStamp - tap.t < 320 && Math.hypot(at.clientX - tap.x, at.clientY - tap.y) < 30) {
+        ev.preventDefault();
+        const { viewer } = session;
+        if (viewer.currentScaleValue === 'page-width') viewer.updateScale({ scaleFactor: 1.9, origin: [at.clientX, at.clientY] });
+        else viewer.currentScaleValue = 'page-width';
+        tap = null;
+      } else tap = { t: ev.timeStamp, x: at.clientX, y: at.clientY };
+    });
   }
 
   function setup(helpers) {
@@ -528,10 +606,26 @@ ${related.length ? `<h3>${esc(t('relatedPapers'))}</h3><ul class="r-related">${r
         app.openPaper(hit.dataset.open);
       }
     });
+    el.addEventListener('pointerover', (ev) => {
+      if (ev.pointerType !== 'mouse' || !session?.doc) return;
+      const link = ev.target.closest('.annotationLayer a[href^="#"]');
+      if (link) showCitation(link);
+      else if (ev.target.closest('.r-cite')) clearTimeout(citeTimer);
+      else if (!$('.r-cite', el).hidden) hideCitation(300);  // time to reach the card
+      else clearTimeout(citeTimer);
+    });
     // Capture: PDF.js handles the click on its links itself.
+    let touched = false;
+    el.addEventListener('pointerdown', (ev) => { touched = ev.pointerType === 'touch'; }, true);
     el.addEventListener('click', (ev) => {
-      if (ev.target.closest('.annotationLayer a[href^="#"], .annotationLayer .internalLink')) rememberPlace();
+      const link = ev.target.closest('.annotationLayer a[href^="#"], .annotationLayer .internalLink');
+      if (link && touched && link.getAttribute('href')?.startsWith('#cite.')) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        showCitation(link, true);
+      } else if (link) { rememberPlace(); hideCitation(); } else if (touched && !ev.target.closest('.r-cite')) hideCitation();
     }, true);
+    bindTouchZoom(el);
     el.addEventListener('input', (ev) => {
       if (ev.target.id === 'r-query') { clearTimeout(findTimer); findTimer = setTimeout(() => find(), 200); }
       if (ev.target.id === 'r-note') { clearTimeout(notesTimer); notesTimer = setTimeout(saveNotes, 400); }
@@ -564,9 +658,9 @@ ${related.length ? `<h3>${esc(t('relatedPapers'))}</h3><ul class="r-related">${r
       clearTimeout(selTimer);
       selTimer = setTimeout(showSelectionMenu, 250);
     });
-    el.addEventListener('scroll', () => { const m = $('.r-select', el); if (m) m.hidden = true; }, true);
+    el.addEventListener('scroll', () => { const m = $('.r-select', el); if (m) m.hidden = true; if (paper) hideCitation(); }, true);
     window.addEventListener('pagehide', () => { if (paper) { saveNotes(); savePosition(); } });
   }
 
-  globalThis.DPReader = { setup, open, close, current: () => paper };
+  globalThis.DPReader = { setup, open, close, warm, current: () => paper };
 })();

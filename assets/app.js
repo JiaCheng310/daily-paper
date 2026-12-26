@@ -32,7 +32,7 @@
       openNew: '新标签打开 ↗', close: '收起', copied: '已复制到剪贴板', pdfFail: 'PDF 加载失败，请在新标签打开。',
       copyFail: '复制失败', relDone: (n) => `已按 ${n} 个标签筛选相关论文`, relNone: '这篇没有标签可用于相关推荐',
       starred: '星标', search: '搜索', settings: '设置', top: '顶部',
-      include: '包含', exclude: '排除', apply: '搜索', clear: '清空', filter: '只显示匹配',
+      include: '包含', exclude: '排除', apply: '搜索', clear: '清空', filter: '只显示匹配', allDays: (n) => `搜索全部 ${n} 天`, foundAll: (n) => `全部日期共找到 ${n} 篇`, readHere: '在这里读', toRef: '跳到参考文献',
       noStars: '还没有星标论文。点标题右边的 ☆ 收藏。', exportMd: '复制 Markdown', exportDl: '下载 .md',
       star: '星标', unstar: '取消星标', moreAuthors: (n) => `+${n} 人`,
       preview: '预览图',
@@ -62,7 +62,7 @@
       openNew: 'Open in new tab ↗', close: 'Close', copied: 'Copied to clipboard', pdfFail: 'Could not load the PDF. Open it in a new tab.',
       copyFail: 'Copy failed', relDone: (n) => `Filtered by ${n} tag(s)`, relNone: 'No tags to find related papers',
       starred: 'Starred', search: 'Search', settings: 'Settings', top: 'Top',
-      include: 'Include', exclude: 'Exclude', apply: 'Search', clear: 'Clear', filter: 'Filter',
+      include: 'Include', exclude: 'Exclude', apply: 'Search', clear: 'Clear', filter: 'Filter', allDays: (n) => `Search all ${n} days`, foundAll: (n) => `${n} found in all days`, readHere: 'Read here', toRef: 'Go to the reference',
       noStars: 'No starred papers yet. Click ☆ next to a title.', exportMd: 'Copy Markdown', exportDl: 'Download .md',
       star: 'Star', unstar: 'Unstar', moreAuthors: (n) => `+${n} more`,
       preview: 'Preview',
@@ -97,7 +97,7 @@
     lang: store.get('dp-lang', (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'),
     sort: ['discover', 'hot', 'original', 'hf'].includes(store.get('dp-sort')) ? store.get('dp-sort') : 'discover',
     showThumbs: store.get('dp-thumbs', true),
-    search: { inc: '', exc: '', logic: 'OR', filter: true },
+    search: { inc: '', exc: '', logic: 'OR', filter: true, allDays: false },
     stars: store.get('dp-stars', {}),
     visited: new Set(store.get('dp-visited', [])),
     history: store.get('dp-history', {}),  // papers read: id -> {t, title, tags, text}
@@ -202,6 +202,8 @@
 
   // ---------- data ----------
   async function getJson(url) {
+    const early = window.dpEarly?.[url];  // started by index.html
+    if (early) { delete window.dpEarly[url]; return early; }
     const resp = await fetch(url, { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`${resp.status} ${url}`);
     return resp.json();
@@ -226,8 +228,9 @@
   }
 
   async function loadIndex() {
+    const popular = getJson('data/popular.json').catch(() => null);
     state.index = await getJson('data/index.json');
-    state.index.popular = await getJson('data/popular.json').catch(() => null);
+    state.index.popular = await popular;
     const days = state.index.days.map((d) => d.date);
     if (!days.includes(state.date) && !popularPeriods().includes(Number(popularPeriod(state.date)))) state.date = days[0];
     if (!state.index.categories.some(c => c.id === 'robotics')) {
@@ -246,10 +249,7 @@
         const popular = state.index.popular;
         state.day = { date: state.date, popular: true, papers: popular.periods[period].papers };
       } else {
-        if (!state.dayCache.has(state.date)) {
-          state.dayCache.set(state.date, await getJson(`data/days/${state.date}.json`));
-        }
-        state.day = state.dayCache.get(state.date);
+        state.day = await getDay(state.date);
       }
       $('#status').textContent = '';
     } catch (e) {
@@ -262,8 +262,20 @@
     render();
   }
 
+  async function getDay(date) {
+    if (!state.dayCache.has(date)) state.dayCache.set(date, await getJson(`data/days/${date}.json`));
+    return state.dayCache.get(date);
+  }
+
+  // The day whose file has the paper: search and related papers reach beyond the day shown.
+  function dayOf(id) {
+    const has = (day) => day?.papers.some((p) => p.id === id);
+    if (has(state.day)) return state.date;
+    return [...state.dayCache].find(([, day]) => has(day))?.[0] || state.date;
+  }
+
   function paperUrl(id) {
-    return `?${new URLSearchParams({ date: state.date, cat: state.cat, pdf: id })}`;
+    return `?${new URLSearchParams({ date: dayOf(id), cat: state.cat, pdf: id })}`;
   }
 
   // The paper being read goes into the address (pdf=<id>) and the page title, so an assistant
@@ -305,9 +317,9 @@
     $('#next-day').disabled = i <= 0;
 
     const isPopular = Boolean(state.day?.popular);
-    $('#sort-select').hidden = isPopular;
+    $('#sort-select').hidden = isPopular && !searchingAll();
     $('#sort-select').value = state.sort;
-    $('#popular-note').hidden = !isPopular && state.sort !== 'discover';
+    $('#popular-note').hidden = searchingAll() || (!isPopular && state.sort !== 'discover');
     $('#popular-note').textContent = isPopular ? t('popularNote') : t('discoverHint', historyItems().length);
   }
 
@@ -335,28 +347,41 @@
     return state.ranking;
   }
 
+  const searchingAll = () => state.search.allDays && state.search.filter && Object.values(searchTerms()).some((x) => x.length);
+
+  // Papers of all days, newest day first, each once.
+  function allPapers() {
+    const papers = new Map();
+    for (const { date } of state.index.days) {
+      for (const p of state.dayCache.get(date)?.papers || []) if (!papers.has(p.id)) papers.set(p.id, p);
+    }
+    return [...papers.values()];
+  }
+
   function visiblePapers() {
-    const all = (state.day?.papers || []).filter((p) => state.cat === 'all' || (state.cat === 'robotics' && isRobotics(p)) || (p.sections || []).includes(state.cat) || (p.categories || [p.primary]).includes(state.cat));
+    const everyDay = searchingAll();
+    const popular = state.day?.popular && !everyDay;
+    const all = (everyDay ? allPapers() : state.day?.papers || []).filter((p) => state.cat === 'all' || (state.cat === 'robotics' && isRobotics(p)) || (p.sections || []).includes(state.cat) || (p.categories || [p.primary]).includes(state.cat));
     const terms = searchTerms();
     let list = all.map((p, i) => ({ p, order: i }));
     if (state.search.filter) list = list.filter(({ p }) => matches(p, terms));
     const heat = (p) => p.heat ?? p.hf_upvotes ?? 0;
-    const by = state.day?.popular ? (a, b) => a.order - b.order : {
+    const by = popular ? (a, b) => a.order - b.order : {
       hot: (a, b) => heat(b.p) - heat(a.p) || (b.p.ax_visits ?? 0) - (a.p.ax_visits ?? 0) || a.order - b.order,
       hf: (a, b) => (b.p.hf_upvotes ?? -1) - (a.p.hf_upvotes ?? -1) || a.order - b.order,
       original: (a, b) => a.order - b.order,
-    }[state.sort] || ((a, b) => a.order - b.order);
-    if (!state.day?.popular && state.sort === 'discover') {
+    }[everyDay && state.sort === 'discover' ? 'hot' : state.sort] || ((a, b) => a.order - b.order);
+    if (!popular && !everyDay && state.sort === 'discover') {
       const rank = ranking();
       list.sort((a, b) => rank.get(a.p.id).order - rank.get(b.p.id).order);
     } else {
       list.sort(by);
     }
     const searching = terms.inc.length > 0 || terms.exc.length > 0;
-    const limit = state.index.categories.find((c) => c.id === state.cat)?.limit || DAY_LIMIT;
+    const limit = everyDay ? 100 : state.index.categories.find((c) => c.id === state.cat)?.limit || DAY_LIMIT;
     const target = location.hash.slice(1);
     const reveal = list.slice(limit).some(({p}) => p.id === target);
-    const rest = state.day?.popular || searching || state.showAll || reveal ? 0 : Math.max(0, list.length - limit);
+    const rest = popular || (searching && !everyDay) || state.showAll || reveal ? 0 : Math.max(0, list.length - limit);
     if (rest) list = list.slice(0, limit);
     return { list: list.map((x) => x.p), total: all.length, rest };
   }
@@ -406,7 +431,7 @@
     const code = paper.code_url
       ? `<a class="act" href="${escapeHtml(paper.code_url)}" target="_blank" rel="noopener">Code</a>`
       : '';
-    const because = !state.day.popular && state.sort === 'discover' && ranking().get(paper.id)?.because;
+    const because = !state.day.popular && !searchingAll() && state.sort === 'discover' && ranking().get(paper.id)?.because;
     const fits = because
       ? `<span class="fits" title="${escapeHtml(t(because.kind === 'star' ? 'fitsStar' : 'fitsRead', because.title))}">${escapeHtml(t('fits'))}</span>` : '';
     const thumb = state.showThumbs && thumbUsable(paper)
@@ -417,8 +442,8 @@
 <li class="paper${state.visited.has(paper.id) ? ' visited' : ''}${thumb ? ' has-thumb' : ''}" id="${id}" data-id="${id}">
   <a class="paper-index" href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener" title="arXiv:${id}">#${n}</a>
   <div class="paper-main">
-    <h2 class="paper-title"><a href="${escapeHtml(paperUrl(paper.id))}" data-act="read">${escapeHtml(paper.title)}</a></h2>
-    <div class="paper-sub">${orgHtml}${orgHtml ? '<span class="sub-sep" aria-hidden="true"></span>' : ''}<span class="authors">${authorsHtml(paper)}</span></div>
+    <h2 class="paper-title" data-n="#${n}"><a href="${escapeHtml(paperUrl(paper.id))}" data-act="read">${escapeHtml(paper.title)}</a></h2>
+    <div class="paper-sub">${orgHtml}${orgHtml ? '<span class="sub-sep" aria-hidden="true"></span>' : ''}<span class="authors${state.expandedAuthors.has(paper.id) ? ' open' : ''}" data-act="authors">${authorsHtml(paper)}</span></div>
     ${summary ? `<p class="summary">${escapeHtml(summary)}</p>` : paper.abstract ? `<details class="abstract"><summary>${t('abstract')}</summary>${escapeHtml(paper.abstract)}</details>` : ''}
     <div class="paper-foot">
       <div class="paper-tags">
@@ -443,7 +468,8 @@
     if (!state.day) return;
     renderChrome();
     const { list, total, rest } = visiblePapers();
-    $('#total').textContent = t('total', list.length, total);
+    $('#total').textContent = searchingAll() ? t('foundAll', list.length + rest) : t('total', list.length, total);
+    $('.list-toolbar').classList.toggle('searching', Object.values(searchTerms()).some((x) => x.length));
     const container = $('#papers');
     container.innerHTML = list.map((p, i) => cardHtml(p, i + 1)).join('')
       + (rest ? `<li class="show-rest"><button type="button" class="btn" data-act="show-rest">${escapeHtml(t('showRest', rest))}</button></li>` : '');
@@ -513,7 +539,7 @@
     if (state.stars[id]) {
       delete state.stars[id];
     } else if (paper) {
-      state.stars[id] = { ...snapshot(paper), date: state.date, cat: state.cat };
+      state.stars[id] = { ...snapshot(paper), date: dayOf(id), cat: state.cat };
     }
     store.set('dp-stars', state.stars);
     const btn = $('[data-act="star"]', document.getElementById(id) || document.createElement('div'));
@@ -562,12 +588,25 @@
     $('#kw-exclude').value = state.search.exc;
     $('#logic-btn').textContent = state.search.logic;
     $('#search-filter').checked = state.search.filter;
+    $('#search-all').checked = state.search.allDays;
+    $('#search-all-label').textContent = t('allDays', state.index?.days.length || '');
   }
 
-  function applySearch() {
+  async function applySearch() {
     state.search.inc = $('#kw-include').value;
     state.search.exc = $('#kw-exclude').value;
     state.search.filter = $('#search-filter').checked;
+    state.search.allDays = $('#search-all').checked;
+    state.showAll = false;
+    if (searchingAll()) {
+      $('#status').textContent = t('loading');
+      try {
+        await Promise.all(state.index.days.map((d) => getDay(d.date)));
+      } catch (e) {
+        $('#status').textContent = t('loadFail') + e.message;
+        return;
+      }
+    }
     render();
   }
 
@@ -647,7 +686,7 @@ ${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
         state.search.inc = tagBtn.dataset.tag;
         state.search.filter = true;
         loadSearchForm();
-        render();
+        applySearch();
         return;
       }
       if (!actBtn) return;
@@ -662,6 +701,7 @@ ${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
         case 'thumb': openPreview(paper); break;
         case 'authors':
           state.expandedAuthors.add(id);
+          $('.authors', card).classList.add('open');  // on phones they are one line until tapped
           $('.authors', card).innerHTML = authorsHtml(paper);
           break;
         case 'copy':
@@ -678,14 +718,16 @@ ${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
           state.search.inc = tags.join('\n');
           state.search.logic = 'OR';
           state.search.filter = true;
-            loadSearchForm();
-          render();
+          loadSearchForm();
+          applySearch();
           toast(t('relDone', tags.length));
           break;
         }
         default: break;
       }
     });
+
+    $('#papers').addEventListener('pointerover', (ev) => { if (ev.target.closest('[data-act="read"]')) globalThis.DPReader.warm(); });
 
     $('#cat-nav').addEventListener('click', (ev) => {
       const a = ev.target.closest('[data-cat]');
@@ -695,11 +737,12 @@ ${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
       render();
     });
 
-    $('#date-select').addEventListener('change', (ev) => { state.date = ev.target.value; loadDay(); });
+    $('#date-select').addEventListener('change', (ev) => { showDay(ev.target.value); });
+    const showDay = (date) => { state.date = date; state.search.allDays = false; loadDay(); };
     const step = (delta) => {
       const days = state.index.days.map((d) => d.date);
       const i = days.indexOf(state.date) + delta;
-      if (i >= 0 && i < days.length) { state.date = days[i]; loadDay(); }
+      if (i >= 0 && i < days.length) showDay(days[i]);
     };
     $('#prev-day').addEventListener('click', () => step(1));
     $('#next-day').addEventListener('click', () => step(-1));
@@ -728,7 +771,7 @@ ${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
         if (willOpen) {
           panel.hidden = false;
           btn.setAttribute('aria-expanded', 'true');
-          if (id === 'panel-search') $('#kw-include').focus();
+          if (id === 'panel-search') { loadSearchForm(); $('#kw-include').focus(); }
         }
       });
     });
@@ -742,6 +785,14 @@ ${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
       if (!$('#lightbox').hidden && ev.key === 'ArrowRight') stepLightbox(1);
     });
     document.addEventListener('click', (ev) => { if (!ev.target.closest('#app-bar')) closePanels(); });
+    // On phones the bar gets out of the way while you scroll down.
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      $('#app-bar').classList.toggle('away', y > lastY && y > 200 && $$('.bar-panel').every((p) => p.hidden));
+      lastY = y;
+    }, { passive: true });
     $('#top-btn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     $('#logic-btn').addEventListener('click', () => {

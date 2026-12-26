@@ -15,7 +15,7 @@
       const tex = m.getAttribute('alttext');
       m.replaceWith(tex ? `$${tex}$` : m.textContent);
     });
-    copy.querySelectorAll('.ltx_note, .ltx_ERROR, .ltx_title_abstract').forEach((n) => n.remove());
+    copy.querySelectorAll('.ltx_note, .ltx_pubnotes, .ltx_ERROR, .ltx_title_abstract').forEach((n) => n.remove());
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
 

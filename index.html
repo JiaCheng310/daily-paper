@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226">
+<link rel="stylesheet" href="assets/style.css?v=20261227">
 <script>
   (function () {
     try {
@@ -18,6 +18,22 @@
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     } catch (e) {}
+    // Start the data downloads now, not after all scripts have loaded; app.js picks them up.
+    var early = window.dpEarly = {};
+    function get(url) {
+      early[url] = fetch(url, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status + ' ' + url);
+        return r.json();
+      });
+      return early[url];
+    }
+    get('data/popular.json').catch(function () {});
+    get('data/index.json').then(function (index) {
+      var date = new URLSearchParams(location.search).get('date') || '';
+      if (/^hot/.test(date)) return;
+      var days = index.days.map(function (d) { return d.date; });
+      return get('data/days/' + (days.includes(date) ? date : days[0]) + '.json');
+    }).catch(function () {});
   })();
 </script>
 </head>
@@ -88,6 +104,7 @@
       <button type="button" class="btn primary" id="search-apply" data-i18n="apply">搜索</button>
       <button type="button" class="btn" id="search-clear" data-i18n="clear">清空</button>
       <label class="check"><input type="checkbox" id="search-filter"> <span data-i18n="filter">只显示匹配</span></label>
+      <label class="check"><input type="checkbox" id="search-all"> <span id="search-all-label"></span></label>
     </div>
   </section>
   <section id="panel-settings" class="bar-panel" hidden>
@@ -127,9 +144,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
-<script src="assets/recommend.js?v=20261226" defer></script>
-<script src="assets/figures.js?v=20261226" defer></script>
-<script src="assets/reader.js?v=20261226" defer></script>
-<script src="assets/app.js?v=20261226" defer></script>
+<script src="assets/recommend.js?v=20261227" defer></script>
+<script src="assets/figures.js?v=20261227" defer></script>
+<script src="assets/references.js?v=20261227" defer></script>
+<script src="assets/reader.js?v=20261227" defer></script>
+<script src="assets/app.js?v=20261227" defer></script>
 </body>
 </html>
