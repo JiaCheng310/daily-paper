@@ -659,9 +659,9 @@
     "benchmark",
     "RL"
    ],
-   "ax_votes": 3,
+   "ax_votes": 4,
    "ax_visits": 96,
-   "heat": 75.6,
+   "heat": 76.6,
    "sections": [
     "rl"
    ],
@@ -3033,9 +3033,9 @@
     "world model",
     "agents"
    ],
-   "ax_votes": 3,
+   "ax_votes": 5,
    "ax_visits": 104,
-   "heat": 15.4,
+   "heat": 17.4,
    "sections": [
     "rl"
    ],
@@ -3090,9 +3090,9 @@
     "locomotion",
     "RL"
    ],
-   "ax_votes": 2,
+   "ax_votes": 3,
    "ax_visits": 133,
-   "heat": 15.3,
+   "heat": 16.3,
    "sections": [
     "rl"
    ]
@@ -3557,6 +3557,97 @@
    "hf_upvotes": 5
   },
   {
+   "id": "2612.19828",
+   "title": "FlowPPO: Proximal Policy Optimization for Deterministic Flow Models",
+   "authors": [
+    "Wei Chow",
+    "Xiongwei Zhu",
+    "Lingdong Kong",
+    "XiuYu Zhang",
+    "Jingxi Duan",
+    "Xian Sun",
+    "Yingshuo Wang",
+    "Qinyi Shen",
+    "Alan Liang",
+    "Dongyue Lu",
+    "Yifei Dong",
+    "Guian Fang",
+    "Shengqiong Wu",
+    "Jiayi Lyu",
+    "Leigang Qu",
+    "Tat-Seng Chua"
+   ],
+   "abstract": "Reinforcement learning for diffusion and flow models adapts pretrained generators to human preferences while preserving fast deterministic ODE sampling. Across reinforcement learning domains, Proximal Policy Optimization works reliably because clipped probability ratios reuse rollouts across stable updates without trajectory backpropagation. However, likelihood ratio policy gradients require stochastic transition densities, whereas deterministic ODE trajectories lack transition probabilities and observe rewards only at the final image. Existing methods bypass this by injecting rollout noise, backpropagating gradients across denoising steps, or fitting local targets, causing a mismatch between training and inference, heavy memory cost, or unverified trajectory shifts. To resolve these bottlenecks, we propose FlowPPO, a deterministic alignment framework wrapping each clean latent prediction in a calibrated Gaussian surrogate for noiseless probability ratios. Along the terminal reward gradient, FlowPPO evaluates symmetric forward continuations to verify downstream gains without generator backpropagation. During optimization, coordinatewise dual clipping bounds outlier latent updates, while online microgroup synchronization refreshes early denoising states across shared parameters. Across 15 single reward and joint alignment tasks, FlowPPO consistently outperforms baselines, improving PickScore by up to 7.6%, lifting held out HPSv3 by up to 10.2% over DiffusionOPSD v2, and exceeding three human wins per loss on PickScore specialists. Wall clock comparisons under official configurations further show FlowPPO reaches baseline alignment threefold faster on SD3.5-M and cuts training compute by 68% versus full batch regeneration. Overall, FlowPPO offers a practical framework for optimizing deterministic flows without a critic.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CV"
+   ],
+   "published": "2026-12-12T10:17:58Z",
+   "updated": "2026-12-12T10:17:58Z",
+   "comment": "Project Page: https://worldbench.github.io/FlowPPO/",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "alignment",
+    "image generation",
+    "diffusion"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 96,
+   "heat": 13.6,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "Independent Researcher"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/duke.edu.png",
+     "name": "Duke University",
+     "ror": "00py81415"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "University of California, Berkeley",
+     "ror": "01an7q238"
+    },
+    {
+     "logo": "data/logos/cityu.edu.hk.png",
+     "name": "City University of Hong Kong",
+     "ror": "03q8dnn23"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    },
+    {
+     "logo": "data/logos/ox.ac.uk.png",
+     "name": "University of Oxford",
+     "ror": "052gg0110"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19828.jpg",
+   "thumb_w": 640,
+   "thumb_h": 204,
+   "summary": {
+    "en": "FlowPPO aligns deterministic flow models via calibrated Gaussian surrogates, symmetric forward continuations, and dual clipping, improving PickScore by 7.6% and HPSv3 by 10.2% without a critic.",
+    "zh": "FlowPPO 用校准高斯代理构造确定性 flow 模型的无噪概率比，并以对称前向延续验证终端奖励，在 15 项对齐任务上 PickScore 提升至多 7.6%、HPSv3 提升至多 10.2%，且无需 critic、训练算力降 68%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.20757",
    "title": "Beyond Uniform Rewards: Shaping Margins at Decision Boundaries for Group Relative Policy Optimization",
    "authors": [
@@ -3960,97 +4051,6 @@
    "summary": {
     "en": "SAID decodes teleoperator hand motion into intent commands, with a shared-autonomy controller trained via RL and distilled to point-cloud policy, succeeding in 88/130 trials versus 6/130 for direct teleoperation.",
     "zh": "SAID 通过 Intent Decoder 从遥操作者手势预测意图命令与速度，通用控制器经 RL 在数百个程序生成物体上训练并蒸馏为点云策略，在 13 项未见真实物体任务中成功 88/130 次，对比直接运动学遥操作的 6/130。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.19828",
-   "title": "FlowPPO: Proximal Policy Optimization for Deterministic Flow Models",
-   "authors": [
-    "Wei Chow",
-    "Xiongwei Zhu",
-    "Lingdong Kong",
-    "XiuYu Zhang",
-    "Jingxi Duan",
-    "Xian Sun",
-    "Yingshuo Wang",
-    "Qinyi Shen",
-    "Alan Liang",
-    "Dongyue Lu",
-    "Yifei Dong",
-    "Guian Fang",
-    "Shengqiong Wu",
-    "Jiayi Lyu",
-    "Leigang Qu",
-    "Tat-Seng Chua"
-   ],
-   "abstract": "Reinforcement learning for diffusion and flow models adapts pretrained generators to human preferences while preserving fast deterministic ODE sampling. Across reinforcement learning domains, Proximal Policy Optimization works reliably because clipped probability ratios reuse rollouts across stable updates without trajectory backpropagation. However, likelihood ratio policy gradients require stochastic transition densities, whereas deterministic ODE trajectories lack transition probabilities and observe rewards only at the final image. Existing methods bypass this by injecting rollout noise, backpropagating gradients across denoising steps, or fitting local targets, causing a mismatch between training and inference, heavy memory cost, or unverified trajectory shifts. To resolve these bottlenecks, we propose FlowPPO, a deterministic alignment framework wrapping each clean latent prediction in a calibrated Gaussian surrogate for noiseless probability ratios. Along the terminal reward gradient, FlowPPO evaluates symmetric forward continuations to verify downstream gains without generator backpropagation. During optimization, coordinatewise dual clipping bounds outlier latent updates, while online microgroup synchronization refreshes early denoising states across shared parameters. Across 15 single reward and joint alignment tasks, FlowPPO consistently outperforms baselines, improving PickScore by up to 7.6%, lifting held out HPSv3 by up to 10.2% over DiffusionOPSD v2, and exceeding three human wins per loss on PickScore specialists. Wall clock comparisons under official configurations further show FlowPPO reaches baseline alignment threefold faster on SD3.5-M and cuts training compute by 68% versus full batch regeneration. Overall, FlowPPO offers a practical framework for optimizing deterministic flows without a critic.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CV"
-   ],
-   "published": "2026-12-12T10:17:58Z",
-   "updated": "2026-12-12T10:17:58Z",
-   "comment": "Project Page: https://worldbench.github.io/FlowPPO/",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "alignment",
-    "image generation",
-    "diffusion"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 96,
-   "heat": 13.6,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    },
-    {
-     "name": "Independent Researcher"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "logo": "data/logos/duke.edu.png",
-     "name": "Duke University",
-     "ror": "00py81415"
-    },
-    {
-     "logo": "data/logos/berkeley.edu.png",
-     "name": "University of California, Berkeley",
-     "ror": "01an7q238"
-    },
-    {
-     "logo": "data/logos/cityu.edu.hk.png",
-     "name": "City University of Hong Kong",
-     "ror": "03q8dnn23"
-    },
-    {
-     "logo": "data/logos/washington.edu.png",
-     "name": "University of Washington",
-     "ror": "00cvxb145"
-    },
-    {
-     "logo": "data/logos/ox.ac.uk.png",
-     "name": "University of Oxford",
-     "ror": "052gg0110"
-    }
-   ],
-   "thumb": "data/thumbs/2612.19828.jpg",
-   "thumb_w": 640,
-   "thumb_h": 204,
-   "summary": {
-    "en": "FlowPPO aligns deterministic flow models via calibrated Gaussian surrogates, symmetric forward continuations, and dual clipping, improving PickScore by 7.6% and HPSv3 by 10.2% without a critic.",
-    "zh": "FlowPPO 用校准高斯代理构造确定性 flow 模型的无噪概率比，并以对称前向延续验证终端奖励，在 15 项对齐任务上 PickScore 提升至多 7.6%、HPSv3 提升至多 10.2%，且无需 critic、训练算力降 68%。"
    },
    "summary_source": "deepseek-flash"
   },
