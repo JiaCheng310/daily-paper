@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261226">
 <script>
   (function () {
     try {
@@ -41,13 +41,14 @@
     <div class="edition">
       <h1 id="cat-title">&nbsp;</h1>
       <span id="total" class="muted"></span>
-      <span id="popular-note" class="muted" data-i18n="popularNote" hidden></span>
+      <span id="popular-note" class="muted" hidden></span>
     </div>
     <div class="controls">
       <button id="prev-day" class="arrow" type="button" data-i18n-title="prevDay" aria-label="previous day">‹</button>
       <select id="date-select" aria-label="date"></select>
       <button id="next-day" class="arrow" type="button" data-i18n-title="nextDay" aria-label="next day">›</button>
       <select id="sort-select" aria-label="sort">
+        <option value="discover" data-i18n="sortDiscover">推荐</option>
         <option value="hot" data-i18n="sortHot">按热度</option>
         <option value="original" data-i18n="sortOriginal">原始顺序</option>
         <option value="hf" data-i18n="sortHf">按 HF 点赞</option>
@@ -92,6 +93,13 @@
   <section id="panel-settings" class="bar-panel" hidden>
     <div class="bar-actions column">
       <label class="check"><input type="checkbox" id="opt-thumbs"> <span data-i18n="showThumbs">显示预览图</span></label>
+      <label class="check"><span data-i18n="recMode">推荐倾向</span>
+        <select id="rec-mode">
+          <option value="hot" data-i18n="recHot">热度优先</option>
+          <option value="balanced" data-i18n="recBalanced">均衡</option>
+          <option value="interest" data-i18n="recInterest">兴趣优先</option>
+        </select></label>
+      <button type="button" class="btn" id="clear-history" data-i18n="clearHistory">清空阅读记录</button>
     </div>
   </section>
   <div class="bar-buttons" role="toolbar">
@@ -114,10 +122,14 @@
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="lightbox" class="lightbox" hidden></div>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
+<section id="reader" class="reader" hidden></section>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
-<script src="assets/app.js" defer></script>
+<script src="assets/recommend.js?v=20261226" defer></script>
+<script src="assets/figures.js?v=20261226" defer></script>
+<script src="assets/reader.js?v=20261226" defer></script>
+<script src="assets/app.js?v=20261226" defer></script>
 </body>
 </html>

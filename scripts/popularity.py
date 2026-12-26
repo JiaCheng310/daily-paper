@@ -19,7 +19,7 @@ alphaXiv allows 1.5 million requests an hour, so it is asked for every paper, in
 
 Writes:
   data/popularity.json  cache {id: {hf, hf_checked_at, ax_votes, ax_visits, checked_at}};
-                        fetch_demo.py merges it back when it rebuilds the day files
+                        fetch_hot.py merges it back when it rebuilds the day files
   data/days/*.json      hf_upvotes, ax_votes, ax_visits, heat per paper (see heat())
   data/popular.json     the top papers of the last 7 and 30 days by heat
 
@@ -176,7 +176,7 @@ def heat(row):
 
 
 def apply(paper, row):
-    """Copy cached numbers onto a paper dict (shared with fetch_demo.py)."""
+    """Copy cached numbers onto a paper dict."""
     if not row:
         return
     if row.get("hf"):

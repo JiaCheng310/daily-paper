@@ -3,19 +3,26 @@
 
 For each paper in data/days/*.json:
   1. arXiv HTML (arxiv.org/html/<id>): organizations from the LaTeXML author
-     block, preview image from the first suitably shaped figure.
-  2. Fallback when there is no HTML version: the PDF's first page text for
-     organizations, the largest embedded raster image on pages 1-3 (or a crop
-     of page 1) for the preview.
+     block, and the list of figures. The preview is the teaser or overview figure
+     (see figure_order); a figure made of several panels or drawn in TikZ has no
+     single image file, so it is rendered from the PDF, where its caption locates it.
+  2. Without an HTML version: the PDF's first page text for organizations, and its
+     figures by their captions for the preview.
+  3. No usable figure: the largest raster image on pages 1-3, else a crop of page 1.
 
 Results are cached in data/enrich.json, thumbnails go to data/thumbs/<id>.jpg,
-and the fields `orgs`, `thumb`, `thumb_w`, `thumb_h` are merged into the day
-files. Requires Pillow and PyMuPDF (scripts/requirements.txt).
+and these fields are merged into the day files:
+  orgs, thumb, thumb_w, thumb_h
+  thumb_kind  "figure", or "page" for the page 1 crop
+  thumb_src   URL of the original image, when the preview is an image of the HTML version
+Requires Pillow, PyMuPDF and resvg-py (scripts/requirements.txt).
 
 Usage (from the repository root):
     python -I scripts/enrich.py [--limit N] [--delay 1.0]
+    python -I scripts/enrich.py --repick-days 30   # choose the previews of recent papers again
 """
 import argparse
+import functools
 import io
 import json
 import re
@@ -27,11 +34,13 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 UA = "daily-paper-demo/0.1 (+https://github.com/JiaCheng310/daily-paper)"
 THUMB_MAX = (640, 440)
-MAX_ASPECT = 3.2  # wider figures (thin strips) make poor previews
+THUMB_VERSION = 1  # raise it when the choice of previews changes: --repick-days redoes older ones
+MIN_ASPECT, MAX_ASPECT = 0.55, 3.6  # narrower and wider figures (thin strips) make poor previews
+MIN_PX = (300, 120)  # smaller images are logos, icons or single panels
 
 ORG_KW = re.compile(
     r"Universit|Institut|Laborator|\bLabs?\b|College|Academy|Academia|\bInc\b|Corporation|\bCorp\b|"
@@ -102,7 +111,10 @@ class LatexmlParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack = []  # (tag, classes)
-        self.affils, self.images = [], []
+        self.affils = []
+        self.figures = []  # {"images": [{src, w, h}], "drawn": inline SVG inside, "caption", "w"}
+        self._figure = None
+        self._loose = []  # large images outside figures
         self.authors_text = []
         self._affil_depth = None
         self._affil_buf = []
@@ -116,8 +128,15 @@ class LatexmlParser(HTMLParser):
         if tag in ("img", "br", "hr", "meta", "link", "input", "source"):
             self.handle_startendtag(tag, attrs)
             return
+        if tag == "object":
+            self._graphic(attrs)
+        elif tag == "svg" and "ltx_picture" in cls:
+            self._graphic(attrs, drawn=True)
         self.stack.append((tag, cls))
         depth = len(self.stack)
+        if tag == "figure" and self._figure is None:
+            self._figure = {"images": [], "drawn": False, "caption": "", "w": 0, "depth": depth,
+                            "is_figure": "ltx_figure" in cls}
         if self._affil_depth is None and ("ltx_role_affiliation" in cls or "ltx_role_address" in cls):
             self._affil_depth, self._affil_buf = depth, []
         if ("ltx_contact_name" in cls or "ltx_ERROR" in cls) and self._skip_depth is None:
@@ -130,16 +149,42 @@ class LatexmlParser(HTMLParser):
             if self._affil_depth is not None:
                 self._affil_buf.append("; ")
             return
-        if tag != "img" or len(self.images) >= 10:
-            return
+        if tag == "img":
+            self._graphic(attrs)
+
+    def _graphic(self, attrs, drawn=False):
         a = dict(attrs)
-        if "ltx_graphics" not in (a.get("class") or ""):
+        if not drawn and "ltx_graphics" not in (a.get("class") or ""):
             return
         try:
-            w, h = int(a.get("width") or 0), int(a.get("height") or 0)
+            w, h = float(a.get("width") or 0), float(a.get("height") or 0)
         except ValueError:
             w, h = 0, 0
-        self.images.append({"src": a.get("src", ""), "w": w, "h": h, "figure": self._in("ltx_figure")})
+        fig = self._figure
+        if fig is None:
+            if not drawn and w >= MIN_PX[0] and h >= 80 and w / h <= 4.5:
+                self._loose.append({"src": a.get("src") or a.get("data") or "", "w": w, "h": h})
+        elif not self._in("figcaption"):  # captions hold icons and legend marks
+            if drawn:
+                fig["drawn"] = fig["drawn"] or w >= 100
+            else:
+                fig["images"].append({"src": a.get("src") or a.get("data") or "", "w": w, "h": h})
+            fig["w"] = max(fig["w"], w)
+
+    def _close_figure(self):
+        fig, loose = self._figure, self._loose
+        self._figure = None
+        if not fig["is_figure"]:
+            return
+        empty = not fig["images"] and not fig["drawn"]
+        # A teaser above the abstract is a plain image, followed by a figure that holds only its
+        # caption (\captionof) or by none at all.
+        if loose and (empty or not self.figures):
+            self.figures.append({"images": loose[-1:], "drawn": False, "w": loose[-1]["w"],
+                                 "caption": fig["caption"] if empty else ""})
+        if not empty:
+            self.figures.append(fig)
+        self._loose = []
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):
@@ -152,10 +197,14 @@ class LatexmlParser(HTMLParser):
                     self._affil_depth = None
                 if self._skip_depth is not None and depth <= self._skip_depth:
                     self._skip_depth = None
+                if self._figure is not None and depth <= self._figure["depth"]:
+                    self._close_figure()
                 del self.stack[i:]
                 return
 
     def handle_data(self, data):
+        if self._figure is not None and self._in("figcaption"):
+            self._figure["caption"] += data
         if self._skip_depth is not None:
             return
         if self._affil_depth is not None:
@@ -163,8 +212,8 @@ class LatexmlParser(HTMLParser):
         if self._in("ltx_authors"):
             self.authors_text.append(data)
 
-    def _in(self, cls):
-        return any(cls in c for _, c in self.stack)
+    def _in(self, name):
+        return any(name == tag or name in cls for tag, cls in self.stack)
 
 
 # ------------------------------------------------------------ org extraction
@@ -471,27 +520,201 @@ def resolve_org(name, org_cache, logos_dir, online=True, country=""):
 
 
 # ----------------------------------------------------------------- previews
-def to_thumb(data):
+CAPTION_START = re.compile(r"\s*Fig(?:ure|\.)?\s*(\d+)\s*([:.|\u2014\u2013-]?)\s", re.I)
+OVERVIEW = re.compile(r"overview|pipeline|architecture|our framework|framework of|workflow|teaser|illustration of|schematic|"
+                      r"\bwe (propose|introduce|present)\b|paradigm|our (method|approach|system|model)\b", re.I)
+RESULTS = re.compile(r"accurac|ablation|performance|success rates?|\bloss(es)?\b|curves?\b|frontier|trade-?off|"
+                     r"cosine|\bvs\.?\b|versus|distribution of|correlation|scor(e|es|ing)\b|results\b|speedup|"
+                     r"sensitivity|histogram|outperform|failure", re.I)
+
+
+def figure_order(figures):
+    """The first figures, best preview first: Figure 1, unless it is a small one beside the
+    text or a results plot and an overview of the method follows."""
+    def cost(item):
+        n, fig = item
+        lead = fig["caption"][:160]  # the first sentence says what the figure is
+        c = float(n)
+        if OVERVIEW.search(lead) or OVERVIEW.search(" ".join(im["src"] for im in fig["images"])):
+            c -= 0.9  # not enough to go before a good Figure 1
+        elif RESULTS.search(lead):
+            c += 1.5
+        if 0 < fig["w"] < MIN_PX[0]:
+            c += 1.5
+        if fig["images"] and fig["images"][0]["w"] > 3.2 * fig["images"][0]["h"]:  # a strip
+            c += 1
+        return c
+    return [fig for _, fig in sorted(enumerate(figures[:6]), key=cost)]
+
+
+def trim(img):
+    """Cut away white margins, leaving a small one."""
+    diff = ImageChops.difference(img, Image.new("RGB", img.size, (255, 255, 255))).convert("L")
+    box = diff.point(lambda v: 255 if v > 12 else 0).getbbox()
+    if not box:
+        return img
+    pad = max(img.size) // 100
+    return img.crop((max(box[0] - pad, 0), max(box[1] - pad, 0),
+                     min(box[2] + pad, img.width), min(box[3] + pad, img.height)))
+
+
+def to_rgb(data):
+    """Decode an image file (raster or SVG) on a white background, without its margins."""
+    if b"<svg" in data[:4000]:
+        import resvg_py  # imported lazily, like pymupdf
+
+        svg = data.decode("utf-8", "replace")
+        # dpi: arXiv's SVGs are sized in pt, which the default of 0 turns into nothing
+        data = resvg_py.svg_to_bytes(svg_string=svg, width=2 * THUMB_MAX[0], dpi=96, background="#ffffff")
     img = Image.open(io.BytesIO(data))
     img.load()
-    if img.mode in ("RGBA", "LA", "P"):
+    if img.mode in ("RGBA", "LA", "PA", "P"):
         img = img.convert("RGBA")
         bg = Image.new("RGB", img.size, (255, 255, 255))
         bg.paste(img, mask=img.split()[-1])
         img = bg
-    else:
-        img = img.convert("RGB")
-    img.thumbnail(THUMB_MAX, Image.LANCZOS)
-    return img
+    return trim(img.convert("RGB"))
 
 
-def choose_html_image(images):
-    figs = [im for im in images if im["figure"] and not im["src"].lower().endswith(".svg")] or \
-        [im for im in images if not im["src"].lower().endswith(".svg")]
-    for im in figs[:5]:
-        if im["w"] and im["h"] and im["w"] / im["h"] <= MAX_ASPECT and im["w"] >= 120:
-            return im
-    return figs[0] if figs else None
+def usable(img, max_aspect=MAX_ASPECT):
+    return img.width >= MIN_PX[0] and img.height >= MIN_PX[1] and MIN_ASPECT <= img.width / img.height <= max_aspect
+
+
+@functools.lru_cache(maxsize=1)
+def open_pdf(pid):
+    import pymupdf  # imported lazily: only needed when the HTML version does not suffice
+
+    data, _ = fetch(f"https://arxiv.org/pdf/{pid}", timeout=120)
+    return pymupdf.open(stream=data, filetype="pdf")
+
+
+def render(page, rect):
+    import pymupdf
+
+    zoom = 2 * THUMB_MAX[0] / rect.width
+    return to_rgb(page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=rect).tobytes("png"))
+
+
+def pdf_captions(doc):
+    """{figure number: (page number, caption box, caption text)} of the first pages."""
+    found = {}
+    for pno in range(min(12, len(doc))):
+        for x0, y0, x1, y1, text, *_ in doc[pno].get_text("blocks"):
+            m = CAPTION_START.match(text)
+            # "Fig. 2 shows ..." can be a sentence: "Fig. 2: ..." goes before it
+            if m and (m[1] not in found or (m[2] and not found[m[1]][3])):
+                found[m[1]] = (pno, (x0, y0, x1, y1), re.sub(r"\s+", " ", text), m[2])
+    return {number: caption[:3] for number, caption in found.items()}
+
+
+def pdf_figure(doc, pno, caption):
+    """Render the graphics above a caption, up to the body text over them; None if there are none."""
+    import pymupdf
+
+    page = doc[pno]
+    cap, width = pymupdf.Rect(caption), page.rect.width
+    # The columns the figure may cover: the whole page, or those of its caption.
+    left, right = page.rect.x0, page.rect.x1
+    if cap.x1 < width * 0.53:
+        right = max(cap.x1 + 12, width / 2)
+    elif cap.x0 > width * 0.47:
+        left = min(cap.x0 - 12, width / 2)
+    elif cap.x0 > width * 0.3 and cap.x1 > width * 0.8:  # beside the text (wrapfig)
+        left = cap.x0 - 12
+
+    blocks = [(pymupdf.Rect(b[:4]), b[4]) for b in page.get_text("blocks") if b[6] == 0]
+    graphics = [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()]
+    graphics += [r for r in page.cluster_drawings() if r.height > 3 or r.width < 40]  # no rules
+    graphics = [r & page.rect for r in graphics if r.get_area() < 0.8 * page.rect.get_area()]
+    graphics = [r for r in graphics if r.y1 <= cap.y0 + 6 and r.x0 >= left - 6 and r.x1 <= right + 6]
+
+    def is_text(rect, text):  # a paragraph, caption, page header or author line
+        if pno == 0 and re.search(r"://|@[\w-]+\.|Universit|Institute", text):
+            return True
+        words = text.split()
+        inside = any((rect & g).get_area() > 0.5 * rect.get_area() for g in graphics)
+        return len(words) >= 60 or not inside and (len(words) >= 25 or CAPTION_START.match(text) or
+                               re.match(r"Table \d+[:.]", text) or (rect.y0 < 0.07 * page.rect.height))
+    top = max([r.y1 for r, text in blocks if r.y1 <= cap.y0 + 2 and r.x1 > left and r.x0 < right
+               and is_text(r, text)], default=page.rect.y0)
+    below = pymupdf.Rect(page.rect.x0, top, page.rect.x1, cap.y0)
+    graphics = [r & below for r in graphics if r.y1 > top + 20]
+    if not graphics:
+        return None
+    region = graphics[0]
+    for r in graphics[1:]:
+        region |= r
+    for r, text in blocks:  # labels around the graphics
+        if r.y0 >= max(top, region.y0 - 25) - 1 and r.y1 <= cap.y0 + 2 and r.x0 >= left and r.x1 <= right:
+            region |= r
+    region = (region + (-3, -3, 3, 3)) & below
+    if region.width < 60 or region.height < 40:
+        return None
+    return render(page, region)
+
+
+def pdf_fallback(doc):
+    """(image, kind): the largest raster image on pages 1-3, else the top of page 1."""
+    import pymupdf
+
+    best, best_area = None, 0
+    for pno in range(min(3, len(doc))):
+        for info in doc[pno].get_image_info():
+            rect = pymupdf.Rect(info["bbox"]) & doc[pno].rect
+            w, h = info["width"], info["height"]
+            if w >= 300 and h >= 150 and rect.width >= 120 and MIN_ASPECT <= w / h <= MAX_ASPECT \
+                    and rect.get_area() > best_area:
+                best, best_area = (doc[pno], rect), rect.get_area()
+    if best:
+        return render(*best), "figure"
+    page = doc[0]
+    top = pymupdf.Rect(page.rect.x0, page.rect.y0, page.rect.x1, page.rect.y0 + page.rect.height * 0.55)
+    return render(page, top), "page"
+
+
+def pick_preview(pid, figures, base_url):
+    """(image, kind, source URL or None) of the paper's preview. `figures` come from the HTML
+    version (URLs relative to base_url), or are None without one."""
+    spare = None  # a figure of poor shape, still better than the first page
+    captions = None
+    if figures is None:
+        captions = pdf_captions(open_pdf(pid))
+        figures = [{"images": [], "drawn": True, "caption": captions[n][2], "w": 0}
+                   for n in sorted(captions, key=int)]
+    elif figures and figures[0]["caption"].strip().startswith("Figure 2"):  # the HTML lacks Figure 1
+        figures = [{"images": [], "drawn": True, "caption": "Figure 1: ", "w": 0}] + figures
+    for fig in figure_order(figures):
+        src = None
+        try:
+            if len(fig["images"]) == 1 and not fig["drawn"] and fig["images"][0]["src"]:
+                # e.g. https://arxiv.org/html/2611.34936 + "2611.34936v1/x1.png"
+                src = urllib.parse.urljoin(base_url, fig["images"][0]["src"])
+                time.sleep(0.5)
+                img = to_rgb(fetch(src)[0])
+            else:
+                number = CAPTION_START.search(fig["caption"])
+                if captions is None:
+                    captions = {}  # stays so without a PDF: do not ask for it for each figure
+                    time.sleep(0.5)
+                    captions = pdf_captions(open_pdf(pid))
+                if not number or number[1] not in captions:
+                    continue
+                img = pdf_figure(open_pdf(pid), *captions[number[1]][:2])
+        except Exception as exc:
+            if isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError)) and getattr(exc, "code", 0) != 404:
+                raise  # arXiv busy or unreachable: a later run tries the paper again
+            print(f"  {pid} figure failed {src or fig['caption'][:40]!r}: {exc}", file=sys.stderr)
+            continue
+        if img is None:
+            continue
+        if usable(img):
+            return img, "figure", src
+        if spare is None and usable(img, 6):
+            spare = img, "figure", src
+    if spare:
+        return spare
+    img, kind = pdf_fallback(open_pdf(pid))
+    return img, kind, None
 
 
 def from_html(pid):
@@ -508,46 +731,39 @@ def from_html(pid):
     if not orgs:
         affils, kind = ["".join(parser.authors_text)], "text"
         orgs = compute_orgs(kind, affils)
-    image = choose_html_image(parser.images)
-    thumb = None
-    if image:
-        # e.g. https://arxiv.org/html/2611.34936 + "2611.34936v1/x1.png"
-        url = urllib.parse.urljoin(final_url, image["src"])
-        time.sleep(0.5)
-        try:
-            data, _ = fetch(url)
-            thumb = to_thumb(data)
-        except Exception as exc:
-            print(f"  image failed {url}: {exc}", file=sys.stderr)
-    return {"orgs": orgs, "affils": affils, "kind": kind, "thumb_img": thumb, "source": "html"}
+    return {"orgs": orgs, "affils": affils, "kind": kind, "source": "html",
+            "figures": parser.figures, "base_url": final_url}
 
 
 def from_pdf(pid):
-    import pymupdf  # imported lazily: only needed for papers without HTML
-
-    data, _ = fetch(f"https://arxiv.org/pdf/{pid}", timeout=120)
-    doc = pymupdf.open(stream=data, filetype="pdf")
-    first = doc[0].get_text("text")
+    first = open_pdf(pid)[0].get_text("text")
     head = re.split(r"\n\s*Abstract\b|\nABSTRACT\b", first, maxsplit=1)[0]
-    orgs = compute_orgs("text", [head])
-    best, best_area = None, 0
-    for pno in range(min(3, len(doc))):
-        for info in doc[pno].get_images(full=True):
-            try:
-                pix = pymupdf.Pixmap(doc, info[0])
-                if pix.n - pix.alpha >= 4:
-                    pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-                w, h = pix.width, pix.height
-                if w >= 300 and h >= 150 and w / h <= MAX_ASPECT and w * h > best_area:
-                    best, best_area = pix.tobytes("png"), w * h
-            except Exception:
-                continue
-    if best is None:  # vector figures only: use the top of page 1
-        page = doc[0]
-        rect = page.rect
-        clip = pymupdf.Rect(rect.x0, rect.y0, rect.x1, rect.y0 + rect.height * 0.55)
-        best = page.get_pixmap(dpi=110, clip=clip).tobytes("png")
-    return {"orgs": orgs, "affils": [head], "kind": "text", "thumb_img": to_thumb(best), "source": "pdf"}
+    return {"orgs": compute_orgs("text", [head]), "affils": [head], "kind": "text", "source": "pdf",
+            "figures": None, "base_url": None}
+
+
+def same_picture(img, path):
+    """Whether the stored thumbnail shows img already (up to JPEG noise)."""
+    if not path.exists():
+        return False
+    old = Image.open(path).convert("RGB")
+    if old.size != img.size:
+        return False
+    small = (max(img.width // 4, 1), max(img.height // 4, 1))
+    diff = ImageChops.difference(old.resize(small, Image.BOX), img.resize(small, Image.BOX))
+    return max(high for _, high in diff.getextrema()) < 40
+
+
+def set_thumb(entry, pid, thumbs, preview):
+    img, kind, src = preview
+    img.thumbnail(THUMB_MAX, Image.LANCZOS)
+    path = thumbs / f"{pid}.jpg"
+    if not same_picture(img, path):
+        img.save(path, "JPEG", quality=76, optimize=True, progressive=True)
+    entry.pop("thumb_src", None)
+    entry.update(thumb=f"data/thumbs/{pid}.jpg", w=img.width, h=img.height, thumb_kind=kind, thumb_v=THUMB_VERSION)
+    if src:
+        entry["thumb_src"] = src
 
 
 # --------------------------------------------------------------------- main
@@ -598,6 +814,11 @@ def merge(data_dir, cache, online=True):
             else:
                 for key in ("thumb", "thumb_w", "thumb_h"):
                     paper.pop(key, None)
+            for key in ("thumb_kind", "thumb_src"):
+                if info.get(key):
+                    paper[key] = info[key]
+                else:
+                    paper.pop(key, None)
         path.write_text(json.dumps(day, ensure_ascii=False, indent=1))
         org_path.write_text(json.dumps(org_cache, ensure_ascii=False, indent=1, sort_keys=True))
     # popular.json keeps copies of papers: give it the updated versions too.
@@ -618,7 +839,7 @@ def merge(data_dir, cache, online=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
-    ap.add_argument("--limit", type=int, default=0, help="process at most N new papers (0 = all)")
+    ap.add_argument("--limit", type=int, default=0, help="process at most N papers (0 = all)")
     ap.add_argument("--top", type=int, default=40, help="per day, only the N most popular papers (0 = all)")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between papers")
     ap.add_argument("--refresh", action="store_true", help="ignore the cache")
@@ -626,7 +847,11 @@ def main():
     ap.add_argument("--merge", action="store_true", help="only merge cached data into the day files (after summarize_gemini.py)")
     ap.add_argument("--offline", action="store_true", help="skip ROR and logo lookups")
     ap.add_argument("--refresh-logos", action="store_true", help="re-fetch all organization logos")
+    ap.add_argument("--repick-days", type=int, default=0,
+                    help="choose the previews of cached papers from the newest N days again (organizations stay)")
+    ap.add_argument("--max-minutes", type=float, default=0, help="start no paper after this long (0 = no limit)")
     args = ap.parse_args()
+    started = time.monotonic()
     data_dir = Path(args.data)
     thumbs = data_dir / "thumbs"
     thumbs.mkdir(parents=True, exist_ok=True)
@@ -664,46 +889,49 @@ def main():
         print("renormalized and merged", flush=True)
         return
 
-    ids = []
-    for path in sorted((data_dir / "days").glob("*.json"), reverse=True):
+    ids, repick = [], set()  # repick: cached papers of the newest --repick-days days with an older preview
+    for n, path in enumerate(sorted((data_dir / "days").glob("*.json"), reverse=True)):
         papers = json.loads(path.read_text())["papers"]
+        old = [p["id"] for p in papers if n < args.repick_days and p["id"] in cache
+               and cache[p["id"]].get("thumb_v") != THUMB_VERSION]
+        repick.update(old)
         if args.top:  # only each day's most popular papers (the ones the site shows first)
             ranked = sorted(papers, key=lambda p: -(p.get("heat") or 0))
             papers = ranked[: args.top]
             for section in {s for p in ranked for s in p.get("sections") or []}:  # e.g. the RL list
                 papers += [p for p in ranked if section in p.get("sections", [])][:10]  # a section shows 10
-        ids += [p["id"] for p in papers]
-    todo = [pid for pid in dict.fromkeys(ids) if pid not in cache]
+        ids += [p["id"] for p in papers] + old
+    todo = [pid for pid in dict.fromkeys(ids) if pid not in cache or pid in repick]
     if args.limit:
         todo = todo[: args.limit]
-    print(f"{len(todo)} papers to enrich ({len(cache)} cached)", flush=True)
+    print(f"{len(todo)} papers to enrich ({len(cache)} cached, {sum(pid in cache for pid in todo)} to repick)", flush=True)
 
     for n, pid in enumerate(todo, 1):
+        if args.max_minutes and time.monotonic() - started > 60 * args.max_minutes:
+            print(f"stopped after {args.max_minutes:g} minutes, {len(todo) - n + 1} papers left", flush=True)
+            break
         try:
             info = from_html(pid)
-            if info is None or info["thumb_img"] is None or not info["orgs"]:
+            if info is None or (not info["orgs"] and pid not in cache):
                 time.sleep(args.delay)
                 pdf = from_pdf(pid)
                 if info is None:
                     info = pdf
                 else:
-                    if not info["orgs"]:
-                        info.update(orgs=pdf["orgs"], affils=pdf["affils"], kind=pdf["kind"])
-                    if info["thumb_img"] is None:
-                        info["thumb_img"] = pdf["thumb_img"]
-                    info["source"] = "html+pdf"
+                    info.update(orgs=pdf["orgs"], affils=pdf["affils"], kind=pdf["kind"], source="html+pdf")
+            preview = pick_preview(pid, info["figures"], info["base_url"])
+            if pid in cache:  # repick: only the preview changes
+                entry = dict(cache[pid])
+            else:
+                entry = {key: info[key] for key in ("orgs", "affils", "kind", "source")}
+            set_thumb(entry, pid, thumbs, preview)
         except Exception as exc:
             print(f"[{n}/{len(todo)}] {pid} FAILED: {exc}", flush=True)
             time.sleep(args.delay)
             continue
-        entry = {"orgs": info["orgs"], "affils": info["affils"], "kind": info["kind"], "source": info["source"]}
-        if info["thumb_img"] is not None:
-            img = info["thumb_img"]
-            img.save(thumbs / f"{pid}.jpg", "JPEG", quality=76, optimize=True, progressive=True)
-            entry.update(thumb=f"data/thumbs/{pid}.jpg", w=img.width, h=img.height)
         cache[pid] = entry
         cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
-        print(f"[{n}/{len(todo)}] {pid} {info['source']} orgs={entry['orgs'][:4]}", flush=True)
+        print(f"[{n}/{len(todo)}] {pid} {info['source']} {entry['thumb_kind']} orgs={entry['orgs'][:4]}", flush=True)
         time.sleep(args.delay)
 
     merge(data_dir, cache, online=not args.offline)

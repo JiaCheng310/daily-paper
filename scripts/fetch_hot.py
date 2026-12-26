@@ -29,7 +29,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script dir out
-from fetch_demo import CATEGORY_NAMES, demo_score, parse_arxiv  # noqa: E402
+from arxiv_meta import CATEGORY_NAMES, keyword_tags, parse_arxiv  # noqa: E402
 
 UA = "daily-paper/0.1 (+https://github.com/JiaCheng310/daily-paper)"
 ARXIV_ID = re.compile(r"^\d{4}\.\d{4,5}$")
@@ -287,7 +287,7 @@ def main():
             if entry:
                 paper["tags"], paper["summary"], paper["summary_source"] = entry["tags"], entry["summary"], entry["model"]
             elif not paper.get("tags"):
-                _, paper["tags"] = demo_score(paper)
+                paper["tags"] = keyword_tags(paper)
             row = pop.get(paper["id"], {})
             if row.get("hf"):
                 paper["hf_upvotes"] = row["hf"]

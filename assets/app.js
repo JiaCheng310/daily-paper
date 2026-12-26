@@ -23,10 +23,10 @@
       skip: '跳到论文列表',
       total: (shown, all) => (shown === all ? `共 ${all} 篇` : `显示 ${shown} / ${all} 篇`),
       showRest: (n) => `显示其余 ${n} 篇`, views: (n) => `${n} 次阅读`,
+      sortDiscover: '推荐', discoverHint: (n) => (n ? '按热度、你的星标和阅读记录排序，同类论文错开' : '按热度排序，同类论文错开；星标或阅读几篇后会按兴趣调整'), copyTitle: '复制', related: '相关', abstract: '原文摘要',
       sortHot: '按热度', sortOriginal: '原始顺序', sortHf: '按 HF 点赞',
       popular: (n) => `热门 · 近 ${n} 天`, popularNote: '按 HF 与 alphaXiv 点赞（alphaXiv 每 10 次访问折合 1 赞）排序', heatTip: (hf, ax, v) => `HF 点赞 ${hf} · alphaXiv 点赞 ${ax} · alphaXiv 访问 ${v}`,
       prevDay: '前一天', nextDay: '后一天', theme: '切换深色 / 浅色',
-      authors: '作者', subject: '分类', submitted: '提交', comment: '备注',
       loading: '正在加载…', loadFail: '数据加载失败：',
       empty: '没有符合条件的论文。',
       openNew: '新标签打开 ↗', close: '收起', copied: '已复制到剪贴板', pdfFail: 'PDF 加载失败，请在新标签打开。',
@@ -35,18 +35,28 @@
       include: '包含', exclude: '排除', apply: '搜索', clear: '清空', filter: '只显示匹配',
       noStars: '还没有星标论文。点标题右边的 ☆ 收藏。', exportMd: '复制 Markdown', exportDl: '下载 .md',
       star: '星标', unstar: '取消星标', moreAuthors: (n) => `+${n} 人`,
-      orgs: '机构', preview: '预览图',
+      preview: '预览图',
       showThumbs: '显示预览图',
+      read: '阅读', back: '返回', toc: '目录', page: '页码', zoomIn: '放大', zoomOut: '缩小', fitWidth: '适合宽度',
+      findIn: '在论文中查找', prevMatch: '上一个', nextMatch: '下一个', darkPages: '深色页面', sidePanel: '侧栏',
+      returnTo: '返回刚才的位置', toNotes: '摘到笔记', tab_overview: '概览', tab_figures: '图片', tab_notes: '笔记',
+      oneLine: '一句话总结', relatedPapers: '相似论文', showInPdf: '在 PDF 中查看', figureNotFound: '没有在 PDF 中找到这张图',
+      noFigures: '没有取到图片：这篇论文可能没有 arXiv HTML 版本，请在 PDF 中查看。',
+      notesHint: '记点笔记。在 PDF 里选中文字，可以直接摘到这里。', notesLocal: '只保存在这个浏览器里',
+      prevImage: '上一张', nextImage: '下一张', original: '原图 ↗',
+      recMode: '推荐倾向', recHot: '热度优先', recBalanced: '均衡', recInterest: '兴趣优先',
+      clearHistory: '清空阅读记录', historyCleared: '已清空阅读记录，星标保留',
+      fitsStar: (x) => `与你星标的《${x}》相近`, fitsRead: (x) => `与你读过的《${x}》相近`, fits: '符合兴趣',
       disclaimer: '论文元数据来自 arXiv，点赞数来自 Hugging Face Daily Papers。解读由 AI 生成，可能有误，请以原文为准；论文版权归原作者所有。',
     },
     en: {
       skip: 'Skip to papers',
       total: (shown, all) => (shown === all ? `${all} papers` : `${shown} / ${all} papers`),
       showRest: (n) => `Show the other ${n}`, views: (n) => `${n} views`,
+      sortDiscover: 'Discover', discoverHint: (n) => (n ? 'Popularity plus what you star and read, with similar papers spread out' : 'Popularity, with similar papers spread out; adapts once you star or read a few'), copyTitle: 'Copy', related: 'Related', abstract: 'Abstract',
       sortHot: 'By popularity', sortOriginal: 'arXiv order', sortHf: 'By HF upvotes',
       popular: (n) => `Popular · last ${n} days`, popularNote: 'Ranked by HF + alphaXiv upvotes (10 alphaXiv visits count as one)', heatTip: (hf, ax, v) => `HF upvotes ${hf} · alphaXiv upvotes ${ax} · alphaXiv visits ${v}`,
       prevDay: 'Previous day', nextDay: 'Next day', theme: 'Toggle dark / light',
-      authors: 'Authors', subject: 'Subject', submitted: 'Submitted', comment: 'Comment',
       loading: 'Loading…', loadFail: 'Failed to load data: ',
       empty: 'No papers match the current filters.',
       openNew: 'Open in new tab ↗', close: 'Close', copied: 'Copied to clipboard', pdfFail: 'Could not load the PDF. Open it in a new tab.',
@@ -55,8 +65,18 @@
       include: 'Include', exclude: 'Exclude', apply: 'Search', clear: 'Clear', filter: 'Filter',
       noStars: 'No starred papers yet. Click ☆ next to a title.', exportMd: 'Copy Markdown', exportDl: 'Download .md',
       star: 'Star', unstar: 'Unstar', moreAuthors: (n) => `+${n} more`,
-      orgs: 'Organizations', preview: 'Preview',
+      preview: 'Preview',
       showThumbs: 'Show preview images',
+      read: 'Read', back: 'Back', toc: 'Contents', page: 'Page', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fitWidth: 'Fit width',
+      findIn: 'Find in paper', prevMatch: 'Previous', nextMatch: 'Next', darkPages: 'Dark pages', sidePanel: 'Side panel',
+      returnTo: 'Back to where you were', toNotes: 'Add to notes', tab_overview: 'Overview', tab_figures: 'Figures', tab_notes: 'Notes',
+      oneLine: 'In one line', relatedPapers: 'Similar papers', showInPdf: 'Show in PDF', figureNotFound: 'This figure was not found in the PDF',
+      noFigures: 'No figures loaded: arXiv may have no HTML version of this paper. See the PDF.',
+      notesHint: 'Take notes. Select text in the PDF to add it here.', notesLocal: 'Saved only in this browser',
+      prevImage: 'Previous', nextImage: 'Next', original: 'Original ↗',
+      recMode: 'Discover order', recHot: 'Popularity first', recBalanced: 'Balanced', recInterest: 'Interests first',
+      clearHistory: 'Clear reading history', historyCleared: 'Reading history cleared; stars kept',
+      fitsStar: (x) => `Similar to "${x}", which you starred`, fitsRead: (x) => `Similar to "${x}", which you read`, fits: 'For you',
       disclaimer: 'Paper metadata from arXiv; upvotes from Hugging Face Daily Papers. Readings are AI-generated and may contain errors; please check the original paper. Copyright belongs to the authors.',
     },
   };
@@ -64,6 +84,7 @@
   const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   const AUTHOR_LIMIT = 6; // names shown inline next to the organizations
   const ORG_LIMIT = 4;
+  const ARXIV_ID = /^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?\/\d{7})(?:v\d+)?$/i;
   const DAY_LIMIT = 30; // a day shows its top 30; the rest behind a button
 
   const params = new URLSearchParams(location.search);
@@ -74,12 +95,15 @@
     date: params.get('date'),
     cat: params.get('cat'),
     lang: store.get('dp-lang', (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'),
-    sort: ['hot', 'original', 'hf'].includes(store.get('dp-sort')) ? store.get('dp-sort') : 'hot',
+    sort: ['discover', 'hot', 'original', 'hf'].includes(store.get('dp-sort')) ? store.get('dp-sort') : 'discover',
     showThumbs: store.get('dp-thumbs', true),
     search: { inc: '', exc: '', logic: 'OR', filter: true },
     stars: store.get('dp-stars', {}),
     visited: new Set(store.get('dp-visited', [])),
-    openPdf: new Set(),
+    history: store.get('dp-history', {}),  // papers read: id -> {t, title, tags, text}
+    recMode: store.get('dp-rec-mode', 'balanced'),
+    ranking: null,
+    reading: null,  // id of the paper open in the reader
     expandedAuthors: new Set(),
     scrolledToHash: false,
   };
@@ -92,7 +116,6 @@
   const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
-  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
   // ---------- search ----------
   const keywords = (text) => text.split(/[\n,]/).map((s) => s.trim()).filter(Boolean);
@@ -109,9 +132,6 @@
     return state.search.logic === 'AND' ? terms.inc.every(hit) : terms.inc.some(hit);
   }
 
-  // Search filters the list; matches are not marked in the text (that made the list noisy).
-  const hl = (text) => escapeHtml(text);
-
   // ---------- helpers ----------
   function summaryText(paper) {
     const s = paper.summary;
@@ -124,15 +144,6 @@
     if (!names) return id;
     return `${state.lang === 'zh' ? names.zh : names.en} (${id})`;
   }
-
-  function fmtTime(iso) {
-    if (!iso) return '';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    const pad = (n) => String(n).padStart(2, '0');
-    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
-  }
-
 
   let toastTimer = null;
   function toast(msg) {
@@ -219,6 +230,9 @@
     state.index.popular = await getJson('data/popular.json').catch(() => null);
     const days = state.index.days.map((d) => d.date);
     if (!days.includes(state.date) && !popularPeriods().includes(Number(popularPeriod(state.date)))) state.date = days[0];
+    if (!state.index.categories.some(c => c.id === 'robotics')) {
+      state.index.categories.push({ id: 'robotics', name: 'Robotics', name_zh: '机器人' });
+    }
     const cats = state.index.categories.map((c) => c.id);
     if (!cats.includes(state.cat)) state.cat = state.index.default_category || cats[0];
   }
@@ -243,22 +257,26 @@
       $('#status').textContent = t('loadFail') + e.message;
       return;
     }
-    state.openPdf.forEach(closePdf);
-    state.openPdf.clear();
+    state.ranking = null;
     state.showAll = false;
     render();
   }
 
-  // The open PDF goes into the address (pdf=<id>, the last one opened last) and the page title,
-  // so an assistant reading the tab (Obsidian Copilot's web tab context) knows which paper is open.
+  function paperUrl(id) {
+    return `?${new URLSearchParams({ date: state.date, cat: state.cat, pdf: id })}`;
+  }
+
+  // The paper being read goes into the address (pdf=<id>) and the page title, so an assistant
+  // reading the tab (Obsidian Copilot's web tab context) knows which paper is open.
   function syncUrl() {
-    const q = new URLSearchParams({ date: state.date, cat: state.cat });
-    const open = [...state.openPdf];
-    if (open.length) q.set('pdf', open.join(','));
-    history.replaceState(null, '', `?${q}${location.hash}`);
-    const last = open.at(-1);
-    const paper = last && findPaper(last);
-    document.title = paper ? `📄 ${last} ${paper.title} · Daily Paper` : 'Daily Paper';
+    const url = state.reading ? paperUrl(state.reading)
+      : `?${new URLSearchParams({ date: state.date, cat: state.cat })}${location.hash}`;
+    history.replaceState(history.state, '', url);
+    syncTitle();
+  }
+
+  function syncTitle(paper = state.reading && findPaper(state.reading)) {
+    document.title = paper ? `📄 ${paper.id} ${paper.title} · Daily Paper` : 'Daily Paper';
   }
 
   // ---------- header / toolbar ----------
@@ -267,7 +285,7 @@
     nav.innerHTML = state.index.categories.map((c) => {
       const name = state.lang === 'zh' ? (c.name_zh || c.name) : c.name;
       const cur = c.id === state.cat ? ' aria-current="page"' : '';
-      return `<a href="?date=${encodeURIComponent(state.date)}&cat=${encodeURIComponent(c.id)}" data-cat="${escapeHtml(c.id)}"${cur}>${c.id === 'all' || c.id === 'rl' ? '' : `${escapeHtml(c.id)} · `}${escapeHtml(name)}</a>`;
+      return `<a href="?date=${encodeURIComponent(state.date)}&cat=${encodeURIComponent(c.id)}" data-cat="${escapeHtml(c.id)}"${cur}>${['all','rl','robotics'].includes(c.id) ? '' : `${escapeHtml(c.id)} · `}${escapeHtml(name)}</a>`;
     }).join('');
 
     const cat = state.index.categories.find((c) => c.id === state.cat);
@@ -289,12 +307,36 @@
     const isPopular = Boolean(state.day?.popular);
     $('#sort-select').hidden = isPopular;
     $('#sort-select').value = state.sort;
-    $('#popular-note').hidden = !isPopular;
+    $('#popular-note').hidden = !isPopular && state.sort !== 'discover';
+    $('#popular-note').textContent = isPopular ? t('popularNote') : t('discoverHint', historyItems().length);
   }
 
   // ---------- paper list ----------
+  function isRobotics(p) {
+    return (p.categories || []).includes('cs.RO') || (p.tags || []).includes('robotics') ||
+      /\b(robot(?:s|ic|ics)?|humanoid|dexterous|locomotion|loco-manipulation|sim-to-real)\b/i.test(p.title);
+  }
+
+  // What the recommendation learns from: stars, and papers opened in the reader.
+  function historyItems() {
+    const stars = Object.entries(state.stars).map(([id, x]) => ({ ...x, id, kind: 'star' }));
+    const reads = Object.entries(state.history).filter(([id]) => !state.stars[id]).map(([id, x]) => ({ ...x, id, kind: 'read' }));
+    return [...stars, ...reads].sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 200);
+  }
+
+  const snapshot = (p) => ({ title: p.title, tags: p.tags || [], text: (p.summary?.en || p.abstract || '').slice(0, 400), t: Date.now() });
+
+  // Ranked once per day shown, so starring or reading a paper doesn't reorder the list under you.
+  function ranking() {
+    if (!state.ranking) {
+      const rows = globalThis.DPRecommend.rank(state.day.papers, historyItems(), { mode: state.recMode });
+      state.ranking = new Map(rows.map((r, i) => [r.paper.id, { order: i, because: r.because }]));
+    }
+    return state.ranking;
+  }
+
   function visiblePapers() {
-    const all = (state.day?.papers || []).filter((p) => state.cat === 'all' || (p.sections || []).includes(state.cat) || (p.categories || [p.primary]).includes(state.cat));
+    const all = (state.day?.papers || []).filter((p) => state.cat === 'all' || (state.cat === 'robotics' && isRobotics(p)) || (p.sections || []).includes(state.cat) || (p.categories || [p.primary]).includes(state.cat));
     const terms = searchTerms();
     let list = all.map((p, i) => ({ p, order: i }));
     if (state.search.filter) list = list.filter(({ p }) => matches(p, terms));
@@ -304,10 +346,17 @@
       hf: (a, b) => (b.p.hf_upvotes ?? -1) - (a.p.hf_upvotes ?? -1) || a.order - b.order,
       original: (a, b) => a.order - b.order,
     }[state.sort] || ((a, b) => a.order - b.order);
-    list.sort(by);
+    if (!state.day?.popular && state.sort === 'discover') {
+      const rank = ranking();
+      list.sort((a, b) => rank.get(a.p.id).order - rank.get(b.p.id).order);
+    } else {
+      list.sort(by);
+    }
     const searching = terms.inc.length > 0 || terms.exc.length > 0;
     const limit = state.index.categories.find((c) => c.id === state.cat)?.limit || DAY_LIMIT;
-    const rest = state.day?.popular || searching || state.showAll ? 0 : Math.max(0, list.length - limit);
+    const target = location.hash.slice(1);
+    const reveal = list.slice(limit).some(({p}) => p.id === target);
+    const rest = state.day?.popular || searching || state.showAll || reveal ? 0 : Math.max(0, list.length - limit);
     if (rest) list = list.slice(0, limit);
     return { list: list.map((x) => x.p), total: all.length, rest };
   }
@@ -325,11 +374,15 @@
 
   function orgChip(org) {
     const o = typeof org === 'string' ? { name: org } : org;
-    const initial = (o.name || '?').replace(/^(The|University of|Universit\S* de)\s+/i, '').charAt(0).toUpperCase();
     const icon = o.logo
       ? `<img class="org-logo" src="${escapeHtml(o.logo)}" alt="" width="16" height="16" loading="lazy" decoding="async">`
-      : `<span class="org-logo mono" aria-hidden="true">${escapeHtml(initial)}</span>`;
+      : '';
     return `<span class="org" title="${escapeHtml(o.name)}">${icon}<span class="org-name">${escapeHtml(o.name)}</span></span>`;
+  }
+
+  // Icons and logos picked as previews by older runs, and text crops of page 1, say nothing in the list.
+  function thumbUsable(p) {
+    return Boolean(p.thumb) && p.thumb_kind !== 'page' && p.thumb_w >= 160 && p.thumb_h >= 90;
   }
 
   function cardHtml(paper, n) {
@@ -351,9 +404,12 @@
         ? `<a class="hf" href="https://www.alphaxiv.org/abs/${id}" target="_blank" rel="noopener" title="${tip}">alphaXiv${paper.ax_votes ? ` ▲ ${paper.ax_votes}` : ''}${paper.ax_visits ? ` · ${escapeHtml(t('views', paper.ax_visits))}` : ''}</a>`
         : '');
     const code = paper.code_url
-      ? `<a class="act" href="${escapeHtml(paper.code_url)}" target="_blank" rel="noopener">[Code]</a>`
+      ? `<a class="act" href="${escapeHtml(paper.code_url)}" target="_blank" rel="noopener">Code</a>`
       : '';
-    const thumb = state.showThumbs && paper.thumb
+    const because = !state.day.popular && state.sort === 'discover' && ranking().get(paper.id)?.because;
+    const fits = because
+      ? `<span class="fits" title="${escapeHtml(t(because.kind === 'star' ? 'fitsStar' : 'fitsRead', because.title))}">${escapeHtml(t('fits'))}</span>` : '';
+    const thumb = state.showThumbs && thumbUsable(paper)
       ? `<button type="button" class="thumb" data-act="thumb" title="${escapeHtml(t('preview'))}"><img src="${escapeHtml(paper.thumb)}" width="${paper.thumb_w || ''}" height="${paper.thumb_h || ''}" loading="lazy" decoding="async" alt="${escapeHtml(t('preview'))}: ${escapeHtml(paper.title)}"></button>`
       : '';
     const subjects = (paper.categories || [paper.primary]).map((c) => catName(c)).join('; ');
@@ -361,26 +417,25 @@
 <li class="paper${state.visited.has(paper.id) ? ' visited' : ''}${thumb ? ' has-thumb' : ''}" id="${id}" data-id="${id}">
   <a class="paper-index" href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener" title="arXiv:${id}">#${n}</a>
   <div class="paper-main">
-    <h2 class="paper-title">${escapeHtml(paper.title)}</h2>
+    <h2 class="paper-title"><a href="${escapeHtml(paperUrl(paper.id))}" data-act="read">${escapeHtml(paper.title)}</a></h2>
     <div class="paper-sub">${orgHtml}${orgHtml ? '<span class="sub-sep" aria-hidden="true"></span>' : ''}<span class="authors">${authorsHtml(paper)}</span></div>
-    ${summary ? `<p class="summary">${escapeHtml(summary)}</p>` : ''}
+    ${summary ? `<p class="summary">${escapeHtml(summary)}</p>` : paper.abstract ? `<details class="abstract"><summary>${t('abstract')}</summary>${escapeHtml(paper.abstract)}</details>` : ''}
     <div class="paper-foot">
       <div class="paper-tags">
         <span class="date" title="${escapeHtml(subjects)}">${date}</span>
         <span class="date" title="${escapeHtml(subjects)}">${escapeHtml(paper.primary || '')}</span>
-        ${tags}${hf}
+        ${tags}${hf}${fits}
       </div>
       <div class="paper-actions">
-        <button type="button" class="act" data-act="pdf" aria-expanded="${state.openPdf.has(paper.id)}">[PDF]</button>
-        <button type="button" class="act" data-act="copy">[Copy]</button>
-        <button type="button" class="act" data-act="rel">[REL]</button>
+        <a class="act read" href="${escapeHtml(paperUrl(paper.id))}" data-act="read">${t('read')}</a>
+        <button type="button" class="act" data-act="copy">${t('copyTitle')}</button>
+        <button type="button" class="act" data-act="rel">${t('related')}</button>
         ${code}
         <button type="button" class="star" data-act="star" aria-pressed="${starred}" title="${escapeHtml(t(starred ? 'unstar' : 'star'))}">${STAR_SVG}</button>
       </div>
     </div>
   </div>
   ${thumb}
-  <div class="paper-panels"><div class="slot-pdf"></div></div>
 </li>`;
   }
 
@@ -394,7 +449,6 @@
       + (rest ? `<li class="show-rest"><button type="button" class="btn" data-act="show-rest">${escapeHtml(t('showRest', rest))}</button></li>` : '');
     $('#status').textContent = list.length ? '' : t('empty');
     renderMath(container);
-    state.openPdf.forEach((id) => openPdf(id, false));
     renderStars();
     renderSearchBadge();
     syncUrl();
@@ -414,133 +468,52 @@
   }
 
   function findPaper(id) {
-    return state.day?.papers.find((p) => p.id === id);
+    if (state.day?.papers.some((p) => p.id === id)) return state.day.papers.find((p) => p.id === id);
+    return loadedPapers().find((p) => p.id === id);
   }
 
-  // ---------- PDF ----------
-  // PDF.js draws the pages on canvases, so the viewer does not depend on the browser's own
-  // PDF viewer, which Obsidian's web viewer and some Edge setups don't show inside a page.
-  // arXiv serves PDFs with Access-Control-Allow-Origin: *.
-  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
-  let pdfjsLib = null;
-  const pdfDocs = new Map();  // id -> promise of the loaded document, kept while the panel is open
-
-  function loadPdf(id, url) {
-    pdfjsLib ??= import(`${PDFJS}build/pdf.min.mjs`).then((lib) => {
-      lib.GlobalWorkerOptions.workerSrc = `${PDFJS}build/pdf.worker.min.mjs`;
-      return lib;
-    }, (e) => {
-      pdfjsLib = null;  // try the CDN again next time
-      throw e;
-    });
-    if (!pdfDocs.has(id)) {
-      pdfDocs.set(id, pdfjsLib.then((lib) => lib.getDocument({
-        url,
-        cMapUrl: `${PDFJS}cmaps/`,
-        standardFontDataUrl: `${PDFJS}standard_fonts/`,
-        wasmUrl: `${PDFJS}wasm/`,
-        iccUrl: `${PDFJS}iccs/`,
-      }).promise.then((doc) => ({ lib, doc }))));
-    }
-    return pdfDocs.get(id);
+  // Every paper of the days opened so far, plus the popular ones.
+  function loadedPapers() {
+    return [...state.dayCache.values()].flatMap((d) => d.papers)
+      .concat(Object.values(state.index?.popular?.periods || {}).flatMap((p) => p.papers));
   }
 
-  function closePdf(id) {
-    const loaded = pdfDocs.get(id);
-    pdfDocs.delete(id);
-    loaded?.then(({ doc }) => doc.loadingTask.destroy(), () => {});
-  }
+  // ---------- reader ----------
+  // Opening adds a history entry, so the browser's back button returns to the list.
+  let listScroll = 0;
 
-  async function showPdf(id, url, box) {
-    let lib, doc, first;
-    try {
-      ({ lib, doc } = await loadPdf(id, url));
-      first = (await doc.getPage(1)).getViewport({ scale: 1 });
-    } catch (e) {
-      pdfDocs.delete(id);
-      box.textContent = t('pdfFail');
-      return;
-    }
-    if (!box.isConnected) return;
-    box.textContent = '';
-    // Only the pages within a panel height of the visible part are drawn; a page that moves
-    // further away is cleared, since every drawn page holds a canvas of several MB.
-    const near = new IntersectionObserver((entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (isIntersecting) {
-          drawPage(lib, doc, target).catch(() => {});
-        } else {
-          target.drawn = (target.drawn || 0) + 1;  // stops a draw still in progress
-          target.replaceChildren();
-        }
-      }
-    }, { root: box, rootMargin: '100% 0px' });
-    for (let n = 1; n <= doc.numPages; n++) {
-      const el = document.createElement('div');
-      el.className = 'pdf-page';
-      el.dataset.page = n;
-      el.style.aspectRatio = `${first.width} / ${first.height}`;
-      box.append(el);
-      near.observe(el);
-    }
-  }
-
-  async function drawPage(lib, doc, el) {
-    if (el.firstChild) return;
-    const turn = el.drawn = (el.drawn || 0) + 1;
-    const page = await doc.getPage(Number(el.dataset.page));
-    if (el.drawn !== turn) return;
-    const scale = el.clientWidth / page.getViewport({ scale: 1 }).width;
-    const viewport = page.getViewport({ scale });
-    const ratio = window.devicePixelRatio || 1;
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.floor(viewport.width * ratio);
-    canvas.height = Math.floor(viewport.height * ratio);
-    const text = document.createElement('div');
-    text.className = 'textLayer';  // transparent text over the canvas, so it can be selected and copied
-    el.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
-    el.style.setProperty('--total-scale-factor', scale);
-    el.replaceChildren(canvas, text);
-    await page.render({ canvas, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] }).promise;
-    if (el.drawn !== turn) return;
-    await new lib.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport }).render();
-  }
-
-  function openPdf(id, toggle = true) {
-    const card = document.getElementById(id);
-    if (!card) return;
-    const slot = $('.slot-pdf', card);
-    const btn = $('[data-act="pdf"]', card);
-    if (toggle && state.openPdf.has(id)) {
-      state.openPdf.delete(id);
-      syncUrl();
-      closePdf(id);
-      slot.innerHTML = '';
-      btn.setAttribute('aria-expanded', 'false');
-      return;
-    }
-    state.openPdf.add(id);
-    syncUrl();
-    btn.setAttribute('aria-expanded', 'true');
-    const url = `https://arxiv.org/pdf/${encodeURIComponent(id)}`;
-    slot.innerHTML = `
-<div class="panel pdf-panel">
-  <div class="panel-head"><span>arXiv:${escapeHtml(id)}</span>
-    <span class="head-actions"><a href="${url}" target="_blank" rel="noopener">${escapeHtml(t('openNew'))}</a>
-    <button type="button" data-act="pdf">${escapeHtml(t('close'))}</button></span></div>
-  <div class="pdf-pages" role="document" aria-label="PDF ${escapeHtml(id)}">${escapeHtml(t('loading'))}</div>
-</div>`;
-    showPdf(id, url, $('.pdf-pages', slot));
+  function openPaper(id, { push = true } = {}) {
+    if (!ARXIV_ID.test(id)) return;
+    const paper = findPaper(id) || { id, title: `arXiv:${id}`, authors: [], stub: true };
+    if (!state.reading) listScroll = window.scrollY;
+    if (push) history.pushState({ reader: true }, '', paperUrl(id));
+    state.reading = id;
+    syncTitle(paper);
+    globalThis.DPReader.open(paper);
+    window.scrollTo(0, 0);
     markVisited(id);
+    if (!paper.stub) {
+      state.history[id] = snapshot(paper);
+      const keep = Object.entries(state.history).sort((a, b) => b[1].t - a[1].t).slice(0, 300);
+      state.history = Object.fromEntries(keep);
+      store.set('dp-history', state.history);
+    }
+  }
+
+  function closeReader() {
+    if (!state.reading) return;
+    state.reading = null;
+    globalThis.DPReader.close();
+    window.scrollTo(0, listScroll);
+    syncTitle();
   }
 
   // ---------- stars ----------
-  function toggleStar(id) {
-    const paper = findPaper(id);
+  function toggleStar(id, paper = findPaper(id)) {
     if (state.stars[id]) {
       delete state.stars[id];
     } else if (paper) {
-      state.stars[id] = { title: paper.title, date: state.date, cat: state.cat, t: Date.now() };
+      state.stars[id] = { ...snapshot(paper), date: state.date, cat: state.cat };
     }
     store.set('dp-stars', state.stars);
     const btn = $('[data-act="star"]', document.getElementById(id) || document.createElement('div'));
@@ -598,18 +571,54 @@
     render();
   }
 
-  // ---------- preview lightbox ----------
-  function openLightbox(paper) {
-    if (!paper?.thumb) return;
+  // ---------- lightbox ----------
+  // Shows a list of images [{src, label, caption, fallback}]; arrows and swipes move through it.
+  const gallery = { items: [], i: 0 };
+
+  function openLightbox(items, i = 0) {
+    if (!items.length) return;
+    Object.assign(gallery, { items, i: Math.max(0, i) });
+    $('#lightbox').hidden = false;
+    document.body.classList.add('no-scroll');
+    renderLightbox();
+    $('#lightbox').focus();
+  }
+
+  function renderLightbox() {
+    const { items, i } = gallery;
+    const item = items[i];
     const box = $('#lightbox');
+    const vector = /\.svg(?:$|\?)/i.test(item.src);
+    const arrow = (step, key, sign) => (items.length > 1
+      ? `<button type="button" class="lb-arrow ${key}" data-step="${step}" title="${escapeHtml(t(key))}" aria-label="${escapeHtml(t(key))}">${sign}</button>` : '');
     box.innerHTML = `
 <figure>
-  <img src="${escapeHtml(paper.thumb)}" alt="${escapeHtml(t('preview'))}">
-  <figcaption><span>${escapeHtml(paper.title)}</span> <a href="https://arxiv.org/abs/${escapeHtml(paper.id)}" target="_blank" rel="noopener">arXiv ↗</a></figcaption>
-</figure>`;
+  <img class="${vector ? 'vector' : ''}" src="${escapeHtml(item.src)}" alt="${escapeHtml(item.label || t('preview'))}">
+  <figcaption>${items.length > 1 ? `<span class="lb-count">${i + 1} / ${items.length}</span> ` : ''}${item.label ? `<strong>${escapeHtml(item.label)}</strong> ` : ''}<span>${escapeHtml(item.caption || '')}</span> <a href="${escapeHtml(item.src)}" target="_blank" rel="noopener">${escapeHtml(t('original'))}</a></figcaption>
+</figure>
+${arrow(-1, 'prevImage', '‹')}${arrow(1, 'nextImage', '›')}
+<button type="button" class="lb-close" title="${escapeHtml(t('close'))}" aria-label="${escapeHtml(t('close'))}">×</button>`;
+    if (item.fallback) $('img', box).addEventListener('error', (ev) => { ev.target.src = item.fallback; ev.target.className = ''; }, { once: true });
     renderMath(box);
-    box.hidden = false;
-    document.body.classList.add('no-scroll');
+  }
+
+  function stepLightbox(step) {
+    const n = gallery.items.length;
+    if (n < 2) return;
+    gallery.i = (gallery.i + step + n) % n;
+    renderLightbox();
+  }
+
+  // The card's preview at once, then all figures of the paper when arXiv's HTML has arrived.
+  async function openPreview(paper) {
+    const only = [{ src: paper.thumb_src || paper.thumb, fallback: paper.thumb, caption: paper.title }];
+    openLightbox(only);
+    const info = await globalThis.DPFigures.load(paper.id).catch(() => null);
+    if (gallery.items !== only || $('#lightbox').hidden || !info?.figures.length) return;
+    const all = info.figures.flatMap((f) => f.images.map((src) => ({ src, label: f.label, caption: f.caption })));
+    const i = all.findIndex((x) => x.src === paper.thumb_src);
+    if (i >= 0) all[i].fallback = paper.thumb;
+    openLightbox(i >= 0 ? all : [...only, ...all], Math.max(0, i));
   }
 
   function closeLightbox() {
@@ -617,6 +626,7 @@
     if (box.hidden) return;
     box.hidden = true;
     box.innerHTML = '';
+    gallery.items = [];
     document.body.classList.remove('no-scroll');
   }
 
@@ -643,9 +653,13 @@
       if (!actBtn) return;
       const paper = findPaper(id);
       switch (actBtn.dataset.act) {
-        case 'pdf': openPdf(id); break;
+        case 'read':
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;  // a new tab or window
+          ev.preventDefault();
+          openPaper(id);
+          break;
         case 'star': toggleStar(id); break;
-        case 'thumb': openLightbox(paper); break;
+        case 'thumb': openPreview(paper); break;
         case 'authors':
           state.expandedAuthors.add(id);
           $('.authors', card).innerHTML = authorsHtml(paper);
@@ -722,7 +736,11 @@
       $$('.bar-panel').forEach((p) => { p.hidden = true; });
       $$('.bar-btn[data-panel]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
     };
-    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { closePanels(); closeLightbox(); } });
+    document.addEventListener('keydown', (ev) => { 
+      if (ev.key === 'Escape') { closePanels(); closeLightbox(); }
+      if (!$('#lightbox').hidden && ev.key === 'ArrowLeft') stepLightbox(-1);
+      if (!$('#lightbox').hidden && ev.key === 'ArrowRight') stepLightbox(1);
+    });
     document.addEventListener('click', (ev) => { if (!ev.target.closest('#app-bar')) closePanels(); });
     $('#top-btn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
@@ -770,7 +788,53 @@
     opt('#opt-thumbs', 'showThumbs', 'dp-thumbs');
 
     $('#lightbox').addEventListener('click', (ev) => {
-      if (!ev.target.closest('a')) closeLightbox();
+      const arrow = ev.target.closest('[data-step]');
+      if (arrow) stepLightbox(Number(arrow.dataset.step));
+      else if (!ev.target.closest('figcaption')) closeLightbox();
+    });
+    let touchX = null;
+    $('#lightbox').addEventListener('touchstart', (ev) => { touchX = ev.touches.length === 1 ? ev.touches[0].clientX : null; }, { passive: true });
+    $('#lightbox').addEventListener('touchend', (ev) => {
+      const dx = touchX === null ? 0 : ev.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+    });
+
+    $('#rec-mode').value = state.recMode;
+    $('#rec-mode').addEventListener('change', (ev) => {
+      state.recMode = ev.target.value;
+      store.set('dp-rec-mode', state.recMode);
+      state.ranking = null;
+      render();
+    });
+    $('#clear-history').addEventListener('click', () => {
+      state.history = {};
+      state.visited.clear();
+      store.set('dp-history', {});
+      store.set('dp-visited', []);
+      state.ranking = null;
+      render();
+      toast(t('historyCleared'));
+    });
+
+    globalThis.DPReader.setup({
+      t, esc: escapeHtml, store, toast, copyText, renderMath, summaryText, orgChip, paperUrl, thumbUsable, openLightbox,
+      starSvg: STAR_SVG,
+      isStarred: (id) => Boolean(state.stars[id]),
+      toggleStar: (paper) => toggleStar(paper.id, paper),
+      related: (paper) => (paper.stub ? [] : globalThis.DPRecommend.related(paper, loadedPapers())),
+      openPaper: (id) => openPaper(id),
+      titleChanged: syncTitle,
+      back: () => {
+        if (history.state?.reader) { history.back(); return; }
+        closeReader();  // opened from a link: there is no list to go back to in the history
+        syncUrl();
+      },
+    });
+    window.addEventListener('popstate', () => {
+      const id = new URLSearchParams(location.search).get('pdf');
+      closeLightbox();
+      if (id && id !== state.reading) openPaper(id, { push: false });
+      else if (!id) closeReader();
     });
   }
 
@@ -784,7 +848,10 @@
       $('#status').textContent = t('loadFail') + e.message;
       return;
     }
+    const linked = (params.get('pdf') || '').split(',').at(-1);  // older links could name several
+    if (ARXIV_ID.test(linked)) state.reading = linked;  // keeps it in the address while the day loads
     await loadDay();
+    if (state.reading) openPaper(linked, { push: false });
   }
 
   init();
