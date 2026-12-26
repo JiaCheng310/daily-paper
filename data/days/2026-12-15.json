@@ -1099,6 +1099,63 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.23105",
+   "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+   "authors": [
+    "Shuai Liu",
+    "Jiawei Gu",
+    "Li Siyao",
+    "Lingdong Kong",
+    "Jingkang Yang",
+    "Ziwei Liu"
+   ],
+   "abstract": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-14T15:50:14Z",
+   "updated": "2026-12-14T15:50:14Z",
+   "comment": "Project page: https://choiszt.github.io/context-for-vla",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLA",
+    "robotics",
+    "multimodal",
+    "agents"
+   ],
+   "ax_votes": 10,
+   "ax_visits": 173,
+   "heat": 47.3,
+   "sections": [],
+   "hf_upvotes": 20,
+   "orgs": [
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2612.23105.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Decomposing VLA context into perception, knowledge, memory, and prediction levels reveals only unobserved, training-matched text helps: training on 9B/27B planner outputs gains 15–35 points on seven RoboMME tasks over instructions, while removing context drops success up to 91 points.",
+    "zh": "将VLA上下文条件分解为感知、知识、记忆、预测四层并在六个VLA家族与三个基准上逐一控制变量，发现仅加入训练时可见的“未见信息”有效；在七项RoboMME任务上，用9B与27B规划器的完整输出训练比仅用指令提升15–35点，而移除上下文最多掉91点。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.22942",
    "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
    "authors": [
@@ -1143,63 +1200,6 @@
    "summary": {
     "en": "Track Action Model repurposes a pretrained video-diffusion 3D point tracker as a manipulation policy, predicting dense 3D motion to output robot poses; trained only on synthetic data, it transfers zero-shot to real tasks and learns new tasks from ten demos.",
     "zh": "TAM 将预训练视频扩散 3D 点追踪器改造成操作策略，从单张 RGB-D 观测与指令预测稠密 3D 场景运动，再由动作头读取运动潜变量生成机器人位姿与夹爪序列；仅用合成数据训练即可零样本迁移到真实遮挡、干扰物与倒水任务，并在 10 次演示下学会新任务。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.23105",
-   "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
-   "authors": [
-    "Shuai Liu",
-    "Jiawei Gu",
-    "Li Siyao",
-    "Lingdong Kong",
-    "Jingkang Yang",
-    "Ziwei Liu"
-   ],
-   "abstract": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-14T15:50:14Z",
-   "updated": "2026-12-14T15:50:14Z",
-   "comment": "Project page: https://choiszt.github.io/context-for-vla",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLA",
-    "robotics",
-    "multimodal",
-    "agents"
-   ],
-   "ax_votes": 10,
-   "ax_visits": 172,
-   "heat": 47.2,
-   "sections": [],
-   "hf_upvotes": 20,
-   "orgs": [
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    },
-    {
-     "logo": "data/logos/washington.edu.png",
-     "name": "University of Washington",
-     "ror": "00cvxb145"
-    },
-    {
-     "name": "NUS",
-     "ror": "01tgyzw49"
-    }
-   ],
-   "thumb": "data/thumbs/2612.23105.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Decomposing VLA context into perception, knowledge, memory, and prediction levels reveals only unobserved, training-matched text helps: training on 9B/27B planner outputs gains 15–35 points on seven RoboMME tasks over instructions, while removing context drops success up to 91 points.",
-    "zh": "将VLA上下文条件分解为感知、知识、记忆、预测四层并在六个VLA家族与三个基准上逐一控制变量，发现仅加入训练时可见的“未见信息”有效；在七项RoboMME任务上，用9B与27B规划器的完整输出训练比仅用指令提升15–35点，而移除上下文最多掉91点。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1977,6 +1977,48 @@
    "thumb_h": 440
   },
   {
+   "id": "2612.19421",
+   "title": "Coherent Parallel Drafting for Speculative Decoding in Looped Language Models",
+   "authors": [
+    "Tianyi Zhao",
+    "Chen Chen"
+   ],
+   "abstract": "Recurrent parallel drafting leverages the multi-token predictive capabilities of looped language models, yet its effectiveness deteriorates substantially under stochastic sampling. We identify refinement--sampling mismatch as a structural source of this inefficiency, whereby independently sampled drafts may diverge from the trajectory along which recurrent computation has accumulated. Our analysis reveals trajectory coherence as a critical link between predictive fidelity and decoding efficiency. Motivated by this insight, we introduce \\textbf{C}oherent \\textbf{P}arallel \\textbf{D}rafting (\\textbf{CPD}), which integrates coupled stochastic refinement into the native latent computation of looped models. We establish lossless decoding with stateful recurrent proposals under both token-level and block-level verification for arbitrary fixed refinement budgets. Extensive experiments demonstrate that CPD improves the utilization of recurrent computation and recovers a substantial portion of the greedy--sampling gap, without additional training or model forward passes.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-11T21:34:54Z",
+   "updated": "2026-12-11T21:34:54Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "reasoning"
+   ],
+   "ax_votes": 6,
+   "ax_visits": 196,
+   "heat": 25.6,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/virginia.edu.png",
+     "name": "University of Virginia",
+     "ror": "0153tk833"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19421.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "CPD embeds coupled stochastic refinement into looped language models' latent computation, enabling lossless token- and block-level verification and narrowing the greedy–sampling gap without retraining or extra forward passes.",
+    "zh": " Coherent Parallel Drafting (CPD)，将耦合随机精炼融入循环语言模型的原生潜计算，实现任意固定精炼预算下 token 级与块级验证的无损解码，在无需重新训练或前向的情况下大幅缩小贪心与采样的差距。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.20074",
    "title": "Self-Shot In-Context Learning for Robot-Use Agents",
    "authors": [
@@ -2042,48 +2084,6 @@
    "summary": {
     "en": "Self-Shot lets robot-use agents build demonstrations from deployment experience by segmenting gripper interactions and composing stated actions, raising RoboICL zero-shot progress on 42 RoboDojo tasks from 40.9 to 53.8.",
     "zh": "Self-Shot 让机器使用代理在部署中自建演示：每轮执行后切分夹爪交互、用前后图像识别完成的步骤并组合成示例，无专家数据或奖励信号；在 42 个 RoboDojo 任务上将 RoboICL 零样本平均进度从 40.9 提升至 53.8。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.19421",
-   "title": "Coherent Parallel Drafting for Speculative Decoding in Looped Language Models",
-   "authors": [
-    "Tianyi Zhao",
-    "Chen Chen"
-   ],
-   "abstract": "Recurrent parallel drafting leverages the multi-token predictive capabilities of looped language models, yet its effectiveness deteriorates substantially under stochastic sampling. We identify refinement--sampling mismatch as a structural source of this inefficiency, whereby independently sampled drafts may diverge from the trajectory along which recurrent computation has accumulated. Our analysis reveals trajectory coherence as a critical link between predictive fidelity and decoding efficiency. Motivated by this insight, we introduce \\textbf{C}oherent \\textbf{P}arallel \\textbf{D}rafting (\\textbf{CPD}), which integrates coupled stochastic refinement into the native latent computation of looped models. We establish lossless decoding with stateful recurrent proposals under both token-level and block-level verification for arbitrary fixed refinement budgets. Extensive experiments demonstrate that CPD improves the utilization of recurrent computation and recovers a substantial portion of the greedy--sampling gap, without additional training or model forward passes.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-12-11T21:34:54Z",
-   "updated": "2026-12-11T21:34:54Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "reasoning"
-   ],
-   "ax_votes": 6,
-   "ax_visits": 196,
-   "heat": 25.6,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/virginia.edu.png",
-     "name": "University of Virginia",
-     "ror": "0153tk833"
-    }
-   ],
-   "thumb": "data/thumbs/2612.19421.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "CPD embeds coupled stochastic refinement into looped language models' latent computation, enabling lossless token- and block-level verification and narrowing the greedy–sampling gap without retraining or extra forward passes.",
-    "zh": " Coherent Parallel Drafting (CPD)，将耦合随机精炼融入循环语言模型的原生潜计算，实现任意固定精炼预算下 token 级与块级验证的无损解码，在无需重新训练或前向的情况下大幅缩小贪心与采样的差距。"
    },
    "summary_source": "deepseek-flash"
   },
