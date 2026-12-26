@@ -40,9 +40,9 @@
     "image generation",
     "benchmark"
    ],
-   "ax_votes": 47,
+   "ax_votes": 48,
    "ax_visits": 1333,
-   "heat": 470.3,
+   "heat": 471.3,
    "sections": [],
    "orgs": [
     {
@@ -157,9 +157,9 @@
     "efficiency",
     "benchmark"
    ],
-   "ax_votes": 135,
+   "ax_votes": 136,
    "ax_visits": 2526,
-   "heat": 390.6,
+   "heat": 391.6,
    "sections": [],
    "hf_upvotes": 3,
    "orgs": [
@@ -463,6 +463,84 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.21487",
+   "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+   "authors": [
+    "Zirui Wang",
+    "Shishir G. Patil",
+    "Han Zhang",
+    "Wen Ye",
+    "Shixing Yu",
+    "Yichuan Wang",
+    "Qiuyang Mang",
+    "Tianyi Jin",
+    "Junwei Yu",
+    "Jiaxin Ge",
+    "Qi Qi",
+    "Vishrav Chaudhary",
+    "Trevor Darrell",
+    "Joseph E. Gonzalez",
+    "Ankit Ramchandani"
+   ],
+   "abstract": "Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning. For rollout generation, TTS methods often comprise two primitives: independent sampling from a shared context, and sequential sampling conditioned on previous attempts. Recent work finds that independent sampling often outperforms sequential sampling, yet we observe that these two primitives have competing strengths. Independent sampling explores more diverse solutions, but cannot leverage prior failures. Sequential revision depends on prior failures, but becomes less diverse and is often trapped by failed reasoning. We systematically study four methods to combine the predictions of independent and sequential sampling strategies. We propose Failure Logit Extrapolation (FLEx), a simple, training-free, contrastive decoding algorithm that extrapolates the difference between token-level logits generated independently and sequentially. Across six math, coding, and instruction-following benchmarks, and eight models ranging from 4B to 235B parameters, FLEx improves solve@8 over independent sampling by 3.3pp and 11.5pp over sequential sampling on average. On the four mathematics benchmarks, it also increases answer diversity, measured by the fraction of unique answers, by 5.9pp; on problems that all three methods fail to solve, this diversity advantage grows to 7.3pp. Its gains consistently increase as more failed attempts are retained in its context and as more sampling budget is provided. Finally, FLEx directly benefits post-training pipelines. When used for rejection sampling, FLEx-collected trajectories result in higher downstream accuracy than independently sampled trajectories. Project page: https://zwcolin.github.io/flex/",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-14T04:53:26Z",
+   "updated": "2026-12-14T04:53:26Z",
+   "comment": "Code available at https://github.com/facebookresearch/FLEx",
+   "code_url": "https://github.com/facebookresearch/FLEx",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "efficiency",
+    "math"
+   ],
+   "hf_upvotes": 58,
+   "ax_votes": 7,
+   "ax_visits": 115,
+   "heat": 76.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Meta Superintelligence Labs"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "UC Berkeley",
+     "ror": "01an7q238"
+    },
+    {
+     "name": "UCLA"
+    },
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    },
+    {
+     "logo": "data/logos/cornell.edu.png",
+     "name": "Cornell University",
+     "ror": "05bnh6r87"
+    }
+   ],
+   "thumb": "data/thumbs/2612.21487.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "summary": {
+    "en": "Failure Logit Extrapolation (FLEx), a training-free contrastive decoding method, extrapolates token-logit differences between independent and sequential sampling, raising solve@8 by 3.3pp over independent and 11.5pp over sequential sampling across eight models and six benchmarks.",
+    "zh": "Failure Logit Extrapolation (FLEx) 是一种无需训练的训练时对比解码算法，通过外推独立采样与顺序采样在 token 级 logits 上的差异，在六个数学、代码和指令遵循基准、4B–235B 的八个模型上，平均将 solve@8 较独立采样提升 3.3pp、较顺序采样提升 11.5pp，并把唯一答案比例提高 5.9pp。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.20551",
    "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
    "authors": [
@@ -624,84 +702,6 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 63
-  },
-  {
-   "id": "2612.21487",
-   "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
-   "authors": [
-    "Zirui Wang",
-    "Shishir G. Patil",
-    "Han Zhang",
-    "Wen Ye",
-    "Shixing Yu",
-    "Yichuan Wang",
-    "Qiuyang Mang",
-    "Tianyi Jin",
-    "Junwei Yu",
-    "Jiaxin Ge",
-    "Qi Qi",
-    "Vishrav Chaudhary",
-    "Trevor Darrell",
-    "Joseph E. Gonzalez",
-    "Ankit Ramchandani"
-   ],
-   "abstract": "Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning. For rollout generation, TTS methods often comprise two primitives: independent sampling from a shared context, and sequential sampling conditioned on previous attempts. Recent work finds that independent sampling often outperforms sequential sampling, yet we observe that these two primitives have competing strengths. Independent sampling explores more diverse solutions, but cannot leverage prior failures. Sequential revision depends on prior failures, but becomes less diverse and is often trapped by failed reasoning. We systematically study four methods to combine the predictions of independent and sequential sampling strategies. We propose Failure Logit Extrapolation (FLEx), a simple, training-free, contrastive decoding algorithm that extrapolates the difference between token-level logits generated independently and sequentially. Across six math, coding, and instruction-following benchmarks, and eight models ranging from 4B to 235B parameters, FLEx improves solve@8 over independent sampling by 3.3pp and 11.5pp over sequential sampling on average. On the four mathematics benchmarks, it also increases answer diversity, measured by the fraction of unique answers, by 5.9pp; on problems that all three methods fail to solve, this diversity advantage grows to 7.3pp. Its gains consistently increase as more failed attempts are retained in its context and as more sampling budget is provided. Finally, FLEx directly benefits post-training pipelines. When used for rejection sampling, FLEx-collected trajectories result in higher downstream accuracy than independently sampled trajectories. Project page: https://zwcolin.github.io/flex/",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-12-14T04:53:26Z",
-   "updated": "2026-12-14T04:53:26Z",
-   "comment": "Code available at https://github.com/facebookresearch/FLEx",
-   "code_url": "https://github.com/facebookresearch/FLEx",
-   "listed": "2026-12-15",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "reasoning",
-    "efficiency",
-    "math"
-   ],
-   "hf_upvotes": 58,
-   "ax_votes": 7,
-   "ax_visits": 115,
-   "heat": 76.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Meta Superintelligence Labs"
-    },
-    {
-     "logo": "data/logos/berkeley.edu.png",
-     "name": "UC Berkeley",
-     "ror": "01an7q238"
-    },
-    {
-     "name": "UCLA"
-    },
-    {
-     "logo": "data/logos/usc.edu.png",
-     "name": "University of Southern California",
-     "ror": "03taz7m60"
-    },
-    {
-     "logo": "data/logos/cornell.edu.png",
-     "name": "Cornell University",
-     "ror": "05bnh6r87"
-    }
-   ],
-   "thumb": "data/thumbs/2612.21487.jpg",
-   "thumb_w": 640,
-   "thumb_h": 240,
-   "summary": {
-    "en": "Failure Logit Extrapolation (FLEx), a training-free contrastive decoding method, extrapolates token-logit differences between independent and sequential sampling, raising solve@8 by 3.3pp over independent and 11.5pp over sequential sampling across eight models and six benchmarks.",
-    "zh": "Failure Logit Extrapolation (FLEx) 是一种无需训练的训练时对比解码算法，通过外推独立采样与顺序采样在 token 级 logits 上的差异，在六个数学、代码和指令遵循基准、4B–235B 的八个模型上，平均将 solve@8 较独立采样提升 3.3pp、较顺序采样提升 11.5pp，并把唯一答案比例提高 5.9pp。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.21728",
@@ -1175,8 +1175,8 @@
     "agents"
    ],
    "ax_votes": 10,
-   "ax_visits": 171,
-   "heat": 47.1,
+   "ax_visits": 172,
+   "heat": 47.2,
    "sections": [],
    "hf_upvotes": 20,
    "orgs": [
@@ -1450,52 +1450,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.22925",
-   "title": "GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors",
-   "authors": [
-    "Qi Wu",
-    "Tarasha Khurana",
-    "Deva Ramanan",
-    "Khiem Vuong"
-   ],
-   "abstract": "Most multi-view feed-forward 3D reconstruction models build on image encoders pretrained through self-distillation (e.g., DINO). We show that video diffusion models offer a stronger foundation for scaling 3D reconstruction, delivering greater gains in geometric accuracy as pretrained model capacity increases. Video generation provides scalable self-supervision for learning relationships across observations, but transferring these priors to multi-view geometric prediction requires an effective architecture. We introduce GenMap, a feed-forward model that combines pretrained video diffusion transformers with direct geometric decoding to jointly predict scene geometry, camera poses, intrinsics, and metric scale from sparse, unposed images in a single forward pass. Using the same training data, geometric supervision, and training schedule, video diffusion backbones ranging from 1.3B to 14B parameters exhibit substantially steeper accuracy improvements than DINO-initialized MapAnything models spanning 0.3B to 6.7B. After further training on the same datasets as MapAnything (Apache), our 14B model achieves the best pointmap accuracy in MapAnything's published benchmark, surpassing VGGT-$Ω$, Depth Anything 3, and MapAnything in both two- and four-view reconstruction. It reduces average pointmap error by over 30% relative to MapAnything (Apache) while seeing substantially fewer training images. These results establish video generative pretraining as a practical foundation for scaling feed-forward 3D reconstruction. Project page: https://gen-map.github.io/",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-14T18:55:41Z",
-   "updated": "2026-12-14T18:55:41Z",
-   "comment": "Project page: https://gen-map.github.io/",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "3D",
-    "video generation",
-    "diffusion",
-    "efficiency"
-   ],
-   "ax_votes": 17,
-   "ax_visits": 189,
-   "heat": 37.9,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2612.22925.jpg",
-   "thumb_w": 640,
-   "thumb_h": 301,
-   "summary": {
-    "en": "GenMap fuses pretrained video diffusion transformers with direct geometric decoding to predict pointmaps, camera poses, intrinsics, and scale from sparse unposed images, cutting pointmap error over 30% vs. MapAnything and surpassing VGGT-Ω and Depth Anything 3.",
-    "zh": "GenMap 将预训练视频扩散 transformer 与直接几何解码结合，从稀疏无位姿图像单次前向预测点图、相机位姿、内参和尺度；14B 模型在 MapAnything 基准上点图误差降低超30%，优于 VGGT-Ω、Depth Anything 3 和 MapAnything。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 2
-  },
-  {
    "id": "2612.22941",
    "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
    "authors": [
@@ -1544,6 +1498,52 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 1
+  },
+  {
+   "id": "2612.22925",
+   "title": "GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors",
+   "authors": [
+    "Qi Wu",
+    "Tarasha Khurana",
+    "Deva Ramanan",
+    "Khiem Vuong"
+   ],
+   "abstract": "Most multi-view feed-forward 3D reconstruction models build on image encoders pretrained through self-distillation (e.g., DINO). We show that video diffusion models offer a stronger foundation for scaling 3D reconstruction, delivering greater gains in geometric accuracy as pretrained model capacity increases. Video generation provides scalable self-supervision for learning relationships across observations, but transferring these priors to multi-view geometric prediction requires an effective architecture. We introduce GenMap, a feed-forward model that combines pretrained video diffusion transformers with direct geometric decoding to jointly predict scene geometry, camera poses, intrinsics, and metric scale from sparse, unposed images in a single forward pass. Using the same training data, geometric supervision, and training schedule, video diffusion backbones ranging from 1.3B to 14B parameters exhibit substantially steeper accuracy improvements than DINO-initialized MapAnything models spanning 0.3B to 6.7B. After further training on the same datasets as MapAnything (Apache), our 14B model achieves the best pointmap accuracy in MapAnything's published benchmark, surpassing VGGT-$Ω$, Depth Anything 3, and MapAnything in both two- and four-view reconstruction. It reduces average pointmap error by over 30% relative to MapAnything (Apache) while seeing substantially fewer training images. These results establish video generative pretraining as a practical foundation for scaling feed-forward 3D reconstruction. Project page: https://gen-map.github.io/",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-14T18:55:41Z",
+   "updated": "2026-12-14T18:55:41Z",
+   "comment": "Project page: https://gen-map.github.io/",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "3D",
+    "video generation",
+    "diffusion",
+    "efficiency"
+   ],
+   "ax_votes": 17,
+   "ax_visits": 189,
+   "heat": 37.9,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2612.22925.jpg",
+   "thumb_w": 640,
+   "thumb_h": 301,
+   "summary": {
+    "en": "GenMap fuses pretrained video diffusion transformers with direct geometric decoding to predict pointmaps, camera poses, intrinsics, and scale from sparse unposed images, cutting pointmap error over 30% vs. MapAnything and surpassing VGGT-Ω and Depth Anything 3.",
+    "zh": "GenMap 将预训练视频扩散 transformer 与直接几何解码结合，从稀疏无位姿图像单次前向预测点图、相机位姿、内参和尺度；14B 模型在 MapAnything 基准上点图误差降低超30%，优于 VGGT-Ω、Depth Anything 3 和 MapAnything。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2
   },
   {
    "id": "2612.22791",
@@ -1893,44 +1893,6 @@
    "hf_upvotes": 4
   },
   {
-   "id": "2612.22962",
-   "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
-   "authors": [
-    "Sangli Teng",
-    "Huixuan Cheng",
-    "Andy Yat Ho Liu",
-    "Qiayuan Liao",
-    "Koushil Sreenath"
-   ],
-   "abstract": "General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate. SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization. In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety. In the outer problem, we search for the optimal budget. Our experiments show that the proposed method enables a single policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments. The demos are at https://supersafe-humanoid.github.io/",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG",
-    "eess.SY"
-   ],
-   "published": "2026-12-14T18:59:51Z",
-   "updated": "2026-12-14T18:59:51Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "world model",
-    "humanoid",
-    "RL"
-   ],
-   "ax_votes": 9,
-   "ax_visits": 169,
-   "heat": 25.9,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [],
-   "thumb": "data/thumbs/2612.22962.jpg",
-   "thumb_w": 391,
-   "thumb_h": 440
-  },
-  {
    "id": "2612.20507",
    "title": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
    "authors": [
@@ -1975,6 +1937,44 @@
     "zh": "LoopServe 在 Token Layer 下插入 token 内 Step Layer，通过声明式 loop specification 与统一 Step State 协调 Control Core、分桶波次调度和零拷贝 2D KV 转换，在四个 LoopLM 上把活跃核 GPU 时间提升到 77–90%，每请求深度下容量达固定深度 vLLM 的 1.69 倍，请求率较 loop-sglang 高 2.0 倍。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.22962",
+   "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+   "authors": [
+    "Sangli Teng",
+    "Huixuan Cheng",
+    "Andy Yat Ho Liu",
+    "Qiayuan Liao",
+    "Koushil Sreenath"
+   ],
+   "abstract": "General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate. SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization. In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety. In the outer problem, we search for the optimal budget. Our experiments show that the proposed method enables a single policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments. The demos are at https://supersafe-humanoid.github.io/",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG",
+    "eess.SY"
+   ],
+   "published": "2026-12-14T18:59:51Z",
+   "updated": "2026-12-14T18:59:51Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "humanoid",
+    "RL"
+   ],
+   "ax_votes": 9,
+   "ax_visits": 169,
+   "heat": 25.9,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.22962.jpg",
+   "thumb_w": 391,
+   "thumb_h": 440
   },
   {
    "id": "2612.20074",
@@ -2067,9 +2067,9 @@
     "efficiency",
     "reasoning"
    ],
-   "ax_votes": 5,
+   "ax_votes": 6,
    "ax_visits": 196,
-   "heat": 24.6,
+   "heat": 25.6,
    "sections": [],
    "orgs": [
     {

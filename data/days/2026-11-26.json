@@ -1422,6 +1422,59 @@
    "listed_by": "arxiv"
   },
   {
+   "id": "2611.34776",
+   "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+   "authors": [
+    "Hong Liu",
+    "Rui Cen",
+    "Junhan Shi",
+    "Lin Niu",
+    "Runzhi Fan",
+    "Zhaojing Zhou",
+    "Haodi Lei",
+    "Jiebin Zhang",
+    "Saiyong Yang",
+    "Junqiang Zheng",
+    "Zhenghai Xue",
+    "Guanghua Yu",
+    "Jianchen Zhu"
+   ],
+   "abstract": "To avoid the quadratic cost of dense attention over long contexts, models such as DeepSeek-V4 and Hy4 have turned natively sparse, and speculative decoding, which matters most where decoding is slowest, increasingly runs on them. Their drafters, however, still keep a context cache of their own, over the whole prompt or a sliding window. Beyond memory, such a cache costs prefill time, prefix-cache hits and decode concurrency. Drafters that read the target's cache avoid one of their own, but settle only which cache, not which positions, and still read everything or a recent window. Neither rule is made for the query at hand, and computing a selection per query in the drafter would cost more as the context grows. Yet a natively sparse target already picks positions for each query, over a cache it keeps anyway. Both of the drafter's choices are therefore already made, and paid for, by the target: its cache and its selection. We measure how far one selection carries: made a step early, it still covers close to nine tenths of what each later token selects on DS-V4.1-Flash. We present DFly2, a block-parallel drafter that shares the target's sparsity. Each draft layer reads the KV its paired target layer cached (KV sharing), at the positions that layer's indexer selected, a fixed number anywhere in the context (Index sharing). DFly2 thus runs no scoring pass and keeps no cache of its own. On DS-V4.1-Flash, GLM-5.3-Flash and Hy4~flash, whose sparse attention and architecture differ, it accepts more tokens per step than DFlash and DSpark trained on the same recipe, over general, long-context and agentic benchmarks. Its margin over the stronger baseline widens from 3.9%-10.5% on general workloads to 10.0%-31.5% on long-context and agentic ones. At high concurrency on DS-V4.1-Flash, at matched per-user decode speed, its throughput is 62% and 81% higher on two 64K sets.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-25T17:37:49Z",
+   "updated": "2026-11-25T17:37:49Z",
+   "comment": "20 pages, 8 figures",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "retrieval"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 14,
+   "ax_visits": 396,
+   "heat": 56.6,
+   "orgs": [
+    {
+     "logo": "data/logos/tencent.com.png",
+     "name": "Tencent"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34776.jpg",
+   "thumb_w": 433,
+   "thumb_h": 440,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv",
+   "summary": {
+    "en": "DFly2 is a block-parallel speculative decoding drafter that reuses the target's cached KV and indexer-selected sparse positions, eliminating its own cache and scoring pass; it accepts more tokens per step than DFlash and DSpark, leading by 10.0%–31.5% on long-context and agentic tasks.",
+    "zh": "DFly2 是块并行投机解码草稿模型，直接复用目标模型缓存的 KV 及其 indexer 选出的稀疏位置，无需自建缓存与打分，在 DS-V4.1-Flash 等三个模型上相比 DFlash、DSpark 每步接受更多 token，长上下文与 agent 任务领先 10.0%–31.5%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.33915",
    "title": "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation",
    "authors": [
@@ -1488,57 +1541,59 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.34776",
-   "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+   "id": "2611.31237",
+   "title": "Let Vision-Language Models Generate Images through Their Representations",
    "authors": [
-    "Hong Liu",
-    "Rui Cen",
-    "Junhan Shi",
-    "Lin Niu",
-    "Runzhi Fan",
-    "Zhaojing Zhou",
-    "Haodi Lei",
-    "Jiebin Zhang",
-    "Saiyong Yang",
-    "Junqiang Zheng",
-    "Zhenghai Xue",
-    "Guanghua Yu",
-    "Jianchen Zhu"
+    "JB Kim",
+    "Byungwoo Jeon",
+    "Kyungmin Lee",
+    "Hyeonmo Kang",
+    "Cheonbok Park",
+    "Shinyoung Joo",
+    "Jinwoo Shin",
+    "Jeonghoon Kim"
    ],
-   "abstract": "To avoid the quadratic cost of dense attention over long contexts, models such as DeepSeek-V4 and Hy4 have turned natively sparse, and speculative decoding, which matters most where decoding is slowest, increasingly runs on them. Their drafters, however, still keep a context cache of their own, over the whole prompt or a sliding window. Beyond memory, such a cache costs prefill time, prefix-cache hits and decode concurrency. Drafters that read the target's cache avoid one of their own, but settle only which cache, not which positions, and still read everything or a recent window. Neither rule is made for the query at hand, and computing a selection per query in the drafter would cost more as the context grows. Yet a natively sparse target already picks positions for each query, over a cache it keeps anyway. Both of the drafter's choices are therefore already made, and paid for, by the target: its cache and its selection. We measure how far one selection carries: made a step early, it still covers close to nine tenths of what each later token selects on DS-V4.1-Flash. We present DFly2, a block-parallel drafter that shares the target's sparsity. Each draft layer reads the KV its paired target layer cached (KV sharing), at the positions that layer's indexer selected, a fixed number anywhere in the context (Index sharing). DFly2 thus runs no scoring pass and keeps no cache of its own. On DS-V4.1-Flash, GLM-5.3-Flash and Hy4~flash, whose sparse attention and architecture differ, it accepts more tokens per step than DFlash and DSpark trained on the same recipe, over general, long-context and agentic benchmarks. Its margin over the stronger baseline widens from 3.9%-10.5% on general workloads to 10.0%-31.5% on long-context and agentic ones. At high concurrency on DS-V4.1-Flash, at matched per-user decode speed, its throughput is 62% and 81% higher on two 64K sets.",
-   "primary": "cs.CL",
+   "abstract": "Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained vision-language models offers a way to build on already learned multimodal knowledge, but making this knowledge effectively accessible to visual generation remains nontrivial. We find that a central challenge lies in the heterogeneous visual representations used for understanding and generation. To address this challenge, we introduce Integral, which converts a pretrained vision-language model into a unified multimodal model by constructing a shared visual representation space across the two capabilities. Integral implements this design through two complementary components. Abstraction Fusion constructs shared visual tokens by aggregating hierarchical representations from the frozen vision encoder, while Block-wise MoT introduces a lightweight generative stream that interacts with the vision-language model only at block boundaries. Our approach effectively preserves the pretrained understanding capability while extending it to strong visual generation. Controlled comparisons further demonstrate that sharing visual representations between understanding and generation substantially improves generative learning compared with using a separate visual representation space, despite comparable reconstruction fidelity. These results suggest that representations learned by pretrained vision-language models already provide an effective foundation for visual generation.",
+   "primary": "cs.CV",
    "categories": [
-    "cs.CL"
+    "cs.CV",
+    "cs.LG"
    ],
-   "published": "2026-11-25T17:37:49Z",
-   "updated": "2026-11-25T17:37:49Z",
-   "comment": "20 pages, 8 figures",
+   "published": "2026-11-23T18:59:32Z",
+   "updated": "2026-11-23T18:59:32Z",
+   "comment": "Preprint. Project page: https://thejb.ai/integral",
    "tags": [
-    "LLM",
-    "efficiency",
-    "retrieval"
+    "VLM",
+    "image generation",
+    "multimodal"
    ],
-   "hf_upvotes": 3,
-   "ax_votes": 14,
-   "ax_visits": 396,
-   "heat": 56.6,
+   "summary": {
+    "en": "Integral turns a pretrained VLM into a unified multimodal model: Abstraction Fusion builds shared visual tokens from a frozen encoder's hierarchy, and Block-wise MoT adds a lightweight generative stream at block boundaries, preserving understanding while enabling strong generation; shared representations beat separate ones.",
+    "zh": "Integral 将预训练视觉语言模型转为统一多模态模型：Abstraction Fusion 聚合冻结视觉编码器的层级表征构建共享视觉 token，Block-wise MoT 在块边界接入轻量生成流；在保持理解能力的同时实现强图像生成，共享视觉表征比独立表征显著提升生成学习。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 27,
+   "ax_votes": 3,
+   "ax_visits": 254,
+   "heat": 55.4,
    "orgs": [
     {
-     "logo": "data/logos/tencent.com.png",
-     "name": "Tencent"
+     "logo": "data/logos/navercloudcorp.com.png",
+     "name": "NAVER Cloud",
+     "ror": "041051y78"
+    },
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
     }
    ],
-   "thumb": "data/thumbs/2611.34776.jpg",
-   "thumb_w": 433,
+   "thumb": "data/thumbs/2611.31237.jpg",
+   "thumb_w": 541,
    "thumb_h": 440,
    "listed": "2026-11-26",
    "sections": [],
-   "listed_by": "arxiv",
-   "summary": {
-    "en": "DFly2 is a block-parallel speculative decoding drafter that reuses the target's cached KV and indexer-selected sparse positions, eliminating its own cache and scoring pass; it accepts more tokens per step than DFlash and DSpark, leading by 10.0%–31.5% on long-context and agentic tasks.",
-    "zh": "DFly2 是块并行投机解码草稿模型，直接复用目标模型缓存的 KV 及其 indexer 选出的稀疏位置，无需自建缓存与打分，在 DS-V4.1-Flash 等三个模型上相比 DFlash、DSpark 每步接受更多 token，长上下文与 agent 任务领先 10.0%–31.5%。"
-   },
-   "summary_source": "deepseek-flash"
+   "listed_by": "hf"
   },
   {
    "id": "2611.33925",
@@ -1596,61 +1651,6 @@
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.31237",
-   "title": "Let Vision-Language Models Generate Images through Their Representations",
-   "authors": [
-    "JB Kim",
-    "Byungwoo Jeon",
-    "Kyungmin Lee",
-    "Hyeonmo Kang",
-    "Cheonbok Park",
-    "Shinyoung Joo",
-    "Jinwoo Shin",
-    "Jeonghoon Kim"
-   ],
-   "abstract": "Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained vision-language models offers a way to build on already learned multimodal knowledge, but making this knowledge effectively accessible to visual generation remains nontrivial. We find that a central challenge lies in the heterogeneous visual representations used for understanding and generation. To address this challenge, we introduce Integral, which converts a pretrained vision-language model into a unified multimodal model by constructing a shared visual representation space across the two capabilities. Integral implements this design through two complementary components. Abstraction Fusion constructs shared visual tokens by aggregating hierarchical representations from the frozen vision encoder, while Block-wise MoT introduces a lightweight generative stream that interacts with the vision-language model only at block boundaries. Our approach effectively preserves the pretrained understanding capability while extending it to strong visual generation. Controlled comparisons further demonstrate that sharing visual representations between understanding and generation substantially improves generative learning compared with using a separate visual representation space, despite comparable reconstruction fidelity. These results suggest that representations learned by pretrained vision-language models already provide an effective foundation for visual generation.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-11-23T18:59:32Z",
-   "updated": "2026-11-23T18:59:32Z",
-   "comment": "Preprint. Project page: https://thejb.ai/integral",
-   "tags": [
-    "VLM",
-    "image generation",
-    "multimodal"
-   ],
-   "summary": {
-    "en": "Integral turns a pretrained VLM into a unified multimodal model: Abstraction Fusion builds shared visual tokens from a frozen encoder's hierarchy, and Block-wise MoT adds a lightweight generative stream at block boundaries, preserving understanding while enabling strong generation; shared representations beat separate ones.",
-    "zh": "Integral 将预训练视觉语言模型转为统一多模态模型：Abstraction Fusion 聚合冻结视觉编码器的层级表征构建共享视觉 token，Block-wise MoT 在块边界接入轻量生成流；在保持理解能力的同时实现强图像生成，共享视觉表征比独立表征显著提升生成学习。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 27,
-   "ax_votes": 3,
-   "ax_visits": 254,
-   "heat": 55.4,
-   "orgs": [
-    {
-     "logo": "data/logos/navercloudcorp.com.png",
-     "name": "NAVER Cloud",
-     "ror": "041051y78"
-    },
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    }
-   ],
-   "thumb": "data/thumbs/2611.31237.jpg",
-   "thumb_w": 541,
-   "thumb_h": 440,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "hf"
   },
   {
    "id": "2611.34420",
@@ -1783,70 +1783,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.34929",
-   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
-   "authors": [
-    "Baihan Yang",
-    "Xin Lin",
-    "Yufan Wei",
-    "Baiang Li",
-    "Yuheng Liu",
-    "Juanxi Tian",
-    "Xiaohui Xie",
-    "Truong Nguyen"
-   ],
-   "abstract": "Diffusion models have shown strong potential for image matting by transferring generative priors learned from large-scale pretraining. However, existing approaches largely rely on latent diffusion models, whose compressed representations and VAE-based reconstruction introduce a mismatch with the high-frequency precision required for matting. We present PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers for high-fidelity image matting. We show that strong image-conditioned matting capabilities can be acquired even from a pure text-to-image model without paired image-to-image pretraining. Our approach reuses the backbone's native patch embedding to jointly process the input image, trimap, and noisy alpha matte as spatially aligned tokens, enabling direct pixel-space prediction without additional condition encoders or adapters. With pixel-accurate synthetic supervision and real-image fine-tuning, PixelMatte predicts alpha mattes in a single forward pass. Two lightweight calibration modules, LayerShift and High-Pass Refiner, further improve regional opacity accuracy and boundary fidelity. Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K. These results demonstrate the effectiveness of pixel-space generative priors for precision-sensitive image matting. Project page: https://white-yc.github.io/pixelmatte/.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T18:59:12Z",
-   "updated": "2026-11-25T18:59:12Z",
-   "comment": "11 pages, 5 figures, 5 tables. Project page: https://white-yc.github.io/pixelmatte/",
-   "tags": [
-    "image generation",
-    "diffusion",
-    "segmentation",
-    "multimodal"
-   ],
-   "summary": {
-    "en": "PixelMatte adapts pretrained pixel-space diffusion transformers to high-fidelity matting, jointly processing image, trimap, and noisy alpha via native patch embedding and predicting alpha in one pass; LayerShift and High-Pass Refiner further refine results, cutting SAD and gradient errors by 24-44% versus RenderMatte on P3M-500-NP and AM-2K.",
-    "zh": "PixelMatte 把预训练的像素空间扩散 Transformer 用于高保真抠图，复用原生 patch embedding 将图像、trimap 和噪声 alpha 作为空间对齐 token 联合处理，单次前向即可预测 alpha，并用 LayerShift 与 High-Pass Refiner 提升区域不透明度与边界精度；在 P3M-500-NP 与 AM-2K 上相比 RenderMatte 降低 SAD 与梯度误差 24-44%。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 23,
-   "ax_votes": 3,
-   "ax_visits": 248,
-   "heat": 50.8,
-   "orgs": [
-    {
-     "logo": "data/logos/ucsd.edu.png",
-     "name": "University of California San Diego",
-     "ror": "0168r3w48"
-    },
-    {
-     "logo": "data/logos/princeton.edu.png",
-     "name": "Princeton University",
-     "ror": "00hx57361"
-    },
-    {
-     "logo": "data/logos/uci.edu.png",
-     "name": "University of California, Irvine",
-     "ror": "04gyf1771"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2611.34929.jpg",
-   "thumb_w": 640,
-   "thumb_h": 276,
-   "listed": "2026-11-26",
-   "sections": [],
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.34944",
    "title": "AnyCam: Anything Can Represent Camera for Video Generation",
    "authors": [
@@ -1901,58 +1837,65 @@
    "listed_by": "arxiv"
   },
   {
-   "id": "2611.34811",
-   "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+   "id": "2611.34929",
+   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
    "authors": [
-    "Boxuan Dong",
-    "Yupeng Qian",
-    "Ying Wu",
-    "Heshuai Li",
-    "Junhao Tan",
-    "Zhenxiong Tan",
-    "Weijia Wu",
-    "Weihao Yu"
+    "Baihan Yang",
+    "Xin Lin",
+    "Yufan Wei",
+    "Baiang Li",
+    "Yuheng Liu",
+    "Juanxi Tian",
+    "Xiaohui Xie",
+    "Truong Nguyen"
    ],
-   "abstract": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective to shape the visual representation used for control. The module is used only during training and removed at inference, preserving FastWAM's RGB-to-action architecture. We evaluate four controlled observation corruptions through a visual-corruption extension of RoboTwin, termed RoboTwin-Plus; HOG-WAM achieves the highest success among the compared policies under all four. Mixed-noise success increases from 78.86% to 82.86% relative to FastWAM, with comparable performance on clean scenes. On LIBERO Plus, overall success increases from 74.49% to 75.26%, with the largest gain under sensor noise, from 74.14% to 78.89%. Across four Franka tasks, average success increases from 40% to 59% under clean observations and from 17% to 24% under noisy observations. A representation ablation favors combining RGB observations with auxiliary HOG prediction over replacing RGB with HOG. These findings support future-gradient prediction as complementary supervision for visually robust control, with larger absolute gains on physical tasks than in simulation. Code is available at https://github.com/iPPLab/HOG-WAM.",
+   "abstract": "Diffusion models have shown strong potential for image matting by transferring generative priors learned from large-scale pretraining. However, existing approaches largely rely on latent diffusion models, whose compressed representations and VAE-based reconstruction introduce a mismatch with the high-frequency precision required for matting. We present PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers for high-fidelity image matting. We show that strong image-conditioned matting capabilities can be acquired even from a pure text-to-image model without paired image-to-image pretraining. Our approach reuses the backbone's native patch embedding to jointly process the input image, trimap, and noisy alpha matte as spatially aligned tokens, enabling direct pixel-space prediction without additional condition encoders or adapters. With pixel-accurate synthetic supervision and real-image fine-tuning, PixelMatte predicts alpha mattes in a single forward pass. Two lightweight calibration modules, LayerShift and High-Pass Refiner, further improve regional opacity accuracy and boundary fidelity. Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K. These results demonstrate the effectiveness of pixel-space generative priors for precision-sensitive image matting. Project page: https://white-yc.github.io/pixelmatte/.",
    "primary": "cs.CV",
    "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.RO"
+    "cs.CV"
    ],
-   "published": "2026-11-25T17:59:24Z",
-   "updated": "2026-11-25T17:59:24Z",
-   "comment": "Code: https://github.com/iPPLab/HOG-WAM",
-   "code_url": "https://github.com/iPPLab/HOG-WAM",
+   "published": "2026-11-25T18:59:12Z",
+   "updated": "2026-11-25T18:59:12Z",
+   "comment": "11 pages, 5 figures, 5 tables. Project page: https://white-yc.github.io/pixelmatte/",
    "tags": [
-    "world model",
-    "robotics",
-    "VLA",
-    "manipulation"
+    "image generation",
+    "diffusion",
+    "segmentation",
+    "multimodal"
    ],
    "summary": {
-    "en": "HOG-WAM adds future HOG structural supervision to FastWAM via a training-only HOG DiT with asymmetric attention; mixed-noise success rises from 78.86% to 82.86% on RoboTwin-Plus and sensor-noise success from 74.14% to 78.89% on LIBERO Plus.",
-    "zh": "HOG-WAM 在 FastWAM 的 RGB-to-action 架构上加入未来 HOG 结构监督，训练时用 HOG DiT 通过非对称注意力读取 RGB 特征、推理时移除该模块；在 RoboTwin-Plus 混合噪声下成功率从 78.86% 提升到 82.86%，LIBERO Plus 传感器噪声下从 74.14% 提升到 78.89%，四个 Franka 任务的干净与含噪平均成功率分别从 40% 升到 59%、从 17% 升到 24%。"
+    "en": "PixelMatte adapts pretrained pixel-space diffusion transformers to high-fidelity matting, jointly processing image, trimap, and noisy alpha via native patch embedding and predicting alpha in one pass; LayerShift and High-Pass Refiner further refine results, cutting SAD and gradient errors by 24-44% versus RenderMatte on P3M-500-NP and AM-2K.",
+    "zh": "PixelMatte 把预训练的像素空间扩散 Transformer 用于高保真抠图，复用原生 patch embedding 将图像、trimap 和噪声 alpha 作为空间对齐 token 联合处理，单次前向即可预测 alpha，并用 LayerShift 与 High-Pass Refiner 提升区域不透明度与边界精度；在 P3M-500-NP 与 AM-2K 上相比 RenderMatte 降低 SAD 与梯度误差 24-44%。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 20,
-   "ax_votes": 8,
-   "ax_visits": 194,
-   "heat": 47.4,
+   "hf_upvotes": 24,
+   "ax_votes": 3,
+   "ax_visits": 248,
+   "heat": 51.8,
    "orgs": [
     {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
+     "logo": "data/logos/ucsd.edu.png",
+     "name": "University of California San Diego",
+     "ror": "0168r3w48"
     },
     {
-     "name": "NUS",
-     "ror": "01tgyzw49"
+     "logo": "data/logos/princeton.edu.png",
+     "name": "Princeton University",
+     "ror": "00hx57361"
+    },
+    {
+     "logo": "data/logos/uci.edu.png",
+     "name": "University of California, Irvine",
+     "ror": "04gyf1771"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
     }
    ],
-   "thumb": "data/thumbs/2611.34811.jpg",
+   "thumb": "data/thumbs/2611.34929.jpg",
    "thumb_w": 640,
-   "thumb_h": 256,
+   "thumb_h": 276,
    "listed": "2026-11-26",
    "sections": [],
    "listed_by": "arxiv"
@@ -2083,6 +2026,63 @@
     "zh": "让基于 LLM 的编码智能体直接阅读环境源代码形式的世界模型，据此合成为可执行决策规则，并在多个决策基准上通过在线反馈或离线数据迭代改进；合成策略在更少经验下达到或超过传统 RL，且决策规则可解释、会随反馈演化。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.34811",
+   "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+   "authors": [
+    "Boxuan Dong",
+    "Yupeng Qian",
+    "Ying Wu",
+    "Heshuai Li",
+    "Junhao Tan",
+    "Zhenxiong Tan",
+    "Weijia Wu",
+    "Weihao Yu"
+   ],
+   "abstract": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective to shape the visual representation used for control. The module is used only during training and removed at inference, preserving FastWAM's RGB-to-action architecture. We evaluate four controlled observation corruptions through a visual-corruption extension of RoboTwin, termed RoboTwin-Plus; HOG-WAM achieves the highest success among the compared policies under all four. Mixed-noise success increases from 78.86% to 82.86% relative to FastWAM, with comparable performance on clean scenes. On LIBERO Plus, overall success increases from 74.49% to 75.26%, with the largest gain under sensor noise, from 74.14% to 78.89%. Across four Franka tasks, average success increases from 40% to 59% under clean observations and from 17% to 24% under noisy observations. A representation ablation favors combining RGB observations with auxiliary HOG prediction over replacing RGB with HOG. These findings support future-gradient prediction as complementary supervision for visually robust control, with larger absolute gains on physical tasks than in simulation. Code is available at https://github.com/iPPLab/HOG-WAM.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-11-25T17:59:24Z",
+   "updated": "2026-11-25T17:59:24Z",
+   "comment": "Code: https://github.com/iPPLab/HOG-WAM",
+   "code_url": "https://github.com/iPPLab/HOG-WAM",
+   "tags": [
+    "world model",
+    "robotics",
+    "VLA",
+    "manipulation"
+   ],
+   "summary": {
+    "en": "HOG-WAM adds future HOG structural supervision to FastWAM via a training-only HOG DiT with asymmetric attention; mixed-noise success rises from 78.86% to 82.86% on RoboTwin-Plus and sensor-noise success from 74.14% to 78.89% on LIBERO Plus.",
+    "zh": "HOG-WAM 在 FastWAM 的 RGB-to-action 架构上加入未来 HOG 结构监督，训练时用 HOG DiT 通过非对称注意力读取 RGB 特征、推理时移除该模块；在 RoboTwin-Plus 混合噪声下成功率从 78.86% 提升到 82.86%，LIBERO Plus 传感器噪声下从 74.14% 提升到 78.89%，四个 Franka 任务的干净与含噪平均成功率分别从 40% 升到 59%、从 17% 升到 24%。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 20,
+   "ax_votes": 8,
+   "ax_visits": 194,
+   "heat": 47.4,
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2611.34811.jpg",
+   "thumb_w": 640,
+   "thumb_h": 256,
+   "listed": "2026-11-26",
+   "sections": [],
+   "listed_by": "arxiv"
   },
   {
    "id": "2611.33579",
