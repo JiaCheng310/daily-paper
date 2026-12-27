@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T01:27:08+00:00",
+ "updated_at": "2026-12-27T04:45:26+00:00",
  "newest": "2026-12-25",
  "periods": {
   "7": {
@@ -36,8 +36,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8718,
-     "heat": 1182.8,
+     "ax_visits": 8724,
+     "heat": 1183.4,
      "sections": [
       "rl"
      ],
@@ -118,8 +118,8 @@
      ],
      "hf_upvotes": 37,
      "ax_votes": 306,
-     "ax_visits": 3072,
-     "heat": 650.2,
+     "ax_visits": 3122,
+     "heat": 655.2,
      "sections": [
       "rl"
      ],
@@ -163,8 +163,8 @@
       "VLM"
      ],
      "ax_votes": 128,
-     "ax_visits": 2514,
-     "heat": 379.4,
+     "ax_visits": 2584,
+     "heat": 386.4,
      "sections": [],
      "orgs": [
       {
@@ -179,6 +179,56 @@
      "summary": {
       "en": "Looped ConvNeXt loops local ConvNeXt V2 blocks instead of self-attention, reaching 81.53% ImageNet-1K top-1 at 12M params versus a looped ViT's 79.50%, with better DINO k-NN and ImageNet generation.",
       "zh": "Looped ConvNeXt 通过逐阶段决定不同卷积块的数量和重复次数，以循环替代自注意力；在约 10 GFLOPs、12M 参数下单次通过即达 ImageNet-1K 81.53% top-1，高于循环 ViT 的 79.50%，DINO 下 3.39M 参数 k-NN 为 67.72% 且推理 FLOPs 少 38%，类条件生成 FID 也更优。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.41432",
+     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+     "authors": [
+      "Abdelrahman Elsayed",
+      "Ahmed Heakl",
+      "Abdelrahman Shaker",
+      "Fahad Khan",
+      "Salman Khan"
+     ],
+     "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-24T18:56:31Z",
+     "updated": "2026-12-24T18:56:31Z",
+     "comment": "29 pages",
+     "code_url": "https://github.com/mbzuai-oryx/LoopedWSP",
+     "listed": "2026-12-25",
+     "listed_by": "hf",
+     "tags": [
+      "LLM",
+      "reasoning",
+      "interpretability",
+      "agents"
+     ],
+     "hf_upvotes": 10,
+     "ax_votes": 82,
+     "ax_visits": 2837,
+     "heat": 375.7,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/mbzuai.ac.ae.png",
+       "name": "Mohamed bin Zayed University of Artificial Intelligence",
+       "ror": "0258gkt32"
+      }
+     ],
+     "thumb": "data/thumbs/2612.41432.jpg",
+     "thumb_w": 390,
+     "thumb_h": 171,
+     "summary": {
+      "en": "An LLM writes one algorithm step into a transformer block's weights, looped to execute long reasoning; 20K written weights solve 100% of Maze-Hard versus 0% for trained models and generalize to 100,000×100,000 mazes.",
+      "zh": "LLM 把算法单步写入 transformer 块权重，循环重复该块执行长程推理；在 Maze-Hard 上 20K 权重实现 100% 求解而梯度下降训练为 0%，并泛化至 100,000×100,000，八个基准也达 100%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -310,8 +360,8 @@
       "benchmark"
      ],
      "ax_votes": 105,
-     "ax_visits": 2548,
-     "heat": 359.8,
+     "ax_visits": 2617,
+     "heat": 366.7,
      "sections": [],
      "orgs": [
       {
@@ -381,8 +431,8 @@
       "benchmark"
      ],
      "ax_votes": 136,
-     "ax_visits": 2199,
-     "heat": 355.9,
+     "ax_visits": 2238,
+     "heat": 359.8,
      "sections": [],
      "orgs": [
       {
@@ -401,9 +451,9 @@
        "ror": "05x2bcf33"
       },
       {
+       "logo": "data/logos/roamtech.ai.png",
        "name": "Roam Technologies",
-       "ror": "019vxg113",
-       "logo": "data/logos/roamtech.ai.png"
+       "ror": "019vxg113"
       },
       {
        "logo": "data/logos/tuebingen.ai.png",
@@ -417,58 +467,8 @@
      "thumb_kind": "figure",
      "thumb_src": "https://arxiv.org/html/2612.37771v1/reader_outcome_rewards.png",
      "summary": {
-      "zh": "用 Reader Outcome Rewards (ROR) 训练语言模型预测任意行动的自由文本后果，并用读者模型回答可验证预测问题来评估；后训练至 594B 参数，后果预测能力大幅提升，以约 50 倍更低成本超过 Claude Opus 5.5 和 Gemini 4 Neon。",
-      "en": "Reader Outcome Rewards (ROR) post-trains language models up to 594B parameters to predict action consequences in free-form text; the models beat Claude Opus 5.5 and Gemini 4 Neon at ~50x lower cost."
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41432",
-     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-     "authors": [
-      "Abdelrahman Elsayed",
-      "Ahmed Heakl",
-      "Abdelrahman Shaker",
-      "Fahad Khan",
-      "Salman Khan"
-     ],
-     "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-12-24T18:56:31Z",
-     "updated": "2026-12-24T18:56:31Z",
-     "comment": "29 pages",
-     "code_url": "https://github.com/mbzuai-oryx/LoopedWSP",
-     "listed": "2026-12-25",
-     "listed_by": "hf",
-     "tags": [
-      "LLM",
-      "reasoning",
-      "interpretability",
-      "agents"
-     ],
-     "hf_upvotes": 10,
-     "ax_votes": 79,
-     "ax_visits": 2317,
-     "heat": 320.7,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/mbzuai.ac.ae.png",
-       "name": "Mohamed bin Zayed University of Artificial Intelligence",
-       "ror": "0258gkt32"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41432.jpg",
-     "thumb_w": 390,
-     "thumb_h": 171,
-     "summary": {
-      "en": "An LLM writes one algorithm step into a transformer block's weights, looped to execute long reasoning; 20K written weights solve 100% of Maze-Hard versus 0% for trained models and generalize to 100,000×100,000 mazes.",
-      "zh": "LLM 把算法单步写入 transformer 块权重，循环重复该块执行长程推理；在 Maze-Hard 上 20K 权重实现 100% 求解而梯度下降训练为 0%，并泛化至 100,000×100,000，八个基准也达 100%。"
+      "en": "Reader Outcome Rewards (ROR) post-trains language models up to 594B parameters to predict action consequences in free-form text; the models beat Claude Opus 5.5 and Gemini 4 Neon at ~50x lower cost.",
+      "zh": "用 Reader Outcome Rewards (ROR) 训练语言模型预测任意行动的自由文本后果，并用读者模型回答可验证预测问题来评估；后训练至 594B 参数，后果预测能力大幅提升，以约 50 倍更低成本超过 Claude Opus 5.5 和 Gemini 4 Neon。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -505,9 +505,9 @@
       "diffusion",
       "world model"
      ],
-     "ax_votes": 95,
-     "ax_visits": 2044,
-     "heat": 299.4,
+     "ax_votes": 96,
+     "ax_visits": 2068,
+     "heat": 302.8,
      "sections": [],
      "orgs": [
       {
@@ -556,8 +556,8 @@
      ],
      "hf_upvotes": 203,
      "ax_votes": 41,
-     "ax_visits": 433,
-     "heat": 287.3,
+     "ax_visits": 439,
+     "heat": 287.9,
      "sections": [],
      "orgs": [
       {
@@ -658,10 +658,10 @@
       "benchmark",
       "code"
      ],
-     "hf_upvotes": 232,
+     "hf_upvotes": 233,
      "ax_votes": 4,
-     "ax_visits": 83,
-     "heat": 244.3,
+     "ax_visits": 85,
+     "heat": 245.5,
      "sections": [],
      "orgs": [
       {
@@ -743,8 +743,8 @@
       "efficiency"
      ],
      "ax_votes": 3,
-     "ax_visits": 98,
-     "heat": 228.8,
+     "ax_visits": 103,
+     "heat": 229.3,
      "sections": [
       "rl"
      ],
@@ -846,9 +846,9 @@
       "LLM",
       "reasoning"
      ],
-     "ax_votes": 17,
-     "ax_visits": 182,
-     "heat": 216.2,
+     "ax_votes": 18,
+     "ax_visits": 220,
+     "heat": 221.0,
      "sections": [],
      "orgs": [
       {
@@ -1013,10 +1013,10 @@
       "code",
       "benchmark"
      ],
-     "hf_upvotes": 142,
+     "hf_upvotes": 155,
      "ax_votes": 14,
-     "ax_visits": 152,
-     "heat": 171.2,
+     "ax_visits": 158,
+     "heat": 184.8,
      "sections": [],
      "orgs": [
       {
@@ -1104,8 +1104,8 @@
       "world model"
      ],
      "ax_votes": 55,
-     "ax_visits": 624,
-     "heat": 160.4,
+     "ax_visits": 627,
+     "heat": 160.7,
      "sections": [],
      "orgs": [
       {
@@ -1194,9 +1194,9 @@
       "VLA",
       "robotics"
      ],
-     "ax_votes": 61,
-     "ax_visits": 840,
-     "heat": 145.0,
+     "ax_votes": 62,
+     "ax_visits": 882,
+     "heat": 150.2,
      "sections": [],
      "orgs": [
       {
@@ -1267,8 +1267,8 @@
      ],
      "hf_upvotes": 36,
      "ax_votes": 51,
-     "ax_visits": 550,
-     "heat": 142.0,
+     "ax_visits": 551,
+     "heat": 142.1,
      "sections": [],
      "orgs": [
       {
@@ -1312,8 +1312,8 @@
      ],
      "hf_upvotes": 115,
      "ax_votes": 1,
-     "ax_visits": 34,
-     "heat": 119.4,
+     "ax_visits": 35,
+     "heat": 119.5,
      "sections": [],
      "orgs": [
       {
@@ -1367,8 +1367,8 @@
      ],
      "hf_upvotes": 91,
      "ax_votes": 12,
-     "ax_visits": 139,
-     "heat": 116.9,
+     "ax_visits": 144,
+     "heat": 117.4,
      "sections": [],
      "orgs": [
       {
@@ -1419,8 +1419,8 @@
      ],
      "hf_upvotes": 86,
      "ax_votes": 12,
-     "ax_visits": 146,
-     "heat": 112.6,
+     "ax_visits": 149,
+     "heat": 112.9,
      "sections": [],
      "orgs": [
       {
@@ -1487,8 +1487,8 @@
       "VLA"
      ],
      "ax_votes": 5,
-     "ax_visits": 111,
-     "heat": 107.1,
+     "ax_visits": 113,
+     "heat": 107.3,
      "sections": [],
      "orgs": [
       {
@@ -1547,8 +1547,8 @@
      ],
      "hf_upvotes": 100,
      "ax_votes": 1,
-     "ax_visits": 40,
-     "heat": 105.0,
+     "ax_visits": 41,
+     "heat": 105.1,
      "sections": [],
      "orgs": [
       {
@@ -2023,10 +2023,10 @@
       "benchmark",
       "video generation"
      ],
-     "hf_upvotes": 14,
+     "hf_upvotes": 15,
      "ax_votes": 242,
      "ax_visits": 15507,
-     "heat": 1806.7,
+     "heat": 1807.7,
      "sections": [],
      "orgs": [],
      "thumb": "data/thumbs/2611.40240.jpg",
@@ -2169,8 +2169,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8718,
-     "heat": 1182.8,
+     "ax_visits": 8724,
+     "heat": 1183.4,
      "sections": [
       "rl"
      ],
@@ -2607,8 +2607,8 @@
      ],
      "hf_upvotes": 37,
      "ax_votes": 306,
-     "ax_visits": 3072,
-     "heat": 650.2,
+     "ax_visits": 3122,
+     "heat": 655.2,
      "sections": [
       "rl"
      ],
@@ -2805,8 +2805,8 @@
      ],
      "hf_upvotes": 6,
      "ax_votes": 225,
-     "ax_visits": 3281,
-     "heat": 559.1,
+     "ax_visits": 3321,
+     "heat": 563.1,
      "sections": [],
      "orgs": [
       {
@@ -3156,9 +3156,9 @@
       "agents"
      ],
      "hf_upvotes": 16,
-     "ax_votes": 104,
-     "ax_visits": 2763,
-     "heat": 396.3,
+     "ax_votes": 105,
+     "ax_visits": 2778,
+     "heat": 398.8,
      "sections": [
       "rl"
      ],
