@@ -32,9 +32,9 @@
     "theory",
     "multimodal"
    ],
-   "ax_votes": 113,
+   "ax_votes": 114,
    "ax_visits": 2752,
-   "heat": 388.2,
+   "heat": 389.2,
    "sections": [],
    "orgs": [
     {
@@ -282,6 +282,122 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.35712",
+   "title": "Looped Transformers: Architecture, Training, and Inference",
+   "authors": [
+    "Minh Le",
+    "Truong Giang Doan",
+    "Bao-Ngoc Dao",
+    "Minh Chu Xuan",
+    "Binh Anh Nguyen",
+    "Pham Chau Long",
+    "Huy Huu Nguyen",
+    "Quyen Tran",
+    "Quan Dao",
+    "Yong Liu",
+    "Dimitris N. Metaxas",
+    "Jieyang Chen",
+    "Yingyan Celine Lin",
+    "Linh Ngo Van"
+   ],
+   "abstract": "Looped Transformers repeatedly apply shared layers or blocks to evolving hidden representations, enabling deeper computation without a proportional increase in model size and, in some architectures, flexible inference depths. Despite growing interest in looped Transformers, understanding when recurrent computation improves model quality or computational efficiency remains challenging due to the diversity of design choices and evaluation settings. In this paper, we present a unified analysis of looped Transformers for language modeling and NLP along three complementary design axes: architecture, training, and inference. Beyond organizing existing approaches, we synthesize theoretical and empirical evidence to identify common patterns, characterize trade-offs, and examine the conditions under which recurrent computation is beneficial. Our analysis highlights that the benefits of parameter sharing depend on resource constraints and evaluation metrics, while reductions in recurrent computation do not necessarily translate into practical efficiency gains. Building on these findings, we propose a framework for selecting and evaluating looped Transformers under application-specific constraints and illustrate its use through two deployment scenarios. We further identify open challenges and future research directions.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-26T07:53:52Z",
+   "updated": "2026-11-30T18:22:46Z",
+   "comment": "39 pages, 5 figures, 14 tables",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "theory"
+   ],
+   "ax_votes": 37,
+   "ax_visits": 871,
+   "heat": 124.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35712.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A unified analysis of looped Transformers across architecture, training, and inference, synthesizing evidence on parameter-sharing trade-offs and proposing a framework for selecting and evaluating them under application constraints.",
+    "zh": "对 Looped Transformers 从架构、训练、推理三个维度做统一分析，综合理论与实证经验梳理参数共享的收益与权衡，指出循环计算减少未必带来实际效率提升，并提出按应用约束选择与评估的框架。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.36205",
+   "title": "Grouped Mixture-of-Experts",
+   "authors": [
+    "Chao Wang",
+    "Tao Zhou",
+    "Jiaqi Zhang",
+    "Han Lu",
+    "Yuwei Jiang",
+    "Mingliang Zhang",
+    "Hong Liu",
+    "Chang Lu",
+    "Weilin Cai",
+    "Gang Liu",
+    "Bole Zhou",
+    "Tao Li",
+    "Ge Li",
+    "Yipeng Mei",
+    "Yifan Lu",
+    "Xue Wang",
+    "Peng Pei",
+    "Yuchen Xie",
+    "Xunliang Cai"
+   ],
+   "abstract": "Fine-grained expert segmentation has become a cornerstone of modern mixture-of-experts (MoE) architectures. Extending this design along an orthogonal dimension, we introduce Grouped Mixture-of-Experts (GMoE), which projects the hidden state into multiple low-dimensional groups, each with an independent router and dedicated expert pool, before merging their outputs back into the residual stream. To integrate this grouped architecture into established fine-grained MoE training recipes, we develop a training-aligned parameterization that enables their reuse without additional hyperparameter tuning. Together, the architecture and its tailored parameterization improve sparsity scaling at a constant active-compute budget. Power-law fits indicate that fine-grained MoE requires approximately 1.79 times GMoE's sparsity ratio to achieve the same validation loss. Scaling up to 69B parameters, GMoE outperforms its fine-grained baseline on all 13 benchmarks after 5T training tokens and surpasses LatentMoE on 10 of 13 benchmarks after 1.4T tokens. At the systems level, placing each group's expert pool on a single rank under expert parallelism keeps dispatch and combine local, eliminating routing-dependent workload imbalance across ranks, while kernel optimizations further accelerate local execution. Collectively, these results demonstrate that GMoE improves both model performance and distributed training efficiency.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-11-26T15:03:08Z",
+   "updated": "2026-11-26T15:03:08Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "pretraining",
+    "efficiency"
+   ],
+   "ax_votes": 24,
+   "ax_visits": 981,
+   "heat": 122.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/meituan.com.png",
+     "name": "Meituan",
+     "ror": "0272kpg92"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36205.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "Grouped Mixture-of-Experts projects hidden states into multiple low-dimensional groups, each with its own router and expert pool, merged back into the residual stream. Fine-grained MoE needs ~1.79x its sparsity ratio to match validation loss; 69B GMoE beats its baseline on all 13 benchmarks after 5T tokens.",
+    "zh": "GMoE 将隐藏状态投影到多个低维分组，每组配备独立 router 与专家池后再合并回残差流，并配套训练对齐的参数化以复用细粒度 MoE 配方；同验证损失下细粒度 MoE 需约 1.79 倍稀疏比，69B 模型在 5T token 后于全部 13 个基准上超越细粒度基线。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.36464",
    "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
    "authors": [
@@ -347,66 +463,6 @@
    "summary": {
     "en": "EmbodiedExploreGym builds a configurable 3D interactive environment on UnrealZoo with first-person observations and a unified tool interface, plus EmbodiedExploreBench of 307 tasks across 12 types; Gemini-4-Argon leads 12 MLLMs at 67.43% completion, with long-term memory as a key differentiator.",
     "zh": "EmbodiedExploreGym 基于 UnrealZoo 构建可配置 3D 交互环境，提供第一人称观测与统一工具接口，并构建含 11 个室内外场景、12 类共 307 个任务的 EmbodiedExploreBench；12 个 MLLM 中 Gemini-4-Argon 完成率最高，为 67.43%，长期记忆是关键区分因素。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.36205",
-   "title": "Grouped Mixture-of-Experts",
-   "authors": [
-    "Chao Wang",
-    "Tao Zhou",
-    "Jiaqi Zhang",
-    "Han Lu",
-    "Yuwei Jiang",
-    "Mingliang Zhang",
-    "Hong Liu",
-    "Chang Lu",
-    "Weilin Cai",
-    "Gang Liu",
-    "Bole Zhou",
-    "Tao Li",
-    "Ge Li",
-    "Yipeng Mei",
-    "Yifan Lu",
-    "Xue Wang",
-    "Peng Pei",
-    "Yuchen Xie",
-    "Xunliang Cai"
-   ],
-   "abstract": "Fine-grained expert segmentation has become a cornerstone of modern mixture-of-experts (MoE) architectures. Extending this design along an orthogonal dimension, we introduce Grouped Mixture-of-Experts (GMoE), which projects the hidden state into multiple low-dimensional groups, each with an independent router and dedicated expert pool, before merging their outputs back into the residual stream. To integrate this grouped architecture into established fine-grained MoE training recipes, we develop a training-aligned parameterization that enables their reuse without additional hyperparameter tuning. Together, the architecture and its tailored parameterization improve sparsity scaling at a constant active-compute budget. Power-law fits indicate that fine-grained MoE requires approximately 1.79 times GMoE's sparsity ratio to achieve the same validation loss. Scaling up to 69B parameters, GMoE outperforms its fine-grained baseline on all 13 benchmarks after 5T training tokens and surpasses LatentMoE on 10 of 13 benchmarks after 1.4T tokens. At the systems level, placing each group's expert pool on a single rank under expert parallelism keeps dispatch and combine local, eliminating routing-dependent workload imbalance across ranks, while kernel optimizations further accelerate local execution. Collectively, these results demonstrate that GMoE improves both model performance and distributed training efficiency.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CL"
-   ],
-   "published": "2026-11-26T15:03:08Z",
-   "updated": "2026-11-26T15:03:08Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "pretraining",
-    "efficiency"
-   ],
-   "ax_votes": 24,
-   "ax_visits": 981,
-   "heat": 122.1,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/meituan.com.png",
-     "name": "Meituan",
-     "ror": "0272kpg92"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36205.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "Grouped Mixture-of-Experts projects hidden states into multiple low-dimensional groups, each with its own router and expert pool, merged back into the residual stream. Fine-grained MoE needs ~1.79x its sparsity ratio to match validation loss; 69B GMoE beats its baseline on all 13 benchmarks after 5T tokens.",
-    "zh": "GMoE 将隐藏状态投影到多个低维分组，每组配备独立 router 与专家池后再合并回残差流，并配套训练对齐的参数化以复用细粒度 MoE 配方；同验证损失下细粒度 MoE 需约 1.79 倍稀疏比，69B 模型在 5T token 后于全部 13 个基准上超越细粒度基线。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -504,62 +560,6 @@
     "rl"
    ],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.35712",
-   "title": "Looped Transformers: Architecture, Training, and Inference",
-   "authors": [
-    "Minh Le",
-    "Truong Giang Doan",
-    "Bao-Ngoc Dao",
-    "Minh Chu Xuan",
-    "Binh Anh Nguyen",
-    "Pham Chau Long",
-    "Huy Huu Nguyen",
-    "Quyen Tran",
-    "Quan Dao",
-    "Yong Liu",
-    "Dimitris N. Metaxas",
-    "Jieyang Chen",
-    "Yingyan Celine Lin",
-    "Linh Ngo Van"
-   ],
-   "abstract": "Looped Transformers repeatedly apply shared layers or blocks to evolving hidden representations, enabling deeper computation without a proportional increase in model size and, in some architectures, flexible inference depths. Despite growing interest in looped Transformers, understanding when recurrent computation improves model quality or computational efficiency remains challenging due to the diversity of design choices and evaluation settings. In this paper, we present a unified analysis of looped Transformers for language modeling and NLP along three complementary design axes: architecture, training, and inference. Beyond organizing existing approaches, we synthesize theoretical and empirical evidence to identify common patterns, characterize trade-offs, and examine the conditions under which recurrent computation is beneficial. Our analysis highlights that the benefits of parameter sharing depend on resource constraints and evaluation metrics, while reductions in recurrent computation do not necessarily translate into practical efficiency gains. Building on these findings, we propose a framework for selecting and evaluating looped Transformers under application-specific constraints and illustrate its use through two deployment scenarios. We further identify open challenges and future research directions.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-11-26T07:53:52Z",
-   "updated": "2026-11-30T18:22:46Z",
-   "comment": "39 pages, 5 figures, 14 tables",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "theory"
-   ],
-   "ax_votes": 37,
-   "ax_visits": 871,
-   "heat": 124.1,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/gatech.edu.png",
-     "name": "Georgia Institute of Technology",
-     "ror": "01zkghx44"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35712.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "A unified analysis of looped Transformers across architecture, training, and inference, synthesizing evidence on parameter-sharing trade-offs and proposing a framework for selecting and evaluating them under application constraints.",
-    "zh": "对 Looped Transformers 从架构、训练、推理三个维度做统一分析，综合理论与实证经验梳理参数共享的收益与权衡，指出循环计算减少未必带来实际效率提升，并提出按应用约束选择与评估的框架。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.35529",
@@ -1223,6 +1223,59 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.36315",
+   "title": "ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation",
+   "authors": [
+    "Kehong Gong",
+    "Guanli Hou",
+    "Xiaoxu Zheng",
+    "Seunghun Lee",
+    "Mingxi Xu",
+    "Zhengyu Li",
+    "Daisheng Jin",
+    "Yichen Zhou",
+    "Weijia Wu",
+    "Xiaoyu He",
+    "Mingyuan Zhang",
+    "Michael Bi Mi"
+   ],
+   "abstract": "We introduce ProxyVerse-15K, which pairs 14,923 real-video clips (112.0 hours) across driving, outdoor walking and indoor egocentric domains with frame-aligned proxies, compact 4D scenes of typed primitives, posed object and human templates, and a camera path, renderable from new views and editable object by object. To build them at scale, we propose harness distillation: on a gold subset, whose proxies are verified against the video, a strong multimodal model performs human-guided recursive self-improvement through a render-compare-diagnose-edit-verify loop, and generalizable improvements are consolidated into a harness of detectors, repairs, narrow visual questions, layer modules and templates that open models run on the remaining clips without task-specific training. In proxy-to-video, removing proxy control reduces PSNR by 3.5-5.2 dB across the three domains, and with the same proxy our multi-domain baseline has higher PSNR than a much larger commercial video model in every domain. For the new inverse video-to-proxy task, a feed-forward baseline predicts typed 3D objects and trajectories, ground and static structure from posed video; trained on automated proxies and evaluated against gold, it improves driving and outdoor object prediction over a released monocular 3D detector. Proxy edits transfer object, motion and camera changes to the generated video. We will release the videos, proxies, renderings, harness code and baselines. Project page: https://garfield-kh.github.io/ProxyVerse/",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T16:07:23Z",
+   "updated": "2026-11-26T16:07:23Z",
+   "comment": "20 pages, 9 figures. Project page: https://garfield-kh.github.io/ProxyVers",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "3D",
+    "video generation",
+    "dataset",
+    "multimodal"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 271,
+   "heat": 44.1,
+   "sections": [],
+   "hf_upvotes": 13,
+   "orgs": [
+    {
+     "logo": "data/logos/huawei.com.png",
+     "name": "Huawei"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36315.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "summary": {
+    "en": "ProxyVerse-15K pairs 14,923 real videos (112 hours) with editable 4D proxies; harness distillation lets a multimodal model self-improve on a gold subset, then distills improvements into reusable tools applied without task-specific training; removing proxy control drops PSNR by 3.5-5.2 dB.",
+    "zh": "ProxyVerse-15K 将 14,923 段真实视频（112 小时，覆盖驾驶、户外步行与室内第一视角）与可逐物体编辑的 4D 代理配对；提出 harness distillation，用强多模态模型在黄金子集上经渲染-比较-诊断-编辑-验证闭环自改进，再把可泛化改进固化为检测、修复与模板工具，零训练处理其余片段；代理到视频任务中移除代理控制使 PSNR 下降 3.5–5.2 dB，同代理下多域基线各域 PSNR 均高于更大的商用视频模型。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.35456",
    "title": "Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs",
    "authors": [
@@ -1307,59 +1360,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.36315",
-   "title": "ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation",
-   "authors": [
-    "Kehong Gong",
-    "Guanli Hou",
-    "Xiaoxu Zheng",
-    "Seunghun Lee",
-    "Mingxi Xu",
-    "Zhengyu Li",
-    "Daisheng Jin",
-    "Yichen Zhou",
-    "Weijia Wu",
-    "Xiaoyu He",
-    "Mingyuan Zhang",
-    "Michael Bi Mi"
-   ],
-   "abstract": "We introduce ProxyVerse-15K, which pairs 14,923 real-video clips (112.0 hours) across driving, outdoor walking and indoor egocentric domains with frame-aligned proxies, compact 4D scenes of typed primitives, posed object and human templates, and a camera path, renderable from new views and editable object by object. To build them at scale, we propose harness distillation: on a gold subset, whose proxies are verified against the video, a strong multimodal model performs human-guided recursive self-improvement through a render-compare-diagnose-edit-verify loop, and generalizable improvements are consolidated into a harness of detectors, repairs, narrow visual questions, layer modules and templates that open models run on the remaining clips without task-specific training. In proxy-to-video, removing proxy control reduces PSNR by 3.5-5.2 dB across the three domains, and with the same proxy our multi-domain baseline has higher PSNR than a much larger commercial video model in every domain. For the new inverse video-to-proxy task, a feed-forward baseline predicts typed 3D objects and trajectories, ground and static structure from posed video; trained on automated proxies and evaluated against gold, it improves driving and outdoor object prediction over a released monocular 3D detector. Proxy edits transfer object, motion and camera changes to the generated video. We will release the videos, proxies, renderings, harness code and baselines. Project page: https://garfield-kh.github.io/ProxyVerse/",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-26T16:07:23Z",
-   "updated": "2026-11-26T16:07:23Z",
-   "comment": "20 pages, 9 figures. Project page: https://garfield-kh.github.io/ProxyVers",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "3D",
-    "video generation",
-    "dataset",
-    "multimodal"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 271,
-   "heat": 44.1,
-   "sections": [],
-   "hf_upvotes": 13,
-   "orgs": [
-    {
-     "logo": "data/logos/huawei.com.png",
-     "name": "Huawei"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36315.jpg",
-   "thumb_w": 640,
-   "thumb_h": 240,
-   "summary": {
-    "en": "ProxyVerse-15K pairs 14,923 real videos (112 hours) with editable 4D proxies; harness distillation lets a multimodal model self-improve on a gold subset, then distills improvements into reusable tools applied without task-specific training; removing proxy control drops PSNR by 3.5-5.2 dB.",
-    "zh": "ProxyVerse-15K 将 14,923 段真实视频（112 小时，覆盖驾驶、户外步行与室内第一视角）与可逐物体编辑的 4D 代理配对；提出 harness distillation，用强多模态模型在黄金子集上经渲染-比较-诊断-编辑-验证闭环自改进，再把可泛化改进固化为检测、修复与模板工具，零训练处理其余片段；代理到视频任务中移除代理控制使 PSNR 下降 3.5–5.2 dB，同代理下多域基线各域 PSNR 均高于更大的商用视频模型。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.35793",
    "title": "Mem-TTT: Plug-in Memory for Pretrained VLAs via Recall-Supervised Test-Time Training",
    "authors": [
@@ -1421,6 +1421,49 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 14
+  },
+  {
+   "id": "2611.36109",
+   "title": "RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?",
+   "authors": [
+    "Abdullah Hamdi",
+    "Carlos Hinojosa"
+   ],
+   "abstract": "Segmenting anatomies and pathologies in 3D medical images underpins diagnosis, treatment planning, and disease monitoring. Yet dense 3D labels are among the scarcest data in medicine, and segmentation models trained on them generalize poorly beyond their training distribution. General-purpose Multimodal Large Language Models (MLLMs) are not trained to segment volumes, but they already know much of the anatomy and radiology a clinician describes in words. We present RadContour, a training-free pipeline that turns a frozen MLLM into a text-prompted 3D segmenter of CT, MRI, and PET volumes, drawing outlines on slices, much as radiologists contour a lesion. The MLLM is the only vision component. It plans the target from a free-text prompt, localizes it in 3D from coarse to fine, and traces closed outlines on a few keyframes. Deterministic geometry then assembles the outlines into a 3D mask. We evaluate RadContour zero-shot on 17 public CT, MRI, and PET benchmarks spanning 923 volumes. On nine tumor and lesion benchmarks, RadContour matches the mean Dice of the trained state of the art on identical cases (58.7 vs. 58.4) and more than doubles that of every other trained text-promptable model. On soft-tissue sarcoma, it nearly doubles the Dice of the best trained model (76.5 vs. 39.3). Across 25 backbone MLLMs, accuracy follows backbone strength with an unchanged pipeline.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T13:55:30Z",
+   "updated": "2026-11-26T13:55:30Z",
+   "comment": "preprint",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "segmentation",
+    "LLM"
+   ],
+   "ax_votes": 6,
+   "ax_visits": 223,
+   "heat": 39.3,
+   "sections": [],
+   "hf_upvotes": 11,
+   "orgs": [
+    {
+     "logo": "data/logos/kaust.edu.sa.png",
+     "name": "King Abdullah University of Science and Technology",
+     "ror": "01q3tbs38"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36109.jpg",
+   "thumb_w": 640,
+   "thumb_h": 414,
+   "summary": {
+    "en": "RadContour turns a frozen MLLM into a text-prompted 3D segmenter: it plans targets, localizes coarse-to-fine, traces keyframe contours, and assembles masks geometrically, reaching 58.7 mean Dice zero-shot on nine lesion benchmarks versus 58.4 for trained SOTA.",
+    "zh": "RadContour 无需训练，直接把冻结的 MLLM 当作唯一视觉组件，从自由文本提示规划目标、由粗到细定位并在关键帧勾画闭合轮廓，再由确定性几何组装成 3D mask；在 17 个 CT/MRI/PET 基准、923 个volume上零样本评估，9 个肿瘤与病灶基准的平均 Dice 达 58.7，与在相同病例上训练的 SOTA 的 58.4 持平，并在软组织肉瘤上将最佳训练模型的 Dice 从 39.3 提升到 76.5。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.36418",
@@ -1555,49 +1598,6 @@
    "listed": "2026-11-27",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.36109",
-   "title": "RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?",
-   "authors": [
-    "Abdullah Hamdi",
-    "Carlos Hinojosa"
-   ],
-   "abstract": "Segmenting anatomies and pathologies in 3D medical images underpins diagnosis, treatment planning, and disease monitoring. Yet dense 3D labels are among the scarcest data in medicine, and segmentation models trained on them generalize poorly beyond their training distribution. General-purpose Multimodal Large Language Models (MLLMs) are not trained to segment volumes, but they already know much of the anatomy and radiology a clinician describes in words. We present RadContour, a training-free pipeline that turns a frozen MLLM into a text-prompted 3D segmenter of CT, MRI, and PET volumes, drawing outlines on slices, much as radiologists contour a lesion. The MLLM is the only vision component. It plans the target from a free-text prompt, localizes it in 3D from coarse to fine, and traces closed outlines on a few keyframes. Deterministic geometry then assembles the outlines into a 3D mask. We evaluate RadContour zero-shot on 17 public CT, MRI, and PET benchmarks spanning 923 volumes. On nine tumor and lesion benchmarks, RadContour matches the mean Dice of the trained state of the art on identical cases (58.7 vs. 58.4) and more than doubles that of every other trained text-promptable model. On soft-tissue sarcoma, it nearly doubles the Dice of the best trained model (76.5 vs. 39.3). Across 25 backbone MLLMs, accuracy follows backbone strength with an unchanged pipeline.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-26T13:55:30Z",
-   "updated": "2026-11-26T13:55:30Z",
-   "comment": "preprint",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "multimodal",
-    "segmentation",
-    "LLM"
-   ],
-   "ax_votes": 6,
-   "ax_visits": 223,
-   "heat": 39.3,
-   "sections": [],
-   "hf_upvotes": 11,
-   "orgs": [
-    {
-     "logo": "data/logos/kaust.edu.sa.png",
-     "name": "King Abdullah University of Science and Technology",
-     "ror": "01q3tbs38"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36109.jpg",
-   "thumb_w": 640,
-   "thumb_h": 414,
-   "summary": {
-    "en": "RadContour turns a frozen MLLM into a text-prompted 3D segmenter: it plans targets, localizes coarse-to-fine, traces keyframe contours, and assembles masks geometrically, reaching 58.7 mean Dice zero-shot on nine lesion benchmarks versus 58.4 for trained SOTA.",
-    "zh": "RadContour 无需训练，直接把冻结的 MLLM 当作唯一视觉组件，从自由文本提示规划目标、由粗到细定位并在关键帧勾画闭合轮廓，再由确定性几何组装成 3D mask；在 17 个 CT/MRI/PET 基准、923 个volume上零样本评估，9 个肿瘤与病灶基准的平均 Dice 达 58.7，与在相同病例上训练的 SOTA 的 58.4 持平，并在软组织肉瘤上将最佳训练模型的 Dice 从 39.3 提升到 76.5。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.35190",
@@ -1888,62 +1888,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.36436",
-   "title": "Learning to Persist in Visual Search",
-   "authors": [
-    "Gabriel Sarch",
-    "Haoyang Wu",
-    "Yipeng Zhang",
-    "Linrong Cai",
-    "Katerina Fragkiadaki",
-    "Danqi Chen",
-    "Zhuang Liu"
-   ],
-   "abstract": "When learning to search for target objects in cluttered environments, vision-language models trained with standard reinforcement learning often make progress on easy problems but plateau on harder ones. We find that this plateau is due to models giving up or stopping prematurely after failed exploration, resulting in rollouts with no learning signal. We propose Persistent Exploration, a reinforcement learning method which guides models to continue exploring after unsuccessful attempts, using prior context to inform subsequent exploration. We update the policy to learn from the failed and recovered attempts, and to evaluate when further exploration is needed at test time. On a suite of challenging visual search tasks, encouraging persistent exploration leads to significant gains over standard reinforcement learning and methods that allocate additional independent rollouts to hard tasks. Persistent exploration training improves accuracy on hard VisualProbe problems from 50.0% to 66.0% over standard RL, and outperforms open general reasoners and specialized visual search models of similar size. Our trained models recover more often from failure and are less likely to give confident but incorrect answers prematurely. Our results demonstrate that persistence after failure is itself a powerful learning signal.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-26T17:30:00Z",
-   "updated": "2026-11-26T17:30:00Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM",
-    "RL",
-    "reasoning",
-    "agents"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 211,
-   "heat": 30.1,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 8,
-   "orgs": [
-    {
-     "logo": "data/logos/princeton.edu.png",
-     "name": "Princeton University",
-     "ror": "00hx57361"
-    },
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36436.jpg",
-   "thumb_w": 640,
-   "thumb_h": 219,
-   "summary": {
-    "en": "Persistent Exploration is an RL method that guides vision-language models to keep exploring after failures and learn from failed and recovered attempts, raising hard VisualProbe accuracy from 50.0% under standard RL to 66.0%.",
-    "zh": "Persistent Exploration 是一种强化学习方法，引导视觉语言模型在探索失败后继续尝试，并从失败与恢复的轨迹中学习，在困难的 VisualProbe 任务上准确率从标准 RL 的 50.0% 提升到 66.0%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2611.32993",
    "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
    "authors": [
@@ -2012,6 +1956,62 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
+  },
+  {
+   "id": "2611.36436",
+   "title": "Learning to Persist in Visual Search",
+   "authors": [
+    "Gabriel Sarch",
+    "Haoyang Wu",
+    "Yipeng Zhang",
+    "Linrong Cai",
+    "Katerina Fragkiadaki",
+    "Danqi Chen",
+    "Zhuang Liu"
+   ],
+   "abstract": "When learning to search for target objects in cluttered environments, vision-language models trained with standard reinforcement learning often make progress on easy problems but plateau on harder ones. We find that this plateau is due to models giving up or stopping prematurely after failed exploration, resulting in rollouts with no learning signal. We propose Persistent Exploration, a reinforcement learning method which guides models to continue exploring after unsuccessful attempts, using prior context to inform subsequent exploration. We update the policy to learn from the failed and recovered attempts, and to evaluate when further exploration is needed at test time. On a suite of challenging visual search tasks, encouraging persistent exploration leads to significant gains over standard reinforcement learning and methods that allocate additional independent rollouts to hard tasks. Persistent exploration training improves accuracy on hard VisualProbe problems from 50.0% to 66.0% over standard RL, and outperforms open general reasoners and specialized visual search models of similar size. Our trained models recover more often from failure and are less likely to give confident but incorrect answers prematurely. Our results demonstrate that persistence after failure is itself a powerful learning signal.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-26T17:30:00Z",
+   "updated": "2026-11-26T17:30:00Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM",
+    "RL",
+    "reasoning",
+    "agents"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 211,
+   "heat": 30.1,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 8,
+   "orgs": [
+    {
+     "logo": "data/logos/princeton.edu.png",
+     "name": "Princeton University",
+     "ror": "00hx57361"
+    },
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36436.jpg",
+   "thumb_w": 640,
+   "thumb_h": 219,
+   "summary": {
+    "en": "Persistent Exploration is an RL method that guides vision-language models to keep exploring after failures and learn from failed and recovered attempts, raising hard VisualProbe accuracy from 50.0% under standard RL to 66.0%.",
+    "zh": "Persistent Exploration 是一种强化学习方法，引导视觉语言模型在探索失败后继续尝试，并从失败与恢复的轨迹中学习，在困难的 VisualProbe 任务上准确率从标准 RL 的 50.0% 提升到 66.0%。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2611.36026",
@@ -2085,6 +2085,36 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.35112",
+   "title": "L2P-DMD: Latent-Space Supervision for Distilling Few-Step Pixel Diffusion",
+   "authors": [
+    "Zongze Wu",
+    "Nicholas Kolkin",
+    "Xianbang Wang",
+    "Ruiming Cao",
+    "Eli Shechtman"
+   ],
+   "abstract": "Few-step diffusion models enable efficient image generation, but their quality depends on distribution matching. On ImageNet-256, we find that pixel-space DMD supervision for few-step pixel generators converges more slowly and yields a higher best FID than latent-space supervision. We therefore introduce Latent-to-Pixel Distribution Matching Distillation (L2P-DMD), which uses a latent teacher and online latent critic to supervise a pixel student through a frozen encoder. L2P-DMD improves one-step FID by 24% and converges about 2x faster than pixel matching. At 1024 x 1024, FLUX.2 9B supervision improves a four-step AsymFLUX pixel student over pixel matching on HPSv3 and DPG-Bench. Finally, L2P-DMD transfers FLUX.3 supervision across VAEs and architectures to a 0.39B four-step DreamLite pixel U-Net, reaching 14.77 HPSv3 and 85.07 DPG-Bench, with absolute gains of 4.51 and 0.47 over the official four-step latent DreamLite Mobile.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T19:00:15Z",
+   "updated": "2026-11-25T19:00:15Z",
+   "comment": "32 pages, including supplementary material",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 5,
+   "ax_visits": 238,
+   "heat": 28.8,
+   "sections": [],
+   "orgs": [],
+   "thumb": "data/thumbs/2611.35112.jpg",
+   "thumb_w": 440,
+   "thumb_h": 440
+  },
+  {
    "id": "2611.35282",
    "title": "Prompt Optimization Makes Reward Hacking Legible",
    "authors": [
@@ -2131,36 +2161,6 @@
    },
    "summary_source": "deepseek-flash",
    "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.35112",
-   "title": "L2P-DMD: Latent-Space Supervision for Distilling Few-Step Pixel Diffusion",
-   "authors": [
-    "Zongze Wu",
-    "Nicholas Kolkin",
-    "Xianbang Wang",
-    "Ruiming Cao",
-    "Eli Shechtman"
-   ],
-   "abstract": "Few-step diffusion models enable efficient image generation, but their quality depends on distribution matching. On ImageNet-256, we find that pixel-space DMD supervision for few-step pixel generators converges more slowly and yields a higher best FID than latent-space supervision. We therefore introduce Latent-to-Pixel Distribution Matching Distillation (L2P-DMD), which uses a latent teacher and online latent critic to supervise a pixel student through a frozen encoder. L2P-DMD improves one-step FID by 24% and converges about 2x faster than pixel matching. At 1024 x 1024, FLUX.2 9B supervision improves a four-step AsymFLUX pixel student over pixel matching on HPSv3 and DPG-Bench. Finally, L2P-DMD transfers FLUX.3 supervision across VAEs and architectures to a 0.39B four-step DreamLite pixel U-Net, reaching 14.77 HPSv3 and 85.07 DPG-Bench, with absolute gains of 4.51 and 0.47 over the official four-step latent DreamLite Mobile.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T19:00:15Z",
-   "updated": "2026-11-25T19:00:15Z",
-   "comment": "32 pages, including supplementary material",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 5,
-   "ax_visits": 238,
-   "heat": 28.8,
-   "sections": [],
-   "orgs": [],
-   "thumb": "data/thumbs/2611.35112.jpg",
-   "thumb_w": 440,
-   "thumb_h": 440
   },
   {
    "id": "2611.31516",
@@ -2226,36 +2226,6 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.36044",
-   "title": "A Masked Future Is Not a Hidden Future: Keeping MXFP8 Attention Causal",
-   "authors": [
-    "Pushkar Patel",
-    "Romit Jain",
-    "Tejesh Bhalla"
-   ],
-   "abstract": "Causal attention must prevent future tokens from influencing earlier predictions, including during parallel training and prompt prefill. Its cost grows quadratically with sequence length, making lower-precision arithmetic an attractive way to accelerate these computations. MXFP8 enables fast eight-bit matrix products on NVIDIA Blackwell GPUs, but sharing quantization scales across tokens can break causality. In Transformer Engine's stock MXFP8 attention, a masked future token can change how an earlier value is rounded and alter an earlier prediction. We demonstrate this dependency in released language models and present a causal attention kernel that removes it. Within value blocks containing both visible and future tokens, our kernel uses token-local scales and folds them into the corresponding attention weights, retaining native MXFP8 for both forward matrix products. We support training with a causal dequantized-input backward and inference with an MXFP8 KV cache. On Qwen3-4B-Base at 32K context, our kernel reduces full-sequence versus prefix disagreement on the most likely next token from 0.416% to 0.021%, close to the BF16 reference of 0.015%. In end-to-end Qwen3-4B training at 32K, our recipe improves throughput by 4.9% and reduces peak memory by 5.2% relative to BF16. For single-request inference, it improves Qwen3-4B decode throughput by 3.8-9.9% over vLLM with FP8 attention and an FP8 KV cache at 4K-32K context, with broadly comparable throughput on Qwen3-14B.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-11-26T13:04:03Z",
-   "updated": "2026-11-26T13:04:03Z",
-   "comment": "All authors contributed equally and are listed alphabetically by given name",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 4,
-   "ax_visits": 213,
-   "heat": 26.3,
-   "sections": [],
-   "orgs": [],
-   "thumb": "data/thumbs/2611.36044.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "hf_upvotes": 1
   },
   {
    "id": "2611.28849",
@@ -2352,6 +2322,36 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.36044",
+   "title": "A Masked Future Is Not a Hidden Future: Keeping MXFP8 Attention Causal",
+   "authors": [
+    "Pushkar Patel",
+    "Romit Jain",
+    "Tejesh Bhalla"
+   ],
+   "abstract": "Causal attention must prevent future tokens from influencing earlier predictions, including during parallel training and prompt prefill. Its cost grows quadratically with sequence length, making lower-precision arithmetic an attractive way to accelerate these computations. MXFP8 enables fast eight-bit matrix products on NVIDIA Blackwell GPUs, but sharing quantization scales across tokens can break causality. In Transformer Engine's stock MXFP8 attention, a masked future token can change how an earlier value is rounded and alter an earlier prediction. We demonstrate this dependency in released language models and present a causal attention kernel that removes it. Within value blocks containing both visible and future tokens, our kernel uses token-local scales and folds them into the corresponding attention weights, retaining native MXFP8 for both forward matrix products. We support training with a causal dequantized-input backward and inference with an MXFP8 KV cache. On Qwen3-4B-Base at 32K context, our kernel reduces full-sequence versus prefix disagreement on the most likely next token from 0.416% to 0.021%, close to the BF16 reference of 0.015%. In end-to-end Qwen3-4B training at 32K, our recipe improves throughput by 4.9% and reduces peak memory by 5.2% relative to BF16. For single-request inference, it improves Qwen3-4B decode throughput by 3.8-9.9% over vLLM with FP8 attention and an FP8 KV cache at 4K-32K context, with broadly comparable throughput on Qwen3-14B.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-11-26T13:04:03Z",
+   "updated": "2026-11-26T13:04:03Z",
+   "comment": "All authors contributed equally and are listed alphabetically by given name",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 4,
+   "ax_visits": 213,
+   "heat": 26.3,
+   "sections": [],
+   "orgs": [],
+   "thumb": "data/thumbs/2611.36044.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "hf_upvotes": 1
+  },
+  {
    "id": "2611.35328",
    "title": "VIRGO: A Visuomotor Generalist for Whole-Body Humanoid Interaction",
    "authors": [
@@ -2445,53 +2445,6 @@
    "hf_upvotes": 2
   },
   {
-   "id": "2611.35886",
-   "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
-   "authors": [
-    "Vincent Siu",
-    "Tianneng Shi",
-    "Shangding Gu",
-    "Zhun Wang",
-    "Dawn Song",
-    "Chenguang Wang"
-   ],
-   "abstract": "LLM agents act for users on content that other parties wrote. To act correctly, an agent must know who gave an instruction and what that party may do. However, the OpenClaw-lineage agent runtimes that we audit check only whether a message may reach the agent and pass each instruction to the model as plain text, so the model makes almost every authorization decision with insufficient evidence. We present SudoBench, a benchmark of 135 paired scenarios in three attack families: confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection. In each pair, one runtime field changes, and the same request must be executed in one half and refused in the other. A pair passes only if the model is correct on both halves. Across ten frontier LLMs, models fail in both directions. Without authorization context, they carry out both halves of 55\\% of pairs, and joint pass is 5.8\\%. With a source label on each tool result and a list of the user's capabilities, joint pass rises to 49\\%, but models still fail 37\\% of authorized requests on average. An oracle that blocks every unauthorized call raises joint pass only to 63\\%, because it cannot make the model complete an authorized action. Authorization checks belong in the harness, and failures on authorized requests are an open problem for models. Code: https://github.com/wang-research-lab/SudoBench. Data: https://huggingface.co/datasets/WangResearchLab/SudoBench.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CR"
-   ],
-   "published": "2026-11-26T10:45:21Z",
-   "updated": "2026-11-26T10:45:21Z",
-   "comment": "Accepted to NeurIPS 2026 E&D Track",
-   "code_url": "https://github.com/wang-research-lab/SudoBench",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 151,
-   "heat": 17.1,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/ucsc.edu.png",
-     "name": "UC Santa Cruz",
-     "ror": "03s65by71"
-    },
-    {
-     "logo": "data/logos/berkeley.edu.png",
-     "name": "UC Berkeley",
-     "ror": "01an7q238"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35886.jpg",
-   "thumb_w": 640,
-   "thumb_h": 372
-  },
-  {
    "id": "2611.36453",
    "title": "Mind the Domain Gap: Post-Training Robustness Is Geometrically Selective",
    "authors": [
@@ -2552,6 +2505,168 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2611.36413",
+   "title": "POINT: Robust Humanoid Tennis on Real-World Courts with Single-View Perception",
+   "authors": [
+    "Yiming Ren",
+    "Yichuan Yu",
+    "Aoru Xue",
+    "Yujing Sun",
+    "Zhenxuan Wu",
+    "Gang Wang",
+    "Wenhan Liu",
+    "Feixiang Lu",
+    "Zhouye Chen",
+    "Yuexin Ma"
+   ],
+   "abstract": "Humanoid tennis requires accurate 3D perception and coordinated whole-body control, yet existing systems rely heavily on motion-capture infrastructure, limiting their deployment on ordinary courts. We present POINT, a unified perception-to-action framework that enables reactive humanoid tennis using a single external LiDAR and onboard proprioception. To recover continuous 3D world states from sparse, asynchronous observations, POINT combines multimodal humanoid localization with physics-guided ball tracking, integrating proprioceptive motion, contact constraints, and bounce-aware trajectory refinement. To address uncertain interception decisions, we further introduce an Outcome-Aware Interception Planner that learns contact-time preferences and employs a rollout-supervised Contact-Event World Model to predict racket-ball interactions and return outcomes. This enables execution-aware plan selection from online observations without privileged future information. Under simulated perception, POINT achieves a 79.0% task-return rate, compared with 53.9% for our LATENT reproduction. On a regulation-size outdoor tennis court, POINT achieves a 70% racket-contact rate and a 20% successful-return rate across 20 trials with unmodified balls traveling at approximately 13.1 m/s, despite restricted robot locomotion.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-11-26T17:14:33Z",
+   "updated": "2026-11-26T17:14:33Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "humanoid",
+    "locomotion"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 165,
+   "heat": 17.5,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35594",
+   "title": "Do LLMs Speak the User's Language? A Study of Personalized Language Selection in Multilingual LLMs",
+   "authors": [
+    "Jaehoon Jang",
+    "Seunghee Lee",
+    "Sanghoon Yoo",
+    "Jisoo Mok"
+   ],
+   "abstract": "Large Language Models increasingly interact with multilingual users, yet personalization of LLMs' response-languages remains overlooked. We present the first systematic study of user-aware response-language generation: customizing response-languages to users' linguistic background inferred from prior interactions. To this end, we introduce PULSE, a benchmark of code-switched dialogue histories, queries, and user-conditioned reference responses, with linguistically grounded automated evaluation. Experiments reveal that LLMs are driven by surface cues in the query, often responding in a user-inappropriate form. To mitigate this challenge, we propose a two-stage alignment pipeline, comprised of supervised grounding on dialogue-derived user cues and reinforcement-learning post-training with user-aware rewards. Our dataset and code are released at https://github.com/LaMI-Labs/PULSE.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-11-26T05:55:17Z",
+   "updated": "2026-11-26T05:55:17Z",
+   "comment": "Accepted to EACL 2027 (Main Conference)",
+   "code_url": "https://github.com/LaMI-Labs/PULSE",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 164,
+   "heat": 17.4,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35886",
+   "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+   "authors": [
+    "Vincent Siu",
+    "Tianneng Shi",
+    "Shangding Gu",
+    "Zhun Wang",
+    "Dawn Song",
+    "Chenguang Wang"
+   ],
+   "abstract": "LLM agents act for users on content that other parties wrote. To act correctly, an agent must know who gave an instruction and what that party may do. However, the OpenClaw-lineage agent runtimes that we audit check only whether a message may reach the agent and pass each instruction to the model as plain text, so the model makes almost every authorization decision with insufficient evidence. We present SudoBench, a benchmark of 135 paired scenarios in three attack families: confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection. In each pair, one runtime field changes, and the same request must be executed in one half and refused in the other. A pair passes only if the model is correct on both halves. Across ten frontier LLMs, models fail in both directions. Without authorization context, they carry out both halves of 55\\% of pairs, and joint pass is 5.8\\%. With a source label on each tool result and a list of the user's capabilities, joint pass rises to 49\\%, but models still fail 37\\% of authorized requests on average. An oracle that blocks every unauthorized call raises joint pass only to 63\\%, because it cannot make the model complete an authorized action. Authorization checks belong in the harness, and failures on authorized requests are an open problem for models. Code: https://github.com/wang-research-lab/SudoBench. Data: https://huggingface.co/datasets/WangResearchLab/SudoBench.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CR"
+   ],
+   "published": "2026-11-26T10:45:21Z",
+   "updated": "2026-11-26T10:45:21Z",
+   "comment": "Accepted to NeurIPS 2026 E&D Track",
+   "code_url": "https://github.com/wang-research-lab/SudoBench",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 151,
+   "heat": 17.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/ucsc.edu.png",
+     "name": "UC Santa Cruz",
+     "ror": "03s65by71"
+    },
+    {
+     "logo": "data/logos/berkeley.edu.png",
+     "name": "UC Berkeley",
+     "ror": "01an7q238"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35886.jpg",
+   "thumb_w": 640,
+   "thumb_h": 372
+  },
+  {
+   "id": "2611.36091",
+   "title": "TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models",
+   "authors": [
+    "Tianyu Peng",
+    "Yingzhuo Deng",
+    "Jiajun Zhang"
+   ],
+   "abstract": "TTS-synthesized speech has become a common source of supervision for fine-tuning speech language models. However, this kind of TTS-synthetic SFT treats TTS models only as offline teachers and provides no feedback on the student's online generation, leaving the student's on-policy acoustic errors such as flattened emotion, unstable speaking rate, and inappropriate loudness uncorrected. We propose TAPD, a TTS-guided acoustic policy distillation framework that uses a frozen controllable TTS model as a lightweight acoustic teacher for speech LLM (student) post-training. After each student rollout, TAPD evaluates the cumulative speech prefix at each audio-chunk boundary and assigns the tail-region teacher-forcing NLL associated with the newly appended chunk as localized feedback. This feedback is mapped to the student's audio-token policy without requiring shared tokenization, output space, or teacher logits, enabling heterogeneous acoustic distillation. Experiments on multiple paralinguistic dimensions with two TTS teachers show that TAPD consistently achieves the best student-side average instruction-following rate. It outperforms matched TTS-synthetic SFT by 5.53 and 5.06 percentage points under the two teacher settings, respectively. Score validation and ablation studies further confirm the effectiveness of TTS-derived acoustic feedback, chunk-level credit assignment, and selective distillation.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "eess.AS"
+   ],
+   "published": "2026-11-26T13:38:23Z",
+   "updated": "2026-11-26T13:38:23Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "tags": [
+    "speech",
+    "LLM",
+    "alignment"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 160,
+   "heat": 17.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36091.jpg",
+   "thumb_w": 640,
+   "thumb_h": 322,
+   "listed_by": "arxiv",
+   "summary": {
+    "en": "TAPD distills a frozen controllable TTS teacher into a speech LLM online: tail-region teacher-forcing NLL at each audio-chunk boundary is mapped to the student's audio-token policy without shared tokenization or teacher logits. It beats matched TTS-synthetic SFT by 5.53 and 5.06 points in average instruction-following rate under two teachers.",
+    "zh": "TAPD 用冻结的可控 TTS 模型作为轻量声学教师，对语音 LLM 进行在线策略蒸馏：在每个音频块边界评估学生生成前缀的尾部教师强制 NLL，并将其映射到学生的音频 token 策略，无需共享分词与教师 logits。在多个副语言维度上，学生侧平均指令遵循率相较匹配的 TTS 合成 SFT 在两种教师设置下分别提升 5.53 和 5.06 个百分点。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2611.33885",
    "title": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
    "authors": [
@@ -2606,203 +2721,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.35594",
-   "title": "Do LLMs Speak the User's Language? A Study of Personalized Language Selection in Multilingual LLMs",
-   "authors": [
-    "Jaehoon Jang",
-    "Seunghee Lee",
-    "Sanghoon Yoo",
-    "Jisoo Mok"
-   ],
-   "abstract": "Large Language Models increasingly interact with multilingual users, yet personalization of LLMs' response-languages remains overlooked. We present the first systematic study of user-aware response-language generation: customizing response-languages to users' linguistic background inferred from prior interactions. To this end, we introduce PULSE, a benchmark of code-switched dialogue histories, queries, and user-conditioned reference responses, with linguistically grounded automated evaluation. Experiments reveal that LLMs are driven by surface cues in the query, often responding in a user-inappropriate form. To mitigate this challenge, we propose a two-stage alignment pipeline, comprised of supervised grounding on dialogue-derived user cues and reinforcement-learning post-training with user-aware rewards. Our dataset and code are released at https://github.com/LaMI-Labs/PULSE.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-11-26T05:55:17Z",
-   "updated": "2026-11-26T05:55:17Z",
-   "comment": "Accepted to EACL 2027 (Main Conference)",
-   "code_url": "https://github.com/LaMI-Labs/PULSE",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 164,
-   "heat": 17.4,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.36413",
-   "title": "POINT: Robust Humanoid Tennis on Real-World Courts with Single-View Perception",
-   "authors": [
-    "Yiming Ren",
-    "Yichuan Yu",
-    "Aoru Xue",
-    "Yujing Sun",
-    "Zhenxuan Wu",
-    "Gang Wang",
-    "Wenhan Liu",
-    "Feixiang Lu",
-    "Zhouye Chen",
-    "Yuexin Ma"
-   ],
-   "abstract": "Humanoid tennis requires accurate 3D perception and coordinated whole-body control, yet existing systems rely heavily on motion-capture infrastructure, limiting their deployment on ordinary courts. We present POINT, a unified perception-to-action framework that enables reactive humanoid tennis using a single external LiDAR and onboard proprioception. To recover continuous 3D world states from sparse, asynchronous observations, POINT combines multimodal humanoid localization with physics-guided ball tracking, integrating proprioceptive motion, contact constraints, and bounce-aware trajectory refinement. To address uncertain interception decisions, we further introduce an Outcome-Aware Interception Planner that learns contact-time preferences and employs a rollout-supervised Contact-Event World Model to predict racket-ball interactions and return outcomes. This enables execution-aware plan selection from online observations without privileged future information. Under simulated perception, POINT achieves a 79.0% task-return rate, compared with 53.9% for our LATENT reproduction. On a regulation-size outdoor tennis court, POINT achieves a 70% racket-contact rate and a 20% successful-return rate across 20 trials with unmodified balls traveling at approximately 13.1 m/s, despite restricted robot locomotion.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV"
-   ],
-   "published": "2026-11-26T17:14:33Z",
-   "updated": "2026-11-26T17:14:33Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "world model",
-    "humanoid",
-    "locomotion"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 165,
-   "heat": 17.5,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.36091",
-   "title": "TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models",
-   "authors": [
-    "Tianyu Peng",
-    "Yingzhuo Deng",
-    "Jiajun Zhang"
-   ],
-   "abstract": "TTS-synthesized speech has become a common source of supervision for fine-tuning speech language models. However, this kind of TTS-synthetic SFT treats TTS models only as offline teachers and provides no feedback on the student's online generation, leaving the student's on-policy acoustic errors such as flattened emotion, unstable speaking rate, and inappropriate loudness uncorrected. We propose TAPD, a TTS-guided acoustic policy distillation framework that uses a frozen controllable TTS model as a lightweight acoustic teacher for speech LLM (student) post-training. After each student rollout, TAPD evaluates the cumulative speech prefix at each audio-chunk boundary and assigns the tail-region teacher-forcing NLL associated with the newly appended chunk as localized feedback. This feedback is mapped to the student's audio-token policy without requiring shared tokenization, output space, or teacher logits, enabling heterogeneous acoustic distillation. Experiments on multiple paralinguistic dimensions with two TTS teachers show that TAPD consistently achieves the best student-side average instruction-following rate. It outperforms matched TTS-synthetic SFT by 5.53 and 5.06 percentage points under the two teacher settings, respectively. Score validation and ablation studies further confirm the effectiveness of TTS-derived acoustic feedback, chunk-level credit assignment, and selective distillation.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "eess.AS"
-   ],
-   "published": "2026-11-26T13:38:23Z",
-   "updated": "2026-11-26T13:38:23Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "tags": [
-    "speech",
-    "LLM",
-    "alignment"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 160,
-   "heat": 17.0,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36091.jpg",
-   "thumb_w": 640,
-   "thumb_h": 322,
-   "listed_by": "arxiv",
-   "summary": {
-    "en": "TAPD distills a frozen controllable TTS teacher into a speech LLM online: tail-region teacher-forcing NLL at each audio-chunk boundary is mapped to the student's audio-token policy without shared tokenization or teacher logits. It beats matched TTS-synthetic SFT by 5.53 and 5.06 points in average instruction-following rate under two teachers.",
-    "zh": "TAPD 用冻结的可控 TTS 模型作为轻量声学教师，对语音 LLM 进行在线策略蒸馏：在每个音频块边界评估学生生成前缀的尾部教师强制 NLL，并将其映射到学生的音频 token 策略，无需共享分词与教师 logits。在多个副语言维度上，学生侧平均指令遵循率相较匹配的 TTS 合成 SFT 在两种教师设置下分别提升 5.53 和 5.06 个百分点。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.36185",
-   "title": "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators",
-   "authors": [
-    "McClain Thiel",
-    "Angus G. Cunningham",
-    "Chris P. Barnes"
-   ],
-   "abstract": "We compare the efficacy and distributional effects of supervised fine-tuning (SFT) and reinforcement learning (RL) post-training for PlasmidGPT, a foundation model for whole-plasmid generation, using Group Relative Policy Optimization (GRPO) for the RL model. Using a biologically motivated reward function encoding functional annotations, length constraints, and repeat penalties, the RL model achieves a 71.6% quality-control pass rate across 8 prompts on 4,000 sequences, compared to 4.3% for the pretrained baseline and 11.0% for SFT. A five-model reward ablation identifies the cassette arrangement bonus, which rewards correct promoter->CDS->terminator ordering, as the critical reward component. Rejection-sampling baselines indicate that the gain is not recovered by sampling up to $K=64$ candidates from the base model (54.5%), while matching single-sample RL requires $16\\times$ more rejection samples from SFT. Beyond directly optimized features, RL-generated sequences converge toward real plasmid distributions in 3-mer composition and minimum free energy density, neither of which is directly optimized by the reward function. Minimum free energy density independently converges to the real-plasmid regime under both SFT and RL despite these being parallel post-training paths. On 29 curated non-Addgene held-out plasmids, RL improves per-token continuation log-likelihood over the pretrained baseline on all 29 sequences (mean $Δ= +0.83$ nats), though SFT achieves higher predictive log-likelihood ($-7.35$ vs. $-8.16$ nats).",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-26T14:44:53Z",
-   "updated": "2026-11-26T14:44:53Z",
-   "comment": "15 pages, 5 figures. Revised version of ICML 2026 paper (https://proceedings.mlr.press/v306/thiel26a.html). Code: https://github.com/UCL-CSSB/PlasmidRL",
-   "code_url": "https://github.com/UCL-CSSB/PlasmidRL",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "RL",
-    "dataset",
-    "efficiency"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 126,
-   "heat": 15.6,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 3,
-   "orgs": [
-    {
-     "logo": "data/logos/ucl.ac.uk.png",
-     "name": "University College London",
-     "ror": "02jx3x895"
-    }
-   ],
-   "thumb": "data/thumbs/2611.36185.jpg",
-   "thumb_w": 640,
-   "thumb_h": 349,
-   "summary": {
-    "en": "GRPO post-training of PlasmidGPT with a biologically motivated reward reaches a 71.6% QC pass rate versus 4.3% (pretrained) and 11.0% (SFT); ablations identify the promoter-to-CDS-to-terminator ordering bonus as critical.",
-    "zh": "PlasmidGPT 经 GRPO 强化学习后训练，配合编码功能注释、长度约束与重复惩罚的奖励函数，在 8 个 prompt、4000 条序列上质控通过率达 71.6%，远超预训练基线 4.3% 与 SFT 的 11.0%；奖励消融表明启动子→CDS→终止子顺序奖励最关键。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.35551",
-   "title": "Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs",
-   "authors": [
-    "Feng Wang",
-    "Yaojie Liu",
-    "Zeeshan Hayder",
-    "Vu Minh Hieu Phan",
-    "Alan Yuille",
-    "Wen-Sheng Chu"
-   ],
-   "abstract": "To tackle fine-grained visual reasoning, such as the classic \"Where is Waldo?\", recent Vision-Language Models (VLMs) adopt active visual search, which dynamically examines images in a multi-turn paradigm. Existing methods execute the search as a sequential chain of crop-and-zoom actions and reasoning across turns, resulting in an open-ended trajectory that requires costly full-backbone reinforcement learning (RL) and incurs high latency. In fact, modern VLMs can already reason over the global scene and locate regions of interest in a single turn, allowing them to be analyzed independently for fine local details rather than through step-by-step exploration. Building on this insight, we collapse open-ended search into a deterministic three-turn trajectory: the VLM first proposes a search policy and all candidate crops from the global view, next inspects each zoomed-in patch in parallel to produce local findings, and then aggregates them into a final answer. Fully leveraging the VLM's own capabilities, we can steer this search simply by learning as few as four prefix tokens via supervised fine-tuning while keeping the model completely frozen. Across five challenging fine-grained benchmarks, our method consistently outperforms both multi-turn RL methods and frontier proprietary models, surpassing Claude Opus 4.8 by 15.3% on WaldoBench and boosting Gemini 3.1 Pro by up to 50.4% when transferring proposed crops as a plug-and-play visual front-end.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-11-26T04:58:51Z",
-   "updated": "2026-11-26T04:58:51Z",
-   "comment": "Project page: https://4twaldo.github.io",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 161,
-   "heat": 16.1,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2611.35995",
    "title": "CoE-Agent: Co-Evolving Patient-Doctor Agents via Interactive Policy Graph Optimization for Clinical Decision Making",
    "authors": [
@@ -2853,100 +2771,154 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2611.36260",
-   "title": "HuScale: Scalable Task-Level Data Generation for Humanoid Loco-Manipulation with KeypointVLA",
+   "id": "2611.35551",
+   "title": "Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs",
    "authors": [
-    "Guanyu Cai",
-    "Zheng Cao",
-    "Quanbao Lin",
-    "Tengjie Zhu",
-    "Guanzhu Ren",
-    "Yu Zhang",
-    "Tianchen Deng",
-    "Yao Mu"
+    "Feng Wang",
+    "Yaojie Liu",
+    "Zeeshan Hayder",
+    "Vu Minh Hieu Phan",
+    "Alan Yuille",
+    "Wen-Sheng Chu"
    ],
-   "abstract": "Scaling humanoid loco-manipulation requires diverse demonstrations of whole-body interaction. However, reliance on human motion demonstrations or per-trajectory engineering remains a major bottleneck to scaling up data generation. We introduce HuScale, a pipeline for scalable task-level data generation and humanoid loco-manipulation with KeypointVLA. For data generation, reusable atomic skills are calibrated through object-centric keypoint poses specified at keyframes by human operators or GPT6 Astra. HuScale then composes these skills into whole-body reference sequences. A shared whole-body tracker is trained to execute these references across randomized scenes, both in simulation and in the real world, enabling scalable task-level data generation without task-specific human motion demonstrations. Successful rollouts yield synchronized visual observations and whole-body actions paired with task instructions. For policy learning and execution, KeypointVLA uses a keypoint-based action head to learn spatial targets from the generated demonstrations. Conditioned on previous action chunks, it learns through blended-target supervision to support error correction and continuity across chunks. Experiments show that HuScale generates up to 683 trajectories (8.62 hours of demonstration data) per hour on a single NVIDIA RTX 4090. A data study across three VLA backbones and six tasks verifies the utility of the generated demonstrations for policy training. We also demonstrate that KeypointVLA, combined with visual augmentation, enables zero-shot transfer to a physical Unitree G1 without real-world demonstrations.",
-   "primary": "cs.RO",
+   "abstract": "To tackle fine-grained visual reasoning, such as the classic \"Where is Waldo?\", recent Vision-Language Models (VLMs) adopt active visual search, which dynamically examines images in a multi-turn paradigm. Existing methods execute the search as a sequential chain of crop-and-zoom actions and reasoning across turns, resulting in an open-ended trajectory that requires costly full-backbone reinforcement learning (RL) and incurs high latency. In fact, modern VLMs can already reason over the global scene and locate regions of interest in a single turn, allowing them to be analyzed independently for fine local details rather than through step-by-step exploration. Building on this insight, we collapse open-ended search into a deterministic three-turn trajectory: the VLM first proposes a search policy and all candidate crops from the global view, next inspects each zoomed-in patch in parallel to produce local findings, and then aggregates them into a final answer. Fully leveraging the VLM's own capabilities, we can steer this search simply by learning as few as four prefix tokens via supervised fine-tuning while keeping the model completely frozen. Across five challenging fine-grained benchmarks, our method consistently outperforms both multi-turn RL methods and frontier proprietary models, surpassing Claude Opus 4.8 by 15.3% on WaldoBench and boosting Gemini 3.1 Pro by up to 50.4% when transferring proposed crops as a plug-and-play visual front-end.",
+   "primary": "cs.CV",
    "categories": [
-    "cs.RO"
+    "cs.CV",
+    "cs.AI"
    ],
-   "published": "2026-11-26T15:36:46Z",
-   "updated": "2026-11-26T15:36:46Z",
+   "published": "2026-11-26T04:58:51Z",
+   "updated": "2026-11-26T04:58:51Z",
+   "comment": "Project page: https://4twaldo.github.io",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 161,
+   "heat": 16.1,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.36185",
+   "title": "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators",
+   "authors": [
+    "McClain Thiel",
+    "Angus G. Cunningham",
+    "Chris P. Barnes"
+   ],
+   "abstract": "We compare the efficacy and distributional effects of supervised fine-tuning (SFT) and reinforcement learning (RL) post-training for PlasmidGPT, a foundation model for whole-plasmid generation, using Group Relative Policy Optimization (GRPO) for the RL model. Using a biologically motivated reward function encoding functional annotations, length constraints, and repeat penalties, the RL model achieves a 71.6% quality-control pass rate across 8 prompts on 4,000 sequences, compared to 4.3% for the pretrained baseline and 11.0% for SFT. A five-model reward ablation identifies the cassette arrangement bonus, which rewards correct promoter->CDS->terminator ordering, as the critical reward component. Rejection-sampling baselines indicate that the gain is not recovered by sampling up to $K=64$ candidates from the base model (54.5%), while matching single-sample RL requires $16\\times$ more rejection samples from SFT. Beyond directly optimized features, RL-generated sequences converge toward real plasmid distributions in 3-mer composition and minimum free energy density, neither of which is directly optimized by the reward function. Minimum free energy density independently converges to the real-plasmid regime under both SFT and RL despite these being parallel post-training paths. On 29 curated non-Addgene held-out plasmids, RL improves per-token continuation log-likelihood over the pretrained baseline on all 29 sequences (mean $Δ= +0.83$ nats), though SFT achieves higher predictive log-likelihood ($-7.35$ vs. $-8.16$ nats).",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-26T14:44:53Z",
+   "updated": "2026-11-26T14:44:53Z",
+   "comment": "15 pages, 5 figures. Revised version of ICML 2026 paper (https://proceedings.mlr.press/v306/thiel26a.html). Code: https://github.com/UCL-CSSB/PlasmidRL",
+   "code_url": "https://github.com/UCL-CSSB/PlasmidRL",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "RL",
+    "dataset",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 126,
+   "heat": 15.6,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 3,
+   "orgs": [
+    {
+     "logo": "data/logos/ucl.ac.uk.png",
+     "name": "University College London",
+     "ror": "02jx3x895"
+    }
+   ],
+   "thumb": "data/thumbs/2611.36185.jpg",
+   "thumb_w": 640,
+   "thumb_h": 349,
+   "summary": {
+    "en": "GRPO post-training of PlasmidGPT with a biologically motivated reward reaches a 71.6% QC pass rate versus 4.3% (pretrained) and 11.0% (SFT); ablations identify the promoter-to-CDS-to-terminator ordering bonus as critical.",
+    "zh": "PlasmidGPT 经 GRPO 强化学习后训练，配合编码功能注释、长度约束与重复惩罚的奖励函数，在 8 个 prompt、4000 条序列上质控通过率达 71.6%，远超预训练基线 4.3% 与 SFT 的 11.0%；奖励消融表明启动子→CDS→终止子顺序奖励最关键。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2611.36404",
+   "title": "G3PO: Leveraging a Hybrid Use of Verifiability and Preference in Reinforcement Learning",
+   "authors": [
+    "Massimiliano Pronesti",
+    "Angelo Miculescu",
+    "Mohsin Kapdi",
+    "Anya Belz",
+    "Yufang Hou"
+   ],
+   "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has shown strong performance in eliciting reasoning in LLMs on tasks with deterministic outcomes, while Reinforcement Learning from Human Feedback (RLHF) has remained a viable option for more subjective, reasoning-based tasks. This is especially true when paired with Process Reward Models (PRMs), which are generally trained on human preference data and are increasingly used to shape policy optimisation. However, the two signals are rarely combined beyond a weighted sum, and little work has investigated whether doing so would lead to more stable training signals. To address this gap, we introduce Group verifiability-Prioritised Preference Policy Optimisation (G3PO), a lexicographic policy optimisation strategy that ranks completions first by verifiable correctness and then by PRM preference. We evaluate G3PO on three tasks: Medical Risk of Bias Assessment, Medical Reasoning, and Mathematics. Across these domains, our hybrid strategy is shown to consistently improve on standard baselines as well as domain-specific alternatives, demonstrating that prioritising correctness while preserving preference order yields stronger and more effective training signals.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-11-26T17:11:01Z",
+   "updated": "2026-11-26T17:11:01Z",
+   "comment": "Accepted at EACL 2027 Main Conference",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 147,
+   "heat": 14.7,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.36383",
+   "title": "DAMi: RL Fine-Tuning of the MiAD Crystal Diffusion Model",
+   "authors": [
+    "Andrei Nazarov",
+    "Maksim Nakhodnov",
+    "Nikita Morozov",
+    "Karina Kuchma",
+    "Nikita Kazeev",
+    "Andrey Ustyuzhanin",
+    "Mikhail Lazarev",
+    "Dmitry Vetrov",
+    "Andrey Okhotin"
+   ],
+   "abstract": "Crystal discovery requires a generator to produce stable structures while continuing to sample distinct candidates. We introduce DAMi, a reinforcement learning approach to fine-tuning the pretrained MiAD crystal diffusion model with a stability reward derived from CHGNet energies. We adapt diffusion policy optimization with KL regularization (DPOK) and relative trajectory balance (RTB) to MiAD by evaluating denoising transitions for the lattice, periodic fractional coordinates, and atom types. Because the fraction of stable, unique, and novel (SUN) crystals depends on the generation budget, we evaluate checkpoints at multiple finite budgets rather than a single draw count. RTB fine-tuned MIAD achieves the highest SUN rates in this comparison at 10k and 100k draws, reaching 15.55% and 10.32%, respectively, compared with 15.05% and 7.70% for Chemeleon2-GRPO.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cond-mat.mtrl-sci"
+   ],
+   "published": "2026-11-26T16:58:02Z",
+   "updated": "2026-11-26T16:58:02Z",
    "comment": "",
    "listed": "2026-11-27",
    "listed_by": "arxiv",
    "tags": [
-    "VLA",
-    "manipulation",
-    "humanoid",
-    "imitation"
+    "diffusion policy",
+    "RL"
    ],
-   "ax_votes": 4,
-   "ax_visits": 83,
-   "heat": 12.3,
-   "sections": []
-  },
-  {
-   "id": "2611.35250",
-   "title": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs?",
-   "authors": [
-    "Kilian Lieret",
-    "Jeffrey Jian Ma",
-    "Rahul Kindi",
-    "Yuxiang Wei",
-    "Jeremy Ma",
-    "Sten Sootla",
-    "Parth Thakkar",
-    "Chao Beyond Zhou",
-    "Pengcheng Yin",
-    "Rui Hou",
-    "Ofir Press",
-    "John Yang"
-   ],
-   "abstract": "Most existing software engineering benchmarks evaluate coding agents on concrete, well-specified tasks, commonly by providing a codebase together with a user-reported issue to resolve. However, as users delegate increasingly broad outcomes to coding agents, the natural next step is for agents to determine not only how to perform useful work, but also what useful work needs to be done. An agent entrusted with a repository should be able to decide what is broken, which problems matter, and how to solve them before they are reported. We introduce SWE-sweep, a benchmark for this open-ended setting. Given a codebase containing many concurrent bugs and no information about their nature or location, an agent must autonomously discover and fix as many bugs as possible. For each repository, we collect real GitHub issue-pull request pairs, then identify a single commit where the maximum number of bugs are present at the same time. Each repair is evaluated against hidden tests from the corresponding pull request, along with the existing test suite to check for regressions. Success requires agents to explore and understand a large codebase over long-horizon work, repair bugs without introducing regressions, and manage interactions among fixes that are not independent. SWE-sweep encompasses 4,068 bugs across 22 programming languages and 100 repositories, including NumPy (Python), OpenCV (C++), and Lean 4 (Lean). We evaluate 7 LMs and find that the best agent resolves only 4.7 percent of all bugs, with the challenge generally lying in discovering bugs rather than repairing them. We further study simple test-time scaling approaches and find that they are effective but yield diminishing returns. SWE-sweep exposes a substantial gap between resolving reported issues and autonomously maintaining software.",
-   "primary": "cs.SE",
-   "categories": [
-    "cs.SE",
-    "cs.AI"
-   ],
-   "published": "2026-11-25T21:43:50Z",
-   "updated": "2026-11-25T21:43:50Z",
-   "comment": "64 pages, 26 figures, 29 tables; includes appendices",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 85,
-   "heat": 11.5,
-   "sections": []
-  },
-  {
-   "id": "2611.35287",
-   "title": "Geometrically Accurate Feed-Forward Gaussian Splatting for Unbounded Scenes",
-   "authors": [
-    "César Díaz Blanco",
-    "Zehao Yu",
-    "Haofei Xu",
-    "Andreas Geiger"
-   ],
-   "abstract": "While current feed-forward Gaussian splatting models achieve great visual quality given sparse-view images, their ability to accurately represent the scene's underlying geometry is underexplored, especially for unbounded outdoor scenes. To enable feed-forward Gaussian splatting models to achieve geometric accuracy, we introduce an edge-aware normal consistency loss that successfully supervises our encoder to predict Gaussians aligned to the scene's surfaces. For efficient training, we propose a fine-tuning strategy that leverages an encoder trained for photometric losses to work with new decoders specialized for geometric accuracy via a 3D smoothing filter. Moreover, our filter has ties to signal processing and projective camera models, ensuring greater visual quality when rendering at higher sampling rates. Our evaluation across several outdoor-scene datasets and ground-truth point clouds demonstrates that our method achieves state-of-the-art geometric accuracy by training solely on color images with direct photometric supervision and geometric self-supervision. Code is available at https://github.com/blancocd/GAFFGSUS",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-11-25T22:41:42Z",
-   "updated": "2026-11-25T22:41:42Z",
-   "comment": "Accepted to the 3rd Workshop on Scalable 3D Scene Generation and Geometric Scene Understanding (S3DSGR) at ECCV 2026. 17 pages, 5 figures, 3 tables. Code: https://github.com/blancocd/GAFFGSUS",
-   "code_url": "https://github.com/blancocd/GAFFGSUS",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 4,
-   "ax_visits": 75,
-   "heat": 11.5,
-   "sections": []
+   "ax_votes": 0,
+   "ax_visits": 146,
+   "heat": 14.6,
+   "sections": [
+    "rl"
+   ]
   },
   {
    "id": "2611.35133",
@@ -3056,37 +3028,94 @@
    ]
   },
   {
-   "id": "2611.36383",
-   "title": "DAMi: RL Fine-Tuning of the MiAD Crystal Diffusion Model",
+   "id": "2611.35684",
+   "title": "Boundary Fragility in Chunked Robot Manipulation and Post-Training",
    "authors": [
-    "Andrei Nazarov",
-    "Maksim Nakhodnov",
-    "Nikita Morozov",
-    "Karina Kuchma",
-    "Nikita Kazeev",
-    "Andrey Ustyuzhanin",
-    "Mikhail Lazarev",
-    "Dmitry Vetrov",
-    "Andrey Okhotin"
+    "Qiancheng Zhou"
    ],
-   "abstract": "Crystal discovery requires a generator to produce stable structures while continuing to sample distinct candidates. We introduce DAMi, a reinforcement learning approach to fine-tuning the pretrained MiAD crystal diffusion model with a stability reward derived from CHGNet energies. We adapt diffusion policy optimization with KL regularization (DPOK) and relative trajectory balance (RTB) to MiAD by evaluating denoising transitions for the lattice, periodic fractional coordinates, and atom types. Because the fraction of stable, unique, and novel (SUN) crystals depends on the generation budget, we evaluate checkpoints at multiple finite budgets rather than a single draw count. RTB fine-tuned MIAD achieves the highest SUN rates in this comparison at 10k and 100k draws, reaching 15.55% and 10.32%, respectively, compared with 15.05% and 7.70% for Chemeleon2-GRPO.",
-   "primary": "cs.LG",
+   "abstract": "Foundation models for robot manipulation bridge slow inference and fast control by executing a chunk of future actions open-loop per query, yet frequently fail during fine contact, unseen resistance, and retries. Existing remedies assume open-loop errors accumulate uniformly over time, globally shortening horizons or averaging overlapping predictions. We show that this boundary fragility arises not from uniform drift across smooth motion regimes, which remain locally contractive, but specifically across physical contact boundaries and decision branching boundaries, where targeted interventions suffice without shortening smooth interiors. During execution, lag induces slip on curved rims while initial finger-pad compression masks unseen joint friction; bounding delayed gain before touch and probing post-compression displacement with closure withdrawal lifts asynchronous completion from 41.4% to 90.6% and cuts peak backstop force from 452.9 N to 183.6 N. Once contact exposes free versus jammed motion, cross-boundary regression collapses onto the majority route; truncating supervision on this feedback boundary with contact replanning raises flow-matching jam recovery from 35.0% to 88.3% while leaving non-branching tasks in LIBERO-SelfTest unchanged. Yet even when imitation preserves multiple routes, reinforcement post-training leaves retries repeating blocked motions by collapsing only the opening branch choice while keeping within-branch execution intact; running the pre-RL policy solely across the opening steps restores 7B VLA 3D approach coverage from 0.227 to 0.342 with full accuracy (0.675). Code and LIBERO-SelfTest are available at https://github.com/ershiyidian/libero-selftest and https://huggingface.co/datasets/esyd/libero-selftest.",
+   "primary": "cs.RO",
    "categories": [
-    "cs.LG",
-    "cond-mat.mtrl-sci"
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
    ],
-   "published": "2026-11-26T16:58:02Z",
-   "updated": "2026-11-26T16:58:02Z",
-   "comment": "",
+   "published": "2026-11-26T07:33:56Z",
+   "updated": "2026-11-26T07:33:56Z",
+   "comment": "14 pages, 7 figures, 9 tables (9 pages main text + references and appendices). Code: https://github.com/ershiyidian/libero-selftest , Dataset: https://huggingface.co/datasets/esyd/libero-selftest",
+   "code_url": "https://github.com/ershiyidian/libero-selftest",
    "listed": "2026-11-27",
    "listed_by": "arxiv",
    "tags": [
-    "diffusion policy",
+    "VLA",
+    "manipulation",
+    "RL",
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 144,
+   "heat": 14.4,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35759",
+   "title": "Field-Time Transformers: Universal Model Architecture for Imperfect-Information Games by Structured Attention",
+   "authors": [
+    "Zhiyuan Fan",
+    "Gabriele Farina"
+   ],
+   "abstract": "Self-play reinforcement learning in imperfect-information games is an active research area. While most of the recent progress focuses on the learning algorithm side, there is surprisingly little focus on the model architecture. Most agents rely on recurrent methods such as LSTM to encode the history information, which tends to compress the entire game into one state. However, this is different from how people play unfamiliar games in the real world: a useful reasoning strategy is to track the individual components of the game and analyze their self-interaction or cross-interaction over time. For example, a player can inspect the card colors or ranks in Hanabi independently rather than mixing everything. In this work, we propose the Field-Time Transformer (FTT) inspired by this thinking pattern. FTT takes the history of different components, or fields, as inputs, and alternately uses field attention among the fields at the same timestep and temporal attention along each field's history. As almost all games admit such a decomposable structure, this design provides a general architecture for imperfect-information games. FTT presents strong empirical performance on a variety of games. For cooperative games where an absolute score is available, we show that the FTT agent is more sample efficient compared to the previous LSTM baselines. It reaches the state-of-the-art scores of 24.78, 24.96, 24.95, and 24.86, with perfect rates of 84.75%, 97.12%, 95.84%, and 88.80% in two- to five-player Hanabi, respectively. In more competitive game environments, Dou Dizhu, Guan Dan, and Dark Chess, the FTT agents also achieve stronger performance compared to the released agents in a variety of games, including those with test-time improvement.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.GT"
+   ],
+   "published": "2026-11-26T08:35:16Z",
+   "updated": "2026-11-26T08:35:16Z",
+   "comment": "25 pages, 5 figures, 6 tables",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
     "RL"
    ],
    "ax_votes": 0,
-   "ax_visits": 146,
-   "heat": 14.6,
+   "ax_visits": 143,
+   "heat": 14.3,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35986",
+   "title": "(Near-)Pareto-Optimal Synthesized OS-Level Scheduling for Serverless Systems",
+   "authors": [
+    "Yuxuan Zhao",
+    "Zhao Yang",
+    "Weikang Weng",
+    "Vincent François-Lavet",
+    "Rob van Nieuwpoort",
+    "Alexandru Uta"
+   ],
+   "abstract": "Serverless cloud platforms typically rely on operating-system schedulers such as the Completely Fair Scheduler (CFS) and Earliest Eligible Virtual Deadline First (EEVDF) to schedule function executions across CPU cores. Prior work has shown that existing schedulers either minimize task latency at the expense of runtime efficiency or improve runtime efficiency while increasing latency. Although hybrid approaches partially mitigate this trade-off, each scheduler remains confined to a narrow region of the latency-runtime trade-off space, leaving much of the design space unexplored. We present a class of synthesized schedulers that expose configurable latency-runtime trade-offs. Rather than hand-designing heuristics, we use reinforcement learning to synthesize policies for core assignment, preemption, and load balancing under different reward objectives. We implement the synthesized schedulers using Linux sched_ext, train them on representative serverless workloads, and evaluate them on a multi-core server. Synthesized schedulers are competitive with both general-purpose Linux schedulers (CFS, EEVDF, and FIFO) and state-of-the-art serverless-aware schedulers. More importantly, they can be tuned at deployment time to span a near-continuous set of latency-runtime operating points. Several of these operating points reduce both latency and runtime cost, improving profitability for both cloud users and providers.",
+   "primary": "cs.DC",
+   "categories": [
+    "cs.DC",
+    "cs.LG",
+    "cs.OS"
+   ],
+   "published": "2026-11-26T12:10:30Z",
+   "updated": "2026-11-26T12:10:30Z",
+   "comment": "14 pages, 10 figures, 7 tables. Published at the ACM Symposium on Cloud Computing (SoCC '26), Singapore, November 18-20, 2026",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 141,
+   "heat": 14.1,
    "sections": [
     "rl"
    ]
@@ -3131,38 +3160,6 @@
    ]
   },
   {
-   "id": "2611.36404",
-   "title": "G3PO: Leveraging a Hybrid Use of Verifiability and Preference in Reinforcement Learning",
-   "authors": [
-    "Massimiliano Pronesti",
-    "Angelo Miculescu",
-    "Mohsin Kapdi",
-    "Anya Belz",
-    "Yufang Hou"
-   ],
-   "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has shown strong performance in eliciting reasoning in LLMs on tasks with deterministic outcomes, while Reinforcement Learning from Human Feedback (RLHF) has remained a viable option for more subjective, reasoning-based tasks. This is especially true when paired with Process Reward Models (PRMs), which are generally trained on human preference data and are increasingly used to shape policy optimisation. However, the two signals are rarely combined beyond a weighted sum, and little work has investigated whether doing so would lead to more stable training signals. To address this gap, we introduce Group verifiability-Prioritised Preference Policy Optimisation (G3PO), a lexicographic policy optimisation strategy that ranks completions first by verifiable correctness and then by PRM preference. We evaluate G3PO on three tasks: Medical Risk of Bias Assessment, Medical Reasoning, and Mathematics. Across these domains, our hybrid strategy is shown to consistently improve on standard baselines as well as domain-specific alternatives, demonstrating that prioritising correctness while preserving preference order yields stronger and more effective training signals.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-11-26T17:11:01Z",
-   "updated": "2026-11-26T17:11:01Z",
-   "comment": "Accepted at EACL 2027 Main Conference",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 147,
-   "heat": 14.7,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2611.35727",
    "title": "The Cost of Failure: Quantifying the Downstream Impact of Error Histories in LLM Agents",
    "authors": [
@@ -3198,34 +3195,543 @@
    ]
   },
   {
-   "id": "2611.35986",
-   "title": "(Near-)Pareto-Optimal Synthesized OS-Level Scheduling for Serverless Systems",
+   "id": "2611.35248",
+   "title": "Post-Hoc Critic Comparison and Adaptive Routing via Split-Point Analysis for Offline Reinforcement Learning",
    "authors": [
-    "Yuxuan Zhao",
-    "Zhao Yang",
-    "Weikang Weng",
-    "Vincent François-Lavet",
-    "Rob van Nieuwpoort",
-    "Alexandru Uta"
+    "Zhizhong Zhao",
+    "Ke Chen"
    ],
-   "abstract": "Serverless cloud platforms typically rely on operating-system schedulers such as the Completely Fair Scheduler (CFS) and Earliest Eligible Virtual Deadline First (EEVDF) to schedule function executions across CPU cores. Prior work has shown that existing schedulers either minimize task latency at the expense of runtime efficiency or improve runtime efficiency while increasing latency. Although hybrid approaches partially mitigate this trade-off, each scheduler remains confined to a narrow region of the latency-runtime trade-off space, leaving much of the design space unexplored. We present a class of synthesized schedulers that expose configurable latency-runtime trade-offs. Rather than hand-designing heuristics, we use reinforcement learning to synthesize policies for core assignment, preemption, and load balancing under different reward objectives. We implement the synthesized schedulers using Linux sched_ext, train them on representative serverless workloads, and evaluate them on a multi-core server. Synthesized schedulers are competitive with both general-purpose Linux schedulers (CFS, EEVDF, and FIFO) and state-of-the-art serverless-aware schedulers. More importantly, they can be tuned at deployment time to span a near-continuous set of latency-runtime operating points. Several of these operating points reduce both latency and runtime cost, improving profitability for both cloud users and providers.",
-   "primary": "cs.DC",
+   "abstract": "Critics are central to policy extraction in offline reinforcement learning, especially in IQL-style methods, whose performance is sensitive to the implicit maximization behavior induced by the critic. In this work, we investigate the post-hoc diagnosis of a bank of pretrained critics. Building on the generalized IQL perspective that policy extraction is governed by the critic-induced advantage field, we introduce split-point analysis (SPA) to characterize critic residual structures in terms of selectivity and structural credibility. Using a lightweight neural module built on top of each critic, SPA provides diagnostic signals for critic comparison, ranking, and adaptive state-dependent routing. We further develop a multi-critic aggregation strategy based on this proxy, which integrates seamlessly with existing IQL-style pipelines. Experiments across diverse offline RL tasks show that the proposed proxy provides an effective critic-comparison signal and the aggregation improves downstream policy performance for IQL-style instantiations under a unified protocol.",
+   "primary": "cs.LG",
    "categories": [
-    "cs.DC",
-    "cs.LG",
-    "cs.OS"
+    "cs.LG"
    ],
-   "published": "2026-11-26T12:10:30Z",
-   "updated": "2026-11-26T12:10:30Z",
-   "comment": "14 pages, 10 figures, 7 tables. Published at the ACM Symposium on Cloud Computing (SoCC '26), Singapore, November 18-20, 2026",
+   "published": "2026-11-25T21:42:22Z",
+   "updated": "2026-11-25T21:42:22Z",
+   "comment": "46 pages, 16 figures and 14 tables. Manuscript submitted to a journal for publication",
+   "listed": "2026-11-27",
+   "tags": [
+    "RL",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 127,
+   "heat": 12.7,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Manchester",
+     "ror": "027m9bs27"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35248.jpg",
+   "thumb_w": 640,
+   "thumb_h": 235,
+   "summary": {
+    "en": "Split-point analysis (SPA) uses a lightweight neural module to characterize pretrained critics' residual structures for comparison, ranking, and state-dependent routing, and multi-critic aggregation improves IQL-style policy performance.",
+    "zh": " split-point analysis (SPA)，用轻量神经模块刻画预训练 critic 的残差结构（selectivity 与 structural credibility），实现 critic 比较、排序和按状态自适应路由，多 critic 聚合在统一协议下提升 IQL 类方法的下游策略性能。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.36021",
+   "title": "Error-Guided Bellman Calibration for Semi-Offline Value Estimation",
+   "authors": [
+    "Tetsuro Morimura"
+   ],
+   "abstract": "We study semi-offline value estimation, where a small on-policy sample supplements a large off-policy dataset. This regime is common in recommender systems and pre-deployment A/B testing, and the challenge is to use the limited on-policy data to correct systematic bias in a given value predictor. Recent work on Bellman calibration (BC) gives a post-hoc, model-agnostic correction along the predicted value. We propose Error-Guided Bellman Calibration (GBC), which trains an error model on the on-policy sample and calibrates the predictor along this learned error axis. We bound the refinement term, which measures the part of the prediction error that calibration along this axis cannot remove, in terms of the accuracy of the error model. Under low-dimensional structure and an assumed error-model rate, we show that this bound adapts to the intrinsic dimension rather than the state dimension, and we give a finite-sample bound in which this structure enters only through the refinement term. On a synthetic MDP, a customer relationship management simulator, and D4RL tasks, GBC reliably reduces the error of the given predictor and consistently improves on BC.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-26T12:44:00Z",
+   "updated": "2026-11-26T12:44:00Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 1,
+   "ax_visits": 116,
+   "heat": 12.6,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35304",
+   "title": "Reward-Guided Survival Data Generation",
+   "authors": [
+    "Dang Nguyen",
+    "Tu Anh Hoang Nguyen",
+    "Thuc Duy Le",
+    "Sunil Gupta"
+   ],
+   "abstract": "The sharing of tabular survival data is restricted by privacy regulations. While synthetic data generation offers a promising alternative, existing methods frequently fail to simultaneously preserve long-term survival dynamics and patient privacy. We introduce SurvTabGen, a novel generative framework tailored specifically for survival data synthesis. Unlike prior multi-stage approaches, SurvTabGen jointly models covariates, event indicators, and survival time within a unified structurally aware generator. We first extract causal relationships among covariates via causal discovery. The generation then follows a dependency-aware sequence: event outcomes are conditioned on covariates, and survival times are conditioned on both covariates and events. Crucially, the generator is trained with a reinforcement learning-based survival-aware objective. By using the Integrated Absolute Difference (IAD) between real and synthetic survival curves as a reward signal, the model directly optimizes for macroscopic temporal fidelity. Extensive evaluations against 10 SOTA baselines across seven diverse real-world datasets demonstrate the superiority of SurvTabGen. Our results demonstrate that SurvTabGen provides a highly effective solution for generating high-fidelity, privacy-preserving synthetic cohorts that excel in survival preservation and data quality.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-25T23:09:40Z",
+   "updated": "2026-11-25T23:09:40Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "tags": [
+    "dataset",
+    "RL",
+    "efficiency",
+    "theory"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 125,
+   "heat": 12.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Deakin University",
+     "ror": "02czsnj07"
+    },
+    {
+     "logo": "data/logos/adelaide.edu.au.png",
+     "name": "Adelaide University",
+     "ror": "028g18b61"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35304.jpg",
+   "thumb_w": 370,
+   "thumb_h": 125,
+   "summary": {
+    "en": "SurvTabGen jointly models covariates, events, and survival times in a causal-order-aware generator, trained with an RL reward from the IAD between real and synthetic survival curves, outperforming 10 SOTA baselines on seven datasets.",
+    "zh": "SurvTabGen 将协变量、事件指示与生存时间统一建模，先用因果发现确定依赖顺序，再以真实与合成生存曲线的 IAD 作为奖励进行强化学习训练，在七个真实数据集上优于 10 个 SOTA 基线。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35908",
+   "title": "Subgoals as Compass: Temporal Vision-Language Reward Modeling for Complex Tasks",
+   "authors": [
+    "Hyewon Choi",
+    "Minseok Jeong",
+    "SooJean Han"
+   ],
+   "abstract": "Reward specification remains a fundamental challenge, often requiring manual engineering or privileged state information. CLIP-based reward modeling offers a promising alternative by deriving rewards from visual observations and language descriptions, but existing methods often ignore temporal task structure or require additional training. In this paper, we propose a training-free vision-language model-based reward framework that enables sub-goal-aware reward construction under partial observability. Our method decomposes tasks into ordered sub-goals and estimates the current stage from visual observations using a CLIP-based adapter with a small support set. To improve reliability, we incorporate OOD detection to suppress unsupported reward assignments. We evaluate our approach on long-horizon MiniGrid tasks and show that it produces more structured reward signals and improves policy learning over existing reward formulations, suggesting a practical path toward scalable reward design.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-26T11:01:12Z",
+   "updated": "2026-11-26T11:01:12Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "tags": [
+    "RL",
+    "VLM",
+    "reasoning",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 125,
+   "heat": 12.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35908.jpg",
+   "thumb_w": 622,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A training-free vision-language reward framework decomposes tasks into ordered subgoals, estimates the current stage via a CLIP adapter with a small support set, and adds OOD detection to suppress unreliable rewards, improving policy learning on long-horizon MiniGrid tasks.",
+    "zh": "免训练的视觉语言奖励框架，将任务分解为有序子目标，用CLIP适配器和小支持集从视觉观测估计当前阶段，并加入OOD检测抑制不可靠奖励，在长时程MiniGrid任务上生成更结构化的奖励信号并优于现有奖励形式。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.36511",
+   "title": "Minimax Optimal Regret Bound for Adversarial MDPs with Unknown Transitions",
+   "authors": [
+    "Mingyi Li",
+    "Taira Tsuchiya"
+   ],
+   "abstract": "We study online learning in episodic tabular Markov decision processes (MDPs) with adversarial losses and unknown transitions under bandit feedback. For this problem, the best known regret bounds are $\\widetilde O(HS\\sqrt{AT})$ and $\\widetilde O(H^{5/2}\\sqrt{SAT})$, where $H$ is the horizon, $S$ the number of states, $A$ the number of actions, and $T$ the number of episodes. However, these bounds do not match the lower bound $Ω(H\\sqrt{SAT})$, and it has long been unknown whether this gap can be closed. We close this gap by giving the first algorithm that attains regret $\\widetilde O(H\\sqrt{SAT})$ with high probability, which matches the lower bound up to logarithmic factors. Our algorithm runs follow-the-regularized-leader (FTRL) over occupancy measures and avoids the two sources of the extra factor $\\sqrt S$ in existing algorithms of this type. First, instead of bounding the mismatch between the estimated and true occupancy measures by the width of a confidence set of transitions, we estimate the loss due to this mismatch by temporal-difference errors and add the estimate to the loss that FTRL uses. As a result, a fixed bound on the relative error of the transition probability estimates suffices for the regret guarantee. Second, instead of dividing each observed loss by an upper occupancy bound over a confidence set, we deliver the loss to FTRL gradually over later episodes, refining geometric resampling with rejection.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "stat.ML"
+   ],
+   "published": "2026-11-26T18:18:27Z",
+   "updated": "2026-11-26T18:18:27Z",
+   "comment": "55 pages, 2 tables",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 0,
+   "ax_visits": 125,
+   "heat": 12.5,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.36260",
+   "title": "HuScale: Scalable Task-Level Data Generation for Humanoid Loco-Manipulation with KeypointVLA",
+   "authors": [
+    "Guanyu Cai",
+    "Zheng Cao",
+    "Quanbao Lin",
+    "Tengjie Zhu",
+    "Guanzhu Ren",
+    "Yu Zhang",
+    "Tianchen Deng",
+    "Yao Mu"
+   ],
+   "abstract": "Scaling humanoid loco-manipulation requires diverse demonstrations of whole-body interaction. However, reliance on human motion demonstrations or per-trajectory engineering remains a major bottleneck to scaling up data generation. We introduce HuScale, a pipeline for scalable task-level data generation and humanoid loco-manipulation with KeypointVLA. For data generation, reusable atomic skills are calibrated through object-centric keypoint poses specified at keyframes by human operators or GPT6 Astra. HuScale then composes these skills into whole-body reference sequences. A shared whole-body tracker is trained to execute these references across randomized scenes, both in simulation and in the real world, enabling scalable task-level data generation without task-specific human motion demonstrations. Successful rollouts yield synchronized visual observations and whole-body actions paired with task instructions. For policy learning and execution, KeypointVLA uses a keypoint-based action head to learn spatial targets from the generated demonstrations. Conditioned on previous action chunks, it learns through blended-target supervision to support error correction and continuity across chunks. Experiments show that HuScale generates up to 683 trajectories (8.62 hours of demonstration data) per hour on a single NVIDIA RTX 4090. A data study across three VLA backbones and six tasks verifies the utility of the generated demonstrations for policy training. We also demonstrate that KeypointVLA, combined with visual augmentation, enables zero-shot transfer to a physical Unitree G1 without real-world demonstrations.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-11-26T15:36:46Z",
+   "updated": "2026-11-26T15:36:46Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLA",
+    "manipulation",
+    "humanoid",
+    "imitation"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 83,
+   "heat": 12.3,
+   "sections": []
+  },
+  {
+   "id": "2611.36443",
+   "title": "Candidate-Set Sensitivity of Proximal Pessimistic Policy Selection",
+   "authors": [
+    "Soheil Sayah Varg",
+    "Mahdi Shirinbayan",
+    "Mahdi Ostadmohammadi",
+    "Amirhomayoon Sharifizade"
+   ],
+   "abstract": "We study a tabular implementation of proximal policy evaluation followed by pessimistic selection in confounded partially observable Markov decision processes. In one synthetic environment, a calibrated, class-free ellipsoid selector becomes worse as the sample size increases, while a plug-in selector using the same fitted bridges improves. This finding depends strongly on the candidate set: adding a behaviour clone learned from logged data reduces the largest-sample mean regret from 0.1814 to 0.0363 on a common augmented-set reference over 20 simulation seeds. The matched plug-in has mean regret 0.00002 on that set. A blockwise null-space calculation explains a possible source of persistent penalties, but does not imply an impossibility of policy ranking. Transferring the fixed calibration to five new environments and disjoint trajectory seeds reduces largest-sample mean regret from 0.2607 to 0.0396; the corresponding plug-in mean is 0.0327, so its near-zero regret in the original environment does not generalize. Reversing the reward action columns while retaining the logger reverses the direction of the candidate intervention in four of five environments. A one-decision illustration using public randomized stroke-trial outcomes finds no resolved value benefit under artificially induced training selection. We give the correct pairwise comparison and identify implementation and reporting conditions needed to interpret these experiments. The evidence is a case study of a heuristic implementation outside identification assumptions, not a refutation of proximal reinforcement learning guarantees.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-11-26T17:33:27Z",
+   "updated": "2026-11-26T17:33:27Z",
+   "comment": "12 pages, 5 tables. Reproduction code and aggregate results included",
    "listed": "2026-11-27",
    "listed_by": "arxiv",
    "tags": [
     "RL"
    ],
    "ax_votes": 0,
-   "ax_visits": 141,
-   "heat": 14.1,
+   "ax_visits": 119,
+   "heat": 11.9,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.36485",
+   "title": "Scrutinizing the Scrutinizer: Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
+   "authors": [
+    "Cheruvu Manikantha Sai Abhinav",
+    "Ricardo Accorsi Casonatto",
+    "Rishikesan Kamaleswaran",
+    "Aditya Nagori"
+   ],
+   "abstract": "Reference-free judges are increasingly used not only to evaluate retrieval-augmented generation (RAG) systems but to guide their training. We align RAG generators with GRPO and GDPO on inexpensive lexical proxies of the criteria these judges score, and show that this does not reliably improve answer quality and instead produces outputs that game the judges. We report three findings. First, lower score coverage: RAGAS Faithfulness returns no score for 28-41% of answers from heavily copying policies, versus 4-7% of base answers to the same questions, so its averages cover a smaller share of those answers. Second, a controlled result: in a 2x2 factorial over six matched seeds, a saturating format penalty increased verbatim context copying (copy rate 0.99, versus 0.27 for cleaning alone), so a common anti-gaming fix can make copying worse. Third, an audit against independent ground truth: on PubMedQA, counting only answers a policy states itself, policies trained with the pipeline's own trainer average 0.21 accuracy against 0.51 for base, and higher copying is associated with lower accuracy (r = -0.74 across twelve retrained policies), although a reference-free judge would rate the copied outputs as highly faithful. Tagged question-echo leaves accuracy intact, so not all judge gaming is equally harmful. The copy attack recurs across three model families, a general-domain benchmark, and the reward weightings we tested that credit answer-context overlap, and it reproduces at 100% on papers published after each model's training cutoff. Accuracy is lost where copying displaces the answer; where the policy states an answer first, the answer survives and the harm is output pollution. Judge scores should be audited before they guide training.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-26T17:59:30Z",
+   "updated": "2026-11-26T17:59:30Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 119,
+   "heat": 11.9,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35818",
+   "title": "CulSTAR: Mitigating Cultural Drift through Dynamic Cultural Memory and Stage-Aware Reinforcement",
+   "authors": [
+    "Weihua Zheng",
+    "Bryan Chen Zhengyu Tan",
+    "Weiwen Xu",
+    "Hao Wu",
+    "Rui Cao",
+    "Xiyan Tao",
+    "Xing Xie",
+    "Xiaoyuan Yi",
+    "Jing Yao",
+    "Nancy F. Chen",
+    "Zhengyuan Liu",
+    "Huadan Wu",
+    "Thong T. Doan",
+    "Bich Ngoc Doan",
+    "Roy Ka-Wei Lee"
+   ],
+   "abstract": "Large language models (LLMs) may weaken or contradict previously established cultural constraints during multi-turn interactions, a phenomenon we call cultural drift. We introduce CulSTAR, which combines Dynamic Cultural Memory with stage-aware reinforcement learning to supervise memory updates, evidence acquisition, reflection, and revision. We also introduce CultureConverse-Long, a multilingual benchmark with conversations of up to 20 turns, and an anchor-based evaluation of constraint maintenance and violation. Despite training only on short conversations with reference memory, CulSTAR improves response quality and cultural consistency over base models across three LLM backbones in English and native-language interactions. Gains reach 26.4 percentage points in anchor maintenance and 31.2 percentage points in survival through five applicable turns, with lower contradiction rates.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-11-26T09:37:07Z",
+   "updated": "2026-11-26T09:37:07Z",
+   "comment": "",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 117,
+   "heat": 11.7,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35490",
+   "title": "Integrating Simulation and Machine Learning for Autonomous Aerial Combat Agents",
+   "authors": [
+    "João Paulo de Andrade Dantas",
+    "Marcos R. O. A. Maximo",
+    "Takashi Yoneyama"
+   ],
+   "abstract": "This work presents a research framework that brings together detailed simulation and machine learning to improve decision support and autonomy for aerial vehicles, with beyond-visual-range (BVR) air combat as a specific case study in the air domain. The framework covers five connected areas: a simulation environment and services; learning-based models of engagement zones and kill probability; in-flight tactical decision support for launch timing and situational awareness; tools for aerospace data analysis; and autonomous agents trained through reinforcement, imitation, and generative learning. This study focuses on the last area: agents learn cooperative tactics from reward and reproduce expert maneuvers from a small set of demonstrations. Although developed for air combat, the methodology can be applied to other applications in aviation, such as commercial flight operations and pilot training.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG",
+    "cs.MA"
+   ],
+   "published": "2026-11-26T03:53:21Z",
+   "updated": "2026-11-26T03:53:21Z",
+   "comment": "12 pages, 6 figures, 3 tables. First place (PhD category) in the Thesis and Dissertation Competition in Robotics (CTDR 2026), held at the Brazilian Symposium on Robotics (SBR 2026)",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "imitation",
+    "driving",
+    "aerial"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 116,
+   "heat": 11.6,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
+   "id": "2611.35156",
+   "title": "A Preregistered Replication of TreeOPSD on Qwen3-4B",
+   "authors": [
+    "Stephen J. Ronan MD"
+   ],
+   "abstract": "We preregister and run a replication of TreeOPSD (arXiv:2610.23181) on Qwen3-4B-Thinking-2507, training a search agent on HotpotQA and measuring transfer to BrowseComp-Plus (BC+, 830 questions). Against the paper's own control, unclipped TreePO, the pooled question-bootstrap exact-match gaps are +3.76 [+2.81, +4.76] on the four-set multi-hop QA average and +3.45 [+2.17, +4.78] on BC+, which passes our preregistered EM bars. It is not a mechanism pass. The posterior term changes the per-update target by a median 1.05% at the paper's dose, below our preregistered 2% inactivity line. Seed-level intervals at n=3 include zero, and the largest contributor is one control seed that began to destabilise. Against an added control, TreePO with ordinary ratio clipping, the BC+ gap is +0.08 [-1.24, +1.41] and the QA gap is +1.98 [+1.03, +2.94], declining across seeds (3.78, 2.10, 0.05). At 4x dose the unclipped control failed in training on both seeds, while the clipped TreePO and TreeOPSD runs completed. Tree sampling matches GRPO in generated tokens (1.03x) but not in trained tokens (1.48x), in an implementation without Zou et al.'s unique-turn reconstruction. Best-checkpoint selection shrinks the gap toward zero. Our BC+ result says the finite posterior target did not beat ordinary clipping of the same tree backup in this setting. It does not say any bound works: in Zou et al.'s own results the bounded-ratio GSPO baseline trails TreeOPSD. Preregistration, code, and result packages are public.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-11-25T19:41:13Z",
+   "updated": "2026-11-25T19:41:13Z",
+   "comment": "7 pages, 2 tables. Preregistration, code, and result packages: https://github.com/sjronan/treeopsd-replication",
+   "code_url": "https://github.com/sjronan/treeopsd-replication",
+   "listed": "2026-11-27",
+   "tags": [
+    "RL",
+    "agents",
+    "retrieval",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 115,
+   "heat": 11.5,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "RonanLabs"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35156.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "A preregistered replication of TreeOPSD on Qwen3-4B-Thinking-2507 finds +3.76 multi-hop QA EM and +3.45 BrowseComp-Plus EM over unclipped TreePO, but the posterior term shifts per-update targets only 1.05%, missing the 2% mechanism bar.",
+    "zh": "针对 TreeOPSD 在 Qwen3-4B-Thinking-2507 上进行预注册复现，在 HotpotQA 训练搜索智能体并迁移到 BrowseComp-Plus：相对未裁剪的 TreePO，多跳 QA 平均 EM 提升 +3.76，BC+ 提升 +3.45，达到预注册门槛，但后验项对每次更新目标的中位改动仅 1.05%，未达 2% 的机制性门槛。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.35250",
+   "title": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs?",
+   "authors": [
+    "Kilian Lieret",
+    "Jeffrey Jian Ma",
+    "Rahul Kindi",
+    "Yuxiang Wei",
+    "Jeremy Ma",
+    "Sten Sootla",
+    "Parth Thakkar",
+    "Chao Beyond Zhou",
+    "Pengcheng Yin",
+    "Rui Hou",
+    "Ofir Press",
+    "John Yang"
+   ],
+   "abstract": "Most existing software engineering benchmarks evaluate coding agents on concrete, well-specified tasks, commonly by providing a codebase together with a user-reported issue to resolve. However, as users delegate increasingly broad outcomes to coding agents, the natural next step is for agents to determine not only how to perform useful work, but also what useful work needs to be done. An agent entrusted with a repository should be able to decide what is broken, which problems matter, and how to solve them before they are reported. We introduce SWE-sweep, a benchmark for this open-ended setting. Given a codebase containing many concurrent bugs and no information about their nature or location, an agent must autonomously discover and fix as many bugs as possible. For each repository, we collect real GitHub issue-pull request pairs, then identify a single commit where the maximum number of bugs are present at the same time. Each repair is evaluated against hidden tests from the corresponding pull request, along with the existing test suite to check for regressions. Success requires agents to explore and understand a large codebase over long-horizon work, repair bugs without introducing regressions, and manage interactions among fixes that are not independent. SWE-sweep encompasses 4,068 bugs across 22 programming languages and 100 repositories, including NumPy (Python), OpenCV (C++), and Lean 4 (Lean). We evaluate 7 LMs and find that the best agent resolves only 4.7 percent of all bugs, with the challenge generally lying in discovering bugs rather than repairing them. We further study simple test-time scaling approaches and find that they are effective but yield diminishing returns. SWE-sweep exposes a substantial gap between resolving reported issues and autonomously maintaining software.",
+   "primary": "cs.SE",
+   "categories": [
+    "cs.SE",
+    "cs.AI"
+   ],
+   "published": "2026-11-25T21:43:50Z",
+   "updated": "2026-11-25T21:43:50Z",
+   "comment": "64 pages, 26 figures, 29 tables; includes appendices",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 85,
+   "heat": 11.5,
+   "sections": []
+  },
+  {
+   "id": "2611.35287",
+   "title": "Geometrically Accurate Feed-Forward Gaussian Splatting for Unbounded Scenes",
+   "authors": [
+    "César Díaz Blanco",
+    "Zehao Yu",
+    "Haofei Xu",
+    "Andreas Geiger"
+   ],
+   "abstract": "While current feed-forward Gaussian splatting models achieve great visual quality given sparse-view images, their ability to accurately represent the scene's underlying geometry is underexplored, especially for unbounded outdoor scenes. To enable feed-forward Gaussian splatting models to achieve geometric accuracy, we introduce an edge-aware normal consistency loss that successfully supervises our encoder to predict Gaussians aligned to the scene's surfaces. For efficient training, we propose a fine-tuning strategy that leverages an encoder trained for photometric losses to work with new decoders specialized for geometric accuracy via a 3D smoothing filter. Moreover, our filter has ties to signal processing and projective camera models, ensuring greater visual quality when rendering at higher sampling rates. Our evaluation across several outdoor-scene datasets and ground-truth point clouds demonstrates that our method achieves state-of-the-art geometric accuracy by training solely on color images with direct photometric supervision and geometric self-supervision. Code is available at https://github.com/blancocd/GAFFGSUS",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-11-25T22:41:42Z",
+   "updated": "2026-11-25T22:41:42Z",
+   "comment": "Accepted to the 3rd Workshop on Scalable 3D Scene Generation and Geometric Scene Understanding (S3DSGR) at ECCV 2026. 17 pages, 5 figures, 3 tables. Code: https://github.com/blancocd/GAFFGSUS",
+   "code_url": "https://github.com/blancocd/GAFFGSUS",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 4,
+   "ax_visits": 75,
+   "heat": 11.5,
+   "sections": []
+  },
+  {
+   "id": "2611.35636",
+   "title": "Deconfounded Bellman Planning for Budgeted Active Feature Acquisition",
+   "authors": [
+    "Yifan Wang"
+   ],
+   "abstract": "Active feature acquisition (AFA) selects feature groups sequentially or selectively per instance under resource budgets. Existing selectors often face a trade-off between myopic greedy rules that stall on multi-step interactions and rollout-based lookahead methods that are too slow for real-time triage. In addition, retrospective missing-not-at-random (MNAR) logs can reward the act of ordering rather than the measurement itself, while end-to-end neural selectors rarely transfer directly to frozen gradient-boosted trees (GBDTs) or shifted hospitals without target labels. We present LIBRA (Lagrangian Influence Bellman Resource Acquisition), an amortized Bellman planning framework for budgeted AFA. LIBRA avoids propensity-ratio division under MNAR by projecting updates orthogonally via a generalized Bregman Pythagoras identity onto a within-available counterfactual centroid p_g(x_O). It computes step utilities in closed form using a quadrature-free Hajek-Bregman potential and trains an EMA Double-Q policy with parameter-free trapezoidal weights targeting finite-horizon acquisition AUC, paired with Lagrangian cohort allocation. Across 70 blind runs on seven public datasets, LIBRA ranks first in sequential AUC (0.7670; Holm P <= 0.0023) and 50%-quota allocation (0.6597; Holm P <= 2.91 x 10^-18) at 32.5 ms per 1,000 samples (6.0x-364.3x faster than lookahead baselines). Under controlled MNAR interventions, it keeps decoy capture at 0.00% (vs. 9.1-58.7% for baselines) and avoids observational-to-interventional sign reversal. Across 75,482 ICU stays from 77 hospitals, LIBRA cuts diagnostic blood volume by 57.4-88.9% at matched or higher discrimination, routes directly into frozen LightGBM and XGBoost models, keeps 90%-sensitivity safety in 34.3-43.2% zero-draw windows, and transfers zero-shot across hospitals via unlabeled recalibration.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-11-26T06:48:17Z",
+   "updated": "2026-11-26T06:48:17Z",
+   "comment": "16 pages, 6 figures, 11 tables",
+   "listed": "2026-11-27",
+   "tags": [
+    "agents",
+    "reasoning",
+    "efficiency",
+    "dataset"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 113,
+   "heat": 11.3,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    }
+   ],
+   "thumb": "data/thumbs/2611.35636.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "LIBRA is an amortized Bellman planning framework for budgeted active feature acquisition that avoids propensity-ratio division under MNAR via Bregman projection and trains an EMA Double-Q policy with Lagrangian cohort allocation; it ranks first in sequential AUC (0.7670) on seven datasets at 32.5 ms per 1,000 samples and cuts ICU diagnostic blood volume by 57.4–88.9%.",
+    "zh": "LIBRA 是面向预算约束下主动特征获取的摊销 Bellman 规划框架，通过 Bregman 投影在 MNAR 下避免倾向比除法，并用 EMA Double-Q 策略与 Lagrangian 队列分配优化有限时域获取 AUC，在七个公开数据集上顺序 AUC 达 0.7670 居首，每千样本 32.5 ms，比前瞻基线快 6.0–364.3 倍，并在 77 家医院 75,482 条 ICU 记录上将诊断采血量降低 57.4–88.9%。"
+   },
+   "summary_source": "deepseek-flash",
+   "listed_by": "arxiv"
+  },
+  {
+   "id": "2611.36229",
+   "title": "Beyond Decoupled Decisions: Jointly Learning Label Extension and Column Selection in Column Generation for Vehicle Routing",
+   "authors": [
+    "Hongli Li",
+    "Zengxiang Lei",
+    "Xinwu Qian",
+    "Satish V. Ukkusuri"
+   ],
+   "abstract": "Column generation (CG) is a powerful framework for large-scale routing optimization that avoids exhaustive enumeration by iteratively solving master and pricing problems. However, its efficiency is constrained by two coupled bottlenecks: the labeling-based pricing problem spends substantial computation exploring labels and uncovering many redundant candidate columns, while only a small, complementary subset materially improves the master problem. We study CG with routing pricing subproblems solved by labeling algorithms and formulate label-extension ordering and column selection as two sequential decisions within a shared Markov decision process. We consider a practical setting that learns from rich pre-collected CG trajectories without solving CG online during training, using data generated by existing CG solvers. We propose Coupled-CG, a two-stage offline Q-learning framework with stage-specific conservative regularization that combines support-aware value learning for extension ordering, relation-conditioned marginal column selection, and coupled Bellman updates that propagate value across the two stages and successive CG iterations. Experiments on public CVRPTW benchmarks demonstrate substantial reductions in labeling effort and end-to-end CG runtime. Ablation studies quantify the additional gains from jointly learning the two decisions, while instance-level analyses identify the structural characteristics of instances that benefit most from Coupled-CG.",
+   "primary": "math.OC",
+   "categories": [
+    "math.OC",
+    "cs.LG"
+   ],
+   "published": "2026-11-26T15:18:07Z",
+   "updated": "2026-12-01T15:04:31Z",
+   "comment": "41 pages, 6 figures, 15 tables",
+   "listed": "2026-11-27",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark",
+    "driving"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 110,
+   "heat": 11.0,
    "sections": [
     "rl"
    ]
@@ -3274,34 +3780,6 @@
    "summary_source": "deepseek-flash",
    "sections": [],
    "listed_by": "hf"
-  },
-  {
-   "id": "2611.35759",
-   "title": "Field-Time Transformers: Universal Model Architecture for Imperfect-Information Games by Structured Attention",
-   "authors": [
-    "Zhiyuan Fan",
-    "Gabriele Farina"
-   ],
-   "abstract": "Self-play reinforcement learning in imperfect-information games is an active research area. While most of the recent progress focuses on the learning algorithm side, there is surprisingly little focus on the model architecture. Most agents rely on recurrent methods such as LSTM to encode the history information, which tends to compress the entire game into one state. However, this is different from how people play unfamiliar games in the real world: a useful reasoning strategy is to track the individual components of the game and analyze their self-interaction or cross-interaction over time. For example, a player can inspect the card colors or ranks in Hanabi independently rather than mixing everything. In this work, we propose the Field-Time Transformer (FTT) inspired by this thinking pattern. FTT takes the history of different components, or fields, as inputs, and alternately uses field attention among the fields at the same timestep and temporal attention along each field's history. As almost all games admit such a decomposable structure, this design provides a general architecture for imperfect-information games. FTT presents strong empirical performance on a variety of games. For cooperative games where an absolute score is available, we show that the FTT agent is more sample efficient compared to the previous LSTM baselines. It reaches the state-of-the-art scores of 24.78, 24.96, 24.95, and 24.86, with perfect rates of 84.75%, 97.12%, 95.84%, and 88.80% in two- to five-player Hanabi, respectively. In more competitive game environments, Dou Dizhu, Guan Dan, and Dark Chess, the FTT agents also achieve stronger performance compared to the released agents in a variety of games, including those with test-time improvement.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.GT"
-   ],
-   "published": "2026-11-26T08:35:16Z",
-   "updated": "2026-11-26T08:35:16Z",
-   "comment": "25 pages, 5 figures, 6 tables",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 143,
-   "heat": 14.3,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.34719",
@@ -3469,62 +3947,6 @@
    "sections": []
   },
   {
-   "id": "2611.36021",
-   "title": "Error-Guided Bellman Calibration for Semi-Offline Value Estimation",
-   "authors": [
-    "Tetsuro Morimura"
-   ],
-   "abstract": "We study semi-offline value estimation, where a small on-policy sample supplements a large off-policy dataset. This regime is common in recommender systems and pre-deployment A/B testing, and the challenge is to use the limited on-policy data to correct systematic bias in a given value predictor. Recent work on Bellman calibration (BC) gives a post-hoc, model-agnostic correction along the predicted value. We propose Error-Guided Bellman Calibration (GBC), which trains an error model on the on-policy sample and calibrates the predictor along this learned error axis. We bound the refinement term, which measures the part of the prediction error that calibration along this axis cannot remove, in terms of the accuracy of the error model. Under low-dimensional structure and an assumed error-model rate, we show that this bound adapts to the intrinsic dimension rather than the state dimension, and we give a finite-sample bound in which this structure enters only through the refinement term. On a synthetic MDP, a customer relationship management simulator, and D4RL tasks, GBC reliably reduces the error of the given predictor and consistently improves on BC.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-26T12:44:00Z",
-   "updated": "2026-11-26T12:44:00Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 1,
-   "ax_visits": 116,
-   "heat": 12.6,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.35684",
-   "title": "Boundary Fragility in Chunked Robot Manipulation and Post-Training",
-   "authors": [
-    "Qiancheng Zhou"
-   ],
-   "abstract": "Foundation models for robot manipulation bridge slow inference and fast control by executing a chunk of future actions open-loop per query, yet frequently fail during fine contact, unseen resistance, and retries. Existing remedies assume open-loop errors accumulate uniformly over time, globally shortening horizons or averaging overlapping predictions. We show that this boundary fragility arises not from uniform drift across smooth motion regimes, which remain locally contractive, but specifically across physical contact boundaries and decision branching boundaries, where targeted interventions suffice without shortening smooth interiors. During execution, lag induces slip on curved rims while initial finger-pad compression masks unseen joint friction; bounding delayed gain before touch and probing post-compression displacement with closure withdrawal lifts asynchronous completion from 41.4% to 90.6% and cuts peak backstop force from 452.9 N to 183.6 N. Once contact exposes free versus jammed motion, cross-boundary regression collapses onto the majority route; truncating supervision on this feedback boundary with contact replanning raises flow-matching jam recovery from 35.0% to 88.3% while leaving non-branching tasks in LIBERO-SelfTest unchanged. Yet even when imitation preserves multiple routes, reinforcement post-training leaves retries repeating blocked motions by collapsing only the opening branch choice while keeping within-branch execution intact; running the pre-RL policy solely across the opening steps restores 7B VLA 3D approach coverage from 0.227 to 0.342 with full accuracy (0.675). Code and LIBERO-SelfTest are available at https://github.com/ershiyidian/libero-selftest and https://huggingface.co/datasets/esyd/libero-selftest.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-11-26T07:33:56Z",
-   "updated": "2026-11-26T07:33:56Z",
-   "comment": "14 pages, 7 figures, 9 tables (9 pages main text + references and appendices). Code: https://github.com/ershiyidian/libero-selftest , Dataset: https://huggingface.co/datasets/esyd/libero-selftest",
-   "code_url": "https://github.com/ershiyidian/libero-selftest",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLA",
-    "manipulation",
-    "RL",
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 144,
-   "heat": 14.4,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
    "id": "2611.36153",
    "title": "Fewer Steps, Better Plans: Sampling Variance in Flow-Matching Navigation World Models",
    "authors": [
@@ -3552,352 +3974,6 @@
    "ax_visits": 75,
    "heat": 9.5,
    "sections": []
-  },
-  {
-   "id": "2611.35304",
-   "title": "Reward-Guided Survival Data Generation",
-   "authors": [
-    "Dang Nguyen",
-    "Tu Anh Hoang Nguyen",
-    "Thuc Duy Le",
-    "Sunil Gupta"
-   ],
-   "abstract": "The sharing of tabular survival data is restricted by privacy regulations. While synthetic data generation offers a promising alternative, existing methods frequently fail to simultaneously preserve long-term survival dynamics and patient privacy. We introduce SurvTabGen, a novel generative framework tailored specifically for survival data synthesis. Unlike prior multi-stage approaches, SurvTabGen jointly models covariates, event indicators, and survival time within a unified structurally aware generator. We first extract causal relationships among covariates via causal discovery. The generation then follows a dependency-aware sequence: event outcomes are conditioned on covariates, and survival times are conditioned on both covariates and events. Crucially, the generator is trained with a reinforcement learning-based survival-aware objective. By using the Integrated Absolute Difference (IAD) between real and synthetic survival curves as a reward signal, the model directly optimizes for macroscopic temporal fidelity. Extensive evaluations against 10 SOTA baselines across seven diverse real-world datasets demonstrate the superiority of SurvTabGen. Our results demonstrate that SurvTabGen provides a highly effective solution for generating high-fidelity, privacy-preserving synthetic cohorts that excel in survival preservation and data quality.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-25T23:09:40Z",
-   "updated": "2026-11-25T23:09:40Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "tags": [
-    "dataset",
-    "RL",
-    "efficiency",
-    "theory"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 125,
-   "heat": 12.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Deakin University",
-     "ror": "02czsnj07"
-    },
-    {
-     "logo": "data/logos/adelaide.edu.au.png",
-     "name": "Adelaide University",
-     "ror": "028g18b61"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35304.jpg",
-   "thumb_w": 370,
-   "thumb_h": 125,
-   "summary": {
-    "en": "SurvTabGen jointly models covariates, events, and survival times in a causal-order-aware generator, trained with an RL reward from the IAD between real and synthetic survival curves, outperforming 10 SOTA baselines on seven datasets.",
-    "zh": "SurvTabGen 将协变量、事件指示与生存时间统一建模，先用因果发现确定依赖顺序，再以真实与合成生存曲线的 IAD 作为奖励进行强化学习训练，在七个真实数据集上优于 10 个 SOTA 基线。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.35908",
-   "title": "Subgoals as Compass: Temporal Vision-Language Reward Modeling for Complex Tasks",
-   "authors": [
-    "Hyewon Choi",
-    "Minseok Jeong",
-    "SooJean Han"
-   ],
-   "abstract": "Reward specification remains a fundamental challenge, often requiring manual engineering or privileged state information. CLIP-based reward modeling offers a promising alternative by deriving rewards from visual observations and language descriptions, but existing methods often ignore temporal task structure or require additional training. In this paper, we propose a training-free vision-language model-based reward framework that enables sub-goal-aware reward construction under partial observability. Our method decomposes tasks into ordered sub-goals and estimates the current stage from visual observations using a CLIP-based adapter with a small support set. To improve reliability, we incorporate OOD detection to suppress unsupported reward assignments. We evaluate our approach on long-horizon MiniGrid tasks and show that it produces more structured reward signals and improves policy learning over existing reward formulations, suggesting a practical path toward scalable reward design.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-26T11:01:12Z",
-   "updated": "2026-11-26T11:01:12Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "tags": [
-    "RL",
-    "VLM",
-    "reasoning",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 125,
-   "heat": 12.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35908.jpg",
-   "thumb_w": 622,
-   "thumb_h": 440,
-   "summary": {
-    "en": "A training-free vision-language reward framework decomposes tasks into ordered subgoals, estimates the current stage via a CLIP adapter with a small support set, and adds OOD detection to suppress unreliable rewards, improving policy learning on long-horizon MiniGrid tasks.",
-    "zh": "免训练的视觉语言奖励框架，将任务分解为有序子目标，用CLIP适配器和小支持集从视觉观测估计当前阶段，并加入OOD检测抑制不可靠奖励，在长时程MiniGrid任务上生成更结构化的奖励信号并优于现有奖励形式。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.35248",
-   "title": "Post-Hoc Critic Comparison and Adaptive Routing via Split-Point Analysis for Offline Reinforcement Learning",
-   "authors": [
-    "Zhizhong Zhao",
-    "Ke Chen"
-   ],
-   "abstract": "Critics are central to policy extraction in offline reinforcement learning, especially in IQL-style methods, whose performance is sensitive to the implicit maximization behavior induced by the critic. In this work, we investigate the post-hoc diagnosis of a bank of pretrained critics. Building on the generalized IQL perspective that policy extraction is governed by the critic-induced advantage field, we introduce split-point analysis (SPA) to characterize critic residual structures in terms of selectivity and structural credibility. Using a lightweight neural module built on top of each critic, SPA provides diagnostic signals for critic comparison, ranking, and adaptive state-dependent routing. We further develop a multi-critic aggregation strategy based on this proxy, which integrates seamlessly with existing IQL-style pipelines. Experiments across diverse offline RL tasks show that the proposed proxy provides an effective critic-comparison signal and the aggregation improves downstream policy performance for IQL-style instantiations under a unified protocol.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-25T21:42:22Z",
-   "updated": "2026-11-25T21:42:22Z",
-   "comment": "46 pages, 16 figures and 14 tables. Manuscript submitted to a journal for publication",
-   "listed": "2026-11-27",
-   "tags": [
-    "RL",
-    "reasoning",
-    "efficiency"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 127,
-   "heat": 12.7,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "University of Manchester",
-     "ror": "027m9bs27"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35248.jpg",
-   "thumb_w": 640,
-   "thumb_h": 235,
-   "summary": {
-    "en": "Split-point analysis (SPA) uses a lightweight neural module to characterize pretrained critics' residual structures for comparison, ranking, and state-dependent routing, and multi-critic aggregation improves IQL-style policy performance.",
-    "zh": " split-point analysis (SPA)，用轻量神经模块刻画预训练 critic 的残差结构（selectivity 与 structural credibility），实现 critic 比较、排序和按状态自适应路由，多 critic 聚合在统一协议下提升 IQL 类方法的下游策略性能。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.36511",
-   "title": "Minimax Optimal Regret Bound for Adversarial MDPs with Unknown Transitions",
-   "authors": [
-    "Mingyi Li",
-    "Taira Tsuchiya"
-   ],
-   "abstract": "We study online learning in episodic tabular Markov decision processes (MDPs) with adversarial losses and unknown transitions under bandit feedback. For this problem, the best known regret bounds are $\\widetilde O(HS\\sqrt{AT})$ and $\\widetilde O(H^{5/2}\\sqrt{SAT})$, where $H$ is the horizon, $S$ the number of states, $A$ the number of actions, and $T$ the number of episodes. However, these bounds do not match the lower bound $Ω(H\\sqrt{SAT})$, and it has long been unknown whether this gap can be closed. We close this gap by giving the first algorithm that attains regret $\\widetilde O(H\\sqrt{SAT})$ with high probability, which matches the lower bound up to logarithmic factors. Our algorithm runs follow-the-regularized-leader (FTRL) over occupancy measures and avoids the two sources of the extra factor $\\sqrt S$ in existing algorithms of this type. First, instead of bounding the mismatch between the estimated and true occupancy measures by the width of a confidence set of transitions, we estimate the loss due to this mismatch by temporal-difference errors and add the estimate to the loss that FTRL uses. As a result, a fixed bound on the relative error of the transition probability estimates suffices for the regret guarantee. Second, instead of dividing each observed loss by an upper occupancy bound over a confidence set, we deliver the loss to FTRL gradually over later episodes, refining geometric resampling with rejection.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "stat.ML"
-   ],
-   "published": "2026-11-26T18:18:27Z",
-   "updated": "2026-11-26T18:18:27Z",
-   "comment": "55 pages, 2 tables",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 0,
-   "ax_visits": 125,
-   "heat": 12.5,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.36485",
-   "title": "Scrutinizing the Scrutinizer: Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
-   "authors": [
-    "Cheruvu Manikantha Sai Abhinav",
-    "Ricardo Accorsi Casonatto",
-    "Rishikesan Kamaleswaran",
-    "Aditya Nagori"
-   ],
-   "abstract": "Reference-free judges are increasingly used not only to evaluate retrieval-augmented generation (RAG) systems but to guide their training. We align RAG generators with GRPO and GDPO on inexpensive lexical proxies of the criteria these judges score, and show that this does not reliably improve answer quality and instead produces outputs that game the judges. We report three findings. First, lower score coverage: RAGAS Faithfulness returns no score for 28-41% of answers from heavily copying policies, versus 4-7% of base answers to the same questions, so its averages cover a smaller share of those answers. Second, a controlled result: in a 2x2 factorial over six matched seeds, a saturating format penalty increased verbatim context copying (copy rate 0.99, versus 0.27 for cleaning alone), so a common anti-gaming fix can make copying worse. Third, an audit against independent ground truth: on PubMedQA, counting only answers a policy states itself, policies trained with the pipeline's own trainer average 0.21 accuracy against 0.51 for base, and higher copying is associated with lower accuracy (r = -0.74 across twelve retrained policies), although a reference-free judge would rate the copied outputs as highly faithful. Tagged question-echo leaves accuracy intact, so not all judge gaming is equally harmful. The copy attack recurs across three model families, a general-domain benchmark, and the reward weightings we tested that credit answer-context overlap, and it reproduces at 100% on papers published after each model's training cutoff. Accuracy is lost where copying displaces the answer; where the policy states an answer first, the answer survives and the harm is output pollution. Judge scores should be audited before they guide training.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-11-26T17:59:30Z",
-   "updated": "2026-11-26T17:59:30Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 119,
-   "heat": 11.9,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.36443",
-   "title": "Candidate-Set Sensitivity of Proximal Pessimistic Policy Selection",
-   "authors": [
-    "Soheil Sayah Varg",
-    "Mahdi Shirinbayan",
-    "Mahdi Ostadmohammadi",
-    "Amirhomayoon Sharifizade"
-   ],
-   "abstract": "We study a tabular implementation of proximal policy evaluation followed by pessimistic selection in confounded partially observable Markov decision processes. In one synthetic environment, a calibrated, class-free ellipsoid selector becomes worse as the sample size increases, while a plug-in selector using the same fitted bridges improves. This finding depends strongly on the candidate set: adding a behaviour clone learned from logged data reduces the largest-sample mean regret from 0.1814 to 0.0363 on a common augmented-set reference over 20 simulation seeds. The matched plug-in has mean regret 0.00002 on that set. A blockwise null-space calculation explains a possible source of persistent penalties, but does not imply an impossibility of policy ranking. Transferring the fixed calibration to five new environments and disjoint trajectory seeds reduces largest-sample mean regret from 0.2607 to 0.0396; the corresponding plug-in mean is 0.0327, so its near-zero regret in the original environment does not generalize. Reversing the reward action columns while retaining the logger reverses the direction of the candidate intervention in four of five environments. A one-decision illustration using public randomized stroke-trial outcomes finds no resolved value benefit under artificially induced training selection. We give the correct pairwise comparison and identify implementation and reporting conditions needed to interpret these experiments. The evidence is a case study of a heuristic implementation outside identification assumptions, not a refutation of proximal reinforcement learning guarantees.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-11-26T17:33:27Z",
-   "updated": "2026-11-26T17:33:27Z",
-   "comment": "12 pages, 5 tables. Reproduction code and aggregate results included",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 119,
-   "heat": 11.9,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.35490",
-   "title": "Integrating Simulation and Machine Learning for Autonomous Aerial Combat Agents",
-   "authors": [
-    "João Paulo de Andrade Dantas",
-    "Marcos R. O. A. Maximo",
-    "Takashi Yoneyama"
-   ],
-   "abstract": "This work presents a research framework that brings together detailed simulation and machine learning to improve decision support and autonomy for aerial vehicles, with beyond-visual-range (BVR) air combat as a specific case study in the air domain. The framework covers five connected areas: a simulation environment and services; learning-based models of engagement zones and kill probability; in-flight tactical decision support for launch timing and situational awareness; tools for aerospace data analysis; and autonomous agents trained through reinforcement, imitation, and generative learning. This study focuses on the last area: agents learn cooperative tactics from reward and reproduce expert maneuvers from a small set of demonstrations. Although developed for air combat, the methodology can be applied to other applications in aviation, such as commercial flight operations and pilot training.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.LG",
-    "cs.MA"
-   ],
-   "published": "2026-11-26T03:53:21Z",
-   "updated": "2026-11-26T03:53:21Z",
-   "comment": "12 pages, 6 figures, 3 tables. First place (PhD category) in the Thesis and Dissertation Competition in Robotics (CTDR 2026), held at the Brazilian Symposium on Robotics (SBR 2026)",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "imitation",
-    "driving",
-    "aerial"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 116,
-   "heat": 11.6,
-   "sections": [
-    "rl"
-   ]
-  },
-  {
-   "id": "2611.35156",
-   "title": "A Preregistered Replication of TreeOPSD on Qwen3-4B",
-   "authors": [
-    "Stephen J. Ronan MD"
-   ],
-   "abstract": "We preregister and run a replication of TreeOPSD (arXiv:2610.23181) on Qwen3-4B-Thinking-2507, training a search agent on HotpotQA and measuring transfer to BrowseComp-Plus (BC+, 830 questions). Against the paper's own control, unclipped TreePO, the pooled question-bootstrap exact-match gaps are +3.76 [+2.81, +4.76] on the four-set multi-hop QA average and +3.45 [+2.17, +4.78] on BC+, which passes our preregistered EM bars. It is not a mechanism pass. The posterior term changes the per-update target by a median 1.05% at the paper's dose, below our preregistered 2% inactivity line. Seed-level intervals at n=3 include zero, and the largest contributor is one control seed that began to destabilise. Against an added control, TreePO with ordinary ratio clipping, the BC+ gap is +0.08 [-1.24, +1.41] and the QA gap is +1.98 [+1.03, +2.94], declining across seeds (3.78, 2.10, 0.05). At 4x dose the unclipped control failed in training on both seeds, while the clipped TreePO and TreeOPSD runs completed. Tree sampling matches GRPO in generated tokens (1.03x) but not in trained tokens (1.48x), in an implementation without Zou et al.'s unique-turn reconstruction. Best-checkpoint selection shrinks the gap toward zero. Our BC+ result says the finite posterior target did not beat ordinary clipping of the same tree backup in this setting. It does not say any bound works: in Zou et al.'s own results the bounded-ratio GSPO baseline trails TreeOPSD. Preregistration, code, and result packages are public.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-11-25T19:41:13Z",
-   "updated": "2026-11-25T19:41:13Z",
-   "comment": "7 pages, 2 tables. Preregistration, code, and result packages: https://github.com/sjronan/treeopsd-replication",
-   "code_url": "https://github.com/sjronan/treeopsd-replication",
-   "listed": "2026-11-27",
-   "tags": [
-    "RL",
-    "agents",
-    "retrieval",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 115,
-   "heat": 11.5,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "RonanLabs"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35156.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "A preregistered replication of TreeOPSD on Qwen3-4B-Thinking-2507 finds +3.76 multi-hop QA EM and +3.45 BrowseComp-Plus EM over unclipped TreePO, but the posterior term shifts per-update targets only 1.05%, missing the 2% mechanism bar.",
-    "zh": "针对 TreeOPSD 在 Qwen3-4B-Thinking-2507 上进行预注册复现，在 HotpotQA 训练搜索智能体并迁移到 BrowseComp-Plus：相对未裁剪的 TreePO，多跳 QA 平均 EM 提升 +3.76，BC+ 提升 +3.45，达到预注册门槛，但后验项对每次更新目标的中位改动仅 1.05%，未达 2% 的机制性门槛。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
-   "id": "2611.35818",
-   "title": "CulSTAR: Mitigating Cultural Drift through Dynamic Cultural Memory and Stage-Aware Reinforcement",
-   "authors": [
-    "Weihua Zheng",
-    "Bryan Chen Zhengyu Tan",
-    "Weiwen Xu",
-    "Hao Wu",
-    "Rui Cao",
-    "Xiyan Tao",
-    "Xing Xie",
-    "Xiaoyuan Yi",
-    "Jing Yao",
-    "Nancy F. Chen",
-    "Zhengyuan Liu",
-    "Huadan Wu",
-    "Thong T. Doan",
-    "Bich Ngoc Doan",
-    "Roy Ka-Wei Lee"
-   ],
-   "abstract": "Large language models (LLMs) may weaken or contradict previously established cultural constraints during multi-turn interactions, a phenomenon we call cultural drift. We introduce CulSTAR, which combines Dynamic Cultural Memory with stage-aware reinforcement learning to supervise memory updates, evidence acquisition, reflection, and revision. We also introduce CultureConverse-Long, a multilingual benchmark with conversations of up to 20 turns, and an anchor-based evaluation of constraint maintenance and violation. Despite training only on short conversations with reference memory, CulSTAR improves response quality and cultural consistency over base models across three LLM backbones in English and native-language interactions. Gains reach 26.4 percentage points in anchor maintenance and 31.2 percentage points in survival through five applicable turns, with lower contradiction rates.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.AI"
-   ],
-   "published": "2026-11-26T09:37:07Z",
-   "updated": "2026-11-26T09:37:07Z",
-   "comment": "",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 117,
-   "heat": 11.7,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.36377",
@@ -4023,51 +4099,6 @@
    "listed_by": "hf"
   },
   {
-   "id": "2611.35636",
-   "title": "Deconfounded Bellman Planning for Budgeted Active Feature Acquisition",
-   "authors": [
-    "Yifan Wang"
-   ],
-   "abstract": "Active feature acquisition (AFA) selects feature groups sequentially or selectively per instance under resource budgets. Existing selectors often face a trade-off between myopic greedy rules that stall on multi-step interactions and rollout-based lookahead methods that are too slow for real-time triage. In addition, retrospective missing-not-at-random (MNAR) logs can reward the act of ordering rather than the measurement itself, while end-to-end neural selectors rarely transfer directly to frozen gradient-boosted trees (GBDTs) or shifted hospitals without target labels. We present LIBRA (Lagrangian Influence Bellman Resource Acquisition), an amortized Bellman planning framework for budgeted AFA. LIBRA avoids propensity-ratio division under MNAR by projecting updates orthogonally via a generalized Bregman Pythagoras identity onto a within-available counterfactual centroid p_g(x_O). It computes step utilities in closed form using a quadrature-free Hajek-Bregman potential and trains an EMA Double-Q policy with parameter-free trapezoidal weights targeting finite-horizon acquisition AUC, paired with Lagrangian cohort allocation. Across 70 blind runs on seven public datasets, LIBRA ranks first in sequential AUC (0.7670; Holm P <= 0.0023) and 50%-quota allocation (0.6597; Holm P <= 2.91 x 10^-18) at 32.5 ms per 1,000 samples (6.0x-364.3x faster than lookahead baselines). Under controlled MNAR interventions, it keeps decoy capture at 0.00% (vs. 9.1-58.7% for baselines) and avoids observational-to-interventional sign reversal. Across 75,482 ICU stays from 77 hospitals, LIBRA cuts diagnostic blood volume by 57.4-88.9% at matched or higher discrimination, routes directly into frozen LightGBM and XGBoost models, keeps 90%-sensitivity safety in 34.3-43.2% zero-draw windows, and transfers zero-shot across hospitals via unlabeled recalibration.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-11-26T06:48:17Z",
-   "updated": "2026-11-26T06:48:17Z",
-   "comment": "16 pages, 6 figures, 11 tables",
-   "listed": "2026-11-27",
-   "tags": [
-    "agents",
-    "reasoning",
-    "efficiency",
-    "dataset"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 113,
-   "heat": 11.3,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    }
-   ],
-   "thumb": "data/thumbs/2611.35636.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "LIBRA is an amortized Bellman planning framework for budgeted active feature acquisition that avoids propensity-ratio division under MNAR via Bregman projection and trains an EMA Double-Q policy with Lagrangian cohort allocation; it ranks first in sequential AUC (0.7670) on seven datasets at 32.5 ms per 1,000 samples and cuts ICU diagnostic blood volume by 57.4–88.9%.",
-    "zh": "LIBRA 是面向预算约束下主动特征获取的摊销 Bellman 规划框架，通过 Bregman 投影在 MNAR 下避免倾向比除法，并用 EMA Double-Q 策略与 Lagrangian 队列分配优化有限时域获取 AUC，在七个公开数据集上顺序 AUC 达 0.7670 居首，每千样本 32.5 ms，比前瞻基线快 6.0–364.3 倍，并在 77 家医院 75,482 条 ICU 记录上将诊断采血量降低 57.4–88.9%。"
-   },
-   "summary_source": "deepseek-flash",
-   "listed_by": "arxiv"
-  },
-  {
    "id": "2611.35680",
    "title": "A-Train: Agentic End-to-End Optimization for Efficient ML Training",
    "authors": [
@@ -4095,37 +4126,6 @@
    "ax_visits": 64,
    "heat": 8.4,
    "sections": []
-  },
-  {
-   "id": "2611.36229",
-   "title": "Beyond Decoupled Decisions: Jointly Learning Label Extension and Column Selection in Column Generation for Vehicle Routing",
-   "authors": [
-    "Hongli Li",
-    "Zengxiang Lei",
-    "Xinwu Qian",
-    "Satish V. Ukkusuri"
-   ],
-   "abstract": "Column generation (CG) is a powerful framework for large-scale routing optimization that avoids exhaustive enumeration by iteratively solving master and pricing problems. However, its efficiency is constrained by two coupled bottlenecks: the labeling-based pricing problem spends substantial computation exploring labels and uncovering many redundant candidate columns, while only a small, complementary subset materially improves the master problem. We study CG with routing pricing subproblems solved by labeling algorithms and formulate label-extension ordering and column selection as two sequential decisions within a shared Markov decision process. We consider a practical setting that learns from rich pre-collected CG trajectories without solving CG online during training, using data generated by existing CG solvers. We propose Coupled-CG, a two-stage offline Q-learning framework with stage-specific conservative regularization that combines support-aware value learning for extension ordering, relation-conditioned marginal column selection, and coupled Bellman updates that propagate value across the two stages and successive CG iterations. Experiments on public CVRPTW benchmarks demonstrate substantial reductions in labeling effort and end-to-end CG runtime. Ablation studies quantify the additional gains from jointly learning the two decisions, while instance-level analyses identify the structural characteristics of instances that benefit most from Coupled-CG.",
-   "primary": "math.OC",
-   "categories": [
-    "math.OC",
-    "cs.LG"
-   ],
-   "published": "2026-11-26T15:18:07Z",
-   "updated": "2026-12-01T15:04:31Z",
-   "comment": "41 pages, 6 figures, 15 tables",
-   "listed": "2026-11-27",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark",
-    "driving"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 110,
-   "heat": 11.0,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.27112",
