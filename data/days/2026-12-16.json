@@ -93,7 +93,7 @@
    ],
    "ax_votes": 3,
    "ax_visits": 224,
-   "heat": 196.4,
+   "heat": 197.4,
    "sections": [],
    "orgs": [
     {
@@ -103,7 +103,7 @@
    "thumb": "data/thumbs/2612.23279.jpg",
    "thumb_w": 602,
    "thumb_h": 440,
-   "hf_upvotes": 171,
+   "hf_upvotes": 172,
    "summary": {
     "en": "AASIST4 pairs a W2V-BERT 2.0 front-end with a deeper AASIST graph back-end, trained on 26,000 hours across 42 corpora, achieving 4.05% pooled EER on 15 speech deepfake benchmarks versus 16.3% for the best prior system.",
     "zh": "AASIST4 以 W2V-BERT 2.0 为前端、加深加宽的 AASIST 图后端为后端，在 42 个语料库、超 40 种语言的 26,000 小时数据上训练，在 15 个公开基准上取得 4.05% 的 pooled EER，优于此前最佳系统的 16.3%。"
@@ -247,9 +247,9 @@
     "efficiency",
     "reasoning"
    ],
-   "ax_votes": 41,
+   "ax_votes": 42,
    "ax_visits": 468,
-   "heat": 87.8,
+   "heat": 88.8,
    "sections": [],
    "orgs": [
     {
@@ -2695,6 +2695,59 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.23707",
+   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+   "authors": [
+    "Mickel Liu",
+    "Arman Zharmagambetov",
+    "Liwei Jiang",
+    "Jacqueline He",
+    "Luke Zettlemoyer",
+    "Natasha Jaques"
+   ],
+   "abstract": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender's current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender's weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM judge penalizes over-refusal. Against X-Teaming, an adaptive multi-turn attack framework whose conversations are more than twice as long as our training games, PARRY-Shared reduces attack success rates by 31 to 47 percentage points across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a new state of the art in multi-turn safety as measured by X-Teaming. These results show that online self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations or a more capable attacker model.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-15T04:25:12Z",
+   "updated": "2026-12-15T04:25:12Z",
+   "comment": "",
+   "listed": "2026-12-16",
+   "listed_by": "arxiv",
+   "tags": [
+    "alignment",
+    "safety",
+    "RL",
+    "agents"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 92,
+   "heat": 16.2,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "FAIR at Meta"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    }
+   ],
+   "thumb": "data/thumbs/2612.23707.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "PARRY applies online self-play to multi-turn safety alignment via multi-agent RL between an attacker low-rank adapter and the defender, cutting X-Teaming attack success by 31–47 points across three Qwen3 models.",
+    "zh": "PARRY 首次将在线自博弈用于多轮安全对齐，以多智能体 RL 在同一模型上共同训练攻击者与防御者；PARRY-Shared 用低秩适配器隔离攻击者梯度，在 X-Teaming 上对 Qwen3-8B/9B/27B 的攻击成功率降低 31–47 个百分点。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 3
+  },
+  {
    "id": "2612.25026",
    "title": "Sentience Engineering: How to Stop Worrying About AI Consciousness",
    "authors": [
@@ -2729,59 +2782,6 @@
    "thumb": "data/thumbs/2612.25026.jpg",
    "thumb_w": 630,
    "thumb_h": 283
-  },
-  {
-   "id": "2612.23707",
-   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
-   "authors": [
-    "Mickel Liu",
-    "Arman Zharmagambetov",
-    "Liwei Jiang",
-    "Jacqueline He",
-    "Luke Zettlemoyer",
-    "Natasha Jaques"
-   ],
-   "abstract": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank adapter on the defender's current weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never alter the defender's weights. A turn-level guard reward with a discounted reward-to-go penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM judge penalizes over-refusal. Against X-Teaming, an adaptive multi-turn attack framework whose conversations are more than twice as long as our training games, PARRY-Shared reduces attack success rates by 31 to 47 percentage points across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a new state of the art in multi-turn safety as measured by X-Teaming. These results show that online self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations or a more capable attacker model.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-15T04:25:12Z",
-   "updated": "2026-12-15T04:25:12Z",
-   "comment": "",
-   "listed": "2026-12-16",
-   "listed_by": "arxiv",
-   "tags": [
-    "alignment",
-    "safety",
-    "RL",
-    "agents"
-   ],
-   "ax_votes": 4,
-   "ax_visits": 92,
-   "heat": 15.2,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "FAIR at Meta"
-    },
-    {
-     "logo": "data/logos/washington.edu.png",
-     "name": "University of Washington",
-     "ror": "00cvxb145"
-    }
-   ],
-   "thumb": "data/thumbs/2612.23707.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "PARRY applies online self-play to multi-turn safety alignment via multi-agent RL between an attacker low-rank adapter and the defender, cutting X-Teaming attack success by 31–47 points across three Qwen3 models.",
-    "zh": "PARRY 首次将在线自博弈用于多轮安全对齐，以多智能体 RL 在同一模型上共同训练攻击者与防御者；PARRY-Shared 用低秩适配器隔离攻击者梯度，在 X-Teaming 上对 Qwen3-8B/9B/27B 的攻击成功率降低 31–47 个百分点。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 2
   },
   {
    "id": "2612.23566",
