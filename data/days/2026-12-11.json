@@ -706,6 +706,55 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.17232",
+   "title": "EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices",
+   "authors": [
+    "Ahmed Heakl",
+    "Abdelrahman Elsayed",
+    "Rana Zayed",
+    "Abdelrahman M. Shaker",
+    "Fahad Shahbaz Khan",
+    "Salman Khan"
+   ],
+   "abstract": "A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, raising OVO-Timing F1 by 7.8%. EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a 0.12 s time to first token.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-10T18:14:25Z",
+   "updated": "2026-12-13T06:50:39Z",
+   "comment": "Project page: https://ahmedheakl.github.io/EfficientStream/",
+   "code_url": "https://github.com/ahmedheakl/EfficientStream",
+   "listed": "2026-12-11",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "multimodal",
+    "efficiency",
+    "video generation"
+   ],
+   "hf_upvotes": 9,
+   "ax_votes": 31,
+   "ax_visits": 486,
+   "heat": 88.6,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/mbzuai.ac.ae.png",
+     "name": "Mohamed bin Zayed University of Artificial Intelligence",
+     "ror": "0258gkt32"
+    }
+   ],
+   "thumb": "data/thumbs/2612.17232.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "summary": {
+    "en": "EfficientStream caches context and evicts old chunks only from attention layers, offloading keys/values to disk with no frame re-encoding; timing correction trains once-per-event answers, yielding 2.6x speedup on GPU and 8% battery for one-hour iPhone streaming.",
+    "zh": "EfficientStream 通过缓存上下文并仅在注意力层淘汰旧 chunk（键值存磁盘，提问时回填且无需重编码帧）避免重复计算，并用 timing correction 训练模型只在事件发生时回答；在 GPU 上比重建上下文快 2.6 倍，在 iPhone 17 Pro 上连续直播一小时耗电 8%、首 token 延迟 0.12 s，OVO-Timing F1 提升 7.8%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.17324",
    "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
    "authors": [
@@ -768,55 +817,6 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 17
-  },
-  {
-   "id": "2612.17232",
-   "title": "EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices",
-   "authors": [
-    "Ahmed Heakl",
-    "Abdelrahman Elsayed",
-    "Rana Zayed",
-    "Abdelrahman M. Shaker",
-    "Fahad Shahbaz Khan",
-    "Salman Khan"
-   ],
-   "abstract": "A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, raising OVO-Timing F1 by 7.8%. EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a 0.12 s time to first token.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-10T18:14:25Z",
-   "updated": "2026-12-13T06:50:39Z",
-   "comment": "Project page: https://ahmedheakl.github.io/EfficientStream/",
-   "code_url": "https://github.com/ahmedheakl/EfficientStream",
-   "listed": "2026-12-11",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "multimodal",
-    "efficiency",
-    "video generation"
-   ],
-   "hf_upvotes": 9,
-   "ax_votes": 31,
-   "ax_visits": 486,
-   "heat": 88.6,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/mbzuai.ac.ae.png",
-     "name": "Mohamed bin Zayed University of Artificial Intelligence",
-     "ror": "0258gkt32"
-    }
-   ],
-   "thumb": "data/thumbs/2612.17232.jpg",
-   "thumb_w": 640,
-   "thumb_h": 240,
-   "summary": {
-    "en": "EfficientStream caches context and evicts old chunks only from attention layers, offloading keys/values to disk with no frame re-encoding; timing correction trains once-per-event answers, yielding 2.6x speedup on GPU and 8% battery for one-hour iPhone streaming.",
-    "zh": "EfficientStream 通过缓存上下文并仅在注意力层淘汰旧 chunk（键值存磁盘，提问时回填且无需重编码帧）避免重复计算，并用 timing correction 训练模型只在事件发生时回答；在 GPU 上比重建上下文快 2.6 倍，在 iPhone 17 Pro 上连续直播一小时耗电 8%、首 token 延迟 0.12 s，OVO-Timing F1 提升 7.8%。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.16984",
@@ -4346,6 +4346,51 @@
    ]
   },
   {
+   "id": "2612.16198",
+   "title": "Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance",
+   "authors": [
+    "Rafsun Sheikh",
+    "Shah J Miah"
+   ],
+   "abstract": "The shift from reactive Generative AI models to autonomous Agentic AI offers a fundamental change in Information Systems practice. This is also adopted in high-stakes Financial Risk Compliance operations that face significant sociotechnical and algorithmic vulnerabilities. Current FinTech workflows and isolated single-agent models struggle to handle the strong emergence and generative novelty in multi-agent ecosystems, leading to a notable attribution gap regarding legal liability and epistemic authority. Using an enhanced Design Science Research approach this study designs a new adaptive tri-agent agentic AI artefact featuring unique complexity-based routing model that stochastically switches internal capabilities between specialized agents, managed by a Multi-Agent Reinforcement Learning. Empirical results from automated evaluations and industry workshops show the artefact achieves a 96% reduction in computational inference costs compared to monolithic models (a result first reported in Sheikh & Miah, 2026). The study also addresses technostress by formalizing a deliberate redesign of the human-AI configuration through agent-specific Key Performance Indicators and Standard Operating Procedures. The artefact is TRIAG (Tri-Reinforced Infused Generative Agents); this paper extends it with complexity-based routing and derives design requirements, principles and features from it.",
+   "primary": "cs.CY",
+   "categories": [
+    "cs.CY",
+    "cs.AI",
+    "cs.MA"
+   ],
+   "published": "2026-12-10T06:17:03Z",
+   "updated": "2026-12-10T06:17:03Z",
+   "comment": "35 pages, 7 figures, 5 tables. The artefact (TRIAG), its benchmark evaluation, cost analysis, and practitioner workshop were first reported in Sheikh and Miah (2026) (https://doi.org/10.1016/j.iswa.2026.200653)",
+   "listed": "2026-12-11",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "multimodal",
+    "RL",
+    "safety"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 99,
+   "heat": 10.9,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Newcastle"
+    }
+   ],
+   "thumb": "data/thumbs/2612.16198.jpg",
+   "thumb_w": 640,
+   "thumb_h": 381,
+   "summary": {
+    "en": "TRIAG targets FinTech data governance with complexity-based routing that stochastically switches among specialized agents managed by multi-agent RL, cutting inference cost 96% versus monolithic models and easing technostress via agent-specific KPIs and SOPs.",
+    "zh": "TRIAG 面向 FinTech 数据治理，用基于复杂度的路由在多个专用智能体间随机会话切换并由多智能体强化学习管理，相比单体模型降低 96% 推理算力成本，还通过智能体专属 KPI 和 SOP 缓解技术压力。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.16641",
    "title": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport",
    "authors": [
@@ -4709,51 +4754,6 @@
    "summary": {
     "en": "Absorbing-Atom Factorization separately estimates goal-atom mass and a survival-corrected pre-absorption measure, cutting high-discount error and improving goal selection and subgoal composition across tasks.",
     "zh": "Absorbing-Atom Factorization (AAF) 将目标条件后继度量拆成目标原子质量与吸收前分布分别估计，并用生存校正目标学习归一化吸收前度量，降低高折扣下的误差，在多个任务上改善目标选择与子目标组合。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.16198",
-   "title": "Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance",
-   "authors": [
-    "Rafsun Sheikh",
-    "Shah J Miah"
-   ],
-   "abstract": "The shift from reactive Generative AI models to autonomous Agentic AI offers a fundamental change in Information Systems practice. This is also adopted in high-stakes Financial Risk Compliance operations that face significant sociotechnical and algorithmic vulnerabilities. Current FinTech workflows and isolated single-agent models struggle to handle the strong emergence and generative novelty in multi-agent ecosystems, leading to a notable attribution gap regarding legal liability and epistemic authority. Using an enhanced Design Science Research approach this study designs a new adaptive tri-agent agentic AI artefact featuring unique complexity-based routing model that stochastically switches internal capabilities between specialized agents, managed by a Multi-Agent Reinforcement Learning. Empirical results from automated evaluations and industry workshops show the artefact achieves a 96% reduction in computational inference costs compared to monolithic models (a result first reported in Sheikh & Miah, 2026). The study also addresses technostress by formalizing a deliberate redesign of the human-AI configuration through agent-specific Key Performance Indicators and Standard Operating Procedures. The artefact is TRIAG (Tri-Reinforced Infused Generative Agents); this paper extends it with complexity-based routing and derives design requirements, principles and features from it.",
-   "primary": "cs.CY",
-   "categories": [
-    "cs.CY",
-    "cs.AI",
-    "cs.MA"
-   ],
-   "published": "2026-12-10T06:17:03Z",
-   "updated": "2026-12-10T06:17:03Z",
-   "comment": "35 pages, 7 figures, 5 tables. The artefact (TRIAG), its benchmark evaluation, cost analysis, and practitioner workshop were first reported in Sheikh and Miah (2026) (https://doi.org/10.1016/j.iswa.2026.200653)",
-   "listed": "2026-12-11",
-   "listed_by": "arxiv",
-   "tags": [
-    "agents",
-    "multimodal",
-    "RL",
-    "safety"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 99,
-   "heat": 10.9,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "University of Newcastle"
-    }
-   ],
-   "thumb": "data/thumbs/2612.16198.jpg",
-   "thumb_w": 640,
-   "thumb_h": 381,
-   "summary": {
-    "en": "TRIAG targets FinTech data governance with complexity-based routing that stochastically switches among specialized agents managed by multi-agent RL, cutting inference cost 96% versus monolithic models and easing technostress via agent-specific KPIs and SOPs.",
-    "zh": "TRIAG 面向 FinTech 数据治理，用基于复杂度的路由在多个专用智能体间随机会话切换并由多智能体强化学习管理，相比单体模型降低 96% 推理算力成本，还通过智能体专属 KPI 和 SOP 缓解技术压力。"
    },
    "summary_source": "deepseek-flash"
   },
