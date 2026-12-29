@@ -32,8 +32,8 @@
    ],
    "hf_upvotes": 16,
    "ax_votes": 0,
-   "ax_visits": 12,
-   "heat": 17.2,
+   "ax_visits": 16,
+   "heat": 17.6,
    "sections": [],
    "orgs": [
     {
@@ -77,8 +77,8 @@
    ],
    "hf_upvotes": 10,
    "ax_votes": 1,
-   "ax_visits": 14,
-   "heat": 12.4,
+   "ax_visits": 16,
+   "heat": 12.6,
    "sections": [],
    "orgs": [
     {
@@ -130,10 +130,10 @@
     "retrieval",
     "LLM"
    ],
-   "hf_upvotes": 4,
+   "hf_upvotes": 8,
    "ax_votes": 0,
-   "ax_visits": 17,
-   "heat": 5.7,
+   "ax_visits": 19,
+   "heat": 9.9,
    "sections": [],
    "orgs": [
     {
@@ -150,6 +150,53 @@
    "summary": {
     "en": "EgoSandbox composes multi-day egocentric histories from existing recordings and auto-generates QA pairs, yielding EgoDays (five profiles, 28 days, 1,000 questions); best memory methods reach 43.4% vs 77.7% with evidence frames.",
     "zh": "EgoSandbox 按可配置日程将现有第一人称录制组合成多日历史并自动生成问答对，构建含五个画像各28天、1,000 题的问答案例 EgoDays；最佳记忆方法仅 43.4% 准确率，给定证据帧时为 77.7%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.40750",
+   "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+   "authors": [
+    "Zihao He",
+    "Songhua Liu"
+   ],
+   "abstract": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\\times$ on NPU (and across all 3D routes on A800) with native compositing.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-24T10:51:34Z",
+   "updated": "2026-12-25T05:22:24Z",
+   "comment": "20 pages, 14 figures, 18 tables. Code: https://github.com/RedRoman/unilatent",
+   "code_url": "https://github.com/RedRoman/unilatent",
+   "listed": "2026-12-28",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "image generation",
+    "video generation",
+    "efficiency"
+   ],
+   "hf_upvotes": 3,
+   "ax_votes": 0,
+   "ax_visits": 14,
+   "heat": 4.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    }
+   ],
+   "thumb": "data/thumbs/2612.40750.jpg",
+   "thumb_w": 640,
+   "thumb_h": 240,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.40750v1/fig_teaser.png",
+   "summary": {
+    "en": "UniLatent links 13 2D/3D VAEs through one O(N) canonical latent hub, onboarding unseen tokenizers pixel-free, cutting backbone storage 3.14x, gaining +7.59 dB in editing and up to 4.12x speedup on NPU.",
+    "zh": "UniLatent 用一个规范空间 $O(N)$ 潜变量中枢连接 13 个 2D/3D VAE，仅用 anchor 对即可无像素地在未见 tokenizer 间互操作；折叠 codec LoRA 使主干存储降至 3.14× 更小，两跳路由匹配全预算 bridge 并在编辑上提升 7.59 dB，NPU 上提速至 4.12×。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -180,8 +227,8 @@
     "benchmark"
    ],
    "ax_votes": 0,
-   "ax_visits": 9,
-   "heat": 2.9,
+   "ax_visits": 11,
+   "heat": 3.1,
    "sections": [],
    "orgs": [
     {
@@ -208,120 +255,6 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 2
-  },
-  {
-   "id": "2612.40471",
-   "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
-   "authors": [
-    "Shaocong Dong",
-    "Lihe Ding",
-    "Feiyu Yao",
-    "Chenxiao Yang",
-    "Li Yi",
-    "Dan Xu"
-   ],
-   "abstract": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges this gap by extending a pretrained latent video diffusion model with a point-cloud latent branch and denoising video and geometry together in a unified latent space. We represent geometry as canonicalized 4D point clouds in which every point carries its current position, its position in the first frame, and a hand/object identity marker, enabling joint prediction of future RGB videos and aligned geometric states with built-in temporal correspondence. A lightweight post-processing stage further recovers structured interaction parameters, including rigid object motion and MANO hand parameters. Extensive experiments show that HOI-World improves contact consistency and reduces interpenetration over prior HOI motion generators. Starting from the same first frame, different prompts lead to different futures in both video and 3D.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-24T07:21:20Z",
-   "updated": "2026-12-24T07:21:20Z",
-   "comment": "16 pages, 11 figures, including supplementary material. Project page: https://hoiworld4d.github.io/",
-   "listed": "2026-12-28",
-   "listed_by": "hf",
-   "tags": [
-    "video generation",
-    "3D",
-    "diffusion",
-    "multimodal"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 8,
-   "heat": 2.8,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Shanghai Qi Zhi Institute",
-     "ror": "01n14yn69"
-    },
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    }
-   ],
-   "thumb": "data/thumbs/2612.40471.jpg",
-   "thumb_w": 640,
-   "thumb_h": 349,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.40471v1/teaser.png",
-   "summary": {
-    "en": "HOI-World extends a pretrained latent video diffusion model with a point-cloud latent branch, jointly predicting future RGB video and 4D hand-object point clouds and fitting MANO and object poses, improving contact consistency and reducing interpenetration over prior HOI motion generators.",
-    "zh": "HOI-World 将预训练潜在视频扩散模型扩展出点云潜变量分支，在统一潜空间联合去噪视频与4D点云，实现手-物交互的未来视频与几何联合预测，并后处理恢复刚体位姿与MANO手参数。相比已有HOI运动生成方法，接触一致性更好、穿透更少。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 2
-  },
-  {
-   "id": "2612.40750",
-   "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
-   "authors": [
-    "Zihao He",
-    "Songhua Liu"
-   ],
-   "abstract": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\\times$ on NPU (and across all 3D routes on A800) with native compositing.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-24T10:51:34Z",
-   "updated": "2026-12-24T10:51:34Z",
-   "comment": "20 pages, 14 figures, 18 tables. Code: https://github.com/RedRoman/unilatent",
-   "code_url": "https://github.com/RedRoman/unilatent",
-   "listed": "2026-12-28",
-   "listed_by": "hf",
-   "tags": [
-    "multimodal",
-    "image generation",
-    "video generation",
-    "efficiency"
-   ],
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 8,
-   "heat": 2.8,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    }
-   ],
-   "thumb": "data/thumbs/2612.40750.jpg",
-   "thumb_w": 640,
-   "thumb_h": 240,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.40750v1/fig_teaser.png",
-   "summary": {
-    "en": "UniLatent links 13 2D/3D VAEs through one O(N) canonical latent hub, onboarding unseen tokenizers pixel-free, cutting backbone storage 3.14x, gaining +7.59 dB in editing and up to 4.12x speedup on NPU.",
-    "zh": "UniLatent 用一个规范空间 $O(N)$ 潜变量中枢连接 13 个 2D/3D VAE，仅用 anchor 对即可无像素地在未见 tokenizer 间互操作；折叠 codec LoRA 使主干存储降至 3.14× 更小，两跳路由匹配全预算 bridge 并在编辑上提升 7.59 dB，NPU 上提速至 4.12×。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.38166",
@@ -362,8 +295,8 @@
    ],
    "hf_upvotes": 1,
    "ax_votes": 1,
-   "ax_visits": 10,
-   "heat": 3.0,
+   "ax_visits": 12,
+   "heat": 3.2,
    "sections": [],
    "orgs": [
     {
@@ -377,10 +310,77 @@
    "thumb_kind": "figure",
    "thumb_src": "https://arxiv.org/html/2612.38166v1/fig_overview.svg",
    "summary": {
-    "zh": "AF-JEV 基于 Muse Spark Open 构建 JEV 模型，用 Prosody-Contrast Replay 在同等算力下替换部分回放数据为依赖强调的压力样本，同文本压力对提升 5.2 分，53 任务上与 AudioJev 等持平或更好。",
-    "en": "AF-JEV builds on Muse Spark Open with Prosody-Contrast Replay, swapping replay data for emphasis-dependent stress items, gaining 5.2 points on same-text stress pairs and matching or beating AudioJev-style baselines across 53 tasks."
+    "en": "AF-JEV builds on Muse Spark Open with Prosody-Contrast Replay, swapping replay data for emphasis-dependent stress items, gaining 5.2 points on same-text stress pairs and matching or beating AudioJev-style baselines across 53 tasks.",
+    "zh": "AF-JEV 基于 Muse Spark Open 构建 JEV 模型，用 Prosody-Contrast Replay 在同等算力下替换部分回放数据为依赖强调的压力样本，同文本压力对提升 5.2 分，53 任务上与 AudioJev 等持平或更好。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.40471",
+   "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+   "authors": [
+    "Shaocong Dong",
+    "Lihe Ding",
+    "Feiyu Yao",
+    "Chenxiao Yang",
+    "Li Yi",
+    "Dan Xu"
+   ],
+   "abstract": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges this gap by extending a pretrained latent video diffusion model with a point-cloud latent branch and denoising video and geometry together in a unified latent space. We represent geometry as canonicalized 4D point clouds in which every point carries its current position, its position in the first frame, and a hand/object identity marker, enabling joint prediction of future RGB videos and aligned geometric states with built-in temporal correspondence. A lightweight post-processing stage further recovers structured interaction parameters, including rigid object motion and MANO hand parameters. Extensive experiments show that HOI-World improves contact consistency and reduces interpenetration over prior HOI motion generators. Starting from the same first frame, different prompts lead to different futures in both video and 3D.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-24T07:21:20Z",
+   "updated": "2026-12-24T07:21:20Z",
+   "comment": "16 pages, 11 figures, including supplementary material. Project page: https://hoiworld4d.github.io/",
+   "listed": "2026-12-28",
+   "listed_by": "hf",
+   "tags": [
+    "video generation",
+    "3D",
+    "diffusion",
+    "multimodal"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 10,
+   "heat": 3.0,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Shanghai Qi Zhi Institute",
+     "ror": "01n14yn69"
+    },
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    }
+   ],
+   "thumb": "data/thumbs/2612.40471.jpg",
+   "thumb_w": 640,
+   "thumb_h": 349,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.40471v1/teaser.png",
+   "summary": {
+    "en": "HOI-World extends a pretrained latent video diffusion model with a point-cloud latent branch, jointly predicting future RGB video and 4D hand-object point clouds and fitting MANO and object poses, improving contact consistency and reducing interpenetration over prior HOI motion generators.",
+    "zh": "HOI-World 将预训练潜在视频扩散模型扩展出点云潜变量分支，在统一潜空间联合去噪视频与4D点云，实现手-物交互的未来视频与几何联合预测，并后处理恢复刚体位姿与MANO手参数。相比已有HOI运动生成方法，接触一致性更好、穿透更少。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 2
   },
   {
    "id": "2612.40160",
@@ -406,8 +406,8 @@
    ],
    "hf_upvotes": 1,
    "ax_votes": 0,
-   "ax_visits": 1,
-   "heat": 1.1,
+   "ax_visits": 3,
+   "heat": 1.3,
    "sections": [],
    "orgs": [
     {
@@ -420,8 +420,8 @@
    "thumb_kind": "figure",
    "thumb_src": "https://arxiv.org/html/2612.40160v1/11-06-2026-figure-2-timeseries-and-intensity-2021-2026.svg",
    "summary": {
-    "zh": "Product Error Networks 以辅助变量为输入映射到地面观测，对 MRMS 雷达定量降水估计做逐小时概率偏差订正；在 2025 全年测试中，将美国西部逐小时平均绝对误差降低 23.2%，概率评分较现有概率模型提升 21.4%。",
-    "en": "Product Error Networks map auxiliary variables to surface observations to probabilistically correct MRMS radar QPE hourly across CONUS, cutting hourly MAE by 23.2% and improving probability score by 21.4% in the West over 2025."
+    "en": "Product Error Networks map auxiliary variables to surface observations to probabilistically correct MRMS radar QPE hourly across CONUS, cutting hourly MAE by 23.2% and improving probability score by 21.4% in the West over 2025.",
+    "zh": "Product Error Networks 以辅助变量为输入映射到地面观测，对 MRMS 雷达定量降水估计做逐小时概率偏差订正；在 2025 全年测试中，将美国西部逐小时平均绝对误差降低 23.2%，概率评分较现有概率模型提升 21.4%。"
    },
    "summary_source": "deepseek-flash"
   }
