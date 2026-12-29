@@ -42,7 +42,7 @@
    ],
    "ax_votes": 49,
    "ax_visits": 1408,
-   "heat": 479.8,
+   "heat": 488.8,
    "sections": [],
    "orgs": [
     {
@@ -84,7 +84,7 @@
     "zh": "360°-JEPA 让预训练视觉编码器仅凭潜在预测适配全景：沿对齐物理射线预测动量教师表征，单次遍历 85k 全景仅耗 1.5 GPU 小时，在 DINOv3-L 上深度精度提升超 10 点，并在六种容量上把旋转 mIoU 提至 54.49。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 290
+   "hf_upvotes": 299
   },
   {
    "id": "2612.19381",
@@ -281,7 +281,7 @@
    ],
    "ax_votes": 65,
    "ax_visits": 822,
-   "heat": 222.2,
+   "heat": 223.2,
    "sections": [],
    "orgs": [
     {
@@ -305,7 +305,7 @@
     "zh": "JiT-World 让编码智能体用 3D 框和程序定义 NPC 与空间意图，经世界引擎投影为 2D 框后驱动流式视频模型按相机位姿检索历史片段生成画面，实现按需扩展、持续交互且视野外持续演化的世界，无需昂贵 3D 标注。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 75
+   "hf_upvotes": 76
   },
   {
    "id": "2612.22396",
@@ -353,10 +353,10 @@
     "agents",
     "diffusion"
    ],
-   "hf_upvotes": 116,
+   "hf_upvotes": 117,
    "ax_votes": 4,
    "ax_visits": 141,
-   "heat": 134.1,
+   "heat": 135.1,
    "sections": [
     "rl"
    ],
@@ -399,10 +399,10 @@
     "RL",
     "LLM"
    ],
-   "hf_upvotes": 108,
+   "hf_upvotes": 110,
    "ax_votes": 5,
    "ax_visits": 143,
-   "heat": 127.3,
+   "heat": 129.3,
    "sections": [
     "rl"
    ],
@@ -664,10 +664,10 @@
     "efficiency",
     "math"
    ],
-   "hf_upvotes": 58,
+   "hf_upvotes": 59,
    "ax_votes": 7,
    "ax_visits": 130,
-   "heat": 78.0,
+   "heat": 79.0,
    "sections": [
     "rl"
    ],
@@ -737,10 +737,10 @@
     "VLA",
     "world model"
    ],
-   "hf_upvotes": 47,
+   "hf_upvotes": 48,
    "ax_votes": 4,
    "ax_visits": 182,
-   "heat": 69.2,
+   "heat": 70.2,
    "sections": [],
    "orgs": [
     {
@@ -1028,9 +1028,9 @@
     "VLA",
     "world model"
    ],
-   "ax_votes": 20,
+   "ax_votes": 21,
    "ax_visits": 333,
-   "heat": 53.3,
+   "heat": 54.3,
    "sections": [],
    "orgs": [
     {
@@ -1126,9 +1126,9 @@
     "multimodal",
     "agents"
    ],
-   "ax_votes": 10,
+   "ax_votes": 11,
    "ax_visits": 188,
-   "heat": 48.8,
+   "heat": 49.8,
    "sections": [],
    "hf_upvotes": 20,
    "orgs": [
@@ -1546,6 +1546,78 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.22671",
+   "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
+   "authors": [
+    "Yunkai Chai",
+    "Jiasong Han",
+    "Tong Zhu",
+    "Dehong Zheng",
+    "Xuyang Hu",
+    "Zhe Xu",
+    "Zefeng He",
+    "Xiaoyang Chen",
+    "Xinyu Zhang",
+    "Yafu Li",
+    "Yun Luo",
+    "Yu Cheng"
+   ],
+   "abstract": "Looped Transformers increase effective depth without adding parameters by reusing the same layers across multiple passes over a shared residual stream. Recent residual designs allow layers to selectively read earlier representations, yet leave the direction and magnitude of the updates they write unconstrained. Under weight sharing, we find that repeated passes through the same attention layers produce highly aligned updates. When combined with selective residual routing, these updates exhibit severe norm spikes and directional collapse across unrelated inputs. To address this, we introduce DeltaLoop, a looped Transformer that pairs single-stream depth routing with lightweight write control ($<0.1\\%$ extra parameters). Before each shared output projection, it normalizes the attention context, softly erases overlap with the previous pass, and applies a bounded gate conditioned on per-head norms. Across IsoFLOPs scaling experiments, DeltaLoop consistently outperforms standard looped and multi-stream residual baselines, matches a $1.5\\times$-compute standard looped model, and improves downstream accuracy. Its write control also benefits standard additive loops on its own and extends DeltaLoop reliably to deeper loops and block-level routing.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-12-14T16:49:15Z",
+   "updated": "2026-12-14T16:49:15Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "theory"
+   ],
+   "ax_votes": 16,
+   "ax_visits": 214,
+   "heat": 38.4,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Shanghai AI Lab"
+    },
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "name": "Fudan University",
+     "ror": "013q1eq08"
+    },
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2612.22671.jpg",
+   "thumb_w": 640,
+   "thumb_h": 216,
+   "summary": {
+    "en": "DeltaLoop constrains residual writes in looped Transformers via context normalization, soft erasure, and bounded gating (<0.1% extra parameters), outperforming standard looped and multi-stream baselines and matching a 1.5x-compute looped model at IsoFLOPs.",
+    "zh": "DeltaLoop 通过归一化注意力上下文、软性擦除与有界门控约束循环 Transformer 的残差写入（额外参数<0.1%），在 IsoFLOPs 下优于标准循环与多流残差基线，并达到 1.5 倍算力标准循环模型的效果。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.22791",
    "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
    "authors": [
@@ -1600,78 +1672,6 @@
     "zh": "Bayesian-RUA 用后验引导的不确定性控制层处理深度标定漂移与传感器噪声，通过深度混合校准、故障跟踪、主动手腕验证与 GP-UCB 抓取搜索，将 27B-RL Hard-Drift 成功率从 45.8% 提升至 79.2%。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.22671",
-   "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
-   "authors": [
-    "Yunkai Chai",
-    "Jiasong Han",
-    "Tong Zhu",
-    "Dehong Zheng",
-    "Xuyang Hu",
-    "Zhe Xu",
-    "Zefeng He",
-    "Xiaoyang Chen",
-    "Xinyu Zhang",
-    "Yafu Li",
-    "Yun Luo",
-    "Yu Cheng"
-   ],
-   "abstract": "Looped Transformers increase effective depth without adding parameters by reusing the same layers across multiple passes over a shared residual stream. Recent residual designs allow layers to selectively read earlier representations, yet leave the direction and magnitude of the updates they write unconstrained. Under weight sharing, we find that repeated passes through the same attention layers produce highly aligned updates. When combined with selective residual routing, these updates exhibit severe norm spikes and directional collapse across unrelated inputs. To address this, we introduce DeltaLoop, a looped Transformer that pairs single-stream depth routing with lightweight write control ($<0.1\\%$ extra parameters). Before each shared output projection, it normalizes the attention context, softly erases overlap with the previous pass, and applies a bounded gate conditioned on per-head norms. Across IsoFLOPs scaling experiments, DeltaLoop consistently outperforms standard looped and multi-stream residual baselines, matches a $1.5\\times$-compute standard looped model, and improves downstream accuracy. Its write control also benefits standard additive loops on its own and extends DeltaLoop reliably to deeper loops and block-level routing.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CL"
-   ],
-   "published": "2026-12-14T16:49:15Z",
-   "updated": "2026-12-14T16:49:15Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "theory"
-   ],
-   "ax_votes": 15,
-   "ax_visits": 214,
-   "heat": 37.4,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Shanghai AI Lab"
-    },
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    },
-    {
-     "name": "Fudan University",
-     "ror": "013q1eq08"
-    },
-    {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2612.22671.jpg",
-   "thumb_w": 640,
-   "thumb_h": 216,
-   "summary": {
-    "en": "DeltaLoop constrains residual writes in looped Transformers via context normalization, soft erasure, and bounded gating (<0.1% extra parameters), outperforming standard looped and multi-stream baselines and matching a 1.5x-compute looped model at IsoFLOPs.",
-    "zh": "DeltaLoop 通过归一化注意力上下文、软性擦除与有界门控约束循环 Transformer 的残差写入（额外参数<0.1%），在 IsoFLOPs 下优于标准循环与多流残差基线，并达到 1.5 倍算力标准循环模型的效果。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
   },
   {
    "id": "2612.20732",
@@ -2380,6 +2380,44 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.25624",
+   "title": "Solving Tasks or Building Spaghetti Repositories? SpaghettiCodeBench: Benchmarking Repository Maintainability Beyond Task Completion",
+   "authors": [
+    "Qiliang Liang",
+    "Jianyong Xia",
+    "Kewen Zhu",
+    "Zhihao Li",
+    "Zhong Liang",
+    "Zongchao Chen",
+    "Ran Le",
+    "Yang Song",
+    "Tao Zhang",
+    "Yunfang Wu",
+    "Yang Liu"
+   ],
+   "abstract": "Coding agents increasingly build repositories whose code becomes the starting point for future work, yet benchmarks usually score only passing immediate tests. This overlooks verbose, duplicated, or tangled spaghetti code until a later maintainer must understand or extend it. To measure downstream maintainability directly, we present SpaghettiCodeBench, a two-stage benchmark that decouples from-zero repository construction from independent maintenance. Across 30 task families, builders construct repositories over cumulative requirements, and independent maintainers then solve future maintenance tasks under a fixed 20-turn budget on each repository and a clean reference. We evaluate maintainability primarily through maintenance success (Future Pass@20) and token cost relative to the reference (Token Tax). Across 10 builder models, Future Pass@20 ranges from 50.3\\% to 74.7\\%, below the 93.3\\% reference rate, and successful edits require $1.09\\times$ to $1.95\\times$ as many tokens as the reference. Diagnostic analysis shows that contract violations account for most failures, and higher structural burden in the built codebases correlates with higher token cost. In summary, this work provides a reproducible testbed for evaluating and developing coding agents that support sustainable software evolution beyond immediate task completion. The code and data are available at https://github.com/COOLPKU/SpaghettiCodeBench",
+   "primary": "cs.SE",
+   "categories": [
+    "cs.SE",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "published": "2026-12-13T15:24:11Z",
+   "updated": "2026-12-19T13:33:54Z",
+   "comment": "30 pages, 3 figures, 27 tables",
+   "code_url": "https://github.com/COOLPKU/SpaghettiCodeBench",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 46,
+   "heat": 21.6,
+   "sections": [],
+   "hf_upvotes": 15
+  },
+  {
    "id": "2612.20174",
    "title": "MTVEdit-Bench: Benchmarking Editability and Audio-Visual Quality in Multi-Turn Video Editing",
    "authors": [
@@ -2462,44 +2500,6 @@
    "sections": [
     "rl"
    ]
-  },
-  {
-   "id": "2612.25624",
-   "title": "Solving Tasks or Building Spaghetti Repositories? SpaghettiCodeBench: Benchmarking Repository Maintainability Beyond Task Completion",
-   "authors": [
-    "Qiliang Liang",
-    "Jianyong Xia",
-    "Kewen Zhu",
-    "Zhihao Li",
-    "Zhong Liang",
-    "Zongchao Chen",
-    "Ran Le",
-    "Yang Song",
-    "Tao Zhang",
-    "Yunfang Wu",
-    "Yang Liu"
-   ],
-   "abstract": "Coding agents increasingly build repositories whose code becomes the starting point for future work, yet benchmarks usually score only passing immediate tests. This overlooks verbose, duplicated, or tangled spaghetti code until a later maintainer must understand or extend it. To measure downstream maintainability directly, we present SpaghettiCodeBench, a two-stage benchmark that decouples from-zero repository construction from independent maintenance. Across 30 task families, builders construct repositories over cumulative requirements, and independent maintainers then solve future maintenance tasks under a fixed 20-turn budget on each repository and a clean reference. We evaluate maintainability primarily through maintenance success (Future Pass@20) and token cost relative to the reference (Token Tax). Across 10 builder models, Future Pass@20 ranges from 50.3\\% to 74.7\\%, below the 93.3\\% reference rate, and successful edits require $1.09\\times$ to $1.95\\times$ as many tokens as the reference. Diagnostic analysis shows that contract violations account for most failures, and higher structural burden in the built codebases correlates with higher token cost. In summary, this work provides a reproducible testbed for evaluating and developing coding agents that support sustainable software evolution beyond immediate task completion. The code and data are available at https://github.com/COOLPKU/SpaghettiCodeBench",
-   "primary": "cs.SE",
-   "categories": [
-    "cs.SE",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-12-13T15:24:11Z",
-   "updated": "2026-12-19T13:33:54Z",
-   "comment": "30 pages, 3 figures, 27 tables",
-   "code_url": "https://github.com/COOLPKU/SpaghettiCodeBench",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 46,
-   "heat": 20.6,
-   "sections": [],
-   "hf_upvotes": 14
   },
   {
    "id": "2612.22746",
