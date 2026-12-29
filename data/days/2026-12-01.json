@@ -1020,9 +1020,9 @@
     "world model",
     "agents"
    ],
-   "ax_votes": 32,
+   "ax_votes": 33,
    "ax_visits": 865,
-   "heat": 136.5,
+   "heat": 137.5,
    "sections": [
     "rl"
    ],
@@ -4026,6 +4026,39 @@
    ]
   },
   {
+   "id": "2611.39503",
+   "title": "$\\nabla$PO: Ultra-Efficient Policy Optimization Through Environment Gradients",
+   "authors": [
+    "Weyl Lu",
+    "Gao Zhu",
+    "Weijie Lai",
+    "Zaishuo Xia",
+    "Yubei Chen"
+   ],
+   "abstract": "Zeroth-order reinforcement learning methods such as PPO treat the simulator as a black box and require hours to days of compute for whole-body robot control, while existing first-order methods fail on contact-rich dynamics due to exploding gradients and slow differentiable simulators. We introduce NablaPO ($\\nabla$PO), a first-order policy optimization framework built on three pillars: per-sample gradient clipping relative to the batch median, multi-step action-target regression that forms an automatic action-space trust region, and ultrafast exact adjoints in NablaEngine, our GPU physics engine that computes exact MuJoCo contact adjoints 8-12x faster and forward dynamics 5x faster than MuJoCo Warp on current GPUs. Training a single policy across all 40 LAFAN1 humanoid motion clips on one GPU, NablaPO matches the plateau return of a 6-hour PPO run in 1.5 minutes (200x faster), SuperMimic's reported 3-hour score in 5.3 minutes (34x faster), and InstantTrack's 2.6-hour plateau in 17 minutes (9x faster), while achieving a higher asymptotic return (0.929 vs. 0.890) with zero falls and 2.1-7.6x lower root drift over 200 s horizons; the tracker deploys directly from simulation to a physical Unitree G1 without real-world fine-tuning. Across 16 DeepMind Control and Brax benchmarks, NablaPO reaches 80% of peak return faster than PPO on 14 of 16 tasks, achieves the highest final return on 13 of 16, and exceeds the final return of prior first-order methods on every task they were run on (SHAC: 16, AHAC: 15). The same learner acquires humanoid velocity tracking in 3 minutes, 2 kg box lifting in 10 minutes, joint joystick-and-motion control in 11 minutes, and 10-terrain traversal in 20 minutes. By collapsing multi-hour training into minutes on a single GPU, NablaPO removes the compute bottleneck in whole-body robot learning and makes systematic scaling studies practical.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-11-29T09:55:43Z",
+   "updated": "2026-11-29T09:55:43Z",
+   "comment": "26 pages, 12 figures, 29 tables. Project page: https://sailab.ai/nablapo/",
+   "listed": "2026-12-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "humanoid",
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 6,
+   "ax_visits": 228,
+   "heat": 28.8,
+   "sections": [
+    "rl"
+   ]
+  },
+  {
    "id": "2611.38281",
    "title": "Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions",
    "authors": [
@@ -4203,39 +4236,6 @@
     "zh": "Kiln 用空间可寻址的 mesh VAE 把顶点 latent 绑定到 3D anchor，配合异步 flow matching 只更新目标状态，实现三角与四边形网格的局部编辑、拓扑细化和顶点数显式控制，在几何保真度上具备竞争力、拓扑质量更优。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2611.39503",
-   "title": "$\\nabla$PO: Ultra-Efficient Policy Optimization Through Environment Gradients",
-   "authors": [
-    "Weyl Lu",
-    "Gao Zhu",
-    "Weijie Lai",
-    "Zaishuo Xia",
-    "Yubei Chen"
-   ],
-   "abstract": "Zeroth-order reinforcement learning methods such as PPO treat the simulator as a black box and require hours to days of compute for whole-body robot control, while existing first-order methods fail on contact-rich dynamics due to exploding gradients and slow differentiable simulators. We introduce NablaPO ($\\nabla$PO), a first-order policy optimization framework built on three pillars: per-sample gradient clipping relative to the batch median, multi-step action-target regression that forms an automatic action-space trust region, and ultrafast exact adjoints in NablaEngine, our GPU physics engine that computes exact MuJoCo contact adjoints 8-12x faster and forward dynamics 5x faster than MuJoCo Warp on current GPUs. Training a single policy across all 40 LAFAN1 humanoid motion clips on one GPU, NablaPO matches the plateau return of a 6-hour PPO run in 1.5 minutes (200x faster), SuperMimic's reported 3-hour score in 5.3 minutes (34x faster), and InstantTrack's 2.6-hour plateau in 17 minutes (9x faster), while achieving a higher asymptotic return (0.929 vs. 0.890) with zero falls and 2.1-7.6x lower root drift over 200 s horizons; the tracker deploys directly from simulation to a physical Unitree G1 without real-world fine-tuning. Across 16 DeepMind Control and Brax benchmarks, NablaPO reaches 80% of peak return faster than PPO on 14 of 16 tasks, achieves the highest final return on 13 of 16, and exceeds the final return of prior first-order methods on every task they were run on (SHAC: 16, AHAC: 15). The same learner acquires humanoid velocity tracking in 3 minutes, 2 kg box lifting in 10 minutes, joint joystick-and-motion control in 11 minutes, and 10-terrain traversal in 20 minutes. By collapsing multi-hour training into minutes on a single GPU, NablaPO removes the compute bottleneck in whole-body robot learning and makes systematic scaling studies practical.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-11-29T09:55:43Z",
-   "updated": "2026-11-29T09:55:43Z",
-   "comment": "26 pages, 12 figures, 29 tables. Project page: https://sailab.ai/nablapo/",
-   "listed": "2026-12-01",
-   "listed_by": "arxiv",
-   "tags": [
-    "humanoid",
-    "RL",
-    "benchmark"
-   ],
-   "ax_votes": 6,
-   "ax_visits": 228,
-   "heat": 28.8,
-   "sections": [
-    "rl"
-   ]
   },
   {
    "id": "2611.40308",
