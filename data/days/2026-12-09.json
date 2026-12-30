@@ -371,10 +371,10 @@
     "LLM",
     "reasoning"
    ],
-   "hf_upvotes": 91,
+   "hf_upvotes": 92,
    "ax_votes": 32,
    "ax_visits": 611,
-   "heat": 184.1,
+   "heat": 185.1,
    "sections": [],
    "orgs": [
     {
@@ -477,7 +477,7 @@
    ],
    "ax_votes": 1,
    "ax_visits": 255,
-   "heat": 158.5,
+   "heat": 159.5,
    "sections": [
     "rl"
    ],
@@ -511,7 +511,7 @@
     "zh": "系统消融 Thinking With Images 各组件在测试、SFT 与 RL 阶段的作用，覆盖 13 个基准及三种框架，发现其收益主要来自高分辨率下的分辨率差填补而非通用推理能力，仅在输入细节不足时触发 grounding 可减少调用且几乎不掉点。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 132
+   "hf_upvotes": 133
   },
   {
    "id": "2612.12528",
@@ -766,53 +766,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.12289",
-   "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
-   "authors": [
-    "Jason Chen",
-    "Toan Nguyen",
-    "Yue Wang",
-    "Daniel Seita"
-   ],
-   "abstract": "Whole-body motion tracking enables humanoids to imitate diverse behaviors, yet extending existing trained policies to a new embodiment typically requires substantial retraining with large-scale motion data and compute. We present AgentMimic, which transfers a tracking policy pretrained on one humanoid to new humanoids by directly editing its weights, without gradient-based training. Editing the weights does not require GPU training, the original training data, or its training pipeline. Since each edit is derived by reasoning about how the network controls the robot, editing weights enables a greater understanding of the policy rather than treating it as a black box. AgentMimic leverages a closed loop of four frontier LLM agents. A network agent inspects the pretrained policy and identifies which weights or layers to modify and whether additional layers are needed. A study agent investigates different parts of the network in simulation to find how the model's internal features control the robot's motion. An edit agent leverages these findings into structured edits. A sim-to-real agent stress-tests the edited policy under control delays and randomized physics, using observed failures to guide subsequent iterations. We use AgentMimic to transfer SONIC and SuperMimic, pretrained on the Unitree G1, to the larger Unitree H2 that is substantially different in morphology, scale, and dynamics. We further demonstrate transfer to additional embodiments and validate the approach in real-world experiments on the H2. These results suggest that agentic weight editing is a practical alternative to retraining for cross-embodiment humanoid control. Our project website is available at https://agentmimic.github.io/.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-08T01:24:28Z",
-   "updated": "2026-12-08T01:24:28Z",
-   "comment": "",
-   "listed": "2026-12-09",
-   "listed_by": "arxiv",
-   "tags": [
-    "humanoid",
-    "robotics",
-    "agents",
-    "manipulation"
-   ],
-   "ax_votes": 17,
-   "ax_visits": 477,
-   "heat": 64.7,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/usc.edu.png",
-     "name": "University of Southern California",
-     "ror": "03taz7m60"
-    }
-   ],
-   "thumb": "data/thumbs/2612.12289.jpg",
-   "thumb_w": 640,
-   "thumb_h": 216,
-   "summary": {
-    "en": "AgentMimic uses four LLM agents in a closed loop to edit the weights of pretrained humanoid whole-body tracking policies without gradient training, transferring SONIC and SuperMimic from Unitree G1 to the larger Unitree H2 and validating on real hardware.",
-    "zh": "AgentMimic 用网络、研究、编辑、sim-to-real 四个前沿 LLM agent 构成闭环，在不做梯度训练、不用原始数据的情况下直接编辑预训练全身运动跟踪策略的权重，把 Unitree G1 上的 SONIC 与 SuperMimic 迁移到形态和动力学差异较大的 Unitree H2，并在真机实验中验证。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.13005",
    "title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
    "authors": [
@@ -866,6 +819,53 @@
    "summary": {
     "en": "MetroMesh generates city meshes from sparse aerial views in overlapping chunks via masked voxel completion and geometry-anchored conditioning; it cuts Chamfer distance by 26-66% on three unseen cities and runs 1.2-2.0x faster than 2DGS.",
     "zh": "MetroMesh 以重叠分块方式从稀疏航拍视图生成城市网格：先在占用体素内生成纹理网格，再用 Masked Voxel Completion 补全高楼遮挡区域，并配合几何锚定快捷方式与 Geo-Semantic Conditioning。在三座未见城市上，其 Chamfer 距离比最佳基线降低 26-66%，蒸馏版比 2DGS 快 1.2-2.0 倍。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.12289",
+   "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
+   "authors": [
+    "Jason Chen",
+    "Toan Nguyen",
+    "Yue Wang",
+    "Daniel Seita"
+   ],
+   "abstract": "Whole-body motion tracking enables humanoids to imitate diverse behaviors, yet extending existing trained policies to a new embodiment typically requires substantial retraining with large-scale motion data and compute. We present AgentMimic, which transfers a tracking policy pretrained on one humanoid to new humanoids by directly editing its weights, without gradient-based training. Editing the weights does not require GPU training, the original training data, or its training pipeline. Since each edit is derived by reasoning about how the network controls the robot, editing weights enables a greater understanding of the policy rather than treating it as a black box. AgentMimic leverages a closed loop of four frontier LLM agents. A network agent inspects the pretrained policy and identifies which weights or layers to modify and whether additional layers are needed. A study agent investigates different parts of the network in simulation to find how the model's internal features control the robot's motion. An edit agent leverages these findings into structured edits. A sim-to-real agent stress-tests the edited policy under control delays and randomized physics, using observed failures to guide subsequent iterations. We use AgentMimic to transfer SONIC and SuperMimic, pretrained on the Unitree G1, to the larger Unitree H2 that is substantially different in morphology, scale, and dynamics. We further demonstrate transfer to additional embodiments and validate the approach in real-world experiments on the H2. These results suggest that agentic weight editing is a practical alternative to retraining for cross-embodiment humanoid control. Our project website is available at https://agentmimic.github.io/.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-08T01:24:28Z",
+   "updated": "2026-12-08T01:24:28Z",
+   "comment": "",
+   "listed": "2026-12-09",
+   "listed_by": "arxiv",
+   "tags": [
+    "humanoid",
+    "robotics",
+    "agents",
+    "manipulation"
+   ],
+   "ax_votes": 17,
+   "ax_visits": 477,
+   "heat": 64.7,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/usc.edu.png",
+     "name": "University of Southern California",
+     "ror": "03taz7m60"
+    }
+   ],
+   "thumb": "data/thumbs/2612.12289.jpg",
+   "thumb_w": 640,
+   "thumb_h": 216,
+   "summary": {
+    "en": "AgentMimic uses four LLM agents in a closed loop to edit the weights of pretrained humanoid whole-body tracking policies without gradient training, transferring SONIC and SuperMimic from Unitree G1 to the larger Unitree H2 and validating on real hardware.",
+    "zh": "AgentMimic 用网络、研究、编辑、sim-to-real 四个前沿 LLM agent 构成闭环，在不做梯度训练、不用原始数据的情况下直接编辑预训练全身运动跟踪策略的权重，把 Unitree G1 上的 SONIC 与 SuperMimic 迁移到形态和动力学差异较大的 Unitree H2，并在真机实验中验证。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1026,9 +1026,9 @@
     "multimodal"
    ],
    "hf_upvotes": 30,
-   "ax_votes": 4,
+   "ax_votes": 5,
    "ax_visits": 224,
-   "heat": 56.4,
+   "heat": 57.4,
    "sections": [
     "rl"
    ],
@@ -1181,10 +1181,10 @@
     "LLM",
     "reasoning"
    ],
-   "hf_upvotes": 21,
+   "hf_upvotes": 22,
    "ax_votes": 8,
    "ax_visits": 203,
-   "heat": 49.3,
+   "heat": 50.3,
    "sections": [
     "rl"
    ],
