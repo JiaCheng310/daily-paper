@@ -38197,5 +38197,557 @@
   "thumb_kind": "figure",
   "thumb_v": 1,
   "thumb_src": "https://arxiv.org/html/2612.45258v1/fig_intro_motivation.svg"
+ },
+ "2612.43788": {
+  "orgs": [
+   "MINDS LAB",
+   "University of Connecticut",
+   "NTU",
+   "University of Notre Dame"
+  ],
+  "affils": [
+   "MINDS LAB\nRuler-SI\nRuler-SI: Noise-Calibrated Adaptive Validation for\nAgent Self-Improvement\nZiming Li1, Jiatan Huang1, Xiaoguang Guo1, Xiao-ming Wu2,\nZehong Wang3, Yanfang Ye3, Chuxu Zhang1\n1University of Connecticut\n2Nanyang Technological University\n3University of Notre Dame\nReliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult\nto distinguish genuine improvements from random fluctuations. Existing validation strategies\noften rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies\nwidely across models and benchmarks. Even within the same setting, some candidates require far\nmore evaluation tasks than others to reach a reliable decision. Motivated by these observations,\nwe propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets\nbased on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates\nearly and uses a learned gate to stop comparisons when further evaluation is unlikely to change the\ndecision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks,\nand two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains\ncomparable to those of each optimizer’s original validation strategy. At matched budgets, it retains\nmore of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage\npoints and prior statistical tests by at least 31 percentage points.\nÎ Project: https://zmli6.github.io/project/ruler-si\n§ Repo: https://github.com/zmli6/ruler-si\nData: https://huggingface.co/datasets/zmli/ruler-si/tree/main\n# Email: ziming.li@uconn.edu · chuxu.zhang@uconn.edu\n1\nIntroduction\n−30\n−3\n0\n3\n15\n0\n20\n40\n60\n80\nAccepted (%)\ninsensitive to gain\n(a) Too little evidence\n−30\n−3\n0\n3\n15\nrejected\nimprovements\n(b) Too strict a threshold\nGain over parent on reserved tasks (points)\nRuler-SI\nGEPA protocol\nRRSI noise band\nHarnessBank gate\nPACE\nFigure 1. Existing validation rules fail in opposite\ndirections. Acceptance rate against each candidate’s\ngain over its parent, measured on reserved tasks hid-\nden from every validation rule. The horizontal axis is\nlog-scaled beyond ±3 points. (a) The GEPA protocol,\nwhich decides after three tasks, barely separates ben-\neficial from harmful candidates. (b) Statistical gates\nreject most beneficial candidates under the same bud-\nget (shaded).\nIterative optimization has become a common approach to im-\nproving language model agents through revisions to prompts,\nworkflows, and harness code (Agrawal et al., 2026; Chen et al.,\n2026; Lee et al., 2026; Yang et al., 2026). Validation plays a\ncentral role in this process, as each round builds on previ-\nously accepted revisions. Accepting a harmful revision can\ndivert subsequent search, while rejecting a useful one can limit\nfurther improvement. Therefore, recent work has explored\ndiverse validation mechanisms to guide self-improvement\n(Luo et al., 2026; Shawn, 2026; Xia et al., 2026; Zhang et al.,\n2025).\nExisting validation strategies make different trade-offs be-\ntween evaluation cost and decision reliability. Some optimiz-\ners evaluate every candidate on the full set of available tasks\n(Lee et al., 2026; Xia et al., 2026; Yang et al., 2026; Zhang et al.,\n2025). This spends the entire budget even when a smaller sam-\nple would yield the same decision. Others test candidates on\nonly a few tasks to save compute (Agrawal et al., 2026; Chen\net al., 2026). With so little evidence, these rules can accept\nharmful revisions and overlook genuine improvements, as Figure 1(a) shows. A third approach requires\nstatistically significant evidence of improvement (Luo et al., 2026; Shawn, 2026). While reducing the risk of\n1\narXiv:2612.43788v1  [cs.LG]  27 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.43788.jpg",
+  "w": 565,
+  "h": 440,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.47147": {
+  "orgs": [
+   "ByteDance",
+   "Westlake University",
+   "NVIDIA",
+   "GitHub github.com/Sphere-AI-Lab/PixelWorld"
+  ],
+  "affils": [
+   "PixelWorld: Physically Consistent Video\nGeneration with Pixel Programming\nSiyuan Ma1,2\nRuotian Peng3,4\nYuntian Wang5,2\nYuAn Wang2\nYu Qi6\nWenqian Zhang5\nFeiyang Liu7\nCheng Ye8\nYixuan Ye9\nYatian Pang10\nSiyuan Wang1\nZhen Liu5\nYandong Wen3\nWeiyang Liu1\n1CUHK\n2ByteDance\n3Westlake University\n4ZJU\n5CUHK-SZ\n6NEU\n7SCUT\n8UCSD\n9CSU\n10NVIDIA\nVideo generators produce visually realistic videos, yet still struggle with physical consistency. To better model\nphysics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction\ncan distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that\nLLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting\nRGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel\nprogramming, in which an LLM writes and executes Python code to compute scene dynamics and output raw\nRGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks\ncovering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared\ndiffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows\nthat multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms\nboth Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld\ncan achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video\ndiffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general\nparadigm for physical world modeling with LLMs directly in pixel space.\nProject spherelab.ai/PixelWorld\nGitHub github.com/Sphere-AI-Lab/PixelWorld\nA PixelWorld: direct RGB generation via code\nB Generated rollouts\nPhysics-IQ\nRelease a tennis ball and a block.\nWorldArena2\nTilt the container over the blue bin.\nPhyGenBench\nPour water in zero gravity.\nPCVE\nMake the red mallet four times heavier.\nC\nD Cost efficiency\n$0.1\n$0.25\n$0.5\n$1\n$2\nAPI cost per 5 s video (USD, log)\n40\n50\n60\nPhysics-IQ\n6.3-Astra\n6.2-Sol (Med.)\nGemini\nOpus 5.5\nQwen4\nDeepSeek\nMiniMax H3\nSeedance 2.5\nMiniMax H3\n3D + Diffusion\nPixelWorld\n0\n50\n100\n39.8 47.2 60.5\nPhysics-IQ\n54.9\n73.5\nLast Exam\n61.0 77.8 83.3\nPhyGenBench\n0\n50\n100\n−9.6\n49.2\n78.8\nPCVE\n76.0 82.5\nPhyEditBench\n43.8 52.6\nOmniPhys\n0\n50\n100\n32.5 43.9\nRBench\n74.3 82.2\nRoboJudge\n69.7 69.9\nWorldArena2\n65.5\nInput: first frame + prompt\n“A ball rolls to the right.”\nDiffusion\n3D + Diffusion\nPixelWorld\nSample noise\nLLM → 3D code\nLLM → RGB code\np = move(t)\ndraw(rgb, p)\nDenoise × N\nDenoise × N\nWrite pixels\nMiniMax H3\nAstra w/o vision\nAstra w/ vision\n50\n100\n0\n39.8\n58.4 60.5\nPhysics­IQ\n−9.6\n81.5 78.8\nPCVE\nWithout image tokens\nHybrid\n‡\nMiniMax H3\nAstra w/o vision\nAstra w/ vision\n39.8\n58.4 60.5\n−9.6\n81.5 78.8\nFigure 1 PixelWorld programs motion and appearance using pixels in Python. (A) Overall pipelines and results (Hybrid: best per benchmark;\nMiniMax H3 Image on images; ‡local 11/15 average). (B) Rollouts. (C) GPT-6.3-Astra with and without image tokens. (D) Physics-IQ vs. accepted-\nsession API cost. Scores are rescaled for better presentation.\nSphereLab · PixelWorld\n1\narXiv:2612.47147v1  [cs.AI]  29 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.47147.jpg",
+  "w": 640,
+  "h": 369,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.47147v1/fig1_teaser_new.png"
+ },
+ "2612.47191": {
+  "orgs": [
+   "Adobe Research"
+  ],
+  "affils": [
+   "MMLab, CUHK",
+   "Adobe Research",
+   "CPII under InnoHK†Co-advisors",
+   "Corresponding author"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.47191.jpg",
+  "w": 439,
+  "h": 440,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.47191v1/teaser.png"
+ },
+ "2612.46915": {
+  "orgs": [
+   "Tsinghua University",
+   "NTU"
+  ],
+  "affils": [
+   "Tsinghua University",
+   "Nanyang Technological University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46915.jpg",
+  "w": 640,
+  "h": 232,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46915v1/fig1.svg"
+ },
+ "2612.46997": {
+  "orgs": [
+   "Bosch Research Project supervisor Project Page",
+   "University of Southern California"
+  ],
+  "affils": [
+   "Bosch Research*Equal contribution ‡Project lead §Project supervisor Project Page",
+   "University of Southern California"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46997.jpg",
+  "w": 640,
+  "h": 360,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46997v1/fig_teaserv2.png"
+ },
+ "2612.47029": {
+  "orgs": [
+   "Tsinghua University",
+   "Beijing Tsinghua Institute for Frontier Interdisciplinary Innovation"
+  ],
+  "affils": [
+   "Department of Automation, Tsinghua University",
+   "Beijing Tsinghua Institute for Frontier Interdisciplinary Innovation"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.47029.jpg",
+  "w": 640,
+  "h": 286,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.47029v1/fig2_method.png"
+ },
+ "2612.43363": {
+  "orgs": [
+   "Human-Centered Reinforcement Learning",
+   "CMU-ML-25-108",
+   "Carnegie Mellon University",
+   "Microsoft Research",
+   "Google DeepMind",
+   "This research was supported by: United States Army award W911NF1320045",
+   "a grant from Lockheed Martin Corporation"
+  ],
+  "affils": [
+   "Human-Centered Reinforcement Learning\nStephanie Milani\nJuly, 2025\nCMU-ML-25-108\nMachine Learning Department\nSchool of Computer Science\nCarnegie Mellon University\nPittsburgh, PA\nThesis Committee\nFei Fang\nCarnegie Mellon University (Chair)\nGeoffrey J. Gordon\nCarnegie Mellon University\nHong Shen\nCarnegie Mellon University\nKatja Hofmann\nMicrosoft Research\nOriol Vinyals\nGoogle DeepMind\nSubmitted in partial fulfillment of the requirements for the degree of\nDoctor of Philosophy.\nCopyright ©Stephanie Milani\nThis research was supported by: United States Army award W911NF1320045, National Science Foun-\ndation award IIS1850477, and a grant from Lockheed Martin Corporation.\narXiv:2612.43363v1  [cs.LG]  27 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.43363.jpg",
+  "w": 640,
+  "h": 384,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.43363v1/Sources/intro/fig/explanations_updated.PNG"
+ },
+ "2612.47188": {
+  "orgs": [
+   "Westlake University",
+   "HKU",
+   "TU Munich"
+  ],
+  "affils": [
+   "Westlake University",
+   "The University of Hong Kong",
+   "Technical University of Munichhttps://sibo2rr.github.io/GenFusion360/"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.47188.jpg",
+  "w": 640,
+  "h": 274,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.47188v1/figures/genfusion360_teaser.png"
+ },
+ "2612.45524": {
+  "orgs": [
+   "KAIST"
+  ],
+  "affils": [
+   "Information & Electronics Research Institute, KAIST",
+   "School of Computing, KAIST",
+   "Department of Industrial & Systems Engineering, KAIST"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45524.jpg",
+  "w": 640,
+  "h": 174,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.43893": {
+  "orgs": [
+   "HyperCLOVA X Team"
+  ],
+  "affils": [
+   "\n\nHyperCLOVA X Team∗\n\ndl_hcx_technical_report@navercorp.com\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.43893.jpg",
+  "w": 640,
+  "h": 269,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.43893v2/overview.png"
+ },
+ "2612.45759": {
+  "orgs": [
+   "NVIDIA",
+   "Tsinghua University",
+   "Cornell University"
+  ],
+  "affils": [
+   "Seele: Towards Efficient and Scalable Lean Formalization\nPreprint\nZijian Zhang1,2, Changye Li2, Ziyang Qin3, Sihao Liu1, Song Han1,4, Ligeng Zhu1\n1NVIDIA\n2Tsinghua University\n3Cornell University\n4MIT"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.45759.jpg",
+  "w": 640,
+  "h": 395,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.45905": {
+  "orgs": [
+   "Tsinghua University",
+   "Renmin University of China"
+  ],
+  "affils": [
+   "Department of Electronic Engineering, Tsinghua University",
+   "School of Information, Renmin University of China",
+   "Department of Computer Science and Technology, Tsinghua University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45905.jpg",
+  "w": 640,
+  "h": 273,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45905v1/insight.png"
+ },
+ "2612.46990": {
+  "orgs": [
+   "University of Edinburgh"
+  ],
+  "affils": [
+   "University of Edinburgh",
+   "Miniml.AI"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46990.jpg",
+  "w": 640,
+  "h": 411,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46990v1/figs/supp/ex05.jpg"
+ },
+ "2612.45446": {
+  "orgs": [
+   "NVIDIA"
+  ],
+  "affils": [
+   "\n\n\n\nHaopeng Li*,   Jingyu Xin*,   Jincheng Yu*,   Junsong Chen,   Yitong Li,   Duomin Wang,   Ruihua Zhang\nZhiyu Cheng,   Zeke Xie,   Song Han,   Enze Xie\n\nNVIDIA *Equal contribution.\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45446.jpg",
+  "w": 640,
+  "h": 433,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.45869": {
+  "orgs": [
+   "Zhejiang University"
+  ],
+  "affils": [
+   "School of Software Technology, Zhejiang University",
+   "College of Artificial Intelligence, Zhejiang University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45869.jpg",
+  "w": 480,
+  "h": 440,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45869v1/TeamworkBench-motivation-print.png"
+ },
+ "2612.43785": {
+  "orgs": [
+   "Tsinghua University"
+  ],
+  "affils": [
+   "Tsinghua AI Agent Group\nVariance Reduction in LLM Evaluation\nvia Unbiased Adaptive Allocation\nHao Hu1,2,∗, Xander Xu2, Jin Hao2, Jia Li1,†\n1College AI, Tsinghua University, China, 2Alibaba Group, China\n∗Work done during internships at Alibaba Group."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.43785.jpg",
+  "w": 635,
+  "h": 440,
+  "thumb_kind": "page",
+  "thumb_v": 1
+ },
+ "2612.46278": {
+  "orgs": [
+   "KAIST"
+  ],
+  "affils": [
+   "KAIST",
+   "Config"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46278.jpg",
+  "w": 640,
+  "h": 182,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46278v1/fig_teaser.png"
+ },
+ "2612.46803": {
+  "orgs": [
+   "Tsinghua University"
+  ],
+  "affils": [
+   "1Tsinghua University 2Shanghai Jiao Tong University 3University of Chinese Academy of Sciences 4Fudan University ; *Equal contribution †Corresponding authors Yan Wang: wangyan@air.tsinghua.edu.cn"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46803.jpg",
+  "w": 640,
+  "h": 308,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46803v1/teaser.png"
+ },
+ "2612.47064": {
+  "orgs": [
+   "Renmin University of China"
+  ],
+  "affils": [
+   "Gaoling School of Artificial Intelligence ; Renmin University of China, Beijing, China"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.47064.jpg",
+  "w": 640,
+  "h": 222,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.47064v1/fig1_overview.png"
+ },
+ "2612.45939": {
+  "orgs": [
+   "University of Science and Technology of China",
+   "Shanghai AI Lab",
+   "Shanghai Jiao Tong University",
+   "Fudan University",
+   "NTU"
+  ],
+  "affils": [
+   "University of Science and Technology of China",
+   "Shanghai Artificial Intelligence Laboratory",
+   "Shanghai Jiao Tong University",
+   "Fudan University",
+   "Nanyang Technological University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45939.jpg",
+  "w": 640,
+  "h": 341,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45939v1/fig_methods_combined.svg"
+ },
+ "2612.46283": {
+  "orgs": [],
+  "affils": [
+   "Instant-RUA: Less Reasoning through Skill and Program Reuse\nKangjie Chen 1 *\nXiangyu Li 1 *\nBoyi Sun 2\nWenxuan Zeng 3\nChoo Sin Wai 3\nDake Zhong 3\nPuyi Wang 4\nJinlong Wang 5\nDongbin Zhang 1\nYu Zhang 1\nXianming Liu 1\nBoyang Wang 1 †\n1XPENG\n2UCAS\n3THU\n4CUHK\n5PKU\nInstant-RUA\n8.44×\nWall-time speedup\nvs. Fast-RUA⋆\n301 shared successes\nSuccess rate on 368 starts\n82.6%\n95.9%\nInitial scene\nFirst success\nBowl to stove\n117 steps 2.37 s\nPack two items\n311 steps 5.27 s\nSuccesses over 368 trials\nFirst 120 s only\nInstant-RUA\nFast-RUA⋆\nFast-RUA\nCumulative successes\n0\n100\n200\n300\n368\n0\n30\n60\n90\n120\n333/368 at 10 s\nElapsed wall time (s)\nFull budget\nSolved\nRate (%)\ns/success\nFast-RUA\n307\n83.4\n244.34\nFast-RUA⋆\n304\n82.6\n131.58\nInstant-RUA\n353\n95.9\n21.11\nFigure 1. From faster reasoning to less reasoning. Across six suites, Instant-RUA raises success from 82.6% to 95.9% over Fast-RUA⋆\n(DFlash2 and preﬁx caching) on 368 starts and runs 8.44× faster on 301 shared successes. Against autoregressive Fast-RUA, success\nrises from 83.4% to 95.9%, with a 16.92× speedup on 304 shared successes."
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.46283.jpg",
+  "w": 640,
+  "h": 245,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46283v1/fig01.png"
+ },
+ "2612.45764": {
+  "orgs": [
+   "Huazhong University of Science and Technology",
+   "HKUST",
+   "NTU",
+   "Central China Normal University 6Central South University"
+  ],
+  "affils": [
+   "\n\n\n\nHengjie Xie1, Hui Liu1,†, Qiang Chen2,†, Zijian Zheng3, SiYuan Ma4,\nZengyang Li5, Zhigang Zeng1, Yi Chen2, Xiu Su6\n1Huazhong University of Science and Technology\n2The Hong Kong University of Science and Technology\n3Sun Yat-sen University  4Nanyang Technological University\n5Central China Normal University  6Central South University\n\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45764.jpg",
+  "w": 640,
+  "h": 280,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45764v1/motivation2.png"
+ },
+ "2612.46275": {
+  "orgs": [
+   "Beijing University of Posts and Telecommunications",
+   "Peking University",
+   "Chinese Academy of Sciences",
+   "Tsinghua University",
+   "Tencent"
+  ],
+  "affils": [
+   "Beijing University of Posts and Telecommunications",
+   "Peking University",
+   "Institute of Automation, Chinese Academy of Sciences",
+   "Tsinghua University",
+   "Tencent"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46275.jpg",
+  "w": 364,
+  "h": 424,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46275v1/fig_teaser.png"
+ },
+ "2612.45812": {
+  "orgs": [
+   "KlingAI Research",
+   "HKUST",
+   "Shanghai Jiao Tong University",
+   "NUS",
+   "HKU"
+  ],
+  "affils": [
+   "KlingAI Research",
+   "HKUST",
+   "Shanghai Jiaotong University",
+   "NUS",
+   "University of Hong Kong"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45812.jpg",
+  "w": 640,
+  "h": 200,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45812v1/duration_scaling.svg"
+ },
+ "2612.46000": {
+  "orgs": [
+   "University of Illinois Urbana-Champaign",
+   "NUS",
+   "University of Pennsylvania",
+   "NTU",
+   "Tsinghua University",
+   "Stanford University"
+  ],
+  "affils": [
+   "University of Illinois Urbana-Champaign",
+   "National University of Singapore",
+   "University of Pennsylvania",
+   "Nanyang Technological University",
+   "IIIS, Tsinghua University",
+   "Stanford University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46000.jpg",
+  "w": 640,
+  "h": 188,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46000v1/teaser.png"
+ },
+ "2612.46040": {
+  "orgs": [
+   "Tsinghua University"
+  ],
+  "affils": [
+   "Stable-ai",
+   "Tsinghua University"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46040.jpg",
+  "w": 570,
+  "h": 440,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.46738": {
+  "orgs": [
+   "Southeast University",
+   "Qwen Business Unit of Alibaba",
+   "Sun Yat-sen University",
+   "NTU",
+   "rarely reveal when dividing labor actually helps a team. To address this gap",
+   "a blueprint specifies which blocks the team must place and where. MAS-World includes 71 such blueprints"
+  ],
+  "affils": [
+   "MAS-World\nMAS-World\nBenchmarking Long-Horizon Multi-Agent Systems in a Shared Game World\nShengtian Yang1,2\nYaxuan Wang1\nZichun Wu1\nChenghao Li1\nKaibing Yang1\nBingli Wang1\nJianan Chen1\nYi Chen3\nYu Li1\nYewen Li4\nXi Xia2\nZhiyuan Wu2\nDong Wang2\nLei Feng1,†\n† Corresponding author\n1 Southeast University, Nanjing, China\n2 Qwen Business Unit of Alibaba\n3 Sun Yat-sen University, Guangzhou, China\n4 Nanyang Technological University, Singapore\nA B S T R A C T\nMulti-agent systems (MAS) increasingly tackle long-horizon tasks in the real world, dividing labor to accomplish\ncomplex goals more efficiently. However, existing benchmarks are often short, synthetic, and simple, so they\nrarely reveal when dividing labor actually helps a team. To address this gap, we propose MAS-World, a\nlong-horizon benchmark for collaborative construction in a shared Minecraft world. In each construction task,\na blueprint specifies which blocks the team must place and where. MAS-World includes 71 such blueprints,\neach requiring builders to coordinate their actions, share information, and recover from errors. To measure how\nclosely the resulting structure matches its blueprint, we compute block hit rate (BHR) and view hit rate (VHR)\nfrom the final game state and link both scores to the execution trace. For MAS algorithms built on small\nopen-source models, we derive a separate curriculum of 120 small construction tasks for supervised fine-tuning\nand reinforcement learning. Experimental results show that even strong models struggle to reproduce full\nstructures. For example, GPT-6.2 Sol averages 10.78% BHR and 10.00% VHR. To test whether larger teams\nbuild more accurately, we compare four and eight builders across 213 matched model–blueprint pairs. Under a\nfixed deadline, the larger teams score lower on both metrics. At equal round counts, they score higher on VHR\nbut show no clear gain in BHR. Execution traces suggest that as teams grow, messages can crowd out feedback\non successful placements, leading builders to repeat work.\n# Email\nyangshengtian58@gmail.com\n Project Page\nmasbench-project.netlify.app\nQwen\nSoutheast University\nA shared Minecraft world for evaluating how multi-agent systems plan, build, and recover over long horizons.\narXiv:2612.46738v1  [cs.AI]  29 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.46738.jpg",
+  "w": 640,
+  "h": 360,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46738v1/figure1_motivation_new.jpg"
+ },
+ "2612.45318": {
+  "orgs": [
+   "AMAP CV Lab"
+  ],
+  "affils": [
+   "\n\nAMAP CV Lab\n"
+  ],
+  "kind": "text",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45318.jpg",
+  "w": 640,
+  "h": 234,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45318v1/figures/teaser3.png"
+ },
+ "2612.45377": {
+  "orgs": [
+   "Michigan State University Cisco IBM Research"
+  ],
+  "affils": [
+   "Michigan State University Cisco §IBM Research"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.45377.jpg",
+  "w": 640,
+  "h": 391,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.45377v1/teaser4.png"
+ },
+ "2612.39974": {
+  "orgs": [
+   "University of Texas",
+   "Meta Superintelligence Labs"
+  ],
+  "affils": [
+   "The University of Texas at Austin",
+   "FAIR, Meta Superintelligence Labs"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.39974.jpg",
+  "w": 640,
+  "h": 313,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.39974v1/method.png"
  }
 }
