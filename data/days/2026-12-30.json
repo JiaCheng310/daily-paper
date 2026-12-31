@@ -47,10 +47,10 @@
     "efficiency",
     "agents"
    ],
-   "hf_upvotes": 87,
+   "hf_upvotes": 91,
    "ax_votes": 1,
    "ax_visits": 29,
-   "heat": 90.9,
+   "heat": 94.9,
    "sections": [],
    "orgs": [
     {
@@ -153,10 +153,10 @@
     "multimodal",
     "VLM"
    ],
-   "hf_upvotes": 32,
+   "hf_upvotes": 33,
    "ax_votes": 2,
    "ax_visits": 25,
-   "heat": 36.5,
+   "heat": 37.5,
    "sections": [],
    "orgs": [
     {
@@ -330,9 +330,9 @@
     "benchmark"
    ],
    "hf_upvotes": 20,
-   "ax_votes": 1,
+   "ax_votes": 2,
    "ax_visits": 48,
-   "heat": 25.8,
+   "heat": 26.8,
    "sections": [],
    "orgs": [
     {
@@ -423,6 +423,304 @@
    "summary": {
     "en": "LossSlice updates only supervised positions in shared-KV upper layers while keeping all gradients, speeding Gemma-4-E4B search/coding fine-tuning by 1.47×/1.37× and 32K LoRA updates by 1.54× on DeepSeek-V4.1-Flash.",
     "zh": "LossSlice 利用 Shared-KV Transformer 上层仅通过共享 KV 读取上下文的结构，只对受监督位置更新参数并保留全部梯度，在 Gemma-4-E4B 上使搜索与代码微调分别提速 1.47×和 1.37×，GRPO 在线更新提速 1.20×；DeepSeek-V4.1-Flash 上 32K LoRA 更新提速 1.54×。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.43775",
+   "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+   "authors": [
+    "Bin Xia",
+    "Jian Wang",
+    "Jiehui Huang",
+    "Wenhu Zhang",
+    "Chengyao Wang",
+    "Sitong Wu",
+    "Mingkang Zhu",
+    "Meng Chu",
+    "Zhao Wang",
+    "Yitong Wang",
+    "Changsheng Lu",
+    "Wenbo Li",
+    "Bei Yu",
+    "Jiaya Jia"
+   ],
+   "abstract": "Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of raster images, vector graphics, and text. To address these challenges, we present \\textbf{DesignX}, a recommendation-based visual design agent that enables both professional design creation and raster image decomposition. For the visual design agent, we construct a large-scale template library covering diverse visual design categories and develop three specialized skills: a cataloging skill for organizing and continuously expanding the template library, a coarse-to-fine retrieval skill for efficiently identifying relevant templates, and a generation skill that adapts templates according to user requirements. We also introduce a preference memory that makes recommendations more personalized with each interaction. Beyond raster-only generation, we introduce a raster image decomposition framework consisting of a vision-language model (VLM), an RGBA-based diffusion transformer (DiT), and a text-attribute predictor. Specifically, we design a structured decomposition protocol that enables the VLM to parse visual design into six editable elements with positions and descriptions while directly generating code for simple vector primitives. The RGBA-based DiT extracts individual layers from VLM descriptions and completes occluded regions, while the text-attribute predictor jointly predicts typography attributes through a multi-head Transformer architecture. Furthermore, we introduce synthetic collage data augmentation to improve model robustness. Finally, we establish a comprehensive visual design benchmark spanning diverse categories to facilitate future research.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-27T16:39:58Z",
+   "updated": "2026-12-27T16:39:58Z",
+   "comment": "https://zj-binxia.github.io/designx-project-page/",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "image generation",
+    "agents",
+    "benchmark"
+   ],
+   "hf_upvotes": 18,
+   "ax_votes": 0,
+   "ax_visits": 2,
+   "heat": 18.2,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "logo": "data/logos/bytedance.com.png",
+     "name": "ByteDance"
+    }
+   ],
+   "thumb": "data/thumbs/2612.43775.jpg",
+   "thumb_w": 580,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "summary": {
+    "zh": "DesignX 推荐式视觉设计智能体结合大规模模板库、由粗到精检索与偏好记忆，并利用 VLM、RGBA DiT 与文本属性预测器将栅格图分解为六类可编辑元素及矢量代码，另建视觉设计 benchmark。",
+    "en": "DesignX is a recommendation-based visual design agent with template retrieval and preference memory; VLM, RGBA DiT and text-attribute predictor decompose raster images into editable elements and vector code."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.45943",
+   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+   "authors": [
+    "Kaining Liu",
+    "Wuqiang Zheng",
+    "Xiang Yu",
+    "Wenjie Wang",
+    "Sunhao Dai",
+    "Xinyu Lin",
+    "Siqi Wu",
+    "Yang Zhang",
+    "Fuli Feng",
+    "Xiangnan He"
+   ],
+   "abstract": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a $3.66\\times$ decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-29T04:55:20Z",
+   "updated": "2026-12-29T04:55:20Z",
+   "comment": "",
+   "listed": "2026-12-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "agents",
+    "efficiency",
+    "retrieval"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 13,
+   "heat": 16.3,
+   "sections": [
+    "rl"
+   ],
+   "hf_upvotes": 15,
+   "orgs": [
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    },
+    {
+     "name": "University of Missouri",
+     "ror": "02ymw8z06"
+    }
+   ],
+   "thumb": "data/thumbs/2612.45943.jpg",
+   "thumb_w": 640,
+   "thumb_h": 362,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.45943v1/MemGist_Figure1_editable.png",
+   "summary": {
+    "en": "MemGist is a native memory architecture with hybrid representations and autonomous memory management, trained via three-stage SFT plus RL; it outperforms native memory baselines and gives 3.66x decoding speedup over full KV cache at 128K history.",
+    "zh": "MemGist 通过混合记忆表征让 LLM 自主决定记忆内容的保留、潜在记忆召回与原文细节检索，经三阶段 SFT 加 RL 训练，在多项基准上优于其他原生记忆架构，128K 历史下相对全量 KV cache 实现 3.66× 解码加速。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2606.31093",
+   "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+   "authors": [
+    "Bin Xiao",
+    "Jingfu Dong",
+    "Changran Wang",
+    "Yitian Chen",
+    "Xiaoyu Zhao",
+    "Yuqi Peng",
+    "Jianping Lin",
+    "Yuchen Xie"
+   ],
+   "abstract": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching modules, and codecs. Existing frameworks remain limited by fixed-stage pipelines and engine-private state-compute coupling, struggling with dynamic orchestration (e.g., inter-stage cycles) while coupling model code to orchestration glue, state movement, and deployment topology. We present Omni-Flow, a decoupled multimodal inference framework separating orchestration, state, and computation into three framework-owned planes. Control Flow orchestrates and routes via a statically declared, dynamically driven workflow graph supporting branching and inter-stage cycles; Data Flow extracts KV caches, intermediate tensors, and weights from engine-private GPU memory for unified management across single-GPU sharing and cross-node heterogeneous resharding; and Compute Flow hierarchically reuses mature LLM engines, consolidates shared codec and diffusion runtimes, and isolates model-specific operators. Model authors provide only a declarative workflow graph, per-role compute hooks, and deployment config; Omni-Flow has onboarded 20 public models with zero core model-specific branches. Evaluation shows cross-process decoupling and global KV management retain 97.3%-99.8% of native SGLang throughput, while cross-node heterogeneous resharding achieves 5.0x-11.4x native bandwidth including packing overhead and up to 1.95x faster TTFT. End-to-end on Qwen3-Omni, Omni-Flow improves closed-loop speech throughput by 22.1% over SGLang-Omni (with equivalent streaming operators), raising uncached image+text throughput by 43.6% and cutting TTFA tail latency by 38.2%; on BAGEL, it lifts concurrent understanding throughput by 14.2% over vLLM-Omni, while same-GPU weight sharing frees 25.4 GiB of GPU memory and cuts long-context TTFT tail latency by 30.8%.",
+   "primary": "cs.DC",
+   "categories": [
+    "cs.DC"
+   ],
+   "published": "2026-06-30T03:29:21Z",
+   "updated": "2026-12-27T05:48:04Z",
+   "comment": "26 pages; Code is available at https://github.com/meituan-longcat/omni-flow",
+   "code_url": "https://github.com/meituan-longcat/omni-flow",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "efficiency",
+    "LLM",
+    "diffusion"
+   ],
+   "ax_votes": 6,
+   "ax_visits": 81,
+   "heat": 14.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/meituan.com.png",
+     "name": "Meituan",
+     "ror": "0272kpg92"
+    },
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    }
+   ],
+   "thumb": "data/thumbs/2606.31093.jpg",
+   "thumb_w": 640,
+   "thumb_h": 209,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2606.31093v3/fig_models_arch.svg",
+   "summary": {
+    "en": "Omni-Flow decouples orchestration, state, and computation into three planes for compound multimodal models, achieving 5.0x-11.4x resharding bandwidth and 22.1% higher closed-loop speech throughput than SGLang-Omni on Qwen3-Omni.",
+    "zh": "Omni-Flow 将复合多模态模型的推理拆为编排、状态、计算三个平面，支持分支与跨阶段循环；跨节点异构重分片带宽达原生 5.0x-11.4x，Qwen3-Omni 闭环语音吞吐较 SGLang-Omni 提升 22.1%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.47191",
+   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+   "authors": [
+    "Yawen Luo",
+    "Nanxuan Zhao",
+    "Ziwen Chen",
+    "Difan Liu",
+    "Haitian Zheng",
+    "Krishna Kumar Singh",
+    "Yiran Xu",
+    "Tianfan Xue"
+   ],
+   "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-29T18:59:57Z",
+   "updated": "2026-12-29T18:59:57Z",
+   "comment": "Project page: https://luo0207.github.io/PreciseGen/",
+   "listed": "2026-12-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "multimodal",
+    "image generation",
+    "VLM",
+    "dataset"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 11,
+   "heat": 14.1,
+   "sections": [],
+   "hf_upvotes": 13,
+   "orgs": [
+    {
+     "logo": "data/logos/cuhk.edu.hk.png",
+     "name": "CUHK",
+     "ror": "00t33hh48"
+    },
+    {
+     "logo": "data/logos/adobe.com.png",
+     "name": "Adobe"
+    }
+   ],
+   "thumb": "data/thumbs/2612.47191.jpg",
+   "thumb_w": 439,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.47191v1/teaser.png",
+   "summary": {
+    "en": "PreciseGen plans object-level boxes and captions in the understanding tower, then executes them with parameter-free Region-Aware Routing Attention and Boundary-Aligned RoPE, plus the PreciseGen360K dataset, markedly improving fine-grained synthesis in unified multimodal models.",
+    "zh": "PreciseGen用理解塔生成物体级框与描述作为计划，并以无需额外参数的区域感知路由注意力和边界对齐RoPE执行生成编辑，配合PreciseGen360K数据集显著提升统一多模态模型的精细合成能力。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.46915",
+   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+   "authors": [
+    "Jiwei Fang",
+    "Zhirui Fang",
+    "Xiu Li"
+   ],
+   "abstract": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across four reasoning models, adding candidate facts cuts multi-hop accuracy by 10.4-24.0 percentage points. Controls matching length and target position recover 9.4-15.9 points of pooled accuracy, showing the drop comes from candidate count rather than length. Attention attribution and a Gaussian scaling law trace this decay to cumulative background dilution from many ordinary distractors outweighing the worst rival; once a distractor leads, uniform sharpening provably fails. Refreshing all-layer keys and values on just the 0.23% of rows mentioned mid-trace realigns queries and keys across layers and repairs 86.6% of misreads at zero cache growth, versus only 3.1% for in-place overwrites without suffix replay. Frozen-cache dilution and stateful refresh extend to Wikipedia prose; on non-templated MuSiQue, frozen retrieval heads route sparse paragraph repair without entity matching. A training-free online probe shows that trigger lag and replay cost cap external patching, motivating native in-loop refresh during decoding.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-29T16:44:55Z",
+   "updated": "2026-12-29T16:44:55Z",
+   "comment": "39 pages, 4 main figures, 2 main tables",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "retrieval",
+    "efficiency"
+   ],
+   "ax_votes": 4,
+   "ax_visits": 58,
+   "heat": 13.8,
+   "sections": [],
+   "hf_upvotes": 4,
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2612.46915.jpg",
+   "thumb_w": 640,
+   "thumb_h": 232,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.46915v1/fig1.svg",
+   "summary": {
+    "en": "Adding candidate facts drops multi-hop accuracy of four reasoning models by 10.4-24.0 points; controls show candidate count, not length, causes frozen-cache dilution, and refreshing KV rows for 0.23% of mentioned items repairs 86.6% of misreads.",
+    "zh": "在四个推理模型上，增加候选事实使多跳准确率下降 10.4-24.0 个百分点；长度匹配对照恢复 9.4-15.9 点，说明下降源于候选数量而非长度，由背景干扰累积稀释注意力导致。仅对长链思维中提到的 0.23% 行刷新全层 KV 可修复 86.6% 误读且缓存不增长。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -538,177 +836,107 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.47191",
-   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+   "id": "2612.46632",
+   "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
    "authors": [
-    "Yawen Luo",
-    "Nanxuan Zhao",
-    "Ziwen Chen",
-    "Difan Liu",
-    "Haitian Zheng",
-    "Krishna Kumar Singh",
-    "Yiran Xu",
-    "Tianfan Xue"
+    "Younggeun Lee",
+    "Byeonghyeon Lee",
+    "Seungtae Nam",
+    "Seungryong Lee",
+    "Jungwoo Kim",
+    "Woonho Ko",
+    "Solgil Oh",
+    "Jiaolong Yang",
+    "Eunbyung Park"
    ],
-   "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+   "abstract": "Latent scene representations have emerged as a promising alternative for novel view synthesis, encoding multi-view observations into learned features without relying on predefined geometric primitives or rendering operations. Despite their promise, realizing them with modern neural architectures, such as transformers, often incurs substantial rendering cost. As the number and resolution of source views increase, every target token repeatedly attends to a growing set of source tokens through a deep neural renderer, causing the rendering cost to grow rapidly. We present FlashLVSM, a constant-time view-synthesis transformer co-designed around four complementary principles. A richer, more 3D-expressive latent representation enables us to use a lightweight decoder without sacrificing rendering quality. We independently encode spatially coherent groups of source views and select the most relevant group for each target, improving both encoding efficiency and rendering quality in many-view settings. Target-aware token pruning further reduces the number of source tokens, while mixed-precision inference accelerates the remaining decoder computation. Together, these designs keep the computational cost of the neural renderer independent of the number of source views after group retrieval. FlashLVSM renders $256\\times256$ images at 188 FPS on a single consumer-grade GPU, maintaining its speed from 32 to 256 input views, and is over $100\\times$ faster than LagerNVS at 256 views. Despite these computational savings, FlashLVSM consistently outperforms LagerNVS in rendering quality, achieving up to 7.84 dB higher PSNR.",
    "primary": "cs.CV",
    "categories": [
     "cs.CV"
    ],
-   "published": "2026-12-29T18:59:57Z",
-   "updated": "2026-12-29T18:59:57Z",
-   "comment": "Project page: https://luo0207.github.io/PreciseGen/",
+   "published": "2026-12-29T13:56:24Z",
+   "updated": "2026-12-29T13:56:24Z",
+   "comment": "Accepted at ICLR 2027. 21 pages. Project page: https://younggeun-l.github.io/flashlvsm/",
    "listed": "2026-12-30",
    "listed_by": "arxiv",
    "tags": [
-    "multimodal",
     "image generation",
-    "VLM",
-    "dataset"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 11,
-   "heat": 14.1,
-   "sections": [],
-   "hf_upvotes": 13,
-   "orgs": [
-    {
-     "logo": "data/logos/cuhk.edu.hk.png",
-     "name": "CUHK",
-     "ror": "00t33hh48"
-    },
-    {
-     "logo": "data/logos/adobe.com.png",
-     "name": "Adobe"
-    }
-   ],
-   "thumb": "data/thumbs/2612.47191.jpg",
-   "thumb_w": 439,
-   "thumb_h": 440,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.47191v1/teaser.png",
-   "summary": {
-    "en": "PreciseGen plans object-level boxes and captions in the understanding tower, then executes them with parameter-free Region-Aware Routing Attention and Boundary-Aligned RoPE, plus the PreciseGen360K dataset, markedly improving fine-grained synthesis in unified multimodal models.",
-    "zh": "PreciseGen用理解塔生成物体级框与描述作为计划，并以无需额外参数的区域感知路由注意力和边界对齐RoPE执行生成编辑，配合PreciseGen360K数据集显著提升统一多模态模型的精细合成能力。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.45943",
-   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
-   "authors": [
-    "Kaining Liu",
-    "Wuqiang Zheng",
-    "Xiang Yu",
-    "Wenjie Wang",
-    "Sunhao Dai",
-    "Xinyu Lin",
-    "Siqi Wu",
-    "Yang Zhang",
-    "Fuli Feng",
-    "Xiangnan He"
-   ],
-   "abstract": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a $3.66\\times$ decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-12-29T04:55:20Z",
-   "updated": "2026-12-29T04:55:20Z",
-   "comment": "",
-   "listed": "2026-12-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "agents",
     "efficiency",
-    "retrieval"
+    "3D"
    ],
    "ax_votes": 0,
-   "ax_visits": 13,
-   "heat": 14.3,
-   "sections": [
-    "rl"
-   ],
-   "hf_upvotes": 13,
+   "ax_visits": 4,
+   "heat": 10.4,
+   "sections": [],
+   "hf_upvotes": 10,
    "orgs": [
     {
-     "name": "University of Science and Technology of China",
-     "ror": "04c4dkn09"
+     "name": "Sungkyunkwan University",
+     "ror": "04q78tk20"
     },
     {
-     "name": "NTU",
-     "ror": "02e7b5302"
+     "logo": "data/logos/yonsei.ac.kr.png",
+     "name": "Yonsei University",
+     "ror": "01wjejq96"
     },
     {
-     "name": "NUS",
-     "ror": "01tgyzw49"
+     "name": "CJ 4DPLEX"
     },
     {
-     "name": "University of Missouri",
-     "ror": "02ymw8z06"
+     "logo": "data/logos/microsoft.com.png",
+     "name": "Microsoft"
     }
    ],
-   "thumb": "data/thumbs/2612.45943.jpg",
+   "thumb": "data/thumbs/2612.46632.jpg",
    "thumb_w": 640,
-   "thumb_h": 362,
+   "thumb_h": 194,
    "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.45943v1/MemGist_Figure1_editable.png",
+   "thumb_src": "https://arxiv.org/html/2612.46632v1/figures/main_architecture_g2.png",
    "summary": {
-    "en": "MemGist is a native memory architecture with hybrid representations and autonomous memory management, trained via three-stage SFT plus RL; it outperforms native memory baselines and gives 3.66x decoding speedup over full KV cache at 128K history.",
-    "zh": "MemGist 通过混合记忆表征让 LLM 自主决定记忆内容的保留、潜在记忆召回与原文细节检索，经三阶段 SFT 加 RL 训练，在多项基准上优于其他原生记忆架构，128K 历史下相对全量 KV cache 实现 3.66× 解码加速。"
+    "en": "FlashLVSM uses grouped encoding, target-aware token pruning and mixed-precision decoding to render 256×256 images at 188 FPS on one consumer GPU, staying constant-time from 32 to 256 views, over 100× faster than LagerNVS with up to 7.84 dB higher PSNR.",
+    "zh": "FlashLVSM 以分组编码、目标相关 token 剪枝和混合精度解码构建恒定时间视图合成 Transformer，在单张消费级 GPU 上以 188 FPS 渲染 256×256 图像，32 至 256 个输入视图速度不变，256 视图下比 LagerNVS 快 100 倍以上，PSNR 最高提升 7.84 dB。"
    },
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.46915",
-   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+   "id": "2612.46239",
+   "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
    "authors": [
-    "Jiwei Fang",
-    "Zhirui Fang",
-    "Xiu Li"
+    "Seungjae Lim",
+    "Sukmin Cho",
+    "Sumin Lee",
+    "Youngjin Kwon"
    ],
-   "abstract": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across four reasoning models, adding candidate facts cuts multi-hop accuracy by 10.4-24.0 percentage points. Controls matching length and target position recover 9.4-15.9 points of pooled accuracy, showing the drop comes from candidate count rather than length. Attention attribution and a Gaussian scaling law trace this decay to cumulative background dilution from many ordinary distractors outweighing the worst rival; once a distractor leads, uniform sharpening provably fails. Refreshing all-layer keys and values on just the 0.23% of rows mentioned mid-trace realigns queries and keys across layers and repairs 86.6% of misreads at zero cache growth, versus only 3.1% for in-place overwrites without suffix replay. Frozen-cache dilution and stateful refresh extend to Wikipedia prose; on non-templated MuSiQue, frozen retrieval heads route sparse paragraph repair without entity matching. A training-free online probe shows that trigger lag and replay cost cap external patching, motivating native in-loop refresh during decoding.",
-   "primary": "cs.AI",
+   "abstract": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping also determines expert-weight sharing. Therefore, agent placement changes both the work that the serving system must perform and its execution cost. We present Cast, which determines which agents to co-locate into serving-level agent groups using a cost model that jointly predicts prefix retention, missed-prefill demand, and shared step time from reusable agent profiles. Its runtime adapts placement as workloads change while preserving reusable KV. Across four multi-agent workflows, Cast reduces mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix.",
+   "primary": "cs.DC",
    "categories": [
-    "cs.AI",
-    "cs.CL",
-    "cs.LG"
+    "cs.DC",
+    "cs.MA",
+    "cs.OS"
    ],
-   "published": "2026-12-29T16:44:55Z",
-   "updated": "2026-12-29T16:44:55Z",
-   "comment": "39 pages, 4 main figures, 2 main tables",
+   "published": "2026-12-29T09:00:04Z",
+   "updated": "2026-12-29T09:00:04Z",
+   "comment": "26 pages (10 pages main text, 16 pages references and appendix)",
    "listed": "2026-12-30",
    "listed_by": "hf",
    "tags": [
     "LLM",
-    "reasoning",
-    "retrieval",
+    "agents",
     "efficiency"
    ],
-   "ax_votes": 4,
-   "ax_visits": 58,
-   "heat": 13.8,
+   "hf_upvotes": 10,
+   "ax_votes": 0,
+   "ax_visits": 3,
+   "heat": 10.3,
    "sections": [],
-   "hf_upvotes": 4,
-   "orgs": [
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2612.46915.jpg",
+   "orgs": [],
+   "thumb": "data/thumbs/2612.46239.jpg",
    "thumb_w": 640,
-   "thumb_h": 232,
+   "thumb_h": 280,
    "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.46915v1/fig1.svg",
    "summary": {
-    "en": "Adding candidate facts drops multi-hop accuracy of four reasoning models by 10.4-24.0 points; controls show candidate count, not length, causes frozen-cache dilution, and refreshing KV rows for 0.23% of mentioned items repairs 86.6% of misreads.",
-    "zh": "在四个推理模型上，增加候选事实使多跳准确率下降 10.4-24.0 个百分点；长度匹配对照恢复 9.4-15.9 点，说明下降源于候选数量而非长度，由背景干扰累积稀释注意力导致。仅对长链思维中提到的 0.23% 行刷新全层 KV 可修复 86.6% 误读且缓存不增长。"
+    "en": "Cast co-locates agents via a cost model jointly predicting prefix retention, missed-prefill demand, and shared step time, cutting mean call latency up to 44% and job completion time up to 42% versus Agentix across four multi-agent workflows.",
+    "zh": "Cast 用成本模型联合预测前缀保留率、缺失前缀的 prefill 需求与共享步时长，动态决定 agent 同置分组并保持可复用 KV，在四个多 agent 工作流上相比 Agentix 平均调用延迟降低至多 44%、作业完成时间至多 42%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -866,111 +1094,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.46239",
-   "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
-   "authors": [
-    "Seungjae Lim",
-    "Sukmin Cho",
-    "Sumin Lee",
-    "Youngjin Kwon"
-   ],
-   "abstract": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping also determines expert-weight sharing. Therefore, agent placement changes both the work that the serving system must perform and its execution cost. We present Cast, which determines which agents to co-locate into serving-level agent groups using a cost model that jointly predicts prefix retention, missed-prefill demand, and shared step time from reusable agent profiles. Its runtime adapts placement as workloads change while preserving reusable KV. Across four multi-agent workflows, Cast reduces mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix.",
-   "primary": "cs.DC",
-   "categories": [
-    "cs.DC",
-    "cs.MA",
-    "cs.OS"
-   ],
-   "published": "2026-12-29T09:00:04Z",
-   "updated": "2026-12-29T09:00:04Z",
-   "comment": "26 pages (10 pages main text, 16 pages references and appendix)",
-   "listed": "2026-12-30",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "agents",
-    "efficiency"
-   ],
-   "hf_upvotes": 9,
-   "ax_votes": 0,
-   "ax_visits": 3,
-   "heat": 9.3,
-   "sections": [],
-   "orgs": [],
-   "thumb": "data/thumbs/2612.46239.jpg",
-   "thumb_w": 640,
-   "thumb_h": 280,
-   "thumb_kind": "figure",
-   "summary": {
-    "zh": "Cast 用成本模型联合预测前缀保留率、缺失前缀的 prefill 需求与共享步时长，动态决定 agent 同置分组并保持可复用 KV，在四个多 agent 工作流上相比 Agentix 平均调用延迟降低至多 44%、作业完成时间至多 42%。",
-    "en": "Cast co-locates agents via a cost model jointly predicting prefix retention, missed-prefill demand, and shared step time, cutting mean call latency up to 44% and job completion time up to 42% versus Agentix across four multi-agent workflows."
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.46632",
-   "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
-   "authors": [
-    "Younggeun Lee",
-    "Byeonghyeon Lee",
-    "Seungtae Nam",
-    "Seungryong Lee",
-    "Jungwoo Kim",
-    "Woonho Ko",
-    "Solgil Oh",
-    "Jiaolong Yang",
-    "Eunbyung Park"
-   ],
-   "abstract": "Latent scene representations have emerged as a promising alternative for novel view synthesis, encoding multi-view observations into learned features without relying on predefined geometric primitives or rendering operations. Despite their promise, realizing them with modern neural architectures, such as transformers, often incurs substantial rendering cost. As the number and resolution of source views increase, every target token repeatedly attends to a growing set of source tokens through a deep neural renderer, causing the rendering cost to grow rapidly. We present FlashLVSM, a constant-time view-synthesis transformer co-designed around four complementary principles. A richer, more 3D-expressive latent representation enables us to use a lightweight decoder without sacrificing rendering quality. We independently encode spatially coherent groups of source views and select the most relevant group for each target, improving both encoding efficiency and rendering quality in many-view settings. Target-aware token pruning further reduces the number of source tokens, while mixed-precision inference accelerates the remaining decoder computation. Together, these designs keep the computational cost of the neural renderer independent of the number of source views after group retrieval. FlashLVSM renders $256\\times256$ images at 188 FPS on a single consumer-grade GPU, maintaining its speed from 32 to 256 input views, and is over $100\\times$ faster than LagerNVS at 256 views. Despite these computational savings, FlashLVSM consistently outperforms LagerNVS in rendering quality, achieving up to 7.84 dB higher PSNR.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-29T13:56:24Z",
-   "updated": "2026-12-29T13:56:24Z",
-   "comment": "Accepted at ICLR 2027. 21 pages. Project page: https://younggeun-l.github.io/flashlvsm/",
-   "listed": "2026-12-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "image generation",
-    "efficiency",
-    "3D"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 4,
-   "heat": 8.4,
-   "sections": [],
-   "hf_upvotes": 8,
-   "orgs": [
-    {
-     "name": "Sungkyunkwan University",
-     "ror": "04q78tk20"
-    },
-    {
-     "logo": "data/logos/yonsei.ac.kr.png",
-     "name": "Yonsei University",
-     "ror": "01wjejq96"
-    },
-    {
-     "name": "CJ 4DPLEX"
-    },
-    {
-     "logo": "data/logos/microsoft.com.png",
-     "name": "Microsoft"
-    }
-   ],
-   "thumb": "data/thumbs/2612.46632.jpg",
-   "thumb_w": 640,
-   "thumb_h": 194,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.46632v1/figures/main_architecture_g2.png",
-   "summary": {
-    "zh": "FlashLVSM 以分组编码、目标相关 token 剪枝和混合精度解码构建恒定时间视图合成 Transformer，在单张消费级 GPU 上以 188 FPS 渲染 256×256 图像，32 至 256 个输入视图速度不变，256 视图下比 LagerNVS 快 100 倍以上，PSNR 最高提升 7.84 dB。",
-    "en": "FlashLVSM uses grouped encoding, target-aware token pruning and mixed-precision decoding to render 256×256 images at 188 FPS on one consumer GPU, staying constant-time from 32 to 256 views, over 100× faster than LagerNVS with up to 7.84 dB higher PSNR."
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.46997",
    "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360$^\\circ$ Video from Any View via Perspective-Only Adaptation",
    "authors": [
@@ -1083,6 +1206,51 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.40754",
+   "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+   "authors": [
+    "Sneha Deshmukh"
+   ],
+   "abstract": "Reasoning models answer better when they spend more compute at inference: a larger model, a longer chain of thought, or several samples combined by voting. Advice on how to split this compute comes from cost models built for large-batch serving, where reading the model weights is shared across many requests. Kinetics, a recent scaling law of this kind, notes that its conclusions may not hold for local use, where weight reads can dominate. We test this on Apple Silicon laptops. Across 11 configurations of Qwen3 and DeepSeek-R1-Distill (0.6B-14B parameters) on hard MATH problems, eight parallel samples cost 2.7-6.1x one sample rather than 8x. Yet for Qwen3, majority voting remains the weakest use of time: on the full MATH-500 and GPQA-Diamond, at equal wall-clock time, a larger model or longer reasoning answers more questions. To plan for a specific machine, we fit a three-term per-step cost model and transfer it with a two-minute hardware probe. Under rules fixed before data collection, the probe predicts decoding speed on three unseen Macs with 7.5-18.8% mean error, two to four times better than a bandwidth roofline. In a pre-registered test on held-out problems on an unseen 8 GB laptop, the planner's choices met every time limit on average, while choices from a Kinetics-style cost model overran the two main limits by 44-49%. Predicted times matched measured totals within 1.5%, partly because an over-prediction of decoding time (13-17%) offset the time for reading the prompt and forcing the answer, which the model omits.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-24T10:54:38Z",
+   "updated": "2026-12-24T10:54:38Z",
+   "comment": "13 pages, 5 figures, 5 tables. Code and data: https://github.com/SnehaDeshmukh28/probe-predict-plan",
+   "code_url": "https://github.com/SnehaDeshmukh28/probe-predict-plan",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "efficiency",
+    "benchmark"
+   ],
+   "hf_upvotes": 7,
+   "ax_votes": 0,
+   "ax_visits": 3,
+   "heat": 7.3,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Datta Meghe College of Engineering"
+    }
+   ],
+   "thumb": "data/thumbs/2612.40754.jpg",
+   "thumb_w": 640,
+   "thumb_h": 288,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.40754v1/fig1_e2e.svg",
+   "summary": {
+    "en": "A three-term per-step cost model plus a two-minute hardware probe predicts decoding speed on Apple Silicon laptops within 7.5-18.8%, letting a planner meet all time limits where Kinetics-style models overran by 44-49%.",
+    "zh": "在 Apple Silicon 笔记本上用三参数逐步成本模型加两分钟硬件探测预测解码速度，平均误差 7.5-18.8%，规划器在 8GB 机上全部满足时限，而 Kinetics 式模型超时 44-49%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.46317",
    "title": "Resume, Don't Restart: Replanning without Progress Regression in Action-Chunked Robot Policies",
    "authors": [
@@ -1135,51 +1303,6 @@
    "summary": {
     "en": "ChunkResume is a training-free execution strategy that estimates temporal alignment between successive action chunks and resumes from the matched action, avoiding progress regression; on seven simulated bimanual tasks and real-world π0.5 experiments it boosts success and speed.",
     "zh": "揭示了动作分块策略中由执行器动力学与推理延迟导致的“进度回退”现象，提出免训练的 ChunkResume 执行策略，通过估计相邻动作块的时间对齐并从中断处续接而非重启；在两基准的七个仿真双臂任务上，配合 ACT、π₀ 与 π₀.₅ 提升短时域重规划的总成功率，并加快真实任务完成时间。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.40754",
-   "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
-   "authors": [
-    "Sneha Deshmukh"
-   ],
-   "abstract": "Reasoning models answer better when they spend more compute at inference: a larger model, a longer chain of thought, or several samples combined by voting. Advice on how to split this compute comes from cost models built for large-batch serving, where reading the model weights is shared across many requests. Kinetics, a recent scaling law of this kind, notes that its conclusions may not hold for local use, where weight reads can dominate. We test this on Apple Silicon laptops. Across 11 configurations of Qwen3 and DeepSeek-R1-Distill (0.6B-14B parameters) on hard MATH problems, eight parallel samples cost 2.7-6.1x one sample rather than 8x. Yet for Qwen3, majority voting remains the weakest use of time: on the full MATH-500 and GPQA-Diamond, at equal wall-clock time, a larger model or longer reasoning answers more questions. To plan for a specific machine, we fit a three-term per-step cost model and transfer it with a two-minute hardware probe. Under rules fixed before data collection, the probe predicts decoding speed on three unseen Macs with 7.5-18.8% mean error, two to four times better than a bandwidth roofline. In a pre-registered test on held-out problems on an unseen 8 GB laptop, the planner's choices met every time limit on average, while choices from a Kinetics-style cost model overran the two main limits by 44-49%. Predicted times matched measured totals within 1.5%, partly because an over-prediction of decoding time (13-17%) offset the time for reading the prompt and forcing the answer, which the model omits.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL",
-    "cs.LG"
-   ],
-   "published": "2026-12-24T10:54:38Z",
-   "updated": "2026-12-24T10:54:38Z",
-   "comment": "13 pages, 5 figures, 5 tables. Code and data: https://github.com/SnehaDeshmukh28/probe-predict-plan",
-   "code_url": "https://github.com/SnehaDeshmukh28/probe-predict-plan",
-   "listed": "2026-12-30",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "reasoning",
-    "efficiency",
-    "benchmark"
-   ],
-   "hf_upvotes": 7,
-   "ax_votes": 0,
-   "ax_visits": 3,
-   "heat": 7.3,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Datta Meghe College of Engineering"
-    }
-   ],
-   "thumb": "data/thumbs/2612.40754.jpg",
-   "thumb_w": 640,
-   "thumb_h": 288,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.40754v1/fig1_e2e.svg",
-   "summary": {
-    "en": "A three-term per-step cost model plus a two-minute hardware probe predicts decoding speed on Apple Silicon laptops within 7.5-18.8%, letting a planner meet all time limits where Kinetics-style models overran by 44-49%.",
-    "zh": "在 Apple Silicon 笔记本上用三参数逐步成本模型加两分钟硬件探测预测解码速度，平均误差 7.5-18.8%，规划器在 8GB 机上全部满足时限，而 Kinetics 式模型超时 44-49%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1338,6 +1461,88 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.45362",
+   "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+   "authors": [
+    "Arnesh Batra",
+    "Karthik Gaur",
+    "Paras Balani",
+    "Ashutosh Ojha",
+    "Mywish Anand",
+    "Pranath Reddy",
+    "Hanna Parul",
+    "Sergei Gleyzer"
+   ],
+   "abstract": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representations across instruments, particularly for models that assume a fixed set of photometric bands. We introduce Astreon, a self-supervised learning framework for multi-band astronomical imaging. Astreon encodes each band independently through a shared tokenizer conditioned on its effective wavelength and combines the resulting representations through cross-band attention. This design accommodates variable filter sets and incomplete band coverage within a single architecture. Using LeJEPA, we independently pretrain two models, Astreon-Rubin and Astreon-Roman, on observations from the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope, respectively. Each has a 15.8-million-parameter encoder, or about 22 million parameters including the pretraining heads. To the best of our knowledge, Astreon is the first general-purpose astronomical foundation model pretrained on multi-band Roman observations, using approximately 1.5 million sources from commissioning data. We evaluate the frozen representations of both models on galaxy morphology classification, physical property estimation, and structural segmentation using observations from other surveys. On Galaxy10, linear classifiers trained across four filter configurations achieve accuracies of 74.1% with Astreon-Rubin and 74.6% with Astreon-Roman when only the r band is available, compared with 61.4 for AION-1 Base.",
+   "primary": "astro-ph.IM",
+   "categories": [
+    "astro-ph.IM"
+   ],
+   "published": "2026-12-28T18:50:51Z",
+   "updated": "2026-12-28T18:50:51Z",
+   "comment": "",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [
+    "pretraining",
+    "multimodal",
+    "dataset",
+    "image generation"
+   ],
+   "hf_upvotes": 4,
+   "ax_votes": 0,
+   "ax_visits": 17,
+   "heat": 5.7,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/iiitd.ac.in.png",
+     "name": "Indraprastha Institute of Information Technology Delhi",
+     "ror": "03vfp4g33"
+    },
+    {
+     "logo": "data/logos/ua.edu.png",
+     "name": "University of Alabama",
+     "ror": "03xrrjk67"
+    },
+    {
+     "logo": "data/logos/bits-pilani.ac.in.png",
+     "name": "Birla Institute of Technology & Science, Pilani",
+     "ror": "001p3jz28"
+    },
+    {
+     "logo": "data/logos/iitism.ac.in.png",
+     "name": "Indian Institute of Technology Dhanbad",
+     "ror": "013v3cc28"
+    },
+    {
+     "logo": "data/logos/iiit.ac.in.png",
+     "name": "International Institute of Information Technology, Hyderabad",
+     "ror": "05f11g639"
+    },
+    {
+     "logo": "data/logos/observatoiredeparis.psl.eu.png",
+     "name": "Observatoire de Paris",
+     "ror": "029nkcm90"
+    },
+    {
+     "logo": "data/logos/uah.edu.png",
+     "name": "University of Alabama in Huntsville",
+     "ror": "02zsxwr40"
+    }
+   ],
+   "thumb": "data/thumbs/2612.45362.jpg",
+   "thumb_w": 640,
+   "thumb_h": 320,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.45362v1/figures/roman_preprocessing.png",
+   "summary": {
+    "en": "Astreon encodes each astronomical band independently with a wavelength-conditioned shared tokenizer and cross-band attention, enabling sensor-agnostic multi-band self-supervised pretraining; its frozen encoders reach 74.1%/74.6% r-band Galaxy10 accuracy versus 61.4% for AION-1 Base.",
+    "zh": "Astreon 用按有效波长条件化的共享 tokenizer 独立编码各波段，再经跨波段注意力融合，实现滤光片集合可变的传感器无关自监督天文成像表征；在 Vera C. Rubin 与 Roman 数据上各预训练 15.8M 参数编码器，Galaxy10 仅 r 波段线性分类准确率达 74.1%/74.6%，高于 AION-1 Base 的 61.4%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.45446",
    "title": "Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation",
    "authors": [
@@ -1430,8 +1635,8 @@
    "thumb_kind": "figure",
    "thumb_src": "https://arxiv.org/html/2612.47176v1/input_geometry.svg",
    "summary": {
-    "zh": "Toner 用每层输入的运行二阶矩做轻量预条件，把更新变换到更好条件的坐标系，提出 MuonT 与 AdamT；在 Marin 与 modded-nanoGPT 上，1.2B 的 MuonT 在 4M/8M token 批量下分别省约 13.0%/22.5% token，训练时间增加不到 2%。",
-    "en": "Toner is a lightweight preconditioning rule using each layer's running input second moment; applied to Muon and AdamW as MuonT/AdamT, it matches or beats bases on Marin and modded-nanoGPT, saving 13.0-22.5% tokens at large batches up to 1.2B parameters."
+    "en": "Toner is a lightweight preconditioning rule using each layer's running input second moment; applied to Muon and AdamW as MuonT/AdamT, it matches or beats bases on Marin and modded-nanoGPT, saving 13.0-22.5% tokens at large batches up to 1.2B parameters.",
+    "zh": "Toner 用每层输入的运行二阶矩做轻量预条件，把更新变换到更好条件的坐标系，提出 MuonT 与 AdamT；在 Marin 与 modded-nanoGPT 上，1.2B 的 MuonT 在 4M/8M token 批量下分别省约 13.0%/22.5% token，训练时间增加不到 2%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1481,8 +1686,8 @@
    "thumb_kind": "figure",
    "thumb_src": "https://arxiv.org/html/2612.47136v1/motion_evidence_teaser.png",
    "summary": {
-    "zh": "基于冻结的 4D 感知模型构建无需训练的视频运动证据框架，通过查询定位物体并用点跟踪建立跨帧对应，在 TOMATO 上平均准确率从 31.27% 升至 40.15%，CameraBench 宏 AP 从 33.70% 升至 60.21%。",
-    "en": "A training-free framework grounds VLM video understanding in 4D motion evidence from a frozen perception model, lifting TOMATO accuracy from 31.27% to 40.15% and CameraBench macro AP from 33.70% to 60.21%."
+    "en": "A training-free framework grounds VLM video understanding in 4D motion evidence from a frozen perception model, lifting TOMATO accuracy from 31.27% to 40.15% and CameraBench macro AP from 33.70% to 60.21%.",
+    "zh": "基于冻结的 4D 感知模型构建无需训练的视频运动证据框架，通过查询定位物体并用点跟踪建立跨帧对应，在 TOMATO 上平均准确率从 31.27% 升至 40.15%，CameraBench 宏 AP 从 33.70% 升至 60.21%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1780,88 +1985,6 @@
    "thumb_src": "https://arxiv.org/html/2612.47164v1/overview.png"
   },
   {
-   "id": "2612.45362",
-   "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
-   "authors": [
-    "Arnesh Batra",
-    "Karthik Gaur",
-    "Paras Balani",
-    "Ashutosh Ojha",
-    "Mywish Anand",
-    "Pranath Reddy",
-    "Hanna Parul",
-    "Sergei Gleyzer"
-   ],
-   "abstract": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representations across instruments, particularly for models that assume a fixed set of photometric bands. We introduce Astreon, a self-supervised learning framework for multi-band astronomical imaging. Astreon encodes each band independently through a shared tokenizer conditioned on its effective wavelength and combines the resulting representations through cross-band attention. This design accommodates variable filter sets and incomplete band coverage within a single architecture. Using LeJEPA, we independently pretrain two models, Astreon-Rubin and Astreon-Roman, on observations from the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope, respectively. Each has a 15.8-million-parameter encoder, or about 22 million parameters including the pretraining heads. To the best of our knowledge, Astreon is the first general-purpose astronomical foundation model pretrained on multi-band Roman observations, using approximately 1.5 million sources from commissioning data. We evaluate the frozen representations of both models on galaxy morphology classification, physical property estimation, and structural segmentation using observations from other surveys. On Galaxy10, linear classifiers trained across four filter configurations achieve accuracies of 74.1% with Astreon-Rubin and 74.6% with Astreon-Roman when only the r band is available, compared with 61.4 for AION-1 Base.",
-   "primary": "astro-ph.IM",
-   "categories": [
-    "astro-ph.IM"
-   ],
-   "published": "2026-12-28T18:50:51Z",
-   "updated": "2026-12-28T18:50:51Z",
-   "comment": "",
-   "listed": "2026-12-30",
-   "listed_by": "hf",
-   "tags": [
-    "pretraining",
-    "multimodal",
-    "dataset",
-    "image generation"
-   ],
-   "hf_upvotes": 3,
-   "ax_votes": 0,
-   "ax_visits": 17,
-   "heat": 4.7,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Indraprastha Institute of Information Technology Delhi",
-     "ror": "03vfp4g33",
-     "logo": "data/logos/iiitd.ac.in.png"
-    },
-    {
-     "logo": "data/logos/ua.edu.png",
-     "name": "University of Alabama",
-     "ror": "03xrrjk67"
-    },
-    {
-     "name": "Birla Institute of Technology & Science, Pilani",
-     "ror": "001p3jz28",
-     "logo": "data/logos/bits-pilani.ac.in.png"
-    },
-    {
-     "name": "Indian Institute of Technology Dhanbad",
-     "ror": "013v3cc28",
-     "logo": "data/logos/iitism.ac.in.png"
-    },
-    {
-     "name": "International Institute of Information Technology, Hyderabad",
-     "ror": "05f11g639",
-     "logo": "data/logos/iiit.ac.in.png"
-    },
-    {
-     "name": "Observatoire de Paris",
-     "ror": "029nkcm90",
-     "logo": "data/logos/observatoiredeparis.psl.eu.png"
-    },
-    {
-     "name": "University of Alabama in Huntsville",
-     "ror": "02zsxwr40",
-     "logo": "data/logos/uah.edu.png"
-    }
-   ],
-   "thumb": "data/thumbs/2612.45362.jpg",
-   "thumb_w": 640,
-   "thumb_h": 320,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.45362v1/figures/roman_preprocessing.png",
-   "summary": {
-    "zh": "Astreon 用按有效波长条件化的共享 tokenizer 独立编码各波段，再经跨波段注意力融合，实现滤光片集合可变的传感器无关自监督天文成像表征；在 Vera C. Rubin 与 Roman 数据上各预训练 15.8M 参数编码器，Galaxy10 仅 r 波段线性分类准确率达 74.1%/74.6%，高于 AION-1 Base 的 61.4%。",
-    "en": "Astreon encodes each astronomical band independently with a wavelength-conditioned shared tokenizer and cross-band attention, enabling sensor-agnostic multi-band self-supervised pretraining; its frozen encoders reach 74.1%/74.6% r-band Galaxy10 accuracy versus 61.4% for AION-1 Base."
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.46275",
    "title": "Deixis: Following Counterfactual Robot Instructions through Two Points",
    "authors": [
@@ -1925,6 +2048,50 @@
    "thumb_h": 424,
    "thumb_kind": "figure",
    "thumb_src": "https://arxiv.org/html/2612.46275v1/fig_teaser.png"
+  },
+  {
+   "id": "2612.42257",
+   "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+   "authors": [
+    "Tom Fischer",
+    "Xiaojie Zhang",
+    "Lukas Rosenberger Schmid",
+    "Wolfram Burgard",
+    "Cordelia Schmid"
+   ],
+   "abstract": "Feed-forward 3D reconstruction models estimate camera motion and scene geometry from RGB video, but typically lack persistent representations of individual objects. We present SLALOM, a streaming RGB-only system for joint camera localization and persistent, metric-scale object mapping. At its core is a jointly trained multi-view transformer that predicts camera poses, amodal 3D cuboids, and semantic embeddings from short video windows. Local detections are integrated into a persistent object map, where repeated observations of the same objects introduce long-range constraints into an incremental camera-object factor graph. Joint optimization refines both camera trajectories and object geometry, allowing object mapping and localization to reinforce one another. On CA-1M, SLALOM achieves 20.7 AP15 and 14.2 AP25 for full-scene object mapping, outperforming MapDet3D, which achieves 16.5 AP15 and 10.6 AP25 and uses ground-truth camera poses. On ScanNetV2, SLALOM achieves an absolute trajectory error of 10.2 cm after Sim(3) alignment and 16.9 cm after scale-preserving SE(3) alignment, while simultaneously constructing a persistent object map. Ablations demonstrate that joint refinement and long-range object association improve both mapping and localization. Project page: https://fischer-tom.github.io/projects/slalom.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-25T16:21:16Z",
+   "updated": "2026-12-25T16:21:16Z",
+   "comment": "Scene Understanding, Localization, Detection, Streaming Inference",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 8,
+   "heat": 2.8,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/utn.de.png",
+     "name": "University of Technology Nuremberg",
+     "ror": "02sv65x64"
+    },
+    {
+     "logo": "data/logos/psl.eu.png",
+     "name": "PSL Research University",
+     "ror": "013cjyk83"
+    }
+   ],
+   "thumb": "data/thumbs/2612.42257.jpg",
+   "thumb_w": 640,
+   "thumb_h": 180,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.42257v1/teaser.png"
   },
   {
    "id": "2612.46283",
@@ -2249,6 +2416,35 @@
    "sections": []
   },
   {
+   "id": "2612.45578",
+   "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+   "authors": [
+    "Muxin Zhou",
+    "Lechen Zhang",
+    "Dezhen Song"
+   ],
+   "abstract": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: https://muxin-zhou.github.io/MapNavBench",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-28T21:28:45Z",
+   "updated": "2026-12-28T21:28:45Z",
+   "comment": "6 pages, 8 figures, 4 tables. Project page, code, and data: https://muxin-zhou.github.io/MapNavBench",
+   "listed": "2026-12-30",
+   "listed_by": "hf",
+   "tags": [
+    "VLM/LLM",
+    "navigation",
+    "benchmark"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 4,
+   "heat": 2.4,
+   "sections": []
+  },
+  {
    "id": "2612.46437",
    "title": "Scaling General Architectures and Optimizers with Automatic Parameterization",
    "authors": [
@@ -2373,79 +2569,6 @@
    "ax_votes": 1,
    "ax_visits": 11,
    "heat": 2.1,
-   "sections": []
-  },
-  {
-   "id": "2612.42257",
-   "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
-   "authors": [
-    "Tom Fischer",
-    "Xiaojie Zhang",
-    "Lukas Rosenberger Schmid",
-    "Wolfram Burgard",
-    "Cordelia Schmid"
-   ],
-   "abstract": "Feed-forward 3D reconstruction models estimate camera motion and scene geometry from RGB video, but typically lack persistent representations of individual objects. We present SLALOM, a streaming RGB-only system for joint camera localization and persistent, metric-scale object mapping. At its core is a jointly trained multi-view transformer that predicts camera poses, amodal 3D cuboids, and semantic embeddings from short video windows. Local detections are integrated into a persistent object map, where repeated observations of the same objects introduce long-range constraints into an incremental camera-object factor graph. Joint optimization refines both camera trajectories and object geometry, allowing object mapping and localization to reinforce one another. On CA-1M, SLALOM achieves 20.7 AP15 and 14.2 AP25 for full-scene object mapping, outperforming MapDet3D, which achieves 16.5 AP15 and 10.6 AP25 and uses ground-truth camera poses. On ScanNetV2, SLALOM achieves an absolute trajectory error of 10.2 cm after Sim(3) alignment and 16.9 cm after scale-preserving SE(3) alignment, while simultaneously constructing a persistent object map. Ablations demonstrate that joint refinement and long-range object association improve both mapping and localization. Project page: https://fischer-tom.github.io/projects/slalom.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-25T16:21:16Z",
-   "updated": "2026-12-25T16:21:16Z",
-   "comment": "Scene Understanding, Localization, Detection, Streaming Inference",
-   "listed": "2026-12-30",
-   "listed_by": "hf",
-   "tags": [],
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 8,
-   "heat": 2.8,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/utn.de.png",
-     "name": "University of Technology Nuremberg",
-     "ror": "02sv65x64"
-    },
-    {
-     "logo": "data/logos/psl.eu.png",
-     "name": "PSL Research University",
-     "ror": "013cjyk83"
-    }
-   ],
-   "thumb": "data/thumbs/2612.42257.jpg",
-   "thumb_w": 640,
-   "thumb_h": 180,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2612.42257v1/teaser.png"
-  },
-  {
-   "id": "2612.45578",
-   "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
-   "authors": [
-    "Muxin Zhou",
-    "Lechen Zhang",
-    "Dezhen Song"
-   ],
-   "abstract": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: https://muxin-zhou.github.io/MapNavBench",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-28T21:28:45Z",
-   "updated": "2026-12-28T21:28:45Z",
-   "comment": "6 pages, 8 figures, 4 tables. Project page, code, and data: https://muxin-zhou.github.io/MapNavBench",
-   "listed": "2026-12-30",
-   "listed_by": "hf",
-   "tags": [
-    "VLM/LLM",
-    "navigation",
-    "benchmark"
-   ],
-   "hf_upvotes": 2,
-   "ax_votes": 0,
-   "ax_visits": 4,
-   "heat": 2.4,
    "sections": []
   },
   {
@@ -2706,6 +2829,46 @@
     "zh": "固定历史离线评估可能选错闭环部署的 in-context agent：将其形式化为缺失证据与误读证据两类闭环差距，并用历史分布偏离程度给出上界；在 peregrines 环境离线选出的 Qwen3 32B 错误率是线上选出的 Phi-4 的 1.7 倍，Decision-Pretrained Transformer 在 Dark Room 中多损失 0.51；10% 成本的自适应 successive halving 在线检查可避免故障定位失败并选出近最优 agent。"
    },
    "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.46094",
+   "title": "Weight-Space Programming as Compilation",
+   "authors": [
+    "Ahmed Bahloul"
+   ],
+   "abstract": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats. From a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form. It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer's forward pass. Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-12-29T07:15:05Z",
+   "updated": "2026-12-29T07:15:05Z",
+   "comment": "Preprint. Code: https://github.com/ahmedehabb/wsp-compiler | Blog: https://ahmedehabb.github.io/blog/2026/weight-space-programming-as-compilation/",
+   "code_url": "https://github.com/ahmedehabb/wsp-compiler",
+   "listed": "2026-12-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 8,
+   "heat": 2.8,
+   "sections": [],
+   "hf_upvotes": 2,
+   "orgs": [
+    {
+     "logo": "data/logos/tum.de.png",
+     "name": "TU Munich",
+     "ror": "02kkvpp62"
+    }
+   ],
+   "thumb": "data/thumbs/2612.46094.jpg",
+   "thumb_w": 517,
+   "thumb_h": 244,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.46094v1/fig_splice.png"
   },
   {
    "id": "2612.46933",
@@ -3201,8 +3364,8 @@
    "thumb_kind": "figure",
    "thumb_src": "https://arxiv.org/html/2612.46774v1/fig1_overview_progression.png",
    "summary": {
-    "zh": "SOLVER 在无测试时开销下更新单个 Action-Expert LoRA，以结果拆分、夹爪守卫、能力门控速度锚定和双 QP 巩固抑制 VLA 递归自训练中的技能遗忘，实现单调提升。",
-    "en": "SOLVER updates a single Action-Expert LoRA from binary outcomes, combining divergence splitting, a gripper guard, competence-gated velocity anchoring, and dual-QP consolidation to curb forgetting and enable monotonic recursive gains in VLA policies."
+    "en": "SOLVER updates a single Action-Expert LoRA from binary outcomes, combining divergence splitting, a gripper guard, competence-gated velocity anchoring, and dual-QP consolidation to curb forgetting and enable monotonic recursive gains in VLA policies.",
+    "zh": "SOLVER 在无测试时开销下更新单个 Action-Expert LoRA，以结果拆分、夹爪守卫、能力门控速度锚定和双 QP 巩固抑制 VLA 递归自训练中的技能遗忘，实现单调提升。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -3670,34 +3833,6 @@
    "thumb_w": 570,
    "thumb_h": 440,
    "thumb_kind": "figure"
-  },
-  {
-   "id": "2612.46094",
-   "title": "Weight-Space Programming as Compilation",
-   "authors": [
-    "Ahmed Bahloul"
-   ],
-   "abstract": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats. From a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form. It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer's forward pass. Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.CL"
-   ],
-   "published": "2026-12-29T07:15:05Z",
-   "updated": "2026-12-29T07:15:05Z",
-   "comment": "Preprint. Code: https://github.com/ahmedehabb/wsp-compiler | Blog: https://ahmedehabb.github.io/blog/2026/weight-space-programming-as-compilation/",
-   "code_url": "https://github.com/ahmedehabb/wsp-compiler",
-   "listed": "2026-12-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 8,
-   "heat": 1.8,
-   "sections": [],
-   "hf_upvotes": 1
   },
   {
    "id": "2612.46243",
@@ -4532,6 +4667,32 @@
    "listed": "2026-12-30",
    "listed_by": "arxiv",
    "tags": [],
+   "ax_votes": 0,
+   "ax_visits": 5,
+   "heat": 0.5,
+   "sections": []
+  },
+  {
+   "id": "2612.45944",
+   "title": "Unifying and Explaining Modern Neural Networks via Neural Flows and Operator Splitting",
+   "authors": [
+    "Shuang Chen",
+    "Juncai He",
+    "Xue-Cheng Tai"
+   ],
+   "abstract": "We present a unified framework for deriving and analyzing neural network architectures through operator splitting of a common neural flow. We develop four semi-implicit schemes for a separation-structured neural flow that recover the layer structures of plain feedforward networks, weighted residual networks, two-operator residual modules, and post-activation ResNets. Whereas existing neural ordinary differential equation frameworks rely on unactivated outer skip connections, our fourth scheme provides, to the best of our knowledge, the first consistent differential-equation discretization of the original post-activation residual architecture. Each implicit nonlinear stage induces a resolvent activation whose scale is proportional to the time step. We identify the matching conditions on the effective affine coefficients required for the four schemes to approximate the same continuous flow. For globally Lipschitz, dissipative nonlinearities and bounded coefficients that are Lipschitz continuous in time, we establish stability and first-order global convergence. If the nonlinearity is also continuously differentiable, we show that each layer Jacobian approaches the identity at first order in the time step, yielding depth-independent upper and lower bounds on the singular values of the full latent-state Jacobian at fixed total time. Step-refinement experiments confirm the predicted Jacobian scaling for resolvent activations, whereas deviations from the identity remain evident for the fixed activations tested. Numerical experiments on four partial differential equation benchmarks demonstrate that residual updates and resolvent-inspired activations can improve long-horizon prediction accuracy for the Navier-Stokes and magnetohydrodynamics equations. Matched-budget comparisons with Flowers and Walrus on magnetohydrodynamics further reveal that model rankings depend on the prediction horizon.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-29T04:55:27Z",
+   "updated": "2026-12-29T04:55:27Z",
+   "comment": "38 pages, 4 figures, 14 tables",
+   "listed": "2026-12-30",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
    "ax_votes": 0,
    "ax_visits": 5,
    "heat": 0.5,
@@ -5458,29 +5619,28 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.45944",
-   "title": "Unifying and Explaining Modern Neural Networks via Neural Flows and Operator Splitting",
+   "id": "2612.45986",
+   "title": "Density of positive metric entropy in convex billiards",
    "authors": [
-    "Shuang Chen",
-    "Juncai He",
-    "Xue-Cheng Tai"
+    "Ren Asagiri",
+    "Bo Chen",
+    "Yixiong Chen"
    ],
-   "abstract": "We present a unified framework for deriving and analyzing neural network architectures through operator splitting of a common neural flow. We develop four semi-implicit schemes for a separation-structured neural flow that recover the layer structures of plain feedforward networks, weighted residual networks, two-operator residual modules, and post-activation ResNets. Whereas existing neural ordinary differential equation frameworks rely on unactivated outer skip connections, our fourth scheme provides, to the best of our knowledge, the first consistent differential-equation discretization of the original post-activation residual architecture. Each implicit nonlinear stage induces a resolvent activation whose scale is proportional to the time step. We identify the matching conditions on the effective affine coefficients required for the four schemes to approximate the same continuous flow. For globally Lipschitz, dissipative nonlinearities and bounded coefficients that are Lipschitz continuous in time, we establish stability and first-order global convergence. If the nonlinearity is also continuously differentiable, we show that each layer Jacobian approaches the identity at first order in the time step, yielding depth-independent upper and lower bounds on the singular values of the full latent-state Jacobian at fixed total time. Step-refinement experiments confirm the predicted Jacobian scaling for resolvent activations, whereas deviations from the identity remain evident for the fixed activations tested. Numerical experiments on four partial differential equation benchmarks demonstrate that residual updates and resolvent-inspired activations can improve long-horizon prediction accuracy for the Navier-Stokes and magnetohydrodynamics equations. Matched-budget comparisons with Flowers and Walrus on magnetohydrodynamics further reveal that model rankings depend on the prediction horizon.",
-   "primary": "cs.LG",
+   "abstract": "We prove that every smooth convex planar billiard admits arbitrarily small $C^\\infty$ perturbations with positive metric entropy for Liouville measure. A single perturbation produces disjoint invariant open sets of positive entropy accumulating at grazing and, for tables of positive curvature, may be confined to any prescribed open arc. Real analytic tables with positive metric entropy are also $C^\\infty$ dense. We use equality of action at consecutive phases of a periodic orbit to join their invariant manifolds. Along this connection we construct a long return, reserving one reflection to restore eight heteroclinic arcs.",
+   "primary": "math.DS",
    "categories": [
-    "cs.LG"
+    "math.DS",
+    "math-ph"
    ],
-   "published": "2026-12-29T04:55:27Z",
-   "updated": "2026-12-29T04:55:27Z",
-   "comment": "38 pages, 4 figures, 14 tables",
+   "published": "2026-12-29T05:53:11Z",
+   "updated": "2026-12-29T05:53:11Z",
+   "comment": "49 pages, 7 figures. Partial formalization in Lean 4",
    "listed": "2026-12-30",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
+   "listed_by": "hf",
+   "tags": [],
    "ax_votes": 0,
-   "ax_visits": 5,
-   "heat": 0.5,
+   "ax_visits": 4,
+   "heat": 0.4,
    "sections": []
   },
   {
@@ -6693,31 +6853,6 @@
    "sections": []
   },
   {
-   "id": "2612.45986",
-   "title": "Density of positive metric entropy in convex billiards",
-   "authors": [
-    "Ren Asagiri",
-    "Bo Chen",
-    "Yixiong Chen"
-   ],
-   "abstract": "We prove that every smooth convex planar billiard admits arbitrarily small $C^\\infty$ perturbations with positive metric entropy for Liouville measure. A single perturbation produces disjoint invariant open sets of positive entropy accumulating at grazing and, for tables of positive curvature, may be confined to any prescribed open arc. Real analytic tables with positive metric entropy are also $C^\\infty$ dense. We use equality of action at consecutive phases of a periodic orbit to join their invariant manifolds. Along this connection we construct a long return, reserving one reflection to restore eight heteroclinic arcs.",
-   "primary": "math.DS",
-   "categories": [
-    "math.DS",
-    "math-ph"
-   ],
-   "published": "2026-12-29T05:53:11Z",
-   "updated": "2026-12-29T05:53:11Z",
-   "comment": "49 pages, 7 figures. Partial formalization in Lean 4",
-   "listed": "2026-12-30",
-   "listed_by": "hf",
-   "tags": [],
-   "ax_votes": 0,
-   "ax_visits": 4,
-   "heat": 0.4,
-   "sections": []
-  },
-  {
    "id": "2612.46050",
    "title": "Reflection-Conditioned Teacher-Student Test-Time Reinforcement Learning",
    "authors": [
@@ -7042,61 +7177,33 @@
    ]
   },
   {
-   "id": "2606.31093",
-   "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+   "id": "2612.46914",
+   "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
    "authors": [
-    "Bin Xiao",
-    "Jingfu Dong",
-    "Changran Wang",
-    "Yitian Chen",
-    "Xiaoyu Zhao",
-    "Yuqi Peng",
-    "Jianping Lin",
-    "Yuchen Xie"
+    "Aditya Jain",
+    "Anmol Pandey",
+    "Liang Chen"
    ],
-   "abstract": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching modules, and codecs. Existing frameworks remain limited by fixed-stage pipelines and engine-private state-compute coupling, struggling with dynamic orchestration (e.g., inter-stage cycles) while coupling model code to orchestration glue, state movement, and deployment topology. We present Omni-Flow, a decoupled multimodal inference framework separating orchestration, state, and computation into three framework-owned planes. Control Flow orchestrates and routes via a statically declared, dynamically driven workflow graph supporting branching and inter-stage cycles; Data Flow extracts KV caches, intermediate tensors, and weights from engine-private GPU memory for unified management across single-GPU sharing and cross-node heterogeneous resharding; and Compute Flow hierarchically reuses mature LLM engines, consolidates shared codec and diffusion runtimes, and isolates model-specific operators. Model authors provide only a declarative workflow graph, per-role compute hooks, and deployment config; Omni-Flow has onboarded 20 public models with zero core model-specific branches. Evaluation shows cross-process decoupling and global KV management retain 97.3%-99.8% of native SGLang throughput, while cross-node heterogeneous resharding achieves 5.0x-11.4x native bandwidth including packing overhead and up to 1.95x faster TTFT. End-to-end on Qwen3-Omni, Omni-Flow improves closed-loop speech throughput by 22.1% over SGLang-Omni (with equivalent streaming operators), raising uncached image+text throughput by 43.6% and cutting TTFA tail latency by 38.2%; on BAGEL, it lifts concurrent understanding throughput by 14.2% over vLLM-Omni, while same-GPU weight sharing frees 25.4 GiB of GPU memory and cuts long-context TTFT tail latency by 30.8%.",
-   "primary": "cs.DC",
+   "abstract": "Multi-tenant agent memory systems face a security property distinct from cross-tenant leakage: even when access control is enforced and every retrieved fragment carries valid provenance to a real record in a real tenant, the agent's downstream recall of the event described by those fragments may fabricate facts across confidentiality boundaries. We call this fragment-faithful, event-false recall: every output component may be supported by a real retrieved fragment, yet the composed event does not correspond to any single event within one tenant boundary. The problem is compositional: fragment-level authorization and provenance do not imply event-level correctness. We present MnemBound, a controlled boundary-integrity benchmark for multi-tenant agent memory. Across 14,400 responses from two open-weights instruction-tuned models, boundary-preserving retrieval produces 0 of 2,400 boundary-invalid recalls, while cross-boundary retrieval produces 2,378 of 2,400 boundary-invalid recalls (99.1%). This is a failure rate conditional on exposure: it measures what the agent does once evidence from several tenants reaches its context, not how often deployed systems put it there. Neither cautious prompting nor per-tenant block rendering materially reduces the failure. We further show that opaque fragment provenance is insufficient for post-hoc verification: reliable verification requires a trusted signal of whether the supplying fragments share a boundary, which a store can provide without revealing tenant identity.",
+   "primary": "cs.CR",
    "categories": [
-    "cs.DC"
+    "cs.CR",
+    "cs.AI"
    ],
-   "published": "2026-06-30T03:29:21Z",
-   "updated": "2026-12-27T05:48:04Z",
-   "comment": "26 pages; Code is available at https://github.com/meituan-longcat/omni-flow",
-   "code_url": "https://github.com/meituan-longcat/omni-flow",
+   "published": "2026-12-29T16:43:44Z",
+   "updated": "2026-12-29T16:43:44Z",
+   "comment": "16 pages, 6 figures, 6 tables. Accepted at the 42nd Annual Computer Security Applications Conference (ACSAC 2026). Code and data: https://github.com/adi271213/mnembound and https://doi.org/10.5281/zenodo.23617448",
+   "code_url": "https://github.com/adi271213/mnembound",
    "listed": "2026-12-30",
    "listed_by": "hf",
    "tags": [
-    "multimodal",
-    "efficiency",
-    "LLM",
-    "diffusion"
+    "benchmark"
    ],
-   "ax_votes": 6,
-   "ax_visits": 81,
-   "heat": 14.1,
+   "ax_votes": 0,
+   "ax_visits": 2,
+   "heat": 1.2,
    "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/meituan.com.png",
-     "name": "Meituan",
-     "ror": "0272kpg92"
-    },
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    }
-   ],
-   "thumb": "data/thumbs/2606.31093.jpg",
-   "thumb_w": 640,
-   "thumb_h": 209,
-   "thumb_kind": "figure",
-   "thumb_src": "https://arxiv.org/html/2606.31093v3/fig_models_arch.svg",
-   "summary": {
-    "zh": "Omni-Flow 将复合多模态模型的推理拆为编排、状态、计算三个平面，支持分支与跨阶段循环；跨节点异构重分片带宽达原生 5.0x-11.4x，Qwen3-Omni 闭环语音吞吐较 SGLang-Omni 提升 22.1%。",
-    "en": "Omni-Flow decouples orchestration, state, and computation into three planes for compound multimodal models, achieving 5.0x-11.4x resharding bandwidth and 22.1% higher closed-loop speech throughput than SGLang-Omni on Qwen3-Omni."
-   },
-   "summary_source": "deepseek-flash"
+   "hf_upvotes": 1
   }
  ]
 }

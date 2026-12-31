@@ -1296,6 +1296,56 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.22941",
+   "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+   "authors": [
+    "Manyuan Zhang",
+    "Pingrui Zhang",
+    "Jinjia Lin",
+    "Guanglu Wan",
+    "Jie Hu"
+   ],
+   "abstract": "Frontier models such as GPT-6 Astra show that vision-language models (VLMs) can control robots natively as robot-use agents (RUAs), directly outputting end-effector pose targets in native token space without external harnesses or continuous action heads. Yet existing open-weight RUAs apply RL directly to base VLMs without embodied pre-training or multi-task SFT, limiting generalization while requiring slow, multi-second chain-of-thought (CoT) reasoning at every step. We present SPAR (Scaling Pre-training for native Agentic Robot-use), a full-pipeline training paradigm and real-time inference system spanning Continual Pre-Training (CPT), Multi-Task Multimodal Co-SFT, Multi-Turn Agentic RL, and Sub-100 ms Edge Deployment. Our closed-loop physical data engine converts ~500K real-robot trajectories across 7 hardware platforms (~16B unique robot tokens) and 7 simulation suites into replay-verified multi-turn action dialogues. Starting from Qwen3.5-9B, we train SPAR via two-stage embodied CPT (~45B joint tokens), 278K-context Co-SFT, and KL-regularized multi-turn RL with Frontier-Discounted Policy Optimization (FDPO). Despite 3x fewer parameters than PEAR-27B, SPAR-9B reaches 99.55% (zero-CoT Fast) and 99.15% (Think) on LIBERO, 89.71% on LIBERO-Plus, 80.25% on OOD LIBERO-Pro (+27.0 pp over pi_0.5), and 12.27% overall on full dual-arm RoboDojo with non-zero success on 24/54 tasks (2.95x PEAR-27B), while improving 16-benchmark VLM accuracy by +5.09 pp over Base. Scaling to Qwen3.8-27B lifts full RoboDojo to 16.20% overall with non-zero success on 26/54 tasks and VLM accuracy to 76.85% (+6.18 pp over Base). Full-lifecycle training internalizes 3D spatial control from System 2 into System 1: zero-CoT outperforms Think mode on LIBERO and LIBERO-Pro, and runs at 92.0 ms/step (>10 Hz, 12.3x speedup) on one consumer RTX 5090D GPU.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-14T18:58:03Z",
+   "updated": "2026-12-14T18:58:03Z",
+   "comment": "38 pages, 18 figures, 12 tables. Code, checkpoints, datasets, and project page: https://github.com/manyuan97/spar",
+   "code_url": "https://github.com/manyuan97/spar",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "VLM",
+    "RL",
+    "pretraining"
+   ],
+   "ax_votes": 7,
+   "ax_visits": 364,
+   "heat": 44.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/meituan.com.png",
+     "name": "Meituan",
+     "ror": "0272kpg92"
+    }
+   ],
+   "thumb": "data/thumbs/2612.22941.jpg",
+   "thumb_w": 640,
+   "thumb_h": 340,
+   "summary": {
+    "en": "SPAR trains robot-use VLMs via embodied CPT, Co-SFT, and multi-turn RL; its 9B model hits 99.55% LIBERO zero-CoT at 92.0 ms/step on one RTX 5090D.",
+    "zh": "SPAR 整套流程含具身持续预训练、多任务 Co-SFT 与多轮智能体 RL；9B 模型 LIBERO 达 99.55%（零 CoT），单卡 RTX 5090D 达 92.0 ms/步。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.21946",
    "title": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks",
    "authors": [
@@ -1401,56 +1451,6 @@
     "zh": "DescripTok 用可学习的文本瓶颈（token describer 与 token encoder）把每个视觉 token 表示成自由形式的自然语言描述，在 Qwen2.5-VL-7B 与 InternVL3.5-8B 上保持下游性能的同时实现细粒度检查与开放词汇操控。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.22941",
-   "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
-   "authors": [
-    "Manyuan Zhang",
-    "Pingrui Zhang",
-    "Jinjia Lin",
-    "Guanglu Wan",
-    "Jie Hu"
-   ],
-   "abstract": "Frontier models such as GPT-6 Astra show that vision-language models (VLMs) can control robots natively as robot-use agents (RUAs), directly outputting end-effector pose targets in native token space without external harnesses or continuous action heads. Yet existing open-weight RUAs apply RL directly to base VLMs without embodied pre-training or multi-task SFT, limiting generalization while requiring slow, multi-second chain-of-thought (CoT) reasoning at every step. We present SPAR (Scaling Pre-training for native Agentic Robot-use), a full-pipeline training paradigm and real-time inference system spanning Continual Pre-Training (CPT), Multi-Task Multimodal Co-SFT, Multi-Turn Agentic RL, and Sub-100 ms Edge Deployment. Our closed-loop physical data engine converts ~500K real-robot trajectories across 7 hardware platforms (~16B unique robot tokens) and 7 simulation suites into replay-verified multi-turn action dialogues. Starting from Qwen3.5-9B, we train SPAR via two-stage embodied CPT (~45B joint tokens), 278K-context Co-SFT, and KL-regularized multi-turn RL with Frontier-Discounted Policy Optimization (FDPO). Despite 3x fewer parameters than PEAR-27B, SPAR-9B reaches 99.55% (zero-CoT Fast) and 99.15% (Think) on LIBERO, 89.71% on LIBERO-Plus, 80.25% on OOD LIBERO-Pro (+27.0 pp over pi_0.5), and 12.27% overall on full dual-arm RoboDojo with non-zero success on 24/54 tasks (2.95x PEAR-27B), while improving 16-benchmark VLM accuracy by +5.09 pp over Base. Scaling to Qwen3.8-27B lifts full RoboDojo to 16.20% overall with non-zero success on 26/54 tasks and VLM accuracy to 76.85% (+6.18 pp over Base). Full-lifecycle training internalizes 3D spatial control from System 2 into System 1: zero-CoT outperforms Think mode on LIBERO and LIBERO-Pro, and runs at 92.0 ms/step (>10 Hz, 12.3x speedup) on one consumer RTX 5090D GPU.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-14T18:58:03Z",
-   "updated": "2026-12-14T18:58:03Z",
-   "comment": "38 pages, 18 figures, 12 tables. Code, checkpoints, datasets, and project page: https://github.com/manyuan97/spar",
-   "code_url": "https://github.com/manyuan97/spar",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "robotics",
-    "VLM",
-    "RL",
-    "pretraining"
-   ],
-   "ax_votes": 7,
-   "ax_visits": 364,
-   "heat": 44.4,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/meituan.com.png",
-     "name": "Meituan",
-     "ror": "0272kpg92"
-    }
-   ],
-   "thumb": "data/thumbs/2612.22941.jpg",
-   "thumb_w": 640,
-   "thumb_h": 340,
-   "summary": {
-    "en": "SPAR trains robot-use VLMs via embodied CPT, Co-SFT, and multi-turn RL; its 9B model hits 99.55% LIBERO zero-CoT at 92.0 ms/step on one RTX 5090D.",
-    "zh": "SPAR 整套流程含具身持续预训练、多任务 Co-SFT 与多轮智能体 RL；9B 模型 LIBERO 达 99.55%（零 CoT），单卡 RTX 5090D 达 92.0 ms/步。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
   },
   {
    "id": "2612.22925",
