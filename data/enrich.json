@@ -40197,5 +40197,157 @@
   "thumb_kind": "figure",
   "thumb_v": 1,
   "thumb_src": "https://arxiv.org/html/2612.40603v1/teaser_shadow.png"
+ },
+ "2611.02440": {
+  "orgs": [
+   "ShanghaiTech University",
+   "ByteDance",
+   "Shanghai AI Lab"
+  ],
+  "affils": [
+   "Harvesting SWE Benchmarks from Wild Vibe Coding\nSessions\nAo Lu1,2∗, Yuanhao Zeng1,2∗, Shaocheng Lan1,2∗, Sijie Xu1, Jiacheng Bao3,\nKuang Yan2, Heng Lin2, Kan Ren1†\n1ShanghaiTech University\n2ByteDance, China\n3Shanghai AI Laboratory\n∗Equal Contribution, †Corresponding Author"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2611.02440.jpg",
+  "w": 640,
+  "h": 222,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2611.02440v2/intent-session-episode.svg"
+ },
+ "2612.48999": {
+  "orgs": [
+   "Samsung AI Center"
+  ],
+  "affils": [
+   "Samsung AI Center, Cambridge, UK",
+   "Correspondence: mil.williams@samsung.com"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.48999.jpg",
+  "w": 640,
+  "h": 212,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.47699": {
+  "orgs": [
+   "Tencent",
+   "Independent Researcher"
+  ],
+  "affils": [
+   "Data Foundations of MLLMs\nThe Data Foundations of Multimodal Intelligence: Part 2\nConstructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training\nDi Yin1,*, Junru Lu1,*, Xinyi Dai1,*, Lingfeng Qiao1,*\nYunjia Xi1, Qinglong Zhang1, Yun Liu1, Haoyu Cao1, Zhijun Chen2\n1Tencent\n2Independent Researcher\nA transcript records what was said but may not identify the speaker. A robot action can be ambiguous without its\ncoordinate frame. This survey compares speech, audio-visual and embodied data for pretraining and mid-training\nby asking what each sample retains, what the model predicts and how the target can be checked. Fifteen overview\ntables list 287 resource entries, counting a resource once in each category where it appears. A caption may identify\na sound without locating its source. A simulator can check a spatial answer against saved state without showing\nthat a physical robot can execute the action. The comparison traces which recordings and annotations pass between\ndatasets: new labels do not remove overlap with a test recording, and common tools do not imply shared audio.\nThese distinctions guide the choice of evaluation splits, the interpretation of redistribution terms and comparisons\nof training exposure across recordings and trajectories.\nFigure 1. Overview of Part 2: three data families, the common construction framework, evolution axes, and open problems\n*Di Yin, Junru Lu, Xinyi Dai, and Lingfeng Qiao contributed equally and share first authorship.\n1\narXiv:2612.47699v1  [cs.CV]  30 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.47699.jpg",
+  "w": 486,
+  "h": 440,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.49085": {
+  "orgs": [
+   "Tsinghua University",
+   "Microsoft Research"
+  ],
+  "affils": [
+   "December 2026\nA Unified 3D Generation Model for the Agent Era\nJianfeng Xiang1,2,∗\nSicheng Xu2\nRuicheng Wang3,2,∗\nZelong Lv3,2,∗\nYue Dong2\nJiaolong Yang2\n1Tsinghua University\n2Microsoft Research\n3USTC\nhttps://microsoft.github.io/TRELLIS.3\nIn the agent era, 3D creation is increasingly shifting from single-pass synthesis toward closed-loop\nworkflows that flexibly compose generation, inspection, and modification. Existing 3D generative\nsystems, however, typically rely on specialized models trained for individual stages of a predefined\nworkflow. We introduce Trellis.3, a unified 3D generative foundation model that decouples\nmodel training from workflow design. We formulate diverse 3D operations as conditional geometry\ngeneration within a designated spatial domain, guided by semantic references, 3D spatial cues,\nand clean geometric context. By varying the domain, resolution, and conditions, an agent can\nuse the same model to generate coarse shapes, refine surface details, complete missing regions,\nedit local geometry, extend scenes, or synthesize individual parts from references. To realize this\nformulation, we develop a VAE-free, local–global 3D Diffusion Transformer that performs flow\nmatching directly on an explicit surface-displacement field, supporting open and non-manifold\ntopologies while preserving untouched regions without re-encoding drift. Despite being designed to\nsupport a wide range of 3D operations, Trellis.3 achieves state-of-the-art image-to-3D generation\nquality. Beyond standalone generation, agents can compose its capabilities at inference time,\nindependently or in collaboration with human creators, to enable diverse workflows, including ultra-\nhigh-resolution asset generation, large-scale scene generation, reference-guided part decomposition,\nmulti-turn editing, and generative 3D reconstruction. By unifying diverse geometric operations\nwithin a single model, Trellis.3 opens new possibilities for flexible, agent-driven 3D content\ncreation.\n1\nIntroduction\nRecent 3D generative foundation models [7, 22, 38–40, 78, 79, 93, 95] have made remarkable\nprogress in synthesizing 3D assets from text or image prompts. Yet 3D creation is rarely a one-shot\nprocess. A sculptor starts from a rough block-out, inspects the emerging form from different\nviewpoints, and progressively adds components, corrects proportions, and carves fine surface\ndetails. Multimodal agents can follow a similar generate–inspect–modify process. When a local\nflaw or new design intent arises, an agent powered by a frontier MLLM [2, 31, 54] should be able\nto inspect intermediate geometry and make targeted edits, with or without a human in the loop.\nInstead of regenerating the entire shape, the agent can refine a surface, replace a component, or\nextend the shape while keeping the rest intact. Supporting such workflows calls for 3D generative\nmodels whose capabilities can be flexibly composed across tasks, regions, and scales.\nExisting 3D generative systems, however, are typically built around predefined workflows, with\nindividual models trained for specialized roles. For instance, Trellis [78] and Trellis.2 [79]\ntrain one network to predict coarse voxel occupancy and another to synthesize fine-grained\n∗Work done during internship at Microsoft Research.\narXiv:2612.49085v1  [cs.CV]  30 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.49085.jpg",
+  "w": 600,
+  "h": 440,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.49085v1/teaser.png"
+ },
+ "2612.47526": {
+  "orgs": [
+   "Max Planck Institute for Intelligent Systems",
+   "ELLIS Institute Tübingen",
+   "Tübingen AI Center",
+   "TU Munich",
+   "Independent Researcher"
+  ],
+  "affils": [
+   "TraceVista: Understanding Agent Trajectories through\nHierarchical Cognitive Compression\nWanqi Yang1,2,3\nXia Chen4\nMei Xie5\nYutao Bai5\nQilong Huang5\nJunqi Chen5\nAndré Borrmann4\nShiwei Liu1,2,3\n1Max Planck Institute for Intelligent Systems\n2ELLIS Institute Tübingen\n3Tübingen AI Center\n4Georg Nemetschek Institute, Technische Universität München\n5Independent Researcher\nAs language agents take on increasingly complex tasks, human work shifts from execution to under-\nstanding, reviewing, and guiding how agents carry them out. Yet linear logs of reasoning, tool calls, and\noutputs make it difficult to reconstruct how agents reached their decisions. Under delivery pressure,\ngaps in understanding can accumulate as cognitive debt. We therefore introduce hierarchical cognitive\ncompression, a method that reduces the amount of information presented at a given level of inspection\nwhile preserving access to the original evidence. The method organizes lengthy execution records into\ninterconnected conceptual representations that users can progressively expand. We implement this\nmethod in TraceVista, an interactive visualization system that supports hierarchical exploration\nand evidence-grounded dialogue. It organizes heterogeneous logs into interconnected hierarchical sum-\nmaries linked to the original records. Users can explore four levels of granularity through a zoomable\nvisualization, switching between execution-order and version-tree views. They can also ask a large\nlanguage model about any node or the entire trajectory and follow citations back to the original evidence.\nTraceVista helps users decide whether to trust an agent run and which steps to check without reading\nthe whole log. Hierarchical cognitive compression thus offers a practical way to support human oversight\nas agent trajectories grow longer.\nCode: GitHub\nDemo: TraceVista\n1. Introduction\nAdvances in large language models and agent harnesses have improved agents’ performance on long-horizon\ntasks (Yao et al., 2022; Chen et al., 2026). Guided by a goal, an agent can continually explore different approaches\nand revise its implementation in response to feedback (Yang et al., 2024).\nThis process can continue for\ndays (Young, 2025) and include abandoning candidates, returning to earlier versions, and resuming exploration\nfrom there.\nUnderstanding these long-horizon runs, however, places growing demands on humans’ limited time and attention.\nAlthough users typically receive a summary of the run, understanding how the final deliverable emerged\nrequires examining design choices, failed attempts, and supporting evidence scattered across a lengthy execution\ntrajectory (Wang et al., 2026; Desmond et al., 2025). Under pressure to deliver, users often have little time to\nreconstruct these connections from the original records.\nThis gap makes it difficult for users to judge whether an agent’s work reflects their intent. Training can align a model\nwith general human preferences, but a long-running agent still makes many decisions that its user never specified,\nsuch as which approach to pursue, which feedback to act on, and when a result is good enough. Users therefore\nneed to check how the agent produced a result, even when the result looks correct (Terry et al., 2023). Summaries\nlower the reading cost, but users who cannot check a summary against the original records have little basis for\ndeciding whether to accept or dismiss it (Lee & See, 2004). The challenge, then, is to reduce the effort required to\nunderstand an agent’s work while preserving access to the evidence behind its decisions (Vasconcelos et al., 2023).\n1\narXiv:2612.47526v1  [cs.AI]  30 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.47526.jpg",
+  "w": 640,
+  "h": 239,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.47526v1/figure1.svg"
+ },
+ "2612.49053": {
+  "orgs": [
+   "Independent Researcher",
+   "Universiti Malaya"
+  ],
+  "affils": [
+   "Independent Researcher",
+   "Universiti MalayaProject page: https://kamwoh.github.io/gir"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.49053.jpg",
+  "w": 640,
+  "h": 234,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.48653": {
+  "orgs": [
+   "in Robotics and Computer Vision",
+   "Nanjing University"
+  ],
+  "affils": [
+   "Applications and Extensions of Heuristic Learning\nJoint Optimization and Incremental Module Replacement\nin Robotics and Computer Vision\nJiachen Zeng\nXiaoxiao Long*\nNanjing University\nProject page github.com/giogio444/heuristic-learning"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.48653.jpg",
+  "w": 560,
+  "h": 440,
+  "thumb_kind": "page",
+  "thumb_v": 1
+ },
+ "2612.46057": {
+  "orgs": [
+   "gy1USTC 2SenseTime Research 3NTU"
+  ],
+  "affils": [
+   "gy1USTC 2SenseTime Research 3NTU"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.46057.jpg",
+  "w": 640,
+  "h": 324,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.46057v1/teaser.png"
+ },
+ "2612.40699": {
+  "orgs": [
+   "Litchi AI Team",
+   "Tsinghua University"
+  ],
+  "affils": [
+   "TECHNICAL REPORT ∙December 2026 ∙Version 2\nLitchiCore: ATask‐OrientedPhysicsEngine\nforReal‐to‐Sim‐to‐RealRobotLearning\nLitchi AI Team\n∙\nTsinghua University\n“All models are wrong, but some are useful.”\n— George E. P. Box\nJiankun Zhong, Kexu Li, Tianyu Xin, Wanqi Zhong, Jiakang Jin, Fanghao Li, Chuyang Ye, Zhuoran Li, Chenfeng Fu, Haoxi Ran, Haozhe Lou, Jun‐Hai Yong, Bin Wang, Yiming Li\nlitchibot.com/core\ngithub.com/Litchi‐AI/LitchiCore"
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.40699.jpg",
+  "w": 640,
+  "h": 284,
+  "thumb_kind": "figure",
+  "thumb_v": 1
  }
 }

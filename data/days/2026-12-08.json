@@ -1782,57 +1782,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.11116",
-   "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
-   "authors": [
-    "Yoonsik Park",
-    "Doohyuk Jang",
-    "Hyun Ryu",
-    "Eunho Yang",
-    "Joonhyung Park"
-   ],
-   "abstract": "GUI agents complete tasks by grounding each instruction to a click. Each click sets up the screen for the next step, so one wrong click can derail the whole task. An agent must therefore know not only where to click but also when not to click. However, existing grounding benchmarks focus on target localization and test refusal only when the target is missing, not when it is visible but blocked by a dialog or disabled. We introduce ClickWise, a benchmark of 3,473 instruction-screenshot pairs from 97 real applications, to evaluate grounding on actionability: a model should click a target if it is visible, reachable, and enabled in the current UI state, and refuse otherwise. Beyond refusal, ClickWise tests whether the model can recover actionability, for example by closing the dialog. Among 15 models, the GUI-specialized ones refuse up to 42% of Missing instructions but at most 2% of Blocked or Disabled ones. Yet the same models reject many of their own clicks on these targets when asked to judge them. Training-free Ground-then-Judge exploits this grounding-judgment gap, raising the average of click accuracy and mean refusal rate from 56.1 to 75.7 across all 15 models. These findings highlight the need to evaluate actionability in GUI grounding and show that models' own judgments can improve decisions to click or refuse. The benchmark and code are available at https://yoonsik-park.github.io/clickwise.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "published": "2026-12-07T13:54:56Z",
-   "updated": "2026-12-08T16:30:23Z",
-   "comment": "v2: released the benchmark and code; updated results to align with the public version. Project page: https://yoonsik-park.github.io/clickwise",
-   "listed": "2026-12-08",
-   "listed_by": "arxiv",
-   "tags": [
-    "agents",
-    "benchmark",
-    "multimodal"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 132,
-   "heat": 52.2,
-   "sections": [],
-   "hf_upvotes": 37,
-   "orgs": [
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    },
-    {
-     "name": "Kyung Hee University",
-     "ror": "01zqcg218"
-    }
-   ],
-   "thumb": "data/thumbs/2612.11116.jpg",
-   "thumb_w": 640,
-   "thumb_h": 226,
-   "summary": {
-    "en": "ClickWise benchmarks GUI grounding actionability with 3,473 instruction-screenshot pairs from 97 apps; GUI-specialized models refuse at most 2% of Blocked/Disabled cases, while training-free Ground-then-Judge raises the mean of click accuracy and refusal rate from 56.1 to 75.7 across 15 models.",
-    "zh": "ClickWise 构建了含 3473 个指令-截图对、覆盖 97 个真实应用的 benchmark，评测 GUI grounding 的可操作性——目标可见可达且启用时才点击，否则拒绝；15 个模型中 GUI 专用模型对 Blocked/Disabled 指令拒绝率不超过 2%，而无需训练的 Ground-then-Judge 利用 grounding 与判断的差距，把点击准确率与平均拒绝率的均值从 56.1 提升到 75.7。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.09588",
    "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
    "authors": [
@@ -1899,6 +1848,57 @@
    "summary": {
     "en": "MFlashKV co-designs model and storage for sparse attention: a trained 2-layer lookahead produces KV selections, indices stay in HBM and misses are fetched as 4 KiB SSD reads with GPU-driven async transport. On MiniMax-M4 it reaches HBM-level throughput, 1.5-1.8x Janus throughput and 48-52% lower latency.",
     "zh": "MFlashKV 通过模型-存储协同设计，用两层前瞻训练直接产出 KV 选择结果，并将 KV 索引常驻 HBM、缺失块按 4 KiB 从 SSD 读取，配合共享缓存规划与 GPU 驱动的异步传输；在 3T 参数级 MiniMax-M4 上精度不变、达到 HBM 级吞吐，相比 Janus 输出吞吐提升 1.5–1.8 倍，每 token 延迟降低 48–52%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.11116",
+   "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
+   "authors": [
+    "Yoonsik Park",
+    "Doohyuk Jang",
+    "Hyun Ryu",
+    "Eunho Yang",
+    "Joonhyung Park"
+   ],
+   "abstract": "GUI agents complete tasks by grounding each instruction to a click. Each click sets up the screen for the next step, so one wrong click can derail the whole task. An agent must therefore know not only where to click but also when not to click. However, existing grounding benchmarks focus on target localization and test refusal only when the target is missing, not when it is visible but blocked by a dialog or disabled. We introduce ClickWise, a benchmark of 3,473 instruction-screenshot pairs from 97 real applications, to evaluate grounding on actionability: a model should click a target if it is visible, reachable, and enabled in the current UI state, and refuse otherwise. Beyond refusal, ClickWise tests whether the model can recover actionability, for example by closing the dialog. Among 15 models, the GUI-specialized ones refuse up to 42% of Missing instructions but at most 2% of Blocked or Disabled ones. Yet the same models reject many of their own clicks on these targets when asked to judge them. Training-free Ground-then-Judge exploits this grounding-judgment gap, raising the average of click accuracy and mean refusal rate from 56.1 to 75.7 across all 15 models. These findings highlight the need to evaluate actionability in GUI grounding and show that models' own judgments can improve decisions to click or refuse. The benchmark and code are available at https://yoonsik-park.github.io/clickwise.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "published": "2026-12-07T13:54:56Z",
+   "updated": "2026-12-08T16:30:23Z",
+   "comment": "v2: released the benchmark and code; updated results to align with the public version. Project page: https://yoonsik-park.github.io/clickwise",
+   "listed": "2026-12-08",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "benchmark",
+    "multimodal"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 132,
+   "heat": 52.2,
+   "sections": [],
+   "hf_upvotes": 37,
+   "orgs": [
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    },
+    {
+     "name": "Kyung Hee University",
+     "ror": "01zqcg218"
+    }
+   ],
+   "thumb": "data/thumbs/2612.11116.jpg",
+   "thumb_w": 640,
+   "thumb_h": 226,
+   "summary": {
+    "en": "ClickWise benchmarks GUI grounding actionability with 3,473 instruction-screenshot pairs from 97 apps; GUI-specialized models refuse at most 2% of Blocked/Disabled cases, while training-free Ground-then-Judge raises the mean of click accuracy and refusal rate from 56.1 to 75.7 across 15 models.",
+    "zh": "ClickWise 构建了含 3473 个指令-截图对、覆盖 97 个真实应用的 benchmark，评测 GUI grounding 的可操作性——目标可见可达且启用时才点击，否则拒绝；15 个模型中 GUI 专用模型对 Blocked/Disabled 指令拒绝率不超过 2%，而无需训练的 Ground-then-Judge 利用 grounding 与判断的差距，把点击准确率与平均拒绝率的均值从 56.1 提升到 75.7。"
    },
    "summary_source": "deepseek-flash"
   },
