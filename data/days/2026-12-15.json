@@ -42,7 +42,7 @@
    ],
    "ax_votes": 49,
    "ax_visits": 1408,
-   "heat": 492.8,
+   "heat": 493.8,
    "sections": [],
    "orgs": [
     {
@@ -84,7 +84,7 @@
     "zh": "360°-JEPA 让预训练视觉编码器仅凭潜在预测适配全景：沿对齐物理射线预测动量教师表征，单次遍历 85k 全景仅耗 1.5 GPU 小时，在 DINOv3-L 上深度精度提升超 10 点，并在六种容量上把旋转 mIoU 提至 54.49。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 303
+   "hf_upvotes": 304
   },
   {
    "id": "2612.19381",
@@ -550,6 +550,82 @@
    "hf_upvotes": 65
   },
   {
+   "id": "2612.20551",
+   "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
+   "authors": [
+    "Yanfei Zhang",
+    "Xu Lin",
+    "Gengsheng Li",
+    "Guanting Dong",
+    "Size Wu",
+    "Chengpeng Li",
+    "Xiaohui Wu",
+    "Shuwei Sun",
+    "Jiayi Zhang"
+   ],
+   "abstract": "Sustained LLM self-evolution depends on continually generating training data suited to the model's current state rather than relying on static corpora or manually escalating surface complexity. We introduce SENS (Self-Evolution via Needs-Driven Synthesis), which uses a model's post-RL copy to expose capability gaps via token-level KL divergence, synthesizes targeted problems within a fixed pipeline, and iterates self-evolution via on-policy distillation (OPD) and reinforcement learning (RL). Starting from a base model forked into student and teacher copies, SENS performs one cold-start RL update on 1,024 external math problems and then operates entirely without external problem banks under a fixed finite-integer interpreter. Each round trains a synthesizer to amplify teacher-student conditional divergence, transfers preferences via OPD, re-selects RL problems by combining divergence with verifiable accuracy advantage, and runs GRPO from a student copy to form the next teacher. Over nine self-generated rounds on Qwen3-4B, SENS raises the six-benchmark math average by 24.28 percentage points above the cold-start teacher to 68.05% (AIME2024: 28.96% to 60.42%), transferring across mathematical structures to geometry and continuous math (45.33% of AIME net gain) and zero-shot to coding. Mechanistic analysis explains why this loop works: same-architecture teachers allow small-budget synthetic OPD to reliably absorb policy preferences, outcome-advantage re-selection isolates residual gaps even when average token distributions are close, and each RL round introduces new update directions rather than repeating prior extrapolation.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-13T08:53:58Z",
+   "updated": "2026-12-13T08:53:58Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "RL",
+    "reasoning",
+    "math"
+   ],
+   "hf_upvotes": 29,
+   "ax_votes": 19,
+   "ax_visits": 310,
+   "heat": 79.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Independent Researcher"
+    },
+    {
+     "name": "International Digital Economy Academy (IDEA)"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Renmin University of China",
+     "ror": "041pakw92"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Jimei University",
+     "ror": "03hknyb50"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20551.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "SENS uses token-level KL divergence from a post-RL copy to expose capability gaps, synthesizes targeted problems, and iterates via OPD and GRPO; on Qwen3-4B, nine rounds raise the six-benchmark math average to 68.05%, up 24.28 points.",
+    "zh": "SENS 用 post-RL 模型副本的 token 级 KL 散度暴露能力缺口，在固定流程内合成定向题目，结合 OPD 与 GRPO 迭代自演化；Qwen3-4B 九轮后六项数学基准平均提升 24.28 个百分点至 68.05%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.21487",
    "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
    "authors": [
@@ -624,82 +700,6 @@
    "summary": {
     "en": "Failure Logit Extrapolation (FLEx), a training-free contrastive decoding method, extrapolates token-logit differences between independent and sequential sampling, raising solve@8 by 3.3pp over independent and 11.5pp over sequential sampling across eight models and six benchmarks.",
     "zh": "Failure Logit Extrapolation (FLEx) 是一种无需训练的训练时对比解码算法，通过外推独立采样与顺序采样在 token 级 logits 上的差异，在六个数学、代码和指令遵循基准、4B–235B 的八个模型上，平均将 solve@8 较独立采样提升 3.3pp、较顺序采样提升 11.5pp，并把唯一答案比例提高 5.9pp。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.20551",
-   "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
-   "authors": [
-    "Yanfei Zhang",
-    "Xu Lin",
-    "Gengsheng Li",
-    "Guanting Dong",
-    "Size Wu",
-    "Chengpeng Li",
-    "Xiaohui Wu",
-    "Shuwei Sun",
-    "Jiayi Zhang"
-   ],
-   "abstract": "Sustained LLM self-evolution depends on continually generating training data suited to the model's current state rather than relying on static corpora or manually escalating surface complexity. We introduce SENS (Self-Evolution via Needs-Driven Synthesis), which uses a model's post-RL copy to expose capability gaps via token-level KL divergence, synthesizes targeted problems within a fixed pipeline, and iterates self-evolution via on-policy distillation (OPD) and reinforcement learning (RL). Starting from a base model forked into student and teacher copies, SENS performs one cold-start RL update on 1,024 external math problems and then operates entirely without external problem banks under a fixed finite-integer interpreter. Each round trains a synthesizer to amplify teacher-student conditional divergence, transfers preferences via OPD, re-selects RL problems by combining divergence with verifiable accuracy advantage, and runs GRPO from a student copy to form the next teacher. Over nine self-generated rounds on Qwen3-4B, SENS raises the six-benchmark math average by 24.28 percentage points above the cold-start teacher to 68.05% (AIME2024: 28.96% to 60.42%), transferring across mathematical structures to geometry and continuous math (45.33% of AIME net gain) and zero-shot to coding. Mechanistic analysis explains why this loop works: same-architecture teachers allow small-budget synthetic OPD to reliably absorb policy preferences, outcome-advantage re-selection isolates residual gaps even when average token distributions are close, and each RL round introduces new update directions rather than repeating prior extrapolation.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-13T08:53:58Z",
-   "updated": "2026-12-13T08:53:58Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "RL",
-    "reasoning",
-    "math"
-   ],
-   "hf_upvotes": 29,
-   "ax_votes": 19,
-   "ax_visits": 310,
-   "heat": 79.0,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Independent Researcher"
-    },
-    {
-     "name": "International Digital Economy Academy (IDEA)"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "Renmin University of China",
-     "ror": "041pakw92"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Jimei University",
-     "ror": "03hknyb50"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    }
-   ],
-   "thumb": "data/thumbs/2612.20551.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "SENS uses token-level KL divergence from a post-RL copy to expose capability gaps, synthesizes targeted problems, and iterates via OPD and GRPO; on Qwen3-4B, nine rounds raise the six-benchmark math average to 68.05%, up 24.28 points.",
-    "zh": "SENS 用 post-RL 模型副本的 token 级 KL 散度暴露能力缺口，在固定流程内合成定向题目，结合 OPD 与 GRPO 迭代自演化；Qwen3-4B 九轮后六项数学基准平均提升 24.28 个百分点至 68.05%。"
    },
    "summary_source": "deepseek-flash"
   },
