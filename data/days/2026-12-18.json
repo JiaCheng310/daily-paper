@@ -316,6 +316,67 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.29160",
+   "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+   "authors": [
+    "Zhixuan Liu",
+    "Ziyue Xu",
+    "Yixing Zhang",
+    "Zhuoyu Wu",
+    "Yufan Deng",
+    "Ruiyang Si",
+    "Kewei Zhang",
+    "Zhen Dong",
+    "Yuqi Su",
+    "Daquan Zhou"
+   ],
+   "abstract": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1$\\times$ and 16$\\times$ larger than prior local systems, respectively. It achieves up to 15$\\times$ faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3$\\times$. These results show that large-scale personal AI can run locally while users retain control of their data.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-17T17:08:15Z",
+   "updated": "2026-12-17T17:08:15Z",
+   "comment": "",
+   "listed": "2026-12-18",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "agents",
+    "retrieval"
+   ],
+   "hf_upvotes": 78,
+   "ax_votes": 8,
+   "ax_visits": 131,
+   "heat": 99.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/pku.edu.cn.png",
+     "name": "Peking University",
+     "ror": "02v51f717"
+    },
+    {
+     "logo": "data/logos/monash.edu.png",
+     "name": "Monash University",
+     "ror": "02bfwt286"
+    },
+    {
+     "name": "UC Santa Barbara",
+     "ror": "02t274463"
+    }
+   ],
+   "thumb": "data/thumbs/2612.29160.jpg",
+   "thumb_w": 640,
+   "thumb_h": 226,
+   "summary": {
+    "en": "ESPA combines hierarchical expert caching (LUMI), incremental context reuse, and FusedSearch to run 1.6T-parameter models on a 24 GB laptop and 748B models on 12 GB phones, decoding up to 15x faster than oMLX.",
+    "zh": "ESPA 通过 LUMI 分层专家缓存、Log-Structured Context 增量复用与 FusedSearch 合并检索，在 24 GB GPU 笔记本上运行 1.6T 参数模型、12 GB 手机上运行 748B 模型，解码较 oMLX 快 15 倍，首 token 延迟从 3 s 降至 0.1 s 以下。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.29132",
    "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
    "authors": [
@@ -397,67 +458,6 @@
    "summary": {
     "en": "Recurva is an algorithm-independent nested-loops infrastructure that separates visible feedback from sealed held-out evaluation to audit recursive self-improvement; its Harness^2 layer raises CyberGym reproduction rate from 28.47% to 42.87% but adds no significant gain on Harvey LAB.",
     "zh": "Recurva 提出一种与算法无关的嵌套循环协议，将各层自改进循环与外层机制优化解耦，并通过 X/Y 反馈隔离、跨层嵌套与资源核算支持 RSI 设计审计；其 Harness^2 使 CyberGym 复现率从 28.47% 升至 42.87%，而 Harvey LAB 无显著提升。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.29160",
-   "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
-   "authors": [
-    "Zhixuan Liu",
-    "Ziyue Xu",
-    "Yixing Zhang",
-    "Zhuoyu Wu",
-    "Yufan Deng",
-    "Ruiyang Si",
-    "Kewei Zhang",
-    "Zhen Dong",
-    "Yuqi Su",
-    "Daquan Zhou"
-   ],
-   "abstract": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1$\\times$ and 16$\\times$ larger than prior local systems, respectively. It achieves up to 15$\\times$ faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3$\\times$. These results show that large-scale personal AI can run locally while users retain control of their data.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-17T17:08:15Z",
-   "updated": "2026-12-17T17:08:15Z",
-   "comment": "",
-   "listed": "2026-12-18",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "agents",
-    "retrieval"
-   ],
-   "hf_upvotes": 78,
-   "ax_votes": 8,
-   "ax_visits": 131,
-   "heat": 99.1,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/pku.edu.cn.png",
-     "name": "Peking University",
-     "ror": "02v51f717"
-    },
-    {
-     "logo": "data/logos/monash.edu.png",
-     "name": "Monash University",
-     "ror": "02bfwt286"
-    },
-    {
-     "name": "UC Santa Barbara",
-     "ror": "02t274463"
-    }
-   ],
-   "thumb": "data/thumbs/2612.29160.jpg",
-   "thumb_w": 640,
-   "thumb_h": 226,
-   "summary": {
-    "en": "ESPA combines hierarchical expert caching (LUMI), incremental context reuse, and FusedSearch to run 1.6T-parameter models on a 24 GB laptop and 748B models on 12 GB phones, decoding up to 15x faster than oMLX.",
-    "zh": "ESPA 通过 LUMI 分层专家缓存、Log-Structured Context 增量复用与 FusedSearch 合并检索，在 24 GB GPU 笔记本上运行 1.6T 参数模型、12 GB 手机上运行 748B 模型，解码较 oMLX 快 15 倍，首 token 延迟从 3 s 降至 0.1 s 以下。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -3654,6 +3654,41 @@
    "sections": []
   },
   {
+   "id": "2612.28931",
+   "title": "InMem: Your VLM Already Knows What to Remember in Streaming Video",
+   "authors": [
+    "Jingyang Chen",
+    "Chao Huang",
+    "Xianming Hu",
+    "Shaojie Zhang",
+    "Ruoceng Zhang",
+    "Jie Zhang",
+    "Kai Zhang",
+    "Pei Fu",
+    "Jian Luan"
+   ],
+   "abstract": "Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model's forward representations to organize history and backward prediction signals to guide evidence selection. During streaming, InMem detects event transitions in decoder hidden states and groups frames into event blocks with compact low-resolution caches. At query time, integrated gradients estimate each block's contribution to answer predictions and guide selection under a fixed visual token budget. For multiple-choice queries, attribution differences across candidate answers favor blocks that distinguish competing hypotheses. The same model then revisits selected source frames at higher spatial resolution with denser temporal sampling to confirm or revise its preliminary prediction. InMem thus couples compact memory with detailed evidence processing, requiring neither auxiliary representation or retrieval models nor backbone updates. Across three streaming video benchmarks and two backbones, InMem achieves the highest overall accuracy among the evaluated training-free memory baselines on StreamArena historical retrospection and S-EMBER. Ablations support the use of decoder representations and prediction attribution for memory organization and evidence selection.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.CL"
+   ],
+   "published": "2026-12-17T15:31:31Z",
+   "updated": "2026-12-19T06:37:45Z",
+   "comment": "22 pages, 13 figures, 9 tables. Project page: https://inmem.pages.dev",
+   "listed": "2026-12-18",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 39,
+   "heat": 13.9,
+   "sections": [],
+   "hf_upvotes": 8
+  },
+  {
    "id": "2612.29384",
    "title": "Self-Induced Livelock in LLM Agent Harnesses",
    "authors": [
@@ -3829,41 +3864,6 @@
    "ax_visits": 89,
    "heat": 12.9,
    "sections": []
-  },
-  {
-   "id": "2612.28931",
-   "title": "InMem: Your VLM Already Knows What to Remember in Streaming Video",
-   "authors": [
-    "Jingyang Chen",
-    "Chao Huang",
-    "Xianming Hu",
-    "Shaojie Zhang",
-    "Ruoceng Zhang",
-    "Jie Zhang",
-    "Kai Zhang",
-    "Pei Fu",
-    "Jian Luan"
-   ],
-   "abstract": "Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model's forward representations to organize history and backward prediction signals to guide evidence selection. During streaming, InMem detects event transitions in decoder hidden states and groups frames into event blocks with compact low-resolution caches. At query time, integrated gradients estimate each block's contribution to answer predictions and guide selection under a fixed visual token budget. For multiple-choice queries, attribution differences across candidate answers favor blocks that distinguish competing hypotheses. The same model then revisits selected source frames at higher spatial resolution with denser temporal sampling to confirm or revise its preliminary prediction. InMem thus couples compact memory with detailed evidence processing, requiring neither auxiliary representation or retrieval models nor backbone updates. Across three streaming video benchmarks and two backbones, InMem achieves the highest overall accuracy among the evaluated training-free memory baselines on StreamArena historical retrospection and S-EMBER. Ablations support the use of decoder representations and prediction attribution for memory organization and evidence selection.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.CL"
-   ],
-   "published": "2026-12-17T15:31:31Z",
-   "updated": "2026-12-19T06:37:45Z",
-   "comment": "22 pages, 13 figures, 9 tables. Project page: https://inmem.pages.dev",
-   "listed": "2026-12-18",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 39,
-   "heat": 12.9,
-   "sections": [],
-   "hf_upvotes": 7
   },
   {
    "id": "2612.27869",
