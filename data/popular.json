@@ -1,197 +1,11 @@
 {
- "updated_at": "2027-01-01T01:27:05+00:00",
- "newest": "2026-12-31",
+ "updated_at": "2027-01-01T04:33:58+00:00",
+ "newest": "2027-01-01",
  "periods": {
   "7": {
-   "from": "2026-12-25",
+   "from": "2026-12-26",
    "days": 5,
    "papers": [
-    {
-     "id": "2612.41432",
-     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-     "authors": [
-      "Abdelrahman Elsayed",
-      "Ahmed Heakl",
-      "Abdelrahman Shaker",
-      "Fahad Khan",
-      "Salman Khan"
-     ],
-     "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-     ],
-     "published": "2026-12-24T18:56:31Z",
-     "updated": "2026-12-24T18:56:31Z",
-     "comment": "29 pages",
-     "code_url": "https://github.com/mbzuai-oryx/LoopedWSP",
-     "listed": "2026-12-25",
-     "listed_by": "hf",
-     "tags": [
-      "LLM",
-      "reasoning",
-      "interpretability",
-      "agents"
-     ],
-     "hf_upvotes": 13,
-     "ax_votes": 476,
-     "ax_visits": 7393,
-     "heat": 1228.3,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/mbzuai.ac.ae.png",
-       "name": "Mohamed bin Zayed University of Artificial Intelligence",
-       "ror": "0258gkt32"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41432.jpg",
-     "thumb_w": 390,
-     "thumb_h": 171,
-     "summary": {
-      "en": "An LLM writes one algorithm step into a transformer block's weights, looped to execute long reasoning; 20K written weights solve 100% of Maze-Hard versus 0% for trained models and generalize to 100,000×100,000 mazes.",
-      "zh": "LLM 把算法单步写入 transformer 块权重，循环重复该块执行长程推理；在 Maze-Hard 上 20K 权重实现 100% 求解而梯度下降训练为 0%，并泛化至 100,000×100,000，八个基准也达 100%。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41450",
-     "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-     "authors": [
-      "Yuxuan Zhang",
-      "Haoxiang Cao",
-      "Weicheng Gu",
-      "Weichu Xie",
-      "Hao Zhang",
-      "Yiwen Xie",
-      "Zhishang Xiang",
-      "Junwen Miao",
-      "Dingjie Song",
-      "Zining Huang",
-      "Liya Zhu",
-      "Jiarong Liang",
-      "Cong Wei",
-      "Rui-Jie Zhu",
-      "Ruoxi Ning",
-      "Haohang Huang",
-      "Xuan Lu",
-      "Wenlong Deng",
-      "Jingzhe Ding",
-      "Yifu Luo",
-      "Zehao Jin",
-      "Zelin Zhao",
-      "Hao Yu",
-      "Shukai Liu",
-      "Siwei Wu",
-      "Zhiheng Lyu",
-      "Jiajun Shi",
-      "Yu Wang",
-      "Yueyang Wang",
-      "Yuxuan Wu",
-      "Jingyuan Zhang",
-      "Han Zhou",
-      "Penghui Du",
-      "Xingwei Qu",
-      "Haodong Duan",
-      "Ziyang Wu",
-      "Cheng Luo",
-      "Jun Feng",
-      "Yuyu Zhang",
-      "Mohan Zhang",
-      "Xiaoyu Shen",
-      "Yaxin Du",
-      "Chengyi Yang",
-      "Zhiling Yan",
-      "Yuwen Li",
-      "Haotian Luo",
-      "Xian Wu",
-      "Jiajun Wu",
-      "Shaoyong Li",
-      "Yipeng Zhu",
-      "Zhengkang Guo",
-      "Tuney Zheng",
-      "Jian Yang",
-      "Yuhao Wu",
-      "Chenghua Lin",
-      "Ge Zhang",
-      "Dongfu Jiang",
-      "Ping Nie",
-      "Rui Meng",
-      "Wenhu Chen",
-      "Shen Yan",
-      "Kelsey R. Allen"
-     ],
-     "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-     "primary": "cs.CL",
-     "categories": [
-      "cs.CL"
-     ],
-     "published": "2026-12-24T18:59:37Z",
-     "updated": "2026-12-24T18:59:37Z",
-     "comment": "Project page: https://rsigym.org/",
-     "listed": "2026-12-25",
-     "listed_by": "arxiv",
-     "tags": [
-      "agents",
-      "benchmark",
-      "LLM",
-      "reasoning"
-     ],
-     "ax_votes": 74,
-     "ax_visits": 830,
-     "heat": 361.0,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/ubc.ca.png",
-       "name": "University of British Columbia",
-       "ror": "03rmrcq20"
-      },
-      {
-       "name": "Vector Institute",
-       "ror": "03kqdja62"
-      },
-      {
-       "name": "Canada CIFAR AI Chair"
-      },
-      {
-       "logo": "data/logos/berkeley.edu.png",
-       "name": "University of California, Berkeley",
-       "ror": "01an7q238"
-      },
-      {
-       "logo": "data/logos/caltech.edu.png",
-       "name": "Caltech",
-       "ror": "05dxps055"
-      },
-      {
-       "logo": "data/logos/uwaterloo.ca.png",
-       "name": "University of Waterloo",
-       "ror": "01aff2v68"
-      },
-      {
-       "logo": "data/logos/cmu.edu.png",
-       "name": "Carnegie Mellon University",
-       "ror": "05x2bcf33"
-      },
-      {
-       "logo": "data/logos/lehigh.edu.png",
-       "name": "Lehigh University",
-       "ror": "012afjb06"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41450.jpg",
-     "thumb_w": 640,
-     "thumb_h": 360,
-     "summary": {
-      "en": "RSIBench tests whether agents can recursively revise their own Pi harness across 100 tasks; Claude Opus 5 gains +8.33 pp on held-out tasks, while GPT-5.5 gains only +0.55 pp.",
-      "zh": "构建 RSIBench 基准，测试智能体能否在多轮中修订自身 Pi harness 并在未见任务上泛化；7 个模型、100 个任务中，Claude Opus 5 的留出任务提升 +8.33 pp，而 GPT-5.5 整体仅 +0.55 pp。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 204
-    },
     {
      "id": "2612.45408",
      "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
@@ -244,8 +58,8 @@
      ],
      "hf_upvotes": 341,
      "ax_votes": 6,
-     "ax_visits": 110,
-     "heat": 358.0,
+     "ax_visits": 115,
+     "heat": 358.5,
      "sections": [],
      "orgs": [
       {
@@ -260,257 +74,6 @@
      "summary": {
       "en": "GWM-Elysium-v1 co-designs an Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence for agent-driven real-time audiovisual world modeling, cutting seam breaks from 17.5% to 0.6% and outperforming its bidirectional base model and commercial models on five benchmarks.",
       "zh": "GWM-Elysium-v1 协同设计 Omni Planner 与 Omni Streaming Renderer，以状态化多模态参考序列实现代理驱动的实时音视频交互式世界建模；段对齐评分将接缝破坏率由17.5%降至0.6%，并在五个基准上超越双向基座模型，在 RefVIE-Bench、WorldDraft 等榜单排名首位。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41291",
-     "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-     "authors": [
-      "Yuanhang Xiao",
-      "Weijia Zhang",
-      "Qiyi Wang",
-      "Dongming Zhang",
-      "Zetao Lian",
-      "Ruiqi Chen",
-      "Yuhang Tian",
-      "Haozhe Wang",
-      "Haotian Ren",
-      "Honglin Lin",
-      "Huanxuan Liao",
-      "Zichen Xu",
-      "Xiatao Sun",
-      "Shuo Lu",
-      "Yunyi Yang",
-      "Juanxi Tian",
-      "Runkun Chen",
-      "Liyang Li",
-      "Jianyong Xia",
-      "Guangyue Peng",
-      "Cheng Yang",
-      "Fanjunduo Wei",
-      "Shijie Guo",
-      "Ellis Xu",
-      "Qiuhe Hong",
-      "Yanjie Liang",
-      "Chenxin Li",
-      "Ming Xu",
-      "Shubo Li",
-      "Zequn Xie",
-      "Haoyang Zhang",
-      "Guanyu Jiang",
-      "Qiliang Liang",
-      "Shuwen Xu",
-      "Haodong Li",
-      "Zhenheng Tang",
-      "Yanjun Zhao",
-      "Hao Wang",
-      "Bo Yue",
-      "Xianpan Zhou",
-      "Dubing Chen",
-      "Zihan Wang",
-      "Weijie Wang",
-      "Pyuyi Chufeng Huang",
-      "Yifan Zhou",
-      "Hongbo Wang",
-      "Tianfu Wang",
-      "Hongshan Lin",
-      "Junwei He",
-      "Jianye Pang",
-      "Junyi Zhu",
-      "Yunhao Zhuang",
-      "Zenghao Guan",
-      "Wei Feng",
-      "Chunji Lv",
-      "Songhan Zuo",
-      "Xinyi Huang",
-      "Yuchen Li",
-      "Xiuyuan Zhu",
-      "Zihao Ji",
-      "Muzhen Cai",
-      "Siyuan Liang",
-      "Yuan Liu",
-      "Hao Wang",
-      "Haoning Xu",
-      "Xuanyi Liu",
-      "Junlong Li",
-      "Wenkui Yang",
-      "Yuzhe Zhang",
-      "Liyang Gao",
-      "Quan He",
-      "Siyuan Qiu",
-      "Juntao Li",
-      "Yupu Wang",
-      "Meng Liu",
-      "Ziyi Guo",
-      "Dehan Li",
-      "Jun Feng",
-      "Xiao Cui",
-      "Chenyue Wang",
-      "Junhao Shi",
-      "Bizhe Bai",
-      "Dongyang Chen",
-      "Jialin Zhang",
-      "Yuzheng Xu",
-      "Yifan Jiang",
-      "Jiehang Zhong",
-      "Diandian Zhang",
-      "Donghao Zhou",
-      "Yanzhe Liang",
-      "Chen Huang",
-      "Yucong Sun",
-      "Haojie Hu",
-      "Youxin Jiang"
-     ],
-     "abstract": "Coding agents now build playable 3D games over many turns of dialogue, where users add new requirements and revise or withdraw earlier ones. When a feature disappears, the agent may have followed a request to remove it or broken it while adding something else. Testing only the latest request can miss the loss. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. We track when each requirement takes effect, changes or expires. The rules still in force at each saved build determine what to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. We traced the failures in 18 of these 25 builds back through earlier versions: in 17, the defect persisted from the first checkpoint we tested through delivery. None of these replays confirmed a regression. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-     "primary": "cs.SE",
-     "categories": [
-      "cs.SE",
-      "cs.AI"
-     ],
-     "published": "2026-12-24T17:24:14Z",
-     "updated": "2026-12-27T13:25:07Z",
-     "comment": "30 pages, 16 figures, 21 tables. Project page: https://3dgameagentbench.github.io/",
-     "listed": "2026-12-25",
-     "listed_by": "hf",
-     "tags": [
-      "agents",
-      "code",
-      "benchmark"
-     ],
-     "hf_upvotes": 259,
-     "ax_votes": 33,
-     "ax_visits": 346,
-     "heat": 326.6,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      },
-      {
-       "logo": "data/logos/yale.edu.png",
-       "name": "Yale University",
-       "ror": "03v76x132"
-      },
-      {
-       "name": "Nanjing University",
-       "ror": "01rxvg760"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41291.jpg",
-     "thumb_w": 640,
-     "thumb_h": 203,
-     "summary": {
-      "en": "3DGameAgentBench tracks 65 browser 3D games across 529 user requests, testing agents on delivered builds with requirement-history-aware checks; adding earlier-requirement tests flipped the top two rankings and broke 25 of 53 previously passing builds.",
-      "zh": "3DGameAgentBench 跟踪 65 款浏览器 3D 游戏的 529 条用户需求，按需求历史决定测试内容与预期，并在 25 种 agent 配置中对比最终回合与历史测试；为 53 个全过最终测试的构建补测早期需求后，25 个出现失败，且补测后前两名发生互换。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41057",
-     "title": "Nesterov Policy Optimization",
-     "authors": [
-      "Yuzhong Zhao",
-      "Lingjie Jiang",
-      "Yilin Jia",
-      "Xun Wu",
-      "Daixuan Cheng",
-      "Tengchao Lv",
-      "Zhiliang Peng",
-      "Shaohan Huang",
-      "Li Dong",
-      "Lei Cui",
-      "Furu Wei"
-     ],
-     "abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG",
-      "cs.CL"
-     ],
-     "published": "2026-12-24T14:32:00Z",
-     "updated": "2026-12-24T14:32:00Z",
-     "comment": "https://github.com/callsys/NPO",
-     "code_url": "https://github.com/callsys/NPO",
-     "listed": "2026-12-25",
-     "listed_by": "hf",
-     "tags": [
-      "RL",
-      "LLM",
-      "reasoning",
-      "efficiency"
-     ],
-     "hf_upvotes": 16,
-     "ax_votes": 128,
-     "ax_visits": 1403,
-     "heat": 284.3,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/microsoft.com.png",
-       "name": "Microsoft"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41057.jpg",
-     "thumb_w": 640,
-     "thumb_h": 213,
-     "summary": {
-      "en": "Nesterov Policy Optimization (NPO) is a ratio-free off-policy RL algorithm built on Policy Mirror Descent with a Nesterov-updated anchor policy; under FP4 asynchronous training it prevents collapse, beats strong off-policy baselines on reasoning and agentic benchmarks, and keeps general-text perplexity near the base model.",
-      "zh": "Nesterov Policy Optimization（NPO）基于带 Nesterov 更新锚点策略的 Policy Mirror Descent 构建无比值 off-policy RL 算法，在 FP4 异步训练下于推理和 agentic 基准上防止崩溃，任务准确率超过强 off-policy 基线，并将通用文本困惑度保持在接近基座模型水平。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41421",
-     "title": "Learning to Trade Efficiently with Financial World Models",
-     "authors": [
-      "Humzah Merchant",
-      "Bradford Levy",
-      "Randall Balestriero"
-     ],
-     "abstract": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We derive an optimal compute allocation between task-agnostic predictive learning and task-specific policy learning under a local gradient-estimation criterion, showing that the separation can be computationally advantageous even without improving the signal-to-noise ratio of the task-specific objective. We introduce LeJEPA-WM, a financial world model that autoregressively predicts pretrained, frozen market representations, and subsequently train a lightweight policy head to maximize portfolio Sharpe ratio net of transaction costs. Across ten years of backtesting with a robust transaction cost model, our approach achieves higher out-of-sample Sharpe ratios than both direct supervision and a return-prediction baseline at a fraction of their training compute at their largest evaluated compute budgets.",
-     "primary": "cs.LG",
-     "categories": [
-      "cs.LG"
-     ],
-     "published": "2026-12-24T18:52:48Z",
-     "updated": "2026-12-24T18:52:48Z",
-     "comment": "",
-     "listed": "2026-12-25",
-     "listed_by": "arxiv",
-     "tags": [
-      "world model",
-      "RL",
-      "efficiency"
-     ],
-     "ax_votes": 128,
-     "ax_visits": 1305,
-     "heat": 258.5,
-     "sections": [
-      "rl"
-     ],
-     "orgs": [
-      {
-       "logo": "data/logos/brown.edu.png",
-       "name": "Brown University",
-       "ror": "05gq02987"
-      },
-      {
-       "logo": "data/logos/uchicago.edu.png",
-       "name": "University of Chicago",
-       "ror": "024mw5h28"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41421.jpg",
-     "thumb_w": 640,
-     "thumb_h": 386,
-     "summary": {
-      "en": "LeJEPA-WM is a financial world model that autoregressively predicts frozen market representations and trains a lightweight policy head to maximize net Sharpe ratio, outperforming direct supervision and return-prediction baselines with less compute.",
-      "zh": " LeJEPA-WM 金融世界模型，自回归预测冻结的市场表征，再训练轻量策略头最大化净交易成本的 Sharpe 比率；十年回测中在更少训练算力下超越直接监督与收益预测基线。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -541,8 +104,8 @@
       "code"
      ],
      "ax_votes": 108,
-     "ax_visits": 1110,
-     "heat": 230.0,
+     "ax_visits": 1141,
+     "heat": 234.1,
      "sections": [],
      "orgs": [
       {
@@ -565,60 +128,7 @@
       "zh": "ReDAPT 通过 SFT 与 on-policy distillation 两阶段，将已后训练的非循环 Transformer 转为三层中段循环的模型；在 Qwen3、OLMo 3、Ministral 3 六个模型上，竞赛数学平均提升 13.4 个百分点、代码生成提升 19.3 个百分点，四个 Qwen3 模型多轮工具使用提升 17.1 个百分点。"
      },
      "summary_source": "deepseek-flash",
-     "hf_upvotes": 11
-    },
-    {
-     "id": "2612.41456",
-     "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
-     "authors": [
-      "Yiran Guan",
-      "Cheng Wang",
-      "Yuhan Liu",
-      "Pei Fu",
-      "Zhenbo Luo",
-      "Jian Luan",
-      "Dingkang Liang",
-      "Xiang Bai"
-     ],
-     "abstract": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-24T18:59:56Z",
-     "updated": "2026-12-24T18:59:56Z",
-     "comment": "homepage https://h-embodvis.github.io/Uspace/ , code https://github.com/H-EmbodVis/Uspace",
-     "code_url": "https://github.com/H-EmbodVis/Uspace",
-     "listed": "2026-12-25",
-     "listed_by": "arxiv",
-     "tags": [
-      "VLM",
-      "3D",
-      "reasoning",
-      "video generation"
-     ],
-     "ax_votes": 19,
-     "ax_visits": 319,
-     "heat": 151.9,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Huazhong University of Science and Technology",
-       "ror": "00p991c53"
-      },
-      {
-       "name": "Xiaomi"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41456.jpg",
-     "thumb_w": 526,
-     "thumb_h": 236,
-     "summary": {
-      "en": "Uspace, a native MLLM with StreamLink early temporal vision encoding, jointly decodes per-frame depth and camera pose and answers spatial questions in one causal pass, matching CUT3R on Co3Dv2 and scoring 74.2 on VSI-Bench.",
-      "zh": "Uspace 用单一原生 MLLM 在视频流上以单次因果前向同时输出逐帧深度与相机位姿并回答空间问题，配合 StreamLink 早期时序建模；4B 模型在 Co3Dv2 位姿追平 CUT3R、KITTI 深度超越它，VSI-Bench 达 74.2，Stream3D-Bench 应答时机准确率 96.1%，单帧约 33 ms。"
-     },
-     "summary_source": "deepseek-flash",
-     "hf_upvotes": 101
+     "hf_upvotes": 12
     },
     {
      "id": "2612.44721",
@@ -670,7 +180,7 @@
       "cs.AI"
      ],
      "published": "2026-12-28T12:01:03Z",
-     "updated": "2026-12-30T03:54:05Z",
+     "updated": "2026-12-31T03:28:00Z",
      "comment": "",
      "listed": "2026-12-29",
      "listed_by": "hf",
@@ -682,8 +192,8 @@
      ],
      "hf_upvotes": 83,
      "ax_votes": 20,
-     "ax_visits": 258,
-     "heat": 128.8,
+     "ax_visits": 263,
+     "heat": 129.3,
      "sections": [],
      "orgs": [
       {
@@ -740,8 +250,8 @@
       "efficiency"
      ],
      "ax_votes": 5,
-     "ax_visits": 62,
-     "heat": 119.2,
+     "ax_visits": 64,
+     "heat": 119.4,
      "sections": [],
      "orgs": [
       {
@@ -821,8 +331,8 @@
      ],
      "hf_upvotes": 112,
      "ax_votes": 1,
-     "ax_visits": 46,
-     "heat": 117.6,
+     "ax_visits": 47,
+     "heat": 117.7,
      "sections": [],
      "orgs": [
       {
@@ -865,8 +375,8 @@
       "interpretability"
      ],
      "ax_votes": 3,
-     "ax_visits": 62,
-     "heat": 100.2,
+     "ax_visits": 66,
+     "heat": 100.6,
      "sections": [
       "rl"
      ],
@@ -939,10 +449,10 @@
       "benchmark",
       "efficiency"
      ],
-     "hf_upvotes": 93,
+     "hf_upvotes": 94,
      "ax_votes": 0,
-     "ax_visits": 16,
-     "heat": 94.6,
+     "ax_visits": 18,
+     "heat": 95.8,
      "sections": [],
      "orgs": [
       {
@@ -962,186 +472,6 @@
      "summary": {
       "en": "OmniALE benchmarks 88 long-horizon audio-visual professional tasks across 8 domains with media software and 24 local specialist models; the best of 17 frontier configurations scores only 62.34/100, with 70.5% of zeros from missing deliverables or failed gates.",
       "zh": "OmniALE 基准包含 88 个需音视频协同的长时程专业任务，覆盖 8 个领域，配备专业媒体软件与 24 个本地专家模型；17 种前沿配置的三轮评测中最高仅 62.34/100，70.5% 的零分源于交付物缺失或校验未通过，感知与理解仍是主要错误来源。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41443",
-     "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-     "authors": [
-      "Guian Fang",
-      "Dongyue Lu",
-      "Shengju Qian",
-      "Hanlin Chen",
-      "Dixuan Lin",
-      "Junchao Huang",
-      "Lutao Jiang",
-      "Yuchao Gu",
-      "Xin Wang",
-      "Mike Zheng Shou"
-     ],
-     "abstract": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV"
-     ],
-     "published": "2026-12-24T18:59:08Z",
-     "updated": "2026-12-28T13:02:54Z",
-     "comment": "Technical Report; 18 pages, 10 figures, 10 tables; Project page at https://enderfga.cn/PixRenderer Code at https://github.com/Enderfga/PixRenderer",
-     "code_url": "https://github.com/Enderfga/PixRenderer",
-     "listed": "2026-12-25",
-     "listed_by": "hf",
-     "tags": [
-      "image generation",
-      "efficiency",
-      "diffusion",
-      "video generation"
-     ],
-     "hf_upvotes": 38,
-     "ax_votes": 23,
-     "ax_visits": 307,
-     "heat": 91.7,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "NUS",
-       "ror": "01tgyzw49"
-      },
-      {
-       "name": "LIGHTSPEED"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      },
-      {
-       "name": "Shanghai AI Lab"
-      },
-      {
-       "logo": "data/logos/hkust.edu.hk.png",
-       "name": "HKUST",
-       "ror": "00q4vv597"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41443.jpg",
-     "thumb_w": 640,
-     "thumb_h": 229,
-     "summary": {
-      "en": "PixRenderer removes the 3D VAE at inference via structure conditioning and a streaming decoder, running 2x faster with half the memory, 2.3x lower latency, and 25.65 FPS on two GPUs.",
-      "zh": "PixRenderer 去掉推理阶段的 3D VAE，用随机变色参考学习几何的条件编码和流式解码器直接输出像素，同等画质下速度提升 2 倍、峰值显存减半、响应快 2.3 倍，双卡达 25.65 FPS。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41447",
-     "title": "Strongly Language-Centric Causal World Models",
-     "authors": [
-      "Shengqu Cai",
-      "Jiuhai Chen",
-      "Zhiyang Xu",
-      "Hansheng Chen",
-      "Boyang Deng",
-      "Ceyuan Yang",
-      "Zhengzhong Liu",
-      "Lvmin Zhang",
-      "Maneesh Agrawala",
-      "Leonidas Guibas",
-      "Gordon Wetzstein"
-     ],
-     "abstract": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.",
-     "primary": "cs.CV",
-     "categories": [
-      "cs.CV",
-      "cs.AI"
-     ],
-     "published": "2026-12-24T18:59:21Z",
-     "updated": "2026-12-24T18:59:21Z",
-     "comment": "Project page: https://primecai.github.io/lcwm/",
-     "listed": "2026-12-25",
-     "listed_by": "arxiv",
-     "tags": [
-      "world model",
-      "video generation",
-      "LLM",
-      "multimodal"
-     ],
-     "ax_votes": 41,
-     "ax_visits": 431,
-     "heat": 84.1,
-     "sections": [],
-     "orgs": [
-      {
-       "logo": "data/logos/stanford.edu.png",
-       "name": "Stanford University",
-       "ror": "00f54p054"
-      },
-      {
-       "name": "MBZUAI"
-      },
-      {
-       "logo": "data/logos/cuhk.edu.hk.png",
-       "name": "CUHK",
-       "ror": "00t33hh48"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41447.jpg",
-     "thumb_w": 640,
-     "thumb_h": 417,
-     "summary": {
-      "en": "A strongly language-centric world model has an LLM generate dense state descriptions every few frames while a jointly trained flow-matching video generator only renders residuals, greatly improving rollout stability and memory.",
-      "zh": "强语言中心的世界模型：语言模型每隔数帧生成细粒度密集状态描述，flow-matching 视频生成器仅作渲染器，二者共享注意力并联合训练，在 rollout 稳定性与记忆任务上显著改善。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.41368",
-     "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-     "authors": [
-      "Yingxin Li",
-      "Mingqiao Liu",
-      "Kaiyu Jiang",
-      "Yiyang Fan",
-      "Muxi Diao",
-      "Lele Yang",
-      "Chunyang Li",
-      "Xikai Liu",
-      "Xiaohui Chen",
-      "Bin Wen",
-      "Tingting Gao"
-     ],
-     "abstract": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate $\\to$ Analyze $\\to$ Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at $h_0$ to 79.5% (+27.1 pp across $h_1$--$h_5$, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67$\\times$ (40 $\\to$ 24) and SFT length (155.9k $\\to$ 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
-     "primary": "cs.AI",
-     "categories": [
-      "cs.AI"
-     ],
-     "published": "2026-12-24T18:21:59Z",
-     "updated": "2026-12-24T18:21:59Z",
-     "comment": "",
-     "listed": "2026-12-25",
-     "listed_by": "hf",
-     "tags": [
-      "agents",
-      "LLM",
-      "reasoning",
-      "dataset"
-     ],
-     "hf_upvotes": 35,
-     "ax_votes": 22,
-     "ax_visits": 236,
-     "heat": 80.6,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "KlingAI"
-      }
-     ],
-     "thumb": "data/thumbs/2612.41368.jpg",
-     "thumb_w": 80,
-     "thumb_h": 80,
-     "summary": {
-      "en": "RSI-Galaxy evolves plug-and-play agent harness modules, scales 1,000+ MCP services into 10,000+ tasks, and distills harnesses into one general agent, lifting AutomationBench by 6.33 pp and averaging 64.93 vs 56.55 on Qwen3.6-27B.",
-      "zh": "RSI-Galaxy 用可插拔 Fixed Main Loop 迭代优化 Prompt、Plan、Tool、Memory、Compact 五个模块，并聚合 1,000+ MCP 服务构建 10,000+ 任务的 RSI-Task Galaxy，通过 harness 蒸馏训练通用智能体；在 DeepSeek-V4.1-Flash-1017 上 AutomationBench 提升 6.33 pp，Qwen3.6-27B 三基准平均 64.93 对比 Static Pass@4 的 56.55。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -1175,8 +505,8 @@
       "reasoning"
      ],
      "ax_votes": 0,
-     "ax_visits": 29,
-     "heat": 78.9,
+     "ax_visits": 31,
+     "heat": 79.1,
      "sections": [],
      "hf_upvotes": 76,
      "orgs": [
@@ -1220,8 +550,8 @@
      ],
      "hf_upvotes": 67,
      "ax_votes": 0,
-     "ax_visits": 36,
-     "heat": 70.6,
+     "ax_visits": 38,
+     "heat": 70.8,
      "sections": [],
      "orgs": [],
      "thumb": "data/thumbs/2612.47620.jpg",
@@ -1265,8 +595,8 @@
      ],
      "hf_upvotes": 11,
      "ax_votes": 29,
-     "ax_visits": 290,
-     "heat": 69.0,
+     "ax_visits": 293,
+     "heat": 69.3,
      "sections": [],
      "orgs": [
       {
@@ -1334,8 +664,8 @@
       "robotics"
      ],
      "ax_votes": 30,
-     "ax_visits": 318,
-     "heat": 67.8,
+     "ax_visits": 327,
+     "heat": 68.7,
      "sections": [
       "rl"
      ],
@@ -1356,11 +686,592 @@
      },
      "summary_source": "deepseek-flash",
      "hf_upvotes": 6
+    },
+    {
+     "id": "2612.45136",
+     "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+     "authors": [
+      "Tianyi Xiong",
+      "Chenxi Liu",
+      "Chunyuan Deng",
+      "Jinfa Huang",
+      "Kaiyu Zhang",
+      "Xiaofang Wang",
+      "Ramani Duraiswami",
+      "Xiaoyu Sun",
+      "Shuyan Dong"
+     ],
+     "abstract": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model's reasoning during training. Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-28T16:49:40Z",
+     "updated": "2026-12-28T16:49:40Z",
+     "comment": "",
+     "listed": "2026-12-29",
+     "listed_by": "arxiv",
+     "tags": [
+      "multimodal",
+      "alignment",
+      "reasoning",
+      "RL"
+     ],
+     "ax_votes": 19,
+     "ax_visits": 161,
+     "heat": 56.1,
+     "sections": [
+      "rl"
+     ],
+     "hf_upvotes": 21,
+     "orgs": [
+      {
+       "name": "Meta Superintelligence Labs"
+      },
+      {
+       "logo": "data/logos/umd.edu.png",
+       "name": "University of Maryland, College Park",
+       "ror": "047s2c258"
+      },
+      {
+       "logo": "data/logos/rice.edu.png",
+       "name": "Rice University",
+       "ror": "008zs3103"
+      },
+      {
+       "logo": "data/logos/rochester.edu.png",
+       "name": "University of Rochester",
+       "ror": "022kthw22"
+      }
+     ],
+     "thumb": "data/thumbs/2612.45136.jpg",
+     "thumb_w": 640,
+     "thumb_h": 285,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.45136v1/main_figure_repro_v1.20.png",
+     "summary": {
+      "en": "Code2Pref builds multimodal preference data via editable SVG visual code with executable constraints and visual screening; it boosts VLM reward accuracy on five benchmarks and improves diffusion-based text-to-image generation as an RL reward.",
+      "zh": "Code2Pref 以可渲染编辑的 SVG visual code 为接口，从提示词推导可执行约束，经程序受控编辑或约束排序构造多模态偏好对，并在代码与视觉空间双重筛选；作为评估器在五个偏好基准上提升两种 VLM 骨干的准确率，超越人类偏好数据训练的基线，作为 RL 奖励也能持续改进扩散模型的文生图生成。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.48821",
+     "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+     "authors": [
+      "Yuhan Guo",
+      "Pengfei Wang",
+      "Qiankun Shi",
+      "Feng Ji",
+      "Wang Qi",
+      "Yidong He",
+      "Sicong Xie",
+      "Guannan Zhang",
+      "Xin Jin",
+      "Wenjun Zeng"
+     ],
+     "abstract": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-30T16:41:39Z",
+     "updated": "2026-12-30T16:41:39Z",
+     "comment": "Project page: https://accio-org.github.io/SkyCUA ; Code: https://github.com/Accio-org/SkyCUA ; Models: https://huggingface.co/collections/Accio-Lab/skycua",
+     "code_url": "https://github.com/Accio-org/SkyCUA",
+     "listed": "2026-12-31",
+     "listed_by": "hf",
+     "tags": [
+      "agents",
+      "VLM",
+      "efficiency",
+      "reasoning"
+     ],
+     "hf_upvotes": 51,
+     "ax_votes": 1,
+     "ax_visits": 32,
+     "heat": 55.2,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      },
+      {
+       "logo": "data/logos/alibaba.com.png",
+       "name": "Alibaba"
+      },
+      {
+       "name": "Eastern Institute of Technology, Ningbo",
+       "ror": "036mbz113"
+      },
+      {
+       "logo": "data/logos/cas.cn.png",
+       "name": "Chinese Academy of Sciences",
+       "ror": "034t30j35"
+      }
+     ],
+     "thumb": "data/thumbs/2612.48821.jpg",
+     "thumb_w": 640,
+     "thumb_h": 304,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.48821v1/01_realtime.png",
+     "summary": {
+      "en": "SkyCUA is a dual-speed framework that distills a slow teacher's pre-action hidden state into a fast one-pass click policy on a shared frozen backbone, cutting inference time and outperforming native reasoning on most multi-step benchmarks.",
+      "zh": "SkyCUA 采用快慢双速框架，让共享冻结骨干上的快速策略单次前向直接预测点击，并把慢速教师的前动作隐状态蒸馏到快速动作槽中；在桌面、网页与移动网页任务上，它缩短推理时间并在多数多步基准上优于原生推理。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.43788",
+     "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+     "authors": [
+      "Ziming Li",
+      "Jiatan Huang",
+      "Xiaoguang Guo",
+      "Xiao-ming Wu",
+      "Zehong Wang",
+      "Yanfang Ye",
+      "Chuxu Zhang"
+     ],
+     "abstract": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI"
+     ],
+     "published": "2026-12-27T16:53:04Z",
+     "updated": "2026-12-27T16:53:04Z",
+     "comment": "Agent Self-Improvement, Adaptive Validation, Evaluation Noise, Early Stopping, Conformal Risk Control",
+     "listed": "2026-12-30",
+     "listed_by": "hf",
+     "tags": [
+      "agents",
+      "benchmark",
+      "reasoning",
+      "efficiency"
+     ],
+     "hf_upvotes": 51,
+     "ax_votes": 0,
+     "ax_visits": 30,
+     "heat": 54.0,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/uconn.edu.png",
+       "name": "University of Connecticut",
+       "ror": "02der9h97"
+      },
+      {
+       "name": "NTU",
+       "ror": "02e7b5302"
+      },
+      {
+       "logo": "data/logos/nd.edu.png",
+       "name": "University of Notre Dame",
+       "ror": "00mkhxb43"
+      }
+     ],
+     "thumb": "data/thumbs/2612.43788.jpg",
+     "thumb_w": 565,
+     "thumb_h": 440,
+     "thumb_kind": "figure",
+     "summary": {
+      "en": "Ruler-SI adaptively allocates validation budget from observed score gaps and evaluation noise, early-stopping comparisons via a learned gate; it cuts evaluation tokens by 35% while matching native validation gains and beating fixed-budget evaluation by 21 points.",
+      "zh": "Ruler-SI 基于观测到的分数差与评估噪声自适应分配验证预算，用学习门控提前终止比较，在4个优化器、4个基准和2个骨干模型上减少35%评估 token，同时保持与原验证策略相当的测试增益，同预算下比固定预算评估高出21个百分点。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.47191",
+     "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+     "authors": [
+      "Yawen Luo",
+      "Nanxuan Zhao",
+      "Ziwen Chen",
+      "Difan Liu",
+      "Haitian Zheng",
+      "Krishna Kumar Singh",
+      "Yiran Xu",
+      "Tianfan Xue"
+     ],
+     "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV"
+     ],
+     "published": "2026-12-29T18:59:57Z",
+     "updated": "2026-12-29T18:59:57Z",
+     "comment": "Project page: https://luo0207.github.io/PreciseGen/",
+     "listed": "2026-12-30",
+     "listed_by": "arxiv",
+     "tags": [
+      "multimodal",
+      "image generation",
+      "VLM",
+      "dataset"
+     ],
+     "ax_votes": 2,
+     "ax_visits": 38,
+     "heat": 51.8,
+     "sections": [],
+     "hf_upvotes": 46,
+     "orgs": [
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      },
+      {
+       "logo": "data/logos/adobe.com.png",
+       "name": "Adobe"
+      }
+     ],
+     "thumb": "data/thumbs/2612.47191.jpg",
+     "thumb_w": 439,
+     "thumb_h": 440,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.47191v1/teaser.png",
+     "summary": {
+      "en": "PreciseGen plans object-level boxes and captions in the understanding tower, then executes them with parameter-free Region-Aware Routing Attention and Boundary-Aligned RoPE, plus the PreciseGen360K dataset, markedly improving fine-grained synthesis in unified multimodal models.",
+      "zh": "PreciseGen用理解塔生成物体级框与描述作为计划，并以无需额外参数的区域感知路由注意力和边界对齐RoPE执行生成编辑，配合PreciseGen360K数据集显著提升统一多模态模型的精细合成能力。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.43893",
+     "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+     "authors": [
+      "NAVER CLOUD HyperCLOVA X Team"
+     ],
+     "abstract": "We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. It takes text, images, video, and audio, replies with text and tool calls, and is built to be useful, affordable, and controllable. On K-OnlineWebArena, our internal web agent benchmark of 692 tasks on 24 live Korean sites, it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model we compare. Its efficient mixture-of-experts architecture and vision-based input keep one task at 0.46 US cents at the GPU rental price, the lowest of six measured models. Among open models of a similar class, it scores highest on 10 of 12 Korean and 6 of 10 tool-use benchmarks. We believe an agent on services that people share must keep to the line its operator sets. Our companion benchmark shows that a policy in the prompt is not enough for any of ten models, so we build this control into the running system and its harness: with the facts of a request stated first, HyperCLOVA X OMNI follows the policy in 47.2% of episodes, up from 34.4%. Our harness lets it head a team of workers for industry needs, from long-video summarization to multi-drone search. A compact edge model, HyperCLOVA X OMNI Edge, has the best average among small open models on spatial and embodied perception, and its variant HyperCLOVA X OMNI Edge Decisions returns a decision without writing text, several times faster. We report what scores do not show: (1) using in-context examples has to be trained; (2) long inputs are better searched than read; (3) once a model can ground, grounding scores stop predicting task completion. Our training optimizations are contributed to open-source projects, and twelve of the benchmarks are ours. HyperCLOVA X OMNI will be available in NAVER services and across the businesses of NAVER CLOUD. We hope these lessons help the field build agents that real services can rely on.",
+     "primary": "cs.CV",
+     "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-12-24T18:58:36Z",
+     "updated": "2026-12-29T18:57:32Z",
+     "comment": "Technical Report",
+     "listed": "2026-12-30",
+     "listed_by": "hf",
+     "tags": [
+      "LLM",
+      "agents",
+      "multimodal",
+      "VLM"
+     ],
+     "hf_upvotes": 40,
+     "ax_votes": 3,
+     "ax_visits": 43,
+     "heat": 47.3,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "NAVER"
+      }
+     ],
+     "thumb": "data/thumbs/2612.43893.jpg",
+     "thumb_w": 640,
+     "thumb_h": 269,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.43893v2/overview.png",
+     "summary": {
+      "en": "HyperCLOVA X OMNI, a multimodal agent model, completes 88.3% of 692 K-OnlineWebArena tasks at 0.46 cents each and raises policy adherence from 34.4% to 47.2% via a runtime harness.",
+      "zh": "HyperCLOVA X OMNI 是面向真实服务的多模态智能体模型，在 692 任务的 K-OnlineWebArena 上视觉模式完成率 88.3%，单任务 0.46 美分，并配合运行时 harness 将策略遵循率从 34.4% 提升到 47.2%。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.48633",
+     "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+     "authors": [
+      "Zhixiang Wei",
+      "Yongxiang Hua",
+      "Yunhang Shen",
+      "Zhangquan Chen",
+      "Mingkong Tang",
+      "Haodong Lin",
+      "Zewen Ding",
+      "Zhouyang Jiang",
+      "Kai Wang",
+      "Deqiang Jiang",
+      "Yinsong Liu",
+      "Xin Li",
+      "Haoyu Cao",
+      "Zhengye Zhang",
+      "Shizhuo Hou",
+      "Cankun Guo",
+      "Jinliang Zeng",
+      "Hongze Shen",
+      "Xinghua Jiang",
+      "Shuangyin Liu",
+      "Kun Yin",
+      "Ke Li",
+      "Di Yin",
+      "Qianyu Li",
+      "Zhongpeng Cai",
+      "Bing Liu",
+      "Yunfei Wu",
+      "Xiaotian Li",
+      "Yanqiu Qu",
+      "Peng Li",
+      "Yi Zhang",
+      "Zhaoxu Zhong",
+      "Shunxing Zhong",
+      "Kaijing Chen",
+      "Huijun Cheng"
+     ],
+     "abstract": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts follow two routes: CLI-oriented agents act through shells, scripts, and command-line tools, whereas GUI-oriented agents perceive the screen and act with a mouse and keyboard. We pursue the GUI route because it requires nothing beyond the interface software already offers to humans, while placing the agent on a shared screen that the user can watch, interrupt, and correct. Open models, however, still trail closed systems under GUI-only control, and their strongest published results often rely on shells or application APIs, which leaves open how far the screen alone can take an open model. We build tasks whose outcome a program can check, and apply supervised fine-tuning to selected turns of verified demonstrations, progressing from short to long contexts. We train on live desktops with reinforcement learning and use prefix trees to assign credit to individual turns. One harness drives data collection, training, and evaluation through the same interaction loop. Under GUI-only evaluation, Youtu-VL-GUI delivers competitive performance across all three desktop platforms while activating a small fraction of the parameters used by the strongest open-source agents. On macOS, it leads the open-source models in our comparison with scores of 75.0% on MacAgentBench and 89.6% on MacArena. On Ubuntu, it records the GUI-only score in that comparison on the long-horizon workflows of OSWorld2.1 (56.1%), and on Windows it reaches 67.5% on Windows Agent Arena, remaining competitive with open-source models an order of magnitude larger.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-12-30T15:23:16Z",
+     "updated": "2026-12-31T08:26:06Z",
+     "comment": "",
+     "listed": "2026-12-31",
+     "listed_by": "arxiv",
+     "tags": [
+      "agents",
+      "VLM",
+      "multimodal",
+      "RL"
+     ],
+     "ax_votes": 0,
+     "ax_visits": 18,
+     "heat": 44.8,
+     "sections": [
+      "rl"
+     ],
+     "orgs": [
+      {
+       "logo": "data/logos/tencent.com.png",
+       "name": "Tencent"
+      }
+     ],
+     "thumb": "data/thumbs/2612.48633.jpg",
+     "thumb_w": 640,
+     "thumb_h": 284,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.48633v1/figure1.png",
+     "hf_upvotes": 43,
+     "summary": {
+      "en": "Youtu-VL-GUI is a compact GUI-only agent controlling macOS, Windows and Ubuntu via screenshots and mouse/keyboard, trained with verified demonstrations, SFT and RL using prefix trees; it scores 75.0% MacAgentBench, 89.6% MacArena, 56.1% OSWorld2.1 and 67.5% Windows Agent Arena with far fewer parameters than leading open-source agents.",
+      "zh": "Youtu-VL-GUI 仅凭截图与鼠标键盘控制 macOS、Windows、Ubuntu 三平台，通过可程序验证任务、经验证示范的监督微调与在线强化学习（prefix tree 分配信用）训练紧凑模型，在 MacAgentBench 达 75.0%、MacArena 89.6%、OSWorld2.1 56.1%、Windows Agent Arena 67.5%，参数量远小于最强的开源 agent。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.45939",
+     "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+     "authors": [
+      "Xiaoyang Chen",
+      "Zefeng He",
+      "Xinyu Zhang",
+      "Yunkai Chai",
+      "Dehong Zheng",
+      "Jingyi Yang",
+      "Tong Zhu",
+      "Yafu Li",
+      "Yun Luo",
+      "Yu Cheng"
+     ],
+     "abstract": "Looped Transformers repeatedly apply a shared block of layers per token, which inherently entails parameter reuse. Although recent looped LLMs report higher accuracy alongside shorter Chain-of-Thought (CoT) responses, prior studies do not isolate the effect of parameter reuse, leaving open whether parameter reuse itself yields these gains. Across six open-weight models under an identical long-CoT SFT setup, we test this directly by comparing weight-tied (Shared) pretrained looped models against their untied (Expanded) counterparts, alongside Vanilla, Shared-loop, and untied (Growth) variants on standard backbones. Our analysis observes no accuracy gain or CoT reduction from parameter reuse alone: when per-token computation is strictly matched, untied models outperform Shared in accuracy across all comparison pairs, produce shorter overall responses, and match or exceed its shortening on matched EOS-terminated common-correct traces. Contrary to the common intuition that parameter reuse itself shortens CoT, our results indicate that these accuracy gains and length reductions are driven by the compute scaling that typically accompanies looping. Further analysis of the shortened outputs shows that compute scaling reduces average CoT length primarily as a byproduct of accuracy gains, as long incorrect attempts flip into shorter correct solutions, while also yielding a smaller reduction on matched common-correct traces. Overall, parameter reuse itself yields no observed benefit beyond saving memory; rather, looping serves as a memory-efficient mechanism that delivers higher accuracy and shorter CoT through compute scaling.",
+     "primary": "cs.CL",
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-29T04:52:33Z",
+     "updated": "2026-12-29T04:52:33Z",
+     "comment": "18 pages, 6 figures",
+     "listed": "2026-12-30",
+     "listed_by": "arxiv",
+     "tags": [
+      "LLM",
+      "reasoning",
+      "efficiency"
+     ],
+     "ax_votes": 11,
+     "ax_visits": 110,
+     "heat": 43.0,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "University of Science and Technology of China",
+       "ror": "04c4dkn09"
+      },
+      {
+       "name": "Shanghai AI Lab"
+      },
+      {
+       "name": "Shanghai Jiao Tong University",
+       "ror": "0220qvk04"
+      },
+      {
+       "name": "Fudan University",
+       "ror": "013q1eq08"
+      },
+      {
+       "name": "NTU",
+       "ror": "02e7b5302"
+      }
+     ],
+     "thumb": "data/thumbs/2612.45939.jpg",
+     "thumb_w": 640,
+     "thumb_h": 341,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.45939v1/fig_methods_combined.svg",
+     "summary": {
+      "en": "Comparing weight-tied Shared looped Transformers against untied Expanded counterparts on six open-weight models, parameter reuse alone brings no accuracy gain or CoT reduction; gains stem from compute scaling.",
+      "zh": "在六种开源权重模型上对比权重共享（Shared）与解耦（Expanded）的循环 Transformer，发现参数复用本身并不提升准确率或缩短 CoT，收益主要来自循环带来的计算量扩展。"
+     },
+     "summary_source": "deepseek-flash",
+     "hf_upvotes": 21
+    },
+    {
+     "id": "2612.45387",
+     "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+     "authors": [
+      "Yu-Yang Sheng",
+      "Chang-Hsun Wu",
+      "Kuei-Chun Wang",
+      "Hung-Kai Chung",
+      "Sheng-Yu Huang",
+      "Chi-Pin Huang",
+      "Yu-Chiang Frank Wang"
+     ],
+     "abstract": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots' observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
+     "primary": "cs.RO",
+     "categories": [
+      "cs.RO",
+      "cs.CV",
+      "cs.LG"
+     ],
+     "published": "2026-12-28T18:59:09Z",
+     "updated": "2026-12-28T18:59:09Z",
+     "comment": "ICLR 2027. Project page: https://look-ahead-together.github.io",
+     "listed": "2026-12-29",
+     "listed_by": "hf",
+     "tags": [
+      "robotics",
+      "manipulation",
+      "multimodal",
+      "world model"
+     ],
+     "hf_upvotes": 36,
+     "ax_votes": 1,
+     "ax_visits": 44,
+     "heat": 41.4,
+     "sections": [],
+     "orgs": [
+      {
+       "name": "National Taiwan University",
+       "ror": "05bqach95"
+      },
+      {
+       "logo": "data/logos/nvidia.com.png",
+       "name": "NVIDIA"
+      }
+     ],
+     "thumb": "data/thumbs/2612.45387.jpg",
+     "thumb_w": 640,
+     "thumb_h": 266,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.45387v1/teaser_image.png",
+     "summary": {
+      "en": "A shared predictive Brain learns collaborative futures via future multi-view 3D features and guides modular Action Experts, reaching 86.8% success on RoboFactory and 73.5% on RoboTwin 2.0 bimanual tasks, beating decentralized and centralized baselines.",
+      "zh": " Look Ahead Together, Act Locally 框架，用共享预测 Brain 与独立 Action Expert 分离协调与控制，Brain 通过对齐未来多视角 3D 特征预测协作未来并指导单个机器人策略，在 RoboFactory 与 RoboTwin 2.0 双臂任务上平均成功率分别达 86.8% 和 73.5%，超过去中心化与中心化基线。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.47147",
+     "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+     "authors": [
+      "Siyuan Ma",
+      "Ruotian Peng",
+      "Yuntian Wang",
+      "YuAn Wang",
+      "Yu Qi",
+      "Wenqian Zhang",
+      "Feiyang Liu",
+      "Cheng Ye",
+      "Yixuan Ye",
+      "Yatian Pang",
+      "Siyuan Wang",
+      "Zhen Liu",
+      "Yandong Wen",
+      "Weiyang Liu"
+     ],
+     "abstract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
+     "primary": "cs.AI",
+     "categories": [
+      "cs.AI",
+      "cs.CV"
+     ],
+     "published": "2026-12-29T18:44:12Z",
+     "updated": "2026-12-29T18:44:12Z",
+     "comment": "33 pages. Project page: https://spherelab.ai/PixelWorld ; Code: https://github.com/Sphere-AI-Lab/PixelWorld",
+     "code_url": "https://github.com/Sphere-AI-Lab/PixelWorld",
+     "listed": "2026-12-30",
+     "listed_by": "hf",
+     "tags": [
+      "video generation",
+      "LLM",
+      "reasoning",
+      "benchmark"
+     ],
+     "hf_upvotes": 23,
+     "ax_votes": 6,
+     "ax_visits": 116,
+     "heat": 40.6,
+     "sections": [],
+     "orgs": [
+      {
+       "logo": "data/logos/cuhk.edu.hk.png",
+       "name": "CUHK",
+       "ror": "00t33hh48"
+      },
+      {
+       "logo": "data/logos/bytedance.com.png",
+       "name": "ByteDance"
+      },
+      {
+       "name": "Westlake University",
+       "ror": "05hfa4n20"
+      },
+      {
+       "name": "ZJU"
+      },
+      {
+       "name": "NEU"
+      },
+      {
+       "name": "SCUT"
+      },
+      {
+       "name": "UCSD"
+      }
+     ],
+     "thumb": "data/thumbs/2612.47147.jpg",
+     "thumb_w": 640,
+     "thumb_h": 369,
+     "thumb_kind": "figure",
+     "thumb_src": "https://arxiv.org/html/2612.47147v1/fig1_teaser_new.png",
+     "summary": {
+      "en": "PixelWorld lets an LLM write and run Python code to compute scene dynamics and output raw RGB frames, no physics engine, renderer, or diffusion; with GPT-6.3-Astra it beats all diffusion and hybrid baselines on 9 benchmarks.",
+      "zh": "PixelWorld 让 LLM 编写并执行 Python 代码，直接计算场景物理动力学并输出原始 RGB 帧，无需物理引擎、3D 渲染器或扩散模型；在 9 个基准上，GPT-6.3-Astra 版本在主指标上超越所有扩散与混合基线。"
+     },
+     "summary_source": "deepseek-flash"
     }
    ]
   },
   "30": {
-   "from": "2026-12-02",
+   "from": "2026-12-03",
    "days": 22,
    "papers": [
     {
@@ -1437,8 +1348,8 @@
      ],
      "hf_upvotes": 13,
      "ax_votes": 476,
-     "ax_visits": 7393,
-     "heat": 1228.3,
+     "ax_visits": 7441,
+     "heat": 1233.1,
      "sections": [],
      "orgs": [
       {
@@ -1486,8 +1397,8 @@
       "alignment"
      ],
      "ax_votes": 311,
-     "ax_visits": 8900,
-     "heat": 1201.0,
+     "ax_visits": 8904,
+     "heat": 1201.4,
      "sections": [
       "rl"
      ],
@@ -1742,8 +1653,8 @@
      ],
      "hf_upvotes": 37,
      "ax_votes": 389,
-     "ax_visits": 3868,
-     "heat": 812.8,
+     "ax_visits": 3882,
+     "heat": 814.2,
      "sections": [
       "rl"
      ],
@@ -1760,77 +1671,6 @@
      "summary": {
       "en": "INTELLECT-4, a 284B-parameter MoE post-trained from DeepSeek-V4-Flash-Base with async RL and the prime-agent harness, runs natively as a recursive language model, beats DeepSeek-V4-Flash-0731 on 13 of 14 agentic benchmarks, and ranks first among six open-weight models.",
       "zh": "INTELLECT-4 是在 DeepSeek-V4-Flash-Base 上后训练出的 284B 参数 MoE 模型，采用 prime-rl、verifiers、prime-agent 统一栈进行异步 RL 训练，可直接作为递归语言模型运行，在 14 个 agentic 基准中 13 个超过 DeepSeek-V4-Flash-0731 并位居六个开源模型首位。"
-     },
-     "summary_source": "deepseek-flash"
-    },
-    {
-     "id": "2612.02442",
-     "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-     "authors": [
-      "Zezi Zeng",
-      "Yuke Zhao",
-      "Muzhao Tian",
-      "Yifan Yang",
-      "Qi Dai",
-      "Bei Liu",
-      "Kai Qiu",
-      "Zhaoxin Luo",
-      "Ji Li",
-      "Rao Fu",
-      "Carlos Castro",
-      "Shengyu Fu",
-      "Bohan Zhuang",
-      "Jihua Zhu",
-      "Chong Luo"
-     ],
-     "abstract": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 45% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
-     "primary": "cs.AI",
-     "categories": [
-      "cs.AI",
-      "cs.CL",
-      "cs.SE"
-     ],
-     "published": "2026-12-01T18:59:11Z",
-     "updated": "2026-12-09T16:03:09Z",
-     "comment": "34 pages, 7 figures, 17 tables",
-     "code_url": "https://github.com/microsoft/FreeHand",
-     "listed": "2026-12-02",
-     "listed_by": "hf",
-     "tags": [
-      "agents",
-      "LLM",
-      "efficiency",
-      "benchmark"
-     ],
-     "hf_upvotes": 129,
-     "ax_votes": 238,
-     "ax_visits": 4297,
-     "heat": 796.7,
-     "sections": [],
-     "orgs": [
-      {
-       "name": "Xi'an Jiaotong University",
-       "ror": "017zhmm22"
-      },
-      {
-       "name": "Zhejiang University",
-       "ror": "00a2xv884"
-      },
-      {
-       "name": "Fudan University",
-       "ror": "013q1eq08"
-      },
-      {
-       "logo": "data/logos/microsoft.com.png",
-       "name": "Microsoft"
-      }
-     ],
-     "thumb": "data/thumbs/2612.02442.jpg",
-     "thumb_w": 640,
-     "thumb_h": 208,
-     "summary": {
-      "en": "Freehand is a general-purpose agent harness that gives models only a shell, memory, and a meter, letting them decide the rest; it beats Codex, Claude Code, and Gemini CLI on all 11 settings, by 5.1 points at 49% lower cost and 17-62% faster.",
-      "zh": "Freehand 是一个通用 agent harness，只给模型提供 shell、自有记忆和计量器，其余全由模型自行决定；在五个领域、三个前沿模型家族共 11 个设置中，它全部超过 Codex、Claude Code 和 Gemini CLI 这三个官方 harness，平均高出 5.1 分、成本低 49%，且每次对比重跑都比对方快 17–62%。"
      },
      "summary_source": "deepseek-flash"
     },
@@ -2124,8 +1964,8 @@
       "benchmark"
      ],
      "ax_votes": 218,
-     "ax_visits": 4056,
-     "heat": 633.6,
+     "ax_visits": 4084,
+     "heat": 636.4,
      "sections": [],
      "orgs": [
       {
@@ -2461,8 +2301,8 @@
       "benchmark"
      ],
      "ax_votes": 177,
-     "ax_visits": 3551,
-     "heat": 532.1,
+     "ax_visits": 3595,
+     "heat": 536.5,
      "sections": [],
      "orgs": [
       {
@@ -2578,8 +2418,8 @@
       "VLM"
      ],
      "ax_votes": 178,
-     "ax_visits": 3411,
-     "heat": 519.1,
+     "ax_visits": 3424,
+     "heat": 520.4,
      "sections": [],
      "orgs": [
       {
@@ -2776,6 +2616,54 @@
      "summary": {
       "en": "For a substrate-bonded atomic chain under undamped Newtonian dynamics and a bilinear potential, a supersonic steady crack faster than the rear stretched material's sound speed is proven, with speed limited by the stiff tip bonds, and all results machine-checked in Lean 4.",
       "zh": "对由双线性原子间势与无阻尼牛顿动力学支配、键合到基底的原子链，证明存在速度超过后方拉伸材料声速的稳态超音速裂纹，其速度由裂尖刚性键的声速限制；结论以 Lean 4 形式化定理库完成无未证步骤的机器验证。"
+     },
+     "summary_source": "deepseek-flash"
+    },
+    {
+     "id": "2612.22806",
+     "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+     "authors": [
+      "Juan Diego Toscano",
+      "Qile Jiang",
+      "George Em Karniadakis"
+     ],
+     "abstract": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as $10^{-11}$. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never observed, and reconstructs experimental flows, from the wake of a cylinder to the motion of cerebrospinal fluid in the brain of a living mouse. These results suggest that AI for the physical world should embed its equations rather than only describe them, combining the reliability of numerical solvers with the accessibility of written descriptions and measurements.",
+     "primary": "cs.LG",
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "math.NA",
+      "physics.comp-ph"
+     ],
+     "published": "2026-12-14T17:57:26Z",
+     "updated": "2026-12-14T17:57:26Z",
+     "comment": "",
+     "listed": "2026-12-15",
+     "listed_by": "arxiv",
+     "tags": [
+      "world model",
+      "theory",
+      "efficiency",
+      "benchmark"
+     ],
+     "ax_votes": 138,
+     "ax_visits": 2577,
+     "heat": 398.7,
+     "sections": [],
+     "hf_upvotes": 3,
+     "orgs": [
+      {
+       "logo": "data/logos/brown.edu.png",
+       "name": "Brown University",
+       "ror": "05gq02987"
+      }
+     ],
+     "thumb": "data/thumbs/2612.22806.jpg",
+     "thumb_w": 602,
+     "thumb_h": 440,
+     "summary": {
+      "en": "OLM, a PDE world model trained with JEPA, learns an operator latent space and pairs fast prediction with solver correction, cutting error from a few percent to 10^-11 across 30 equation families.",
+      "zh": "OLM 是 PDE 世界模型，用 JEPA 学习算子潜空间并联合经典求解器预测-校正，在 30 类方程上误差从数个百分点降至 10^-11。"
      },
      "summary_source": "deepseek-flash"
     }

@@ -1,0 +1,1052 @@
+{
+ "date": "2027-01-01",
+ "category": "all",
+ "source": "hot",
+ "papers": [
+  {
+   "id": "2612.49296",
+   "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+   "authors": [
+    "Zanwei Zhou",
+    "Yizhen Zhang",
+    "Xijun Wang",
+    "Xiaobo Shu",
+    "Ziheng Chen",
+    "Yuchi Xu",
+    "Wenbo Su",
+    "Wei Shen",
+    "Bo Zheng"
+   ],
+   "abstract": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\textbf{\\ours{}}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues, \\ours{} resamples random masks at each denoising step and replaces KV dropping with \\emph{unbiased historical value dropout}. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive, \\ours{} consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-30T20:06:40Z",
+   "updated": "2026-12-30T20:06:40Z",
+   "comment": "Project page: https://zanue.github.io/dropout-forcing/ ; Code: https://github.com/Zanue/Dropout-Forcing",
+   "code_url": "https://github.com/Zanue/Dropout-Forcing",
+   "listed": "2027-01-01",
+   "listed_by": "hf",
+   "tags": [
+    "video generation",
+    "diffusion",
+    "efficiency"
+   ],
+   "hf_upvotes": 2,
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 2.0,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "logo": "data/logos/alibaba.com.png",
+     "name": "Alibaba"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49296.jpg",
+   "thumb_w": 603,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49296v1/method.png",
+   "summary": {
+    "zh": "Dropout Forcing 用无偏历史 value dropout 替代固定 KV 丢弃，并在每个去噪步重采随机掩码，训练模型适应不完整历史；在 Self Forcing、Causal Forcing、LongLive 上 60/240 秒生成质量与时序稳定性提升，推理还直接丢历史 KV 使单块延迟降低 11.1%。",
+    "en": "Dropout Forcing applies unbiased historical value dropout with per-step resampled masks, making autoregressive video models robust to incomplete history; it improves 60- and 240-second generation and cuts per-chunk inference latency by 11.1% across Self Forcing, Causal Forcing and LongLive."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.43762",
+   "title": "In Search of Lost Consistency in Dataset Distillation",
+   "authors": [
+    "Dingcheng Duan",
+    "Haoyang Liu",
+    "Weichen Zhou",
+    "Kaijie Zhu",
+    "Yilin Xia",
+    "Nuno Vasconcelos",
+    "Yijiang Li"
+   ],
+   "abstract": "Dataset Distillation (DD) condenses large datasets into compact synthetic ones, promising comparable performance at a fraction of the training cost. This would make hyperparameter optimization and neural architecture search feasible even for increasingly large foundation models. Recent DD methods report impressive accuracy, but does dataset distillation truly deliver on its promises? We argue that accuracy alone is insufficient. Equally crucial is consistency, the extent to which distilled data rank hyperparameters or architectures as the full dataset does. To study this, we introduce the Dataset Distillation Testbed (DataDistillBed), which spans 13 DD methods, five datasets up to ImageNet-1K, and diverse hyperparameter configurations and convolutional architectures. Our results show that DD delivers on its promises only in part. At matched training budgets, distilled data do not yet replace the full dataset. As proxies for search, however, they rank training hyperparameters largely as the full dataset does (median Spearman correlation 0.83 at 50 images per class), though architectures less faithfully (0.52). Case studies that use DD to retrace the design of ConvNeXt and EfficientNet show its practicality and limitations. We further analyze how consistency relates to accuracy, compression ratio, training cost, and individual hyperparameters. Building on these findings, we design a search strategy that uses distilled data as a cheap first stage and matches the strongest full-data baselines at about half of the simulated search-stage cost. Because accuracy depends strongly on training hyperparameters, we also propose an evaluation protocol that compares DD methods under shared, randomly drawn training configurations and reports consistency alongside accuracy. We hope that the release of DataDistillBed will catalyze more rigorous, reproducible, and practically effective DD methods.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CV"
+   ],
+   "published": "2026-12-24T18:36:50Z",
+   "updated": "2026-12-24T18:36:50Z",
+   "comment": "Accepted to ICLR 2027. Benchmark and code are available at https://namelessness5.github.io/datadistillbed/",
+   "listed": "2027-01-01",
+   "listed_by": "hf",
+   "tags": [
+    "dataset",
+    "benchmark",
+    "efficiency"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 3,
+   "heat": 1.3,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "University of Toyama",
+     "ror": "0445phv87"
+    },
+    {
+     "name": "University of California, Santa Barbara",
+     "ror": "02t274463"
+    },
+    {
+     "logo": "data/logos/ucsd.edu.png",
+     "name": "UC San Diego",
+     "ror": "0168r3w48"
+    },
+    {
+     "logo": "data/logos/illinois.edu.png",
+     "name": "University of Illinois Urbana-Champaign",
+     "ror": "047426m28"
+    }
+   ],
+   "thumb": "data/thumbs/2612.43762.jpg",
+   "thumb_w": 640,
+   "thumb_h": 415,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.43762v1/fig_1_overview.svg",
+   "summary": {
+    "zh": "推出 DataDistillBed 测试平台，涵盖 13 种数据集蒸馏方法、5 个数据集至 ImageNet-1K，检验蒸馏数据排序超参与架构的一致性：每类 50 张图时超参 Spearman 中位相关 0.83，架构仅 0.52。",
+    "en": "DataDistillBed benchmarks 13 dataset distillation methods across five datasets up to ImageNet-1K, measuring consistency: distilled data rank hyperparameters well (median Spearman 0.83) but architectures poorly (0.52)."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.48314",
+   "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+   "authors": [
+    "Yanlin Li",
+    "Hongzhan Lin",
+    "Meng Luo",
+    "Mong-Li Lee",
+    "Wynne Hsu"
+   ],
+   "abstract": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over into every output. However, unified models leave the two semantically misaligned, while agentic systems connect them through prompts whose unspecified details are sampled from each generator's learned distribution. To fill the gap, we introduce UniPR, a Unified Programmatic Representation that expresses omni-modal content as one executable program shared by understanding and generation. Its declarative layer specifies facts, entities, relations and timed events, which its realization layer renders in each modality through code. We build a training-free system that decompiles inputs into the program, compiles it into omni-modal outputs and revises it across turns with one pretrained multimodal model. Experiments show that UniPR matches systems with dedicated generative models in semantic quality, achieves stronger synergy than existing unified models and preserves content across modalities, turns, inputs and time. Overall, executable programs serve as a unified representation for omni-modality and make multimodal generation transparent, controllable and editable. The project website is https://Omni-Galaxies.github.io/UniPR",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.CL",
+    "cs.MM"
+   ],
+   "published": "2026-12-30T12:02:36Z",
+   "updated": "2026-12-30T12:02:36Z",
+   "comment": "21 pages, 14 figures, 4 tables. Project page: https://omni-galaxies.github.io/UniPR/",
+   "listed": "2027-01-01",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "VLM",
+    "LLM"
+   ],
+   "hf_upvotes": 1,
+   "ax_votes": 0,
+   "ax_visits": 1,
+   "heat": 1.1,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2612.48314.jpg",
+   "thumb_w": 640,
+   "thumb_h": 256,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.48314v1/fig_compare.svg",
+   "summary": {
+    "zh": "UniPR 用统一可执行程序表示全模态内容，将输入反编译为程序再编译成各模态输出，并用单个预训练多模态模型跨轮修订；其语义质量与专用生成模型持平，跨模态、轮次与时间的协同优于现有统一模型。",
+    "en": "UniPR represents omni-modal content as one executable program shared by understanding and generation; a training-free system decompiles inputs, compiles outputs and revises across turns, matching dedicated generators in semantic quality."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49319",
+   "title": "ASTER: Interaction Pretraining for Video World Simulator",
+   "authors": [
+    "Haoyang Li",
+    "Yu-Wei Chao",
+    "Zhaoshuo Li",
+    "Jinwei Gu",
+    "Tsung-Yi Lin",
+    "Ming-Yu Liu",
+    "Shuran Song",
+    "Kaichun Mo"
+   ],
+   "abstract": "A video world simulator should capture what an action alters across a scene, not merely how the acting body moves. While robot teleoperation, human video, and physics engines offer abundant physical interactions, their disparate action formats have hindered unified training. We present ASTER, an 8B video world simulator that trains jointly on 13 robot, human, and simulated datasets via a single morphology-agnostic action: the point-level 3D motion of the driving entity, the mover, paired with camera geometry. The action prescribes the mover; the model predicts its downstream physical effects. ASTER injects this conditioning into a pretrained video transformer via zero-initialized residual streams. Interaction pretraining reduces video prediction error across every evaluated domain by 19.3% on average, transferring zero-shot to the held-out DROID benchmark. Crucially, non-robotic data outperforms robot-only pretraining in five of six domains. When adapted to painting and cutting, ASTER grounds physical tool-environment contact in 73% of videos, against 17% for a text-conditioned baseline.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-30T20:26:11Z",
+   "updated": "2026-12-30T20:26:11Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "world model",
+    "video generation",
+    "pretraining",
+    "robotics"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 1,
+   "heat": 0.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/nvidia.com.png",
+     "name": "NVIDIA"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49319.jpg",
+   "thumb_w": 640,
+   "thumb_h": 326,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49319v1/figures/artwork/teaser.png",
+   "summary": {
+    "zh": "ASTER 用形态无关的 mover 点级 3D 运动加相机几何作为统一动作，在 13 个机器人、人类与仿真数据集上联合预训练 8B 视频世界模拟器，视频预测误差平均降低 19.3%，并零样本迁移到 DROID；绘画与切割任务中 73% 视频定位到工具-环境接触（文本条件基线为 17%）。",
+    "en": "ASTER trains an 8B video world simulator on 13 robot, human, and simulated datasets using a morphology-agnostic action of mover point-level 3D motion plus camera geometry, cutting prediction error 19.3% on average and grounding contact in 73% of videos versus 17% for a text baseline."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49355",
+   "title": "Spiking Encoder-Only Active Inference: Dynamic Control through Neuromorphic Joint-Embedding Learning",
+   "authors": [
+    "Viet Dung Nguyen",
+    "Alexander Ororbia"
+   ],
+   "abstract": "In this work, we develop and study a novel instantiation of active inference in the context of neuromorphic computing; concretely, we propose the framework for what we call spiking active inference (Sp-AIF). Our computational formulation provides an important starting point for how to design an effective, more neurobiologically-plausible cognitive control system purely in the context of pulse-based transmission. Utilizing modern practical modeling tools from spiking neural networks and self-supervised learning, we demonstrate, using surrogate gradient-descent, how an active inference neuronal circuit can adapt from the ground-up, without model-transfer or distillation, i.e., it learns and conducts inference purely through spike trains while balancing the core dual objectives of epistemic foraging (an information gain-based form of intelligence exploration) and a prior preference (to provide an instrumental task-specific signal). Notably, we also develop our Sp-AIF framework to focus on self-supervised, encoder-only (joint-embedding) centric learning -- this means that our active inference circuit does not require learning a generative (decoder) model of raw sensory input and instead focuses on extracting high-level, parsimonious features that support (world) model-based reinforcement learning. We examine the efficacy of Sp-AIF on the Mujoco physics simulation platform, which includes varied robotic control tasks.",
+   "primary": "cs.NE",
+   "categories": [
+    "cs.NE",
+    "cs.AI",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-30T21:07:04Z",
+   "updated": "2026-12-30T21:07:04Z",
+   "comment": "21 pages, 8 figures, 4 tables",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "world model",
+    "robotics"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 1,
+   "heat": 0.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/rit.edu.png",
+     "name": "Rochester Institute of Technology",
+     "ror": "00v4yb702"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49355.jpg",
+   "thumb_w": 640,
+   "thumb_h": 302,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49355v1/figures/architectures.png",
+   "summary": {
+    "zh": "脉冲主动推理框架 Sp-AIF，在脉冲神经网络中仅用脉冲训练完成编码器式联合嵌入学习，兼顾探索与先验偏好，在 Mujoco 机器人控制任务上验证了有效性。",
+    "en": "Sp-AIF implements active inference purely with spike trains and an encoder-only joint-embedding approach, balancing epistemic foraging and prior preference on Mujoco robotic control tasks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49356",
+   "title": "Generalized Edit Flows Beyond Single-Token Edits",
+   "authors": [
+    "Zhiqi Li",
+    "Yuchen Zhu",
+    "Fred Zhangzhi Peng",
+    "Duowen Chen",
+    "Molei Tao",
+    "Bo Zhu"
+   ],
+   "abstract": "Masked diffusion and Edit Flows operate on token sequences with single-token edits. Yet many natural units of generation, from matched parentheses to the children of a tree node, span multiple tokens. Splitting these units into separate edits complicates constraint preservation and discards their dependencies under independent parallel sampling. We introduce Generalized Edit Flows, a framework for discrete generative flows over arbitrary objects and operations. We derive closed-form conditional transition rates from shortest-path distances in the operation graph and establish exact conditional sampling at arbitrary step sizes whenever an alignment exists. Our framework recovers masked diffusion and Edit Flows as special cases. By operating directly on structured objects without serialization, edits can preserve structural constraints throughout generation. A single edit can also write multiple dependent tokens jointly, and we show that grouping decisions into a single edit reduces the minimum KL divergence to a factorized distribution over edits by exactly their total correlation. On MNIST quadtrees with four network calls, editing individual quadrants directly on the tree improves validity from 0.06% to 32.1%, and jointly expanding all four quadrants further raises it to 65.9%. On QM9 with eight network calls, adding matched parentheses, ring closures and molecular fragments to Edit Flows improves SMILES validity from 57.9% to 78.5% under the same backbone and training budget.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-30T21:08:54Z",
+   "updated": "2026-12-30T21:08:54Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "diffusion",
+    "LLM",
+    "theory",
+    "math"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 1,
+   "heat": 0.1,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    },
+    {
+     "logo": "data/logos/duke.edu.png",
+     "name": "Duke University",
+     "ror": "00py81415"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49356.jpg",
+   "thumb_w": 494,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "summary": {
+    "zh": " Generalized Edit Flows，在任意对象与操作上构建离散生成流，由操作图最短路得到闭式转移率，并在 MNIST 四叉树和 QM9 上提升有效性。",
+    "en": "We introduce Generalized Edit Flows, discrete generative flows over arbitrary objects, deriving closed-form transition rates from operation-graph shortest paths and improving validity on MNIST quadtrees and QM9."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49343",
+   "title": "Manina-4B-HD-2.0: Pure Native GUI Grounding with Coordinate GRPO and Foveated Refinement",
+   "authors": [
+    "Henry Yuan"
+   ],
+   "abstract": "Attaching custom spatial readout heads to 4-billion-parameter vision-language models (VLMs) breaks compatibility with stock quantized runtimes and complicates multi-platform deployment. We present Manina-4B-HD-2.0, a pure native single-head grounding model built on Qwen/Qwen3.5-4B using multi-scale three-format supervised fine-tuning (SFT), three-seed tail weight averaging, Coordinate Group Relative Policy Optimization (GRPO), and resolution- and confidence-gated foveated two-pass refinement. Across six public benchmarks (12,690 queries) screened for exact and perceptual image overlap, Manina-4B-HD-2.0 achieves 73.58% single-pass and 76.60% AutoZoom accuracy on OSWorld-G-Refined (76.24% fixed two-pass), 58.63% single-pass and 70.46% fixed two-pass on high-resolution ScreenSpot-Pro, 84.11% single-pass and 86.20% AutoZoom on MMBench-GUI L2, 93.95% single-pass and 94.03% AutoZoom on ScreenSpot-v2 (95.21% Mobile), and 94.34% (1,200/1,272) on ScreenSpot-v2 in stock llama.cpp Q4_K_M (93.79% in Q8_0). We prepare merged safetensors weights, official multimodal GGUF quantizations (F16 through Q4_K_S) for llama.cpp, Ollama, and LM Studio, and per-sample prediction files for reproducible verification.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.CL",
+    "cs.HC"
+   ],
+   "published": "2026-12-30T20:52:49Z",
+   "updated": "2026-12-30T20:52:49Z",
+   "comment": "7 pages, 1 figure, 4 tables. Weights and official GGUF quantizations: https://huggingface.co/manina-ai/Manina-4B-HD-2.0 and https://huggingface.co/manina-ai/Manina-4B-HD-2.0-GGUF",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM",
+    "agents",
+    "RL",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Manina AI Research"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49343.jpg",
+   "thumb_w": 640,
+   "thumb_h": 131,
+   "thumb_kind": "figure",
+   "summary": {
+    "zh": "Manina-4B-HD-2.0 基于 Qwen3.5-4B 用多尺度三格式 SFT、Coordinate GRPO 与门控两阶段细化实现纯原生单头 GUI grounding，在 ScreenSpot-Pro 达 70.46%、OSWorld-G-Refined 达 76.60%，llama.cpp Q4_K_M 下 ScreenSpot-v2 为 94.34%。",
+    "en": "Manina-4B-HD-2.0 uses multi-scale SFT, Coordinate GRPO and gated two-pass foveated refinement on Qwen3.5-4B for native single-head GUI grounding, reaching 76.60% on OSWorld-G-Refined and 70.46% on ScreenSpot-Pro, with 94.34% in Q4_K_M."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49345",
+   "title": "Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation",
+   "authors": [
+    "Jun Qin",
+    "Moustafa Alzantot",
+    "Zhen Lin",
+    "Chu-Cheng Lin",
+    "Yunting Song"
+   ],
+   "abstract": "Post-training for large language models (LLMs) usually relies on external supervision signals from stronger teacher models, reward models, or output verifiers. In this paper, we ask if a single model $π_θ$ can drive its own improvement by judging the quality of its own output against a set of well-defined rubrics. We introduce Self-Critic Reinforcement Learning, an online framework that trains $π_θ$ on structured rubric critiques, either in critic-only mode (zero gradient on answers) or jointly with on-policy answer generation. We observe that training the model on the critic task alone directly translates into quality improvement at serving time. On competition mathematics, grading of original versus automatically corrupted self-solutions raises Qwen3-1.7B accuracy on AIME 2024-2026 from 41.3% to 47.2% without reference answers or answer-token gradients, whereas ground-truth GRPO yields no gain. These transferred gains hold on held-out AIME 2024+2025, HMMT 2025, and Math Prize for Girls problems. On open-ended preference alignment (HelpSteer2), critic-only grading matches DPO quality in domain and out of domain on MT-Bench while outperforming it on MT-Bench Coding. It uses 15-17% fewer serving tokens than DPO on Qwen3-1.7B and writes 10.3-11.5% shorter visible answers on Gemma-4-E2B-it (DPO retains an edge on AlpacaEval 2.0 and MuSiQue). On multi-hop question answering (MuSiQue, Qwen3-4B-Thinking-2507), critic-only grading matches supervised GRPO on short contexts without gold labels. Full-context joint Self-Critic RL matches GRPO in domain with fuller visible explanations and outperforms it out of domain across MT-Bench, AlpacaEval 2.0, and HelpSteer2. Across the benchmarks, it raises pooled win rate by 1.8 pp and cuts serving tokens by 3.4-5.6% overall and 11.7-14.4% on MT-Bench.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "published": "2026-12-30T20:54:09Z",
+   "updated": "2026-12-30T20:54:09Z",
+   "comment": "65 pages",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "reasoning",
+    "LLM",
+    "alignment"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/google.com.png",
+     "name": "Google"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49345.jpg",
+   "thumb_w": 640,
+   "thumb_h": 243,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49345v1/selfcritic_overview_v9.svg",
+   "summary": {
+    "zh": " Self-Critic RL：让模型按评分细则评判自身输出，仅训练评判任务即可提升生成质量。在 Qwen3-1.7B 上把 AIME 2024-2026 准确率从 41.3% 提升到 47.2%，无需参考答案或答案 token 梯度，而 ground-truth GRPO 无增益；在 HelpSteer2 上与 DPO 持平且服务 token 减少 15-17%。",
+    "en": "Self-Critic RL trains an LLM to grade its own outputs against rubrics; critic-only training lifts Qwen3-1.7B AIME accuracy from 41.3% to 47.2% without answers, matching DPO on HelpSteer2 with 15-17% fewer serving tokens."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49352",
+   "title": "Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models",
+   "authors": [
+    "Tusher Bhomik",
+    "Soumik Bhattacharjee"
+   ],
+   "abstract": "Reinforcement learning with verifiable rewards (RLVR) is a standard way to improve language models at math. A common setup trains a base model (one never taught to chat) while showing it every problem inside a chat template (special markers that present the problem as a user message to a chatbot), then reports the gain under that same template. We show that this setup can make RL look far more effective than it is. The chat template by itself breaks Qwen base models: on the MATH-500 benchmark, Qwen2.5-Math-1.5B drops from 61.5% to 34.8% accuracy, as many answers drift into unrelated text (we call this derailing). RL training under the chat template quickly removes this damage, and that repair is counted as an RL gain. We make this precise with a three-part split of any reported gain: the base model's prompt penalty, the fair gain measured when both models see the same neutral prompt, and the trained model's remaining prompt effect. Across six Qwen base models (1.5B-8B), the chat template lowers accuracy by 11-26 points under the sampling settings used in training. In matched training runs on Qwen3-1.7B-Base that differ only in the prompt, entropy (how unsure the model is about its next word) falls about four times as much with the chat template, mostly early in training while the derailing disappears. In two of four public RL checkpoints covered by a rule we fixed in advance, both from the Oat-Zero family, the base model's prompt penalty is at least half of the gain under the training prompt. A fifth checkpoint, whose training prompt we had to infer, also passes this mark. For Oat-Zero-1.5B, the penalty equals 69% of a 38.8-point gain, and the fair gain is 12.0 points. The effect is small with few-shot prompts, on very hard benchmarks, and for checkpoints trained with a less damaging prompt. We recommend reporting results under a shared neutral prompt next to the training prompt.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-30T21:03:41Z",
+   "updated": "2026-12-30T21:03:41Z",
+   "comment": "23 pages, 9 figures, 21 tables",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "math",
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Bangladesh University of Engineering and Technology",
+     "ror": "05a1qpv97"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49352.jpg",
+   "thumb_w": 640,
+   "thumb_h": 195,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49352v1/fig0_teaser.svg",
+   "summary": {
+    "zh": "指出 RLVR 训练中 chat template 会先损害 Qwen 基模型（MATH-500 上 Qwen2.5-Math-1.5B 从 61.5% 降至 34.8%），RL 修复该损伤被误计为增益，并提出三段式分解，在 Oat-Zero-1.5B 上 38.8 点增益中 69% 来自该惩罚。",
+    "en": "The chat template derails Qwen base models (MATH-500: 61.5% to 34.8%), and RL's fixup is miscounted as gain; a three-way gain split shows 69% of a 38.8-point gain is prompt penalty."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49359",
+   "title": "When RLVR Sharpens and SFT Expands: Reliability, Coverage, and Boundaries in Small Math Models",
+   "authors": [
+    "Tusher Bhomik",
+    "Soumik Bhattacharjee"
+   ],
+   "abstract": "When reinforcement learning (RL) raises a language model's math accuracy, has the model learned to solve new problems, or does it only solve familiar ones more often? The answer decides what RL can be trusted to add. We separate the two by sampling up to 64 answers per problem. Reliability is the accuracy of a single answer; coverage is the chance that at least one answer is correct. We compare supervised fine-tuning (SFT), three RL algorithms, and SFT followed by RL on two small Qwen base models, always testing with the same plain prompt. This matters because the chat prompt used in training lowers the Qwen2.5-Math-1.5B base model from 61.5% to 34.8% on MATH-500 and makes RL gains look 25-28 points large. Under the plain prompt, RL on this model raises reliability by 0.7-3.1 points, while coverage stays within 0.6 points of the base model's 93.2%. The gains concentrate on problems that the base model already solves some of the time. SFT depends on its training solutions. Long worked solutions from NuminaMath raise coverage by 2.4 points on MATH-500 and 4.8 points on OlympiadBench, whereas short solutions from MATH cut reliability by 14.9 points without a detected coverage gain. The pattern is not universal: on Qwen3-1.7B-Base, GRPO raises coverage by 2.2 points in two separate runs. Changing only the random seeds or the GPU type moves accuracy by 1-2 points, about as much as changing the RL algorithm. We recommend reporting coverage, a shared test prompt, and repeated runs next to single-answer accuracy.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "published": "2026-12-30T21:09:23Z",
+   "updated": "2026-12-30T21:09:23Z",
+   "comment": "20 pages, 13 figures, 38 tables",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "math",
+    "RL",
+    "safety"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Bangladesh University of Engineering and Technology",
+     "ror": "05a1qpv97"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49359.jpg",
+   "thumb_w": 640,
+   "thumb_h": 208,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49359v1/coverage.svg",
+   "summary": {
+    "zh": "通过每题采样最多64个答案，将单次回答准确率(reliability)与至少一次答对率(coverage)分开评估，比较SFT、三种RL算法及SFT+RL在小规模Qwen模型上的表现，发现普通prompt下Qwen2.5-Math-1.5B的RL仅提升reliability 0.7-3.1点，coverage基本不变，而NuminaMath长解答SFT提升coverage 2.4/4.8点。",
+    "en": "Separating single-answer reliability from coverage over 64 samples, the study compares SFT, three RL algorithms, and SFT+RL on small Qwen math models, finding RL mainly sharpens familiar problems while long-solution SFT expands coverage."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49488",
+   "title": "Identifying Optimal Decisions from Local Information in Reinforcement Learning",
+   "authors": [
+    "Zuyuan Zhang",
+    "Sizhe Tang"
+   ],
+   "abstract": "An action can change future state visitation without changing expected return under the reference continuation, yet become decisive after downstream policy improvement. We formalize decision observability in fully observed Markov decision processes (MDPs) with horizon $H$, showing how local reward derivatives factorize into visitation, reward-independent influence, and task-dependent contrasts that can mask such influence. Second-order task information identifies the objective at almost every reference policy, but recovery is not uniformly stable; under a fixed-reference oracle, worst-case decision identification requires order $H$. Adaptive local scalar-return queries can require exponentially many episodes, whereas complete reference trajectories suffice with polynomially many on the same family. A single centered reward probe reduces the worst-case sufficient order to two, enabling stable \\emph{Decision Reconstruction} without altering the task objective. Estimating influence from offline trajectories improves return in 58 of 60 matched-critic runs and ties in two across 17 task configurations.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-30T23:35:13Z",
+   "updated": "2026-12-30T23:35:13Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "theory"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/yale.edu.png",
+     "name": "Yale University",
+     "ror": "03v76x132"
+    },
+    {
+     "name": "George Washington University",
+     "ror": "00y4zzh67",
+     "logo": "data/logos/gwu.edu.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49488.jpg",
+   "thumb_w": 640,
+   "thumb_h": 214,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49488v1/weak_reversal.svg",
+   "summary": {
+    "zh": "在 horizon 为 H 的 MDP 中形式化决策可观测性，分解局部奖励导数为访问、影响与对比项；证明固定参考下需 O(H) 阶信息，而中心化奖励探针将充分阶降至 2，实现不影响目标的 Decision Reconstruction，并在 60 次匹配 critic 运行中 58 次提升回报。",
+    "en": "Formalizing decision observability in finite-horizon MDPs, the paper decomposes local reward derivatives and shows a centered reward probe reduces sufficient order to two, enabling Decision Reconstruction with return gains in 58 of 60 matched-critic runs."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49604",
+   "title": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+   "authors": [
+    "Yiyi Lu",
+    "Jiayi Qiu",
+    "Wanru Shao",
+    "Ruihan Zhu",
+    "Saisai Hu",
+    "Xander Zhang"
+   ],
+   "abstract": "External memory helps language agents improve through experience without retraining their acting models, but seemingly useful lessons can harm decisions and repeated feedback can encourage overfitting. We aim to learn memory edits that improve task performance while controlling how much information the editor receives from reused feedback tasks. We propose Information-Constrained Memory Evolution (ICME), which evaluates each edit through its effect on the entire memory bank, keeping the acting model and retriever fixed. A limited-bit feedback channel trains the editor from evaluations of the same tasks before and after each edit, preserving the expected learning signal; after training, the editor updates fresh memory banks without evaluator feedback. In matched experiments with Qwen3-14B, ICME improves success rates over Auto-Dreamer by 3.9 percentage points on unseen ALFWorld tasks and 5.9 points on ScienceWorld. By linking feedback capacity to a bound on the final memory bank's expected overestimation of performance, this work provides a principled basis for learning from memory edits under repeated feedback reuse.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-31T02:25:22Z",
+   "updated": "2026-12-31T02:25:22Z",
+   "comment": "Accepted at ICLR 2027. 44 pages, 6 figures",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "LLM",
+    "theory"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/duke.edu.png",
+     "name": "Duke University",
+     "ror": "00py81415"
+    },
+    {
+     "logo": "data/logos/unc.edu.png",
+     "name": "University of North Carolina at Chapel Hill",
+     "ror": "0130frc33"
+    },
+    {
+     "name": "Northeastern University"
+    },
+    {
+     "logo": "data/logos/whu.edu.cn.png",
+     "name": "Wuhan University",
+     "ror": "033vjfk17"
+    },
+    {
+     "name": "Pace University",
+     "ror": "047p7y759",
+     "logo": "data/logos/pace.edu.png"
+    },
+    {
+     "name": "NUS",
+     "ror": "01tgyzw49"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49604.jpg",
+   "thumb_w": 640,
+   "thumb_h": 178,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49604v1/teaser.png",
+   "summary": {
+    "zh": "ICME 通过评估完整记忆库上的编辑效果来训练记忆编辑者，并在有限比特反馈通道下学习记忆编辑；在 Qwen3-14B 上，它于 ALFWorld 和 ScienceWorld 的未见任务上较 Auto-Dreamer 分别提升 3.9 和 5.9 个百分点。",
+    "en": "ICME trains a memory editor by evaluating edits on the full memory bank through a limited-bit feedback channel; with Qwen3-14B it beats Auto-Dreamer by 3.9 points on ALFWorld and 5.9 on ScienceWorld unseen tasks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49677",
+   "title": "Overthinking Contagion Collapse: Finite-Budget Thinking-Mode Distillation Failure and Zero-Teacher RL Recovery",
+   "authors": [
+    "Yuanshuo Wang",
+    "Xiaolei Hou"
+   ],
+   "abstract": "On-policy distillation (OPD) from larger reasoning teachers is widely expected to strengthen small language models. We audit short-horizon ($<12\\%$ epoch), finite-budget (1k-4k tokens), strict-$\\langle/\\mathrm{think}\\rangle$ post-training on Qwen3 (0.6B-8B) and diagnose Overthinking Contagion Collapse under token-level Exact-RKL. Distilling a verbose 4B thinking teacher into 0.6B cuts MATH-500@2048 by 18-22 pp across Reverse-KL, Forward-KL, JSD, and closure-filtered OPD ($p_{\\mathrm{H}}<0.001$), pushing unclosed truncation from 55.0% to 77.2%-81.2%. This failure is persistent. It survives longer horizons, LR/KL damping, exact float64 simplex Stop-Shield, official $T=0.6$ sampling, Forced-$\\langle/\\mathrm{think}\\rangle$, and 8B to 1.7B transfer. Fixed-prefix probing uncovers a 3.97-4.63x pre-closing hesitation surge on closed Base prefixes, while a common-closed principal-stratum audit traces OOD IFEval losses primarily to truncation spillover. Conversely, pure non-thinking answer-zone RKL avoids collapse, and zero-teacher length-aware RL cures truncation across scales. Our minimal diagnostic reference Budget-GRPO lifts 3-seed MATH@2048 by +15.8 pp (0.6B) and +23.9 pp (1.7B) under our marginal joint gate (matching published RL baselines, though Arora & Zanette Pareto-dominates both scales and conservative $df=2$ crossed-RE checks have limited power at $n=3$). Its zero-verifier twin, SelfSup-Budget-GRPO, matches Budget-GRPO (49.0% vs. 49.2%) and preserves OOD IFEval without teacher rollouts or ground-truth labels.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-31T03:22:46Z",
+   "updated": "2026-12-31T03:22:46Z",
+   "comment": "20 pages, 4 figures. Both authors contributed equally. Code: https://github.com/Chosen-David/overthinking-contagion-collapse",
+   "code_url": "https://github.com/Chosen-David/overthinking-contagion-collapse",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "reasoning",
+    "RL",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "University of Science and Technology of China",
+     "ror": "04c4dkn09"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49677.jpg",
+   "thumb_w": 640,
+   "thumb_h": 325,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49677v1/fig1_contagion_vs_cure.svg",
+   "summary": {
+    "zh": "针对 Qwen3（0.6B–8B）有限预算思考模式的精确 RKL 蒸馏，发现教师冗长导致 Overthinking Contagion Collapse，MATH-500@2048 下降 18–22 pp，截断率升至 77.2%–81.2%；零教师长度感知 RL（Budget-GRPO）分别提升 0.6B 和 1.7B 的 3 种子 MATH@2048 +15.8 和 +23.9 pp。",
+    "en": "Auditing on-policy distillation from verbose reasoning teachers to Qwen3 (0.6B–8B), we diagnose Overthinking Contagion Collapse: MATH-500@2048 drops 18–22 pp and truncation rises to 77.2%–81.2%; zero-teacher length-aware RL, Budget-GRPO, recovers with +15.8 and +23.9 pp gains."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49737",
+   "title": "Intermediate-Goal-Informed Scorer for Long-Horizon Goal-Conditioned RL",
+   "authors": [
+    "Jinwoo Choi",
+    "Jung-Taak Kim",
+    "Sang-Hyun Lee",
+    "Seung-Woo Seo"
+   ],
+   "abstract": "Long-horizon goal-conditioned reinforcement learning faces a central challenge in reliably distinguishing which primitive actions are useful for distant goals. As the goal becomes more distant, action-dependent differences can become weak relative to estimation noise, making primitive-action discrimination increasingly difficult. Prior work has addressed this challenge through hierarchical methods using intermediate goals and flat methods learning long-horizon values or goal-reaching relations. However, hierarchical methods introduce additional complexity, while accurate long-horizon estimation in flat methods does not necessarily ensure effective primitive-action discrimination. To address this challenge, we propose the Intermediate-Goal-Informed Scorer (IGIS), which learns a more discriminative representation for primitive-action scoring. IGIS constructs a goal-conditioned action scorer from state-action and state-goal representations and strengthens the distant-goal representation by distilling shorter-horizon information from intermediate-goal representations along offline trajectories. This enables more effective discrimination among candidate actions while requiring neither subgoal generation nor hierarchical execution at test time. Across challenging long-horizon locomotion and manipulation benchmarks, IGIS shows consistent gains over strong baselines.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-31T04:05:55Z",
+   "updated": "2026-12-31T04:05:55Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/snu.ac.kr.png",
+     "name": "Seoul National University",
+     "ror": "04h9pn542"
+    },
+    {
+     "name": "Ajou University",
+     "ror": "03tzb2h73"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49737.jpg",
+   "thumb_w": 640,
+   "thumb_h": 358,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49737v1/task1_modified.png",
+   "summary": {
+    "zh": "Intermediate-Goal-Informed Scorer（IGIS）从状态-动作和状态-目标表示构建目标条件动作打分器，并通过离线轨迹从中继目标表示蒸馏短时域信息，以增强远距离目标表示；在长时域 locomotion 与 manipulation 基准上稳定超过强基线，且测试时无需子目标生成或分层执行。",
+    "en": "IGIS learns a goal-conditioned action scorer from state-action and state-goal representations, distilling shorter-horizon intermediate-goal information along offline trajectories to improve primitive-action discrimination, consistently outperforming strong baselines on long-horizon locomotion and manipulation without subgoal generation or hierarchical execution at test time."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49801",
+   "title": "What Expert Tasks Teach Inkling: Reinforcement Learning for Professional Work",
+   "authors": [
+    "Sushant Mehta",
+    "Edwin Chen"
+   ],
+   "abstract": "Professional work often turns on a detail that the request does not mention, such as a line in a patient's chart that makes a routine discharge unsafe. We ask how far reinforcement learning (RL) on expert-written tasks improves a model at such work. We post-train Inkling 2 Small, an open-weight model, on 3,874 such tasks, one model each for healthcare, finance, and law and one for tax and accounting, with the reward computed from each task's expert rubric. On Dayjob, Surge's benchmark of long workplace assignments, an attempt passes if it meets at least 95% of its task's criteria and, in law, also survives a check for false statements. The pass rate rises from 10.1% to 37.2% in healthcare, from 14.0% to 24.8% in finance, from 2.0% to 11.0% in law, and from 1.2% to 6.4% in tax, with a smaller and less certain gain in accounting (3.6% to 6.0%). Tools, time limit, and criterion judge all differ from training. In healthcare, training closes about two thirds of the gap to the best of the 56 models on the public leaderboard. Healthcare improves most on urgency, follow-up, and diagnosis, finance more evenly, and documents in both leave out less of what is required. In both domains, the trained model also more often acts on the detail that should decide a case instead of mentioning it and moving on.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG"
+   ],
+   "published": "2026-12-31T05:05:49Z",
+   "updated": "2026-12-31T05:05:49Z",
+   "comment": "11 pages, 8 figures, 4 tables",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "LLM",
+    "benchmark",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Surge AI"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49801.jpg",
+   "thumb_w": 640,
+   "thumb_h": 242,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49801v1/headline.svg",
+   "summary": {
+    "zh": "用专家撰写的 3,874 个任务和基于专家评分细则的奖励对开源模型 Inkling 2 Small 做 RL 后训练，在 Dayjob 基准上医疗通过率从 10.1% 升至 37.2%，金融从 14.0% 升至 24.8%，法律从 2.0% 升至 11.0%。",
+    "en": "RL post-training of Inkling 2 Small on 3,874 expert-written tasks with rubric-based rewards raises Dayjob pass rates from 10.1% to 37.2% in healthcare, 14.0% to 24.8% in finance, and 2.0% to 11.0% in law."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.49984",
+   "title": "Which Score Centering Errors Matter? Tail Approximation and Optimizer Dynamics in LLM Reinforcement Learning",
+   "authors": [
+    "Xiaokai Wei"
+   ],
+   "abstract": "Score centering for off-policy reinforcement learning requires an expectation over the rollout policy's vocabulary. To reduce communication, implementations transmit the top-$K$ probabilities and approximate the rest. How much does training benefit from recovering the missing information? Under clipped importance sampling, one scalar suffices to recover the exact correction for every head token. The remaining error concerns how the effective mass is distributed within the tail. Although this residual accounts for most of the logit-space centering error, correcting it alone reduces average accuracy by 8.1 percentage points in a three-seed experiment on a 4B LLM. Once the total mass is correct, the drop shrinks to 0.3 points. At a lower learning rate, correcting the residual alone improves accuracy on average. We also find that the scalar estimate that best preserves the batch gradient differs from the one that minimizes token-level error. Our estimator, log-normal score centering (LN-SC), uses the dispersion of the transmitted probability ratios to estimate the effective tail mass. With eight entries per token, it is competitive with top-32 centering on several reasoning and coding tasks at one quarter of the communication cost.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-31T07:37:23Z",
+   "updated": "2026-12-31T07:37:23Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "RL",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Fox Corporation",
+     "ror": "00ffxmn68",
+     "logo": "data/logos/foxcorporation.com.png"
+    }
+   ],
+   "thumb": "data/thumbs/2612.49984.jpg",
+   "thumb_w": 640,
+   "thumb_h": 360,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.49984v1/fig1_v6_three_token_3seed.svg",
+   "summary": {
+    "zh": "针对 off-policy RL 中 top-K 概率截断导致的 score centering 误差，分析尾部质量估计误差的影响并提出 log-normal score centering（LN-SC），用传递概率比的离散度估计有效尾部质量；每 token 8 个条目在多项推理与代码任务上与 top-32 相当，通信成本降为四分之一。",
+    "en": "Log-normal score centering (LN-SC) estimates effective tail mass from the dispersion of transmitted probability ratios; with 8 entries per token it matches top-32 centering on reasoning and coding tasks at one quarter the communication cost."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.50045",
+   "title": "ConCap: Constraint- and Capability-Aware Brain-Cerebellum Collaboration for Robotic Manipulation",
+   "authors": [
+    "Wanyou Wang",
+    "Qichen Tan",
+    "Ziyi Liu",
+    "Sen Wang",
+    "Jiajie Xu",
+    "He Huang",
+    "Min Zhang",
+    "Zhijun Li"
+   ],
+   "abstract": "Reliable hierarchical manipulation requires a high-level brain to plan around skill capabilities and a low-level cerebellum to satisfy task requirements. Subtask instructions alone provide an incomplete interface for this collaboration. We present ConCap, a framework for constraint- and capability-aware brain-cerebellum collaboration. The brain expresses subtask goals, execution requirements, and successor needs as constraints on measurable spatial relations and motion states. A conditional capability model learned from execution trajectories estimates which requirements each skill can reliably satisfy under different start states and calling conditions. The intersection of task-admissible and conditional capability sets guides skill selection and handover planning, while the same constraints guide finite exploration and feedback control. Trajectories from exploration and regular execution update the model to inform subsequent planning, with policy weights kept frozen. With frozen vision-language-action policies and kinematic tools, ConCap achieves average task success rates of 95.8%, 94.9%, and 93.8% on LIBERO, LIBERO-PRO, and RoboCasa365, respectively. Across initial states 20-29, experience accumulation reduces mean exploration trials by 81.3% on LIBERO and LIBERO-PRO and 26.1% on RoboCasa365, while reducing cumulative environment steps by 17.6% and 30.3%, respectively.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-12-31T08:25:20Z",
+   "updated": "2026-12-31T08:25:20Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "manipulation",
+    "VLA",
+    "agents"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Harbin Institute of Technology",
+     "ror": "01yqg2h08"
+    },
+    {
+     "name": "Soochow University"
+    }
+   ],
+   "thumb": "data/thumbs/2612.50045.jpg",
+   "thumb_w": 494,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.50045v1/teaser-v22.png",
+   "summary": {
+    "zh": "ConCap 用约束与能力模型连接大脑规划与小脑执行，条件能力模型从执行轨迹学习技能可满足的需求，在冻结 VLA 策略下于 LIBERO 等基准取得 95.8%、94.9%、93.8% 成功率，并大幅减少探索次数。",
+    "en": "ConCap couples a brain planner with a cerebellum controller via constraint and conditional capability models learned from execution, reaching 95.8%, 94.9%, and 93.8% task success on LIBERO, LIBERO-PRO, and RoboCasa365 with frozen VLA policies."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.50090",
+   "title": "Prefill-Only Inference-Cost Attacks and Defenses in Reasoning RAG via Conflict-Induced Hesitation",
+   "authors": [
+    "Chengliang Liu",
+    "Liang-Bo Ning",
+    "Wenqi Fan",
+    "Qing Li"
+   ],
+   "abstract": "Retrieval-Augmented Generation (RAG) enables reasoning language models to answer knowledge-intensive queries, but it also introduces an inference-cost attack surface in which a single injected passage induces excessively long chains of thought. Existing stealthy cost attacks optimize passages by decoding full responses during reward evaluation, coupling training time directly to output length. We investigate whether signals of extended reasoning can instead be read from prefill activations before decoding begins. From length-matched factual-contradiction and deliberative-style contrasts on an open-weight proxy model, we extract two nearly orthogonal Conflict-Induced Hesitation (CIH) directions. Positive steering along these directions expands response length on held-out reasoning queries, and their prefill projections correlate with clean-relative output-length shifts across five unseen frontier target models without length supervision. Our attack method, Hesitation-Aware RAG Poisoning (HARP), uses this prefill signal as a surrogate reward, accelerating reward scoring by 106.6x and full reinforcement learning by 5.69x while matching a decoded-reward baseline in cost amplification and answer accuracy. Our defense, CIH-Shield, applies the same frozen directions with benign-calibrated thresholds to screen retrieved contexts in 95 ms and isolate flagged passages. It reduces excess output cost by 23%-46% under overt cost and answer-poisoning attacks, and by 5.6%-10.4% under covert RL attacks.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL",
+    "cs.AI",
+    "cs.CR",
+    "cs.IR"
+   ],
+   "published": "2026-12-31T09:02:33Z",
+   "updated": "2026-12-31T09:02:33Z",
+   "comment": "20 pages",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "retrieval",
+    "reasoning",
+    "safety",
+    "efficiency"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/polyu.edu.hk.png",
+     "name": "Hong Kong Polytechnic University",
+     "ror": "0030zas98"
+    }
+   ],
+   "thumb": "data/thumbs/2612.50090.jpg",
+   "thumb_w": 640,
+   "thumb_h": 283,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.50090v1/HARP-FIG3_ACL.png",
+   "summary": {
+    "zh": "从预填充激活中提取两个近正交的 Conflict-Induced Hesitation 方向，据此提出 HARP 攻击与 CIH-Shield 防御；HARP 将奖励打分加速 106.6x、完整 RL 加速 5.69x，CIH-Shield 以 95 ms 筛查上下文，将额外输出长度成本降低 23%-46%（显式攻击）和 5.6%-10.4%（隐蔽 RL 攻击）。",
+    "en": "Prefill activations yield two orthogonal Conflict-Induced Hesitation directions; HARP uses this signal as a surrogate reward (106.6x faster scoring), while CIH-Shield screens contexts in 95 ms, cutting excess output cost by 23%-46% under overt attacks."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.50434",
+   "title": "The Materials Scientist Agent: Reinforcement Learning for Crystal Discovery",
+   "authors": [
+    "Alfonso Amayuelas",
+    "Andy Xu",
+    "Shuyi Jia",
+    "Stephen D. Wilson",
+    "William Yang Wang"
+   ],
+   "abstract": "Discovering new inorganic crystals can be seen as a search problem, where the evaluation reveals if a candidate is stable, but not how to improve it. For this purpose, we develop an LLM-based agent and train a 4B model to do targeted materials search. We give the model computational tools, have it propose candidates in a Wyckoff representation, check their novelty, and evaluate their stability and properties over multiple turns. To stop the agent from resubmitting one good material, we score a group of attempts together and split credit between repeated structures. We evaluate on in-domain compositions from MP-20, out-of-domain from WBM, and band-gap targets, judging every structure with held-out MLIPs. Reinforcement learning nearly doubles the rate of stable, unique, and novel (S.U.N.) structures over supervised fine-tuning, on known and unknown compositions, and the resulting 4B agent outperforms GLM-5.3 Flash and nearly matches Gemini 3.1 Pro, the teacher model. For band-gap targets, it finds up to $7\\times$ more S.U.N. wide-gap materials than a state-of-the-art language model for crystal generation. With Gemini 4 Argon as the teacher, the same model surpasses Gemini 3.1 Pro on composition-conditioned tasks. We also show how the agent can be used to search for lead-free perovskites for solar cells.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-31T13:05:57Z",
+   "updated": "2026-12-31T13:05:57Z",
+   "comment": "Accepted to the Fifteenth International Conference on Learning Representations (ICLR 2027)",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "agents",
+    "RL",
+    "reasoning"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "UC Santa Barbara",
+     "ror": "02t274463"
+    },
+    {
+     "name": "Independent Researcher"
+    },
+    {
+     "logo": "data/logos/gatech.edu.png",
+     "name": "Georgia Institute of Technology",
+     "ror": "01zkghx44"
+    }
+   ],
+   "thumb": "data/thumbs/2612.50434.jpg",
+   "thumb_w": 531,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "summary": {
+    "zh": "基于 LLM 的材料发现智能体配备计算工具，用 Wyckoff 表示多轮提出结构并评估稳定性，组内打分并对重复结构拆分信用做强化学习；S.U.N. 结构率较 SFT 约翻倍，4B 模型优于 GLM-5.3 Flash、接近 Gemini 3.1 Pro，带隙任务宽禁带材料多至 7 倍。",
+    "en": "An LLM agent with computational tools proposes crystals in Wyckoff representation and evaluates stability over multiple turns; group-based reinforcement learning with credit splitting for duplicate structures nearly doubles stable-unique-novel structures over supervised fine-tuning and boosts band-gap discovery."
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.50878",
+   "title": "GRC-DM: Geometry-Robust Conflict-Aware Decision-Making for Unsignalized Intersections",
+   "authors": [
+    "Ashraful Alam Khan",
+    "Ibrahima Mamoudou",
+    "Shahriar Hasan",
+    "Md Azam Hossain",
+    "Abu Raihan Mostofa Kamal"
+   ],
+   "abstract": "Deep reinforcement learning policies for connected and automated vehicles navigating unsignalized intersections often transfer poorly to unseen geometries. One reason is that they learn to map a state to an action, and states based on Cartesian vehicle positions can change with the intersection layout. Moreover, when the states of the surrounding vehicles are concatenated, listing the same vehicles in a different order can change the decision. To address both problems, this pa- per proposes Geometry-Robust Conflict-Aware Decision-Making (GRC-DM), a single-agent framework with a three-stage state representation. First, each potential conflict is described by the Frenet (path-based) distances of the ego vehicle and a neighbor to their shared conflict point, their velocities, and their move- ment intentions. The most relevant neighbors are then selected and aggregated through ego-conditioned cross-attention into a permutation-invariant state. To test the generalization, the policy is trained in simulation on one orthogonal, single-lane four-way intersection and evaluated zero-shot on five unseen geometries under six traffic-demand scenarios. GRC-DM achieves the lowest collision rate of all compared policies on every unseen geometry, with a mean (0.28%) close to that on the training geometry (0.33%). In contrast, with Cartesian positions instead of Frenet distances, the collision rate rises from 0.17% on the training geometry to 5.42% on the unseen ones. However, the safety of GRC-DM comes at the cost of efficiency, with 12.9% timeouts on the unseen geometries. These results indicate that, for this intersection class, generalization can be achieved through the state representation, without training on multiple geometries.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-31T16:51:51Z",
+   "updated": "2026-12-31T16:51:51Z",
+   "comment": "",
+   "listed": "2027-01-01",
+   "listed_by": "arxiv",
+   "tags": [
+    "driving",
+    "RL",
+    "agents"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 0,
+   "heat": 0.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Islamic University of Technology",
+     "ror": "057gnqw22",
+     "logo": "data/logos/iutoic-dhaka.edu.png"
+    },
+    {
+     "name": "Mälardalen University",
+     "ror": "033vfbz75"
+    }
+   ],
+   "thumb": "data/thumbs/2612.50878.jpg",
+   "thumb_w": 432,
+   "thumb_h": 440,
+   "thumb_kind": "figure",
+   "thumb_src": "https://arxiv.org/html/2612.50878v1/control_zone.png",
+   "summary": {
+    "zh": "GRC-DM 用 Frenet 冲突距离与自车条件交叉注意力构建置换不变状态，仅在单个正交路口训练即可零样本泛化到五种未见布局，平均碰撞率 0.28%（训练几何 0.33%），远低于笛卡尔位置方案；代价是未见过路口超时率 12.9%。",
+    "en": "GRC-DM encodes intersections via Frenet conflict distances and ego-conditioned cross-attention into permutation-invariant states, training on one geometry yet reaching 0.28% mean collision rate on five unseen geometries, with 12.9% timeouts."
+   },
+   "summary_source": "deepseek-flash"
+  }
+ ]
+}
