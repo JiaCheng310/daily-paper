@@ -917,6 +917,44 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.18291",
+   "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+   "authors": [
+    "Lejs Behric"
+   ],
+   "abstract": "Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer's forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer's full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-11T10:30:29Z",
+   "updated": "2026-12-11T10:30:29Z",
+   "comment": "",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL",
+    "LLM",
+    "efficiency"
+   ],
+   "ax_votes": 25,
+   "ax_visits": 350,
+   "heat": 63.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.18291.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "End-to-end low-precision RL post-training with stochastic rounding at weight sync keeps served weights close to masters; Inkling 2 Mini (26B) matches 16-bit training while cutting weight memory 2.75x and decoding about twice as fast.",
+    "zh": "在4-bit/8-bit等低精度下对模型做端到端RL后训练，用随机舍入替代权重同步时的就近舍入，使服务权重能跟上主权重；Inkling 2 Mini（26B）在终端智能体任务上与16位训练持平，推理显存降2.75倍、解码约快两倍。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 3
+  },
+  {
    "id": "2612.17776",
    "title": "Premix: Towards Optimal Caching for Hybrid LLM Serving",
    "authors": [
@@ -972,44 +1010,6 @@
     "zh": "Premix 面向混合注意力 LLM 的 agentic 负载，在 RadixGraph 上协同调度 KV cache 与 recurrent state，实现近最优的缓存淘汰，并扩展到分层内存、请求调度和数据并行副本；在三个混合 LLM 上吞吐提升 2.8–7.1×，平均 TTFT 降低 1.9–2.0×，P99 TTFT 降低 2.2–3.5×，相比 vLLM 弥补 59–99% 的缓存未命中惩罚差距。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.18291",
-   "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
-   "authors": [
-    "Lejs Behric"
-   ],
-   "abstract": "Large language models are increasingly trained and deployed in lower-precision formats such as 4-bit and 8-bit floating point. Yet most public recipes for reinforcement-learning (RL) post-training convert such a model to 16-bit or train adapters on its frozen quantised weights. We show that a model released in a low-precision format can be post-trained with RL end to end in that format: the rollout engines and the trainer's forward and backward passes use the low-precision weights, and the result is a model in the release format. The obstacle is a mismatch between the trainer's full-precision master weights and the low-precision weights that are served. The usual training-inference diagnostics do not see this mismatch, and it becomes decisive at low precision. Under round-to-nearest, the usual choice, the small updates of RL post-training are lost at 4 bits: the master weights learn, but the served 4-bit weights never change. Stochastic rounding is a simple fix that existing RL frameworks can adopt by changing a single step, the rounding at each weight sync. We train Inkling 2 Mini, a 26B-parameter model released by Thinking Machines in NVFP4 and MXFP8, on agentic terminal tasks with widely used default settings and no hyperparameter tuning. Low-precision RL with stochastic rounding matches 16-bit training on held-out tasks, and its rollout engines hold 2.75x less weight memory and decode about twice as fast. Standard 16-bit recipes have the same problem in a milder form. Stochastic rounding keeps the served model much closer to the trained master weights than round-to-nearest does: measured by KL divergence from the masters, a round-to-nearest copy remains 60-75% as far from them as the untrained model, a stochastically rounded copy only 20-25%. Rounding the same trained weights stochastically rather than to nearest delivers 2-3x the held-out gain, in 16-bit and in the release format.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-11T10:30:29Z",
-   "updated": "2026-12-11T10:30:29Z",
-   "comment": "",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL",
-    "LLM",
-    "efficiency"
-   ],
-   "ax_votes": 25,
-   "ax_visits": 350,
-   "heat": 63.0,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [],
-   "thumb": "data/thumbs/2612.18291.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "End-to-end low-precision RL post-training with stochastic rounding at weight sync keeps served weights close to masters; Inkling 2 Mini (26B) matches 16-bit training while cutting weight memory 2.75x and decoding about twice as fast.",
-    "zh": "在4-bit/8-bit等低精度下对模型做端到端RL后训练，用随机舍入替代权重同步时的就近舍入，使服务权重能跟上主权重；Inkling 2 Mini（26B）在终端智能体任务上与16位训练持平，推理显存降2.75倍、解码约快两倍。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 3
   },
   {
    "id": "2612.17541",
@@ -1181,6 +1181,51 @@
    "hf_upvotes": 29
   },
   {
+   "id": "2612.19018",
+   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+   "authors": [
+    "João Viterbo Vieira",
+    "José P. Carvalho",
+    "A. Pedro Aguiar"
+   ],
+   "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-11T18:56:09Z",
+   "updated": "2026-12-11T18:56:09Z",
+   "comment": "Extended version of the paper accepted at AAAI-27. 19 pages, 3 figures",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "retrieval",
+    "reasoning",
+    "efficiency"
+   ],
+   "ax_votes": 18,
+   "ax_visits": 239,
+   "heat": 42.9,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "University of Porto",
+     "ror": "043pwc612"
+    }
+   ],
+   "thumb": "data/thumbs/2612.19018.jpg",
+   "thumb_w": 640,
+   "thumb_h": 427,
+   "summary": {
+    "en": "HarnessKG evolves an LLM's external memory as a knowledge hypergraph via an evolutionary loop that keeps only empirically validated edits, outperforming prompting and evaluated retrieval and harness-optimization methods on medical, chemical, and legal benchmarks.",
+    "zh": "HarnessKG 将 LLM 外部记忆组织为知识超图，用进化循环修改候选记忆、由模型在验证集上评估并仅保留有实证提升的改动，在医疗、化学与法律基准上准确率超过无记忆提示及所比较的检索与 harness 优化方法。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.10413",
    "title": "SuperArt: Articulated Object Decomposition with Consistent Superquadrics",
    "authors": [
@@ -1238,51 +1283,6 @@
     "zh": "SuperArt 从多状态点云中联合恢复共享 superquadric 分解与关节运动，通过状态内与跨状态交替注意力预测几何并将同步运动的 superquadric 分组，在 PartNet-Mobility 上取得有竞争力的 L1 Chamfer 误差且跨状态变化更小，关节参数估计也优于无基元表示的基线。"
    },
    "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.19018",
-   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-   "authors": [
-    "João Viterbo Vieira",
-    "José P. Carvalho",
-    "A. Pedro Aguiar"
-   ],
-   "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-11T18:56:09Z",
-   "updated": "2026-12-11T18:56:09Z",
-   "comment": "Extended version of the paper accepted at AAAI-27. 19 pages, 3 figures",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "retrieval",
-    "reasoning",
-    "efficiency"
-   ],
-   "ax_votes": 18,
-   "ax_visits": 239,
-   "heat": 42.9,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "University of Porto",
-     "ror": "043pwc612"
-    }
-   ],
-   "thumb": "data/thumbs/2612.19018.jpg",
-   "thumb_w": 640,
-   "thumb_h": 427,
-   "summary": {
-    "en": "HarnessKG evolves an LLM's external memory as a knowledge hypergraph via an evolutionary loop that keeps only empirically validated edits, outperforming prompting and evaluated retrieval and harness-optimization methods on medical, chemical, and legal benchmarks.",
-    "zh": "HarnessKG 将 LLM 外部记忆组织为知识超图，用进化循环修改候选记忆、由模型在验证集上评估并仅保留有实证提升的改动，在医疗、化学与法律基准上准确率超过无记忆提示及所比较的检索与 harness 优化方法。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
   },
   {
    "id": "2612.18693",
@@ -2463,65 +2463,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.17955",
-   "title": "Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving",
-   "authors": [
-    "Deqing Liu",
-    "Yinfeng Gao",
-    "Xueyi Liu",
-    "Yiqing Zhang",
-    "Xun Yang",
-    "Wenxin Wen",
-    "Zichong Gu",
-    "Dong Pan",
-    "Ningyu Che",
-    "Jie Ling",
-    "Qiankun Yu",
-    "Qichao Zhang",
-    "Dongbin Zhao"
-   ],
-   "abstract": "End-to-end driving policies trained on fixed demonstrations suffer from closed-loop distribution shift, where small errors can lead to unseen safety-critical states. Expert takeover data offer targeted corrections for these failures without unsafe trial and error. However, effectively exploiting these data remains challenging: methods based on preference learning lack active exploration, and pipelines that sequentially apply supervised fine-tuning (SFT) and reinforcement learning (RL) are costly and sensitive to SFT initialization. We therefore propose \\textbf{Takeover-Driven Supervised-Reinforcement Fine-Tuning (TD-SRFT)}, an efficient single-stage post-training framework that leverages expert takeover data. A takeover-triggered collector captures diverse policy-conditioned failures, while expert-anchored SFT stabilizes learning and pseudo-simulation-based RL explores alternative actions. TD-SRFT further introduces \\textbf{Competence-Aware Optimization and Data Adaptation (CODA)} to suppress uninformative RL updates and prioritize underperforming semantic scenarios during single-stage post-training. By coupling a sample-level RL gate with scenario-level adaptive sampling, CODA dynamically balances imitation and exploration as policy competence evolves. Repeated collection and post-training form an iterative curriculum over the policy's remaining failures. On Bench2Drive, TD-SRFT consistently improves both the VLA policy SimLingo and the vision-action (VA) policy TFv5, with the post-trained SimLingo achieving state-of-the-art performance among VLA driving methods. Additional evaluation on Longest6 v2 shows clear gains, while ablations and multi-round experiments validate the framework's efficiency and the benefits of iterative learning.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-11T04:17:23Z",
-   "updated": "2026-12-15T06:01:17Z",
-   "comment": "This paper has been accepted by AAAI 2027",
-   "listed": "2026-12-14",
-   "listed_by": "arxiv",
-   "tags": [
-    "driving",
-    "VLA",
-    "RL",
-    "benchmark"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 126,
-   "heat": 17.6,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "Guangzhou Zaofu Intelligent Technology"
-    }
-   ],
-   "thumb": "data/thumbs/2612.17955.jpg",
-   "thumb_w": 379,
-   "thumb_h": 440,
-   "summary": {
-    "en": "TD-SRFT post-trains closed-loop driving policies in one stage with takeover-triggered data collection, expert-anchored SFT and pseudo-simulation RL, plus CODA balancing imitation and exploration; SimLingo reaches state-of-the-art among VLA driving methods on Bench2Drive.",
-    "zh": "TD-SRFT 用接管触发采集器收集策略失效样本，结合专家锚定 SFT 与伪仿真 RL 做单阶段后训练，并用 CODA 动态平衡模仿与探索；在 Bench2Drive 上 SimLingo 与 TFv5 均提升，SimLingo 达 VLA 驾驶方法最优。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.17766",
    "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
    "authors": [
@@ -2579,6 +2520,65 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 7
+  },
+  {
+   "id": "2612.17955",
+   "title": "Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving",
+   "authors": [
+    "Deqing Liu",
+    "Yinfeng Gao",
+    "Xueyi Liu",
+    "Yiqing Zhang",
+    "Xun Yang",
+    "Wenxin Wen",
+    "Zichong Gu",
+    "Dong Pan",
+    "Ningyu Che",
+    "Jie Ling",
+    "Qiankun Yu",
+    "Qichao Zhang",
+    "Dongbin Zhao"
+   ],
+   "abstract": "End-to-end driving policies trained on fixed demonstrations suffer from closed-loop distribution shift, where small errors can lead to unseen safety-critical states. Expert takeover data offer targeted corrections for these failures without unsafe trial and error. However, effectively exploiting these data remains challenging: methods based on preference learning lack active exploration, and pipelines that sequentially apply supervised fine-tuning (SFT) and reinforcement learning (RL) are costly and sensitive to SFT initialization. We therefore propose \\textbf{Takeover-Driven Supervised-Reinforcement Fine-Tuning (TD-SRFT)}, an efficient single-stage post-training framework that leverages expert takeover data. A takeover-triggered collector captures diverse policy-conditioned failures, while expert-anchored SFT stabilizes learning and pseudo-simulation-based RL explores alternative actions. TD-SRFT further introduces \\textbf{Competence-Aware Optimization and Data Adaptation (CODA)} to suppress uninformative RL updates and prioritize underperforming semantic scenarios during single-stage post-training. By coupling a sample-level RL gate with scenario-level adaptive sampling, CODA dynamically balances imitation and exploration as policy competence evolves. Repeated collection and post-training form an iterative curriculum over the policy's remaining failures. On Bench2Drive, TD-SRFT consistently improves both the VLA policy SimLingo and the vision-action (VA) policy TFv5, with the post-trained SimLingo achieving state-of-the-art performance among VLA driving methods. Additional evaluation on Longest6 v2 shows clear gains, while ablations and multi-round experiments validate the framework's efficiency and the benefits of iterative learning.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-11T04:17:23Z",
+   "updated": "2026-12-15T06:01:17Z",
+   "comment": "This paper has been accepted by AAAI 2027",
+   "listed": "2026-12-14",
+   "listed_by": "arxiv",
+   "tags": [
+    "driving",
+    "VLA",
+    "RL",
+    "benchmark"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 126,
+   "heat": 17.6,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Guangzhou Zaofu Intelligent Technology"
+    }
+   ],
+   "thumb": "data/thumbs/2612.17955.jpg",
+   "thumb_w": 379,
+   "thumb_h": 440,
+   "summary": {
+    "en": "TD-SRFT post-trains closed-loop driving policies in one stage with takeover-triggered data collection, expert-anchored SFT and pseudo-simulation RL, plus CODA balancing imitation and exploration; SimLingo reaches state-of-the-art among VLA driving methods on Bench2Drive.",
+    "zh": "TD-SRFT 用接管触发采集器收集策略失效样本，结合专家锚定 SFT 与伪仿真 RL 做单阶段后训练，并用 CODA 动态平衡模仿与探索；在 Bench2Drive 上 SimLingo 与 TFv5 均提升，SimLingo 达 VLA 驾驶方法最优。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.17720",

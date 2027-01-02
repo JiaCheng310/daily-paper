@@ -213,9 +213,9 @@
     "LLM"
    ],
    "hf_upvotes": 24,
-   "ax_votes": 169,
+   "ax_votes": 170,
    "ax_visits": 1763,
-   "heat": 369.3,
+   "heat": 370.3,
    "sections": [
     "rl"
    ],
@@ -353,10 +353,10 @@
     "agents",
     "diffusion"
    ],
-   "hf_upvotes": 118,
+   "hf_upvotes": 128,
    "ax_votes": 4,
    "ax_visits": 141,
-   "heat": 136.1,
+   "heat": 146.1,
    "sections": [
     "rl"
    ],
@@ -399,10 +399,10 @@
     "RL",
     "LLM"
    ],
-   "hf_upvotes": 112,
+   "hf_upvotes": 121,
    "ax_votes": 5,
    "ax_visits": 143,
-   "heat": 131.3,
+   "heat": 140.3,
    "sections": [
     "rl"
    ],
@@ -550,6 +550,82 @@
    "hf_upvotes": 65
   },
   {
+   "id": "2612.20551",
+   "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
+   "authors": [
+    "Yanfei Zhang",
+    "Xu Lin",
+    "Gengsheng Li",
+    "Guanting Dong",
+    "Size Wu",
+    "Chengpeng Li",
+    "Xiaohui Wu",
+    "Shuwei Sun",
+    "Jiayi Zhang"
+   ],
+   "abstract": "Sustained LLM self-evolution depends on continually generating training data suited to the model's current state rather than relying on static corpora or manually escalating surface complexity. We introduce SENS (Self-Evolution via Needs-Driven Synthesis), which uses a model's post-RL copy to expose capability gaps via token-level KL divergence, synthesizes targeted problems within a fixed pipeline, and iterates self-evolution via on-policy distillation (OPD) and reinforcement learning (RL). Starting from a base model forked into student and teacher copies, SENS performs one cold-start RL update on 1,024 external math problems and then operates entirely without external problem banks under a fixed finite-integer interpreter. Each round trains a synthesizer to amplify teacher-student conditional divergence, transfers preferences via OPD, re-selects RL problems by combining divergence with verifiable accuracy advantage, and runs GRPO from a student copy to form the next teacher. Over nine self-generated rounds on Qwen3-4B, SENS raises the six-benchmark math average by 24.28 percentage points above the cold-start teacher to 68.05% (AIME2024: 28.96% to 60.42%), transferring across mathematical structures to geometry and continuous math (45.33% of AIME net gain) and zero-shot to coding. Mechanistic analysis explains why this loop works: same-architecture teachers allow small-budget synthetic OPD to reliably absorb policy preferences, outcome-advantage re-selection isolates residual gaps even when average token distributions are close, and each RL round introduces new update directions rather than repeating prior extrapolation.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-13T08:53:58Z",
+   "updated": "2026-12-13T08:53:58Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "RL",
+    "reasoning",
+    "math"
+   ],
+   "hf_upvotes": 30,
+   "ax_votes": 19,
+   "ax_visits": 310,
+   "heat": 80.0,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "name": "Independent Researcher"
+    },
+    {
+     "name": "International Digital Economy Academy (IDEA)"
+    },
+    {
+     "logo": "data/logos/cas.cn.png",
+     "name": "Chinese Academy of Sciences",
+     "ror": "034t30j35"
+    },
+    {
+     "name": "Renmin University of China",
+     "ror": "041pakw92"
+    },
+    {
+     "name": "Shanghai Jiao Tong University",
+     "ror": "0220qvk04"
+    },
+    {
+     "name": "Jimei University",
+     "ror": "03hknyb50"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20551.jpg",
+   "thumb_w": 566,
+   "thumb_h": 440,
+   "summary": {
+    "en": "SENS uses token-level KL divergence from a post-RL copy to expose capability gaps, synthesizes targeted problems, and iterates via OPD and GRPO; on Qwen3-4B, nine rounds raise the six-benchmark math average to 68.05%, up 24.28 points.",
+    "zh": "SENS 用 post-RL 模型副本的 token 级 KL 散度暴露能力缺口，在固定流程内合成定向题目，结合 OPD 与 GRPO 迭代自演化；Qwen3-4B 九轮后六项数学基准平均提升 24.28 个百分点至 68.05%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.21487",
    "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
    "authors": [
@@ -624,82 +700,6 @@
    "summary": {
     "en": "Failure Logit Extrapolation (FLEx), a training-free contrastive decoding method, extrapolates token-logit differences between independent and sequential sampling, raising solve@8 by 3.3pp over independent and 11.5pp over sequential sampling across eight models and six benchmarks.",
     "zh": "Failure Logit Extrapolation (FLEx) 是一种无需训练的训练时对比解码算法，通过外推独立采样与顺序采样在 token 级 logits 上的差异，在六个数学、代码和指令遵循基准、4B–235B 的八个模型上，平均将 solve@8 较独立采样提升 3.3pp、较顺序采样提升 11.5pp，并把唯一答案比例提高 5.9pp。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.20551",
-   "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
-   "authors": [
-    "Yanfei Zhang",
-    "Xu Lin",
-    "Gengsheng Li",
-    "Guanting Dong",
-    "Size Wu",
-    "Chengpeng Li",
-    "Xiaohui Wu",
-    "Shuwei Sun",
-    "Jiayi Zhang"
-   ],
-   "abstract": "Sustained LLM self-evolution depends on continually generating training data suited to the model's current state rather than relying on static corpora or manually escalating surface complexity. We introduce SENS (Self-Evolution via Needs-Driven Synthesis), which uses a model's post-RL copy to expose capability gaps via token-level KL divergence, synthesizes targeted problems within a fixed pipeline, and iterates self-evolution via on-policy distillation (OPD) and reinforcement learning (RL). Starting from a base model forked into student and teacher copies, SENS performs one cold-start RL update on 1,024 external math problems and then operates entirely without external problem banks under a fixed finite-integer interpreter. Each round trains a synthesizer to amplify teacher-student conditional divergence, transfers preferences via OPD, re-selects RL problems by combining divergence with verifiable accuracy advantage, and runs GRPO from a student copy to form the next teacher. Over nine self-generated rounds on Qwen3-4B, SENS raises the six-benchmark math average by 24.28 percentage points above the cold-start teacher to 68.05% (AIME2024: 28.96% to 60.42%), transferring across mathematical structures to geometry and continuous math (45.33% of AIME net gain) and zero-shot to coding. Mechanistic analysis explains why this loop works: same-architecture teachers allow small-budget synthetic OPD to reliably absorb policy preferences, outcome-advantage re-selection isolates residual gaps even when average token distributions are close, and each RL round introduces new update directions rather than repeating prior extrapolation.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-13T08:53:58Z",
-   "updated": "2026-12-13T08:53:58Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "RL",
-    "reasoning",
-    "math"
-   ],
-   "hf_upvotes": 30,
-   "ax_votes": 19,
-   "ax_visits": 310,
-   "heat": 80.0,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "name": "Independent Researcher"
-    },
-    {
-     "name": "International Digital Economy Academy (IDEA)"
-    },
-    {
-     "logo": "data/logos/cas.cn.png",
-     "name": "Chinese Academy of Sciences",
-     "ror": "034t30j35"
-    },
-    {
-     "name": "Renmin University of China",
-     "ror": "041pakw92"
-    },
-    {
-     "name": "Shanghai Jiao Tong University",
-     "ror": "0220qvk04"
-    },
-    {
-     "name": "Jimei University",
-     "ror": "03hknyb50"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    }
-   ],
-   "thumb": "data/thumbs/2612.20551.jpg",
-   "thumb_w": 566,
-   "thumb_h": 440,
-   "summary": {
-    "en": "SENS uses token-level KL divergence from a post-RL copy to expose capability gaps, synthesizes targeted problems, and iterates via OPD and GRPO; on Qwen3-4B, nine rounds raise the six-benchmark math average to 68.05%, up 24.28 points.",
-    "zh": "SENS 用 post-RL 模型副本的 token 级 KL 散度暴露能力缺口，在固定流程内合成定向题目，结合 OPD 与 GRPO 迭代自演化；Qwen3-4B 九轮后六项数学基准平均提升 24.28 个百分点至 68.05%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1296,56 +1296,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.22941",
-   "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
-   "authors": [
-    "Manyuan Zhang",
-    "Pingrui Zhang",
-    "Jinjia Lin",
-    "Guanglu Wan",
-    "Jie Hu"
-   ],
-   "abstract": "Frontier models such as GPT-6 Astra show that vision-language models (VLMs) can control robots natively as robot-use agents (RUAs), directly outputting end-effector pose targets in native token space without external harnesses or continuous action heads. Yet existing open-weight RUAs apply RL directly to base VLMs without embodied pre-training or multi-task SFT, limiting generalization while requiring slow, multi-second chain-of-thought (CoT) reasoning at every step. We present SPAR (Scaling Pre-training for native Agentic Robot-use), a full-pipeline training paradigm and real-time inference system spanning Continual Pre-Training (CPT), Multi-Task Multimodal Co-SFT, Multi-Turn Agentic RL, and Sub-100 ms Edge Deployment. Our closed-loop physical data engine converts ~500K real-robot trajectories across 7 hardware platforms (~16B unique robot tokens) and 7 simulation suites into replay-verified multi-turn action dialogues. Starting from Qwen3.5-9B, we train SPAR via two-stage embodied CPT (~45B joint tokens), 278K-context Co-SFT, and KL-regularized multi-turn RL with Frontier-Discounted Policy Optimization (FDPO). Despite 3x fewer parameters than PEAR-27B, SPAR-9B reaches 99.55% (zero-CoT Fast) and 99.15% (Think) on LIBERO, 89.71% on LIBERO-Plus, 80.25% on OOD LIBERO-Pro (+27.0 pp over pi_0.5), and 12.27% overall on full dual-arm RoboDojo with non-zero success on 24/54 tasks (2.95x PEAR-27B), while improving 16-benchmark VLM accuracy by +5.09 pp over Base. Scaling to Qwen3.8-27B lifts full RoboDojo to 16.20% overall with non-zero success on 26/54 tasks and VLM accuracy to 76.85% (+6.18 pp over Base). Full-lifecycle training internalizes 3D spatial control from System 2 into System 1: zero-CoT outperforms Think mode on LIBERO and LIBERO-Pro, and runs at 92.0 ms/step (>10 Hz, 12.3x speedup) on one consumer RTX 5090D GPU.",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-14T18:58:03Z",
-   "updated": "2026-12-14T18:58:03Z",
-   "comment": "38 pages, 18 figures, 12 tables. Code, checkpoints, datasets, and project page: https://github.com/manyuan97/spar",
-   "code_url": "https://github.com/manyuan97/spar",
-   "listed": "2026-12-15",
-   "listed_by": "arxiv",
-   "tags": [
-    "robotics",
-    "VLM",
-    "RL",
-    "pretraining"
-   ],
-   "ax_votes": 7,
-   "ax_visits": 364,
-   "heat": 44.4,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/meituan.com.png",
-     "name": "Meituan",
-     "ror": "0272kpg92"
-    }
-   ],
-   "thumb": "data/thumbs/2612.22941.jpg",
-   "thumb_w": 640,
-   "thumb_h": 340,
-   "summary": {
-    "en": "SPAR trains robot-use VLMs via embodied CPT, Co-SFT, and multi-turn RL; its 9B model hits 99.55% LIBERO zero-CoT at 92.0 ms/step on one RTX 5090D.",
-    "zh": "SPAR 整套流程含具身持续预训练、多任务 Co-SFT 与多轮智能体 RL；9B 模型 LIBERO 达 99.55%（零 CoT），单卡 RTX 5090D 达 92.0 ms/步。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 1
-  },
-  {
    "id": "2612.21946",
    "title": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks",
    "authors": [
@@ -1399,6 +1349,56 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.22941",
+   "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+   "authors": [
+    "Manyuan Zhang",
+    "Pingrui Zhang",
+    "Jinjia Lin",
+    "Guanglu Wan",
+    "Jie Hu"
+   ],
+   "abstract": "Frontier models such as GPT-6 Astra show that vision-language models (VLMs) can control robots natively as robot-use agents (RUAs), directly outputting end-effector pose targets in native token space without external harnesses or continuous action heads. Yet existing open-weight RUAs apply RL directly to base VLMs without embodied pre-training or multi-task SFT, limiting generalization while requiring slow, multi-second chain-of-thought (CoT) reasoning at every step. We present SPAR (Scaling Pre-training for native Agentic Robot-use), a full-pipeline training paradigm and real-time inference system spanning Continual Pre-Training (CPT), Multi-Task Multimodal Co-SFT, Multi-Turn Agentic RL, and Sub-100 ms Edge Deployment. Our closed-loop physical data engine converts ~500K real-robot trajectories across 7 hardware platforms (~16B unique robot tokens) and 7 simulation suites into replay-verified multi-turn action dialogues. Starting from Qwen3.5-9B, we train SPAR via two-stage embodied CPT (~45B joint tokens), 278K-context Co-SFT, and KL-regularized multi-turn RL with Frontier-Discounted Policy Optimization (FDPO). Despite 3x fewer parameters than PEAR-27B, SPAR-9B reaches 99.55% (zero-CoT Fast) and 99.15% (Think) on LIBERO, 89.71% on LIBERO-Plus, 80.25% on OOD LIBERO-Pro (+27.0 pp over pi_0.5), and 12.27% overall on full dual-arm RoboDojo with non-zero success on 24/54 tasks (2.95x PEAR-27B), while improving 16-benchmark VLM accuracy by +5.09 pp over Base. Scaling to Qwen3.8-27B lifts full RoboDojo to 16.20% overall with non-zero success on 26/54 tasks and VLM accuracy to 76.85% (+6.18 pp over Base). Full-lifecycle training internalizes 3D spatial control from System 2 into System 1: zero-CoT outperforms Think mode on LIBERO and LIBERO-Pro, and runs at 92.0 ms/step (>10 Hz, 12.3x speedup) on one consumer RTX 5090D GPU.",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-14T18:58:03Z",
+   "updated": "2026-12-14T18:58:03Z",
+   "comment": "38 pages, 18 figures, 12 tables. Code, checkpoints, datasets, and project page: https://github.com/manyuan97/spar",
+   "code_url": "https://github.com/manyuan97/spar",
+   "listed": "2026-12-15",
+   "listed_by": "arxiv",
+   "tags": [
+    "robotics",
+    "VLM",
+    "RL",
+    "pretraining"
+   ],
+   "ax_votes": 7,
+   "ax_visits": 364,
+   "heat": 44.4,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/meituan.com.png",
+     "name": "Meituan",
+     "ror": "0272kpg92"
+    }
+   ],
+   "thumb": "data/thumbs/2612.22941.jpg",
+   "thumb_w": 640,
+   "thumb_h": 340,
+   "summary": {
+    "en": "SPAR trains robot-use VLMs via embodied CPT, Co-SFT, and multi-turn RL; its 9B model hits 99.55% LIBERO zero-CoT at 92.0 ms/step on one RTX 5090D.",
+    "zh": "SPAR 整套流程含具身持续预训练、多任务 Co-SFT 与多轮智能体 RL；9B 模型 LIBERO 达 99.55%（零 CoT），单卡 RTX 5090D 达 92.0 ms/步。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 1
+  },
+  {
    "id": "2612.22368",
    "title": "DescripTok: Making Vision Tokens Human-Readable",
    "authors": [
@@ -1424,9 +1424,9 @@
     "VLM",
     "multimodal"
    ],
-   "ax_votes": 20,
+   "ax_votes": 21,
    "ax_visits": 234,
-   "heat": 43.4,
+   "heat": 44.4,
    "sections": [],
    "orgs": [
     {
@@ -1674,6 +1674,55 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.16507",
+   "title": "Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models",
+   "authors": [
+    "Tao Han",
+    "Haiyan Yin",
+    "Jie-Jing Shao"
+   ],
+   "abstract": "Typed decision models are cheap to build: developers quickly adapt a few public backbone checkpoints and deploy them for sensitive decisions such as financial risk assessment. We show that this also makes them easy to attack. The sibling attack crafts adversarial image perturbations on a public sibling adapted from the same checkpoint as a private target. Across six held-out targets, sibling-crafted perturbations flip 55.9\\% of initially correct decisions, compared with 15.4\\% for the shared ancestor and 62.5\\% for white-box attacks on the same targets. Layer-depth and gradient analyses reveal that this sibling advantage crystallizes at the final decision readout and siblings retain shared spatial sensitivities and aligned perturbation directions. We then propose alignment-based fusion rules on a bank of public models to improve transfer across scales. Across six held-out targets and three seeds, fusion raises the mean ASR over a single D3-9B source from 12.9\\% to 27.3\\% on Hateful Memes, 20.1\\% to 48.7\\% on FinMME, 13.6\\% to 39.6\\% on KIE, and 21.0\\% to 52.1\\% on DecisionRobust. We also evaluate the model-bank attack on two commercial APIs, including Jev. Adversarial training mitigates model-bank attacks within the training domain, whereas its effects on other domains are smaller and less consistent, underscoring the need for lineage-aware defenses for private decision models. Keywords: AI Safety, Jev, System One Models, Adversarial Attacks, Red Teaming",
+   "primary": "cs.CR",
+   "categories": [
+    "cs.CR",
+    "cs.AI"
+   ],
+   "published": "2026-12-10T10:31:06Z",
+   "updated": "2026-12-10T10:31:06Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "safety",
+    "VLM",
+    "alignment",
+    "interpretability"
+   ],
+   "hf_upvotes": 24,
+   "ax_votes": 1,
+   "ax_visits": 65,
+   "heat": 31.5,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/hku.hk.png",
+     "name": "HKU",
+     "ror": "02zhqgq86"
+    },
+    {
+     "name": "A*STAR Centre for Frontier AI Research (A*STAR CFAR)"
+    }
+   ],
+   "thumb": "data/thumbs/2612.16507.jpg",
+   "thumb_w": 640,
+   "thumb_h": 276,
+   "summary": {
+    "en": "A sibling-attack exploits public models adapted from the same checkpoint, flipping 55.9% of correct decisions vs 15.4% from the ancestor; alignment-based model-bank fusion raises cross-scale attack success rates to 27.3–52.1% and is tested on two commercial APIs.",
+    "zh": "针对与私有目标模型共享同一骨干预训练检查点的公开同胞模型，sibling attack 生成对抗扰动并使 55.9% 的初始正确判定翻转，远高于共享祖先的 15.4%；对齐融合规则在四个数据集上将跨尺度迁移 ASR 从 12.9–21.0% 提升至 27.3–52.1%，并评测了两个商业 API。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.20732",
    "title": "Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model",
    "authors": [
@@ -1730,55 +1779,6 @@
    "summary": {
     "en": "Nav2Manip is a unified vision-language navigation and manipulation model using asymmetric temporal memory and correlation-aware noise forcing; it improves Nav2Manip-Bench success rate by 18.8 points over baseline and transfers zero-shot to real robots.",
     "zh": "Nav2Manip 是首个统一视觉语言导航与操作（VLNM）模型，用非对称时序记忆与相关性感知噪声强制实现跨房间导航到抓取的连续执行，在 Nav2Manip-Bench 上成功率比基线高 18.8 个百分点，并零样本迁移到真实机器人。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.16507",
-   "title": "Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models",
-   "authors": [
-    "Tao Han",
-    "Haiyan Yin",
-    "Jie-Jing Shao"
-   ],
-   "abstract": "Typed decision models are cheap to build: developers quickly adapt a few public backbone checkpoints and deploy them for sensitive decisions such as financial risk assessment. We show that this also makes them easy to attack. The sibling attack crafts adversarial image perturbations on a public sibling adapted from the same checkpoint as a private target. Across six held-out targets, sibling-crafted perturbations flip 55.9\\% of initially correct decisions, compared with 15.4\\% for the shared ancestor and 62.5\\% for white-box attacks on the same targets. Layer-depth and gradient analyses reveal that this sibling advantage crystallizes at the final decision readout and siblings retain shared spatial sensitivities and aligned perturbation directions. We then propose alignment-based fusion rules on a bank of public models to improve transfer across scales. Across six held-out targets and three seeds, fusion raises the mean ASR over a single D3-9B source from 12.9\\% to 27.3\\% on Hateful Memes, 20.1\\% to 48.7\\% on FinMME, 13.6\\% to 39.6\\% on KIE, and 21.0\\% to 52.1\\% on DecisionRobust. We also evaluate the model-bank attack on two commercial APIs, including Jev. Adversarial training mitigates model-bank attacks within the training domain, whereas its effects on other domains are smaller and less consistent, underscoring the need for lineage-aware defenses for private decision models. Keywords: AI Safety, Jev, System One Models, Adversarial Attacks, Red Teaming",
-   "primary": "cs.CR",
-   "categories": [
-    "cs.CR",
-    "cs.AI"
-   ],
-   "published": "2026-12-10T10:31:06Z",
-   "updated": "2026-12-10T10:31:06Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "hf",
-   "tags": [
-    "safety",
-    "VLM",
-    "alignment",
-    "interpretability"
-   ],
-   "hf_upvotes": 24,
-   "ax_votes": 1,
-   "ax_visits": 65,
-   "heat": 31.5,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/hku.hk.png",
-     "name": "HKU",
-     "ror": "02zhqgq86"
-    },
-    {
-     "name": "A*STAR Centre for Frontier AI Research (A*STAR CFAR)"
-    }
-   ],
-   "thumb": "data/thumbs/2612.16507.jpg",
-   "thumb_w": 640,
-   "thumb_h": 276,
-   "summary": {
-    "en": "A sibling-attack exploits public models adapted from the same checkpoint, flipping 55.9% of correct decisions vs 15.4% from the ancestor; alignment-based model-bank fusion raises cross-scale attack success rates to 27.3–52.1% and is tested on two commercial APIs.",
-    "zh": "针对与私有目标模型共享同一骨干预训练检查点的公开同胞模型，sibling attack 生成对抗扰动并使 55.9% 的初始正确判定翻转，远高于共享祖先的 15.4%；对齐融合规则在四个数据集上将跨尺度迁移 ASR 从 12.9–21.0% 提升至 27.3–52.1%，并评测了两个商业 API。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -1842,6 +1842,52 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.20507",
+   "title": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
+   "authors": [
+    "Sukmin Cho",
+    "Jihoon Kim",
+    "Seungjae Moon",
+    "Sangjin Choi",
+    "Youngjin Kwon"
+   ],
+   "abstract": "Looped language models (LoopLMs) iterate a weight-shared Transformer block across multiple loop steps per token, and adaptive-depth decoding varies that depth per request or per token. Existing LLM serving systems schedule only at inter-token boundaries and treat each token as a black box. Preserving exact per-step semantics across diverse LoopLMs, depth modes, and step-indexed 2D KV policies forces prior systems into model-specific patches, while naive exact step batching still loses 36-76% of GPU time to coupled control, execution, and memory bubbles. We present LoopServe, a serving system that inserts a dedicated intra-token Step Layer below an unchanged Token Layer. Models bind their policies through a declarative loop specification, separating model diversity from one single-writer, host-owned Step State. Over this unified state, LoopServe coordinates a dedicated host Control Core, bucketed wave dispatch, and zero-copy 2D KV translation. Across four LoopLMs, LoopServe raises active-kernel GPU time to 77-90% and achieves 1.69x geomean capacity over unmodified fixed-depth vLLM under per-request depth, plus 1.38-1.80x under iso-accuracy early exit on dense models. Under identical adaptive criteria, it supports 2.0x geomean higher request rates than loop-sglang and 2.7x over patched vLLM at matched latency. The same system binds exact adaptive self-speculation in 15 LoopSpec lines, achieving 1.55x geomean capacity over fixed-depth vLLM and up to 23.8% higher saturation throughput than static self-speculation.",
+   "primary": "cs.OS",
+   "categories": [
+    "cs.OS",
+    "cs.LG"
+   ],
+   "published": "2026-12-13T07:23:08Z",
+   "updated": "2026-12-13T07:23:08Z",
+   "comment": "",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "LLM",
+    "efficiency"
+   ],
+   "hf_upvotes": 15,
+   "ax_votes": 1,
+   "ax_visits": 128,
+   "heat": 28.8,
+   "sections": [],
+   "orgs": [
+    {
+     "logo": "data/logos/kaist.ac.kr.png",
+     "name": "KAIST",
+     "ror": "05apxxy63"
+    }
+   ],
+   "thumb": "data/thumbs/2612.20507.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "LoopServe adds an intra-token Step Layer below the Token Layer, using a declarative loop spec and unified Step State to coordinate a Control Core, bucketed wave dispatch, and zero-copy 2D KV translation, reaching 77-90% active-kernel GPU time and 1.69x geomean capacity over fixed-depth vLLM on four LoopLMs.",
+    "zh": "LoopServe 在 Token Layer 下插入 token 内 Step Layer，通过声明式 loop specification 与统一 Step State 协调 Control Core、分桶波次调度和零拷贝 2D KV 转换，在四个 LoopLM 上把活跃核 GPU 时间提升到 77–90%，每请求深度下容量达固定深度 vLLM 的 1.69 倍，请求率较 loop-sglang 高 2.0 倍。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.20963",
    "title": "Dust: Small Open Models That Write 3D Assets as Code",
    "authors": [
@@ -1891,52 +1937,6 @@
    },
    "summary_source": "deepseek-flash",
    "hf_upvotes": 4
-  },
-  {
-   "id": "2612.20507",
-   "title": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
-   "authors": [
-    "Sukmin Cho",
-    "Jihoon Kim",
-    "Seungjae Moon",
-    "Sangjin Choi",
-    "Youngjin Kwon"
-   ],
-   "abstract": "Looped language models (LoopLMs) iterate a weight-shared Transformer block across multiple loop steps per token, and adaptive-depth decoding varies that depth per request or per token. Existing LLM serving systems schedule only at inter-token boundaries and treat each token as a black box. Preserving exact per-step semantics across diverse LoopLMs, depth modes, and step-indexed 2D KV policies forces prior systems into model-specific patches, while naive exact step batching still loses 36-76% of GPU time to coupled control, execution, and memory bubbles. We present LoopServe, a serving system that inserts a dedicated intra-token Step Layer below an unchanged Token Layer. Models bind their policies through a declarative loop specification, separating model diversity from one single-writer, host-owned Step State. Over this unified state, LoopServe coordinates a dedicated host Control Core, bucketed wave dispatch, and zero-copy 2D KV translation. Across four LoopLMs, LoopServe raises active-kernel GPU time to 77-90% and achieves 1.69x geomean capacity over unmodified fixed-depth vLLM under per-request depth, plus 1.38-1.80x under iso-accuracy early exit on dense models. Under identical adaptive criteria, it supports 2.0x geomean higher request rates than loop-sglang and 2.7x over patched vLLM at matched latency. The same system binds exact adaptive self-speculation in 15 LoopSpec lines, achieving 1.55x geomean capacity over fixed-depth vLLM and up to 23.8% higher saturation throughput than static self-speculation.",
-   "primary": "cs.OS",
-   "categories": [
-    "cs.OS",
-    "cs.LG"
-   ],
-   "published": "2026-12-13T07:23:08Z",
-   "updated": "2026-12-13T07:23:08Z",
-   "comment": "",
-   "listed": "2026-12-15",
-   "listed_by": "hf",
-   "tags": [
-    "LLM",
-    "efficiency"
-   ],
-   "hf_upvotes": 15,
-   "ax_votes": 1,
-   "ax_visits": 128,
-   "heat": 28.8,
-   "sections": [],
-   "orgs": [
-    {
-     "logo": "data/logos/kaist.ac.kr.png",
-     "name": "KAIST",
-     "ror": "05apxxy63"
-    }
-   ],
-   "thumb": "data/thumbs/2612.20507.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "LoopServe adds an intra-token Step Layer below the Token Layer, using a declarative loop spec and unified Step State to coordinate a Control Core, bucketed wave dispatch, and zero-copy 2D KV translation, reaching 77-90% active-kernel GPU time and 1.69x geomean capacity over fixed-depth vLLM on four LoopLMs.",
-    "zh": "LoopServe 在 Token Layer 下插入 token 内 Step Layer，通过声明式 loop specification 与统一 Step State 协调 Control Core、分桶波次调度和零拷贝 2D KV 转换，在四个 LoopLM 上把活跃核 GPU 时间提升到 77–90%，每请求深度下容量达固定深度 vLLM 的 1.69 倍，请求率较 loop-sglang 高 2.0 倍。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.22962",
@@ -2502,58 +2502,6 @@
    ]
   },
   {
-   "id": "2612.22746",
-   "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
-   "authors": [
-    "Dongxu Wei",
-    "Minqing Huang",
-    "Tingguang Zhou",
-    "Hangning Zhou",
-    "Feiyang Tan",
-    "Mu Yang",
-    "Peidong Liu"
-   ],
-   "abstract": "World-action models (WAMs) learn future scene dynamics alongside actions for autonomous driving, yet how world representations affect planning remains unclear. We propose ReWAM, a unified framework for studying how world representations shape planning. Under a common architecture, ReWAM instantiates inverse dynamics model, world model, and world-action model across nine representations spanning VAE latents, visual foundation features, and driving-specific BEV features, while making even implicit foundation latents visually inspectable as videos. We evaluate these models progressively through action recovery, appearance-agnostic world-action consistency, and planning, revealing aligned representation trends and an advantage for visual foundation representations. Within the same framework, we further compare world-action interaction paradigms and introduce a new method that directs world-prediction supervision to action generation during training while retaining action-only inference. ReWAM achieves strong planning performance, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard. Its efficient variant retains 91.6 PDMS on navtest at 59 ms, 3.6x faster than inference with future-world generation.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-14T17:29:26Z",
-   "updated": "2026-12-14T17:29:26Z",
-   "comment": "Under Review",
-   "listed": "2026-12-15",
-   "listed_by": "hf",
-   "tags": [
-    "VLM",
-    "world model",
-    "driving",
-    "reasoning"
-   ],
-   "hf_upvotes": 8,
-   "ax_votes": 4,
-   "ax_visits": 81,
-   "heat": 20.1,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Westlake University",
-     "ror": "05hfa4n20"
-    },
-    {
-     "name": "Afari Intelligent Drive"
-    }
-   ],
-   "thumb": "data/thumbs/2612.22746.jpg",
-   "thumb_w": 640,
-   "thumb_h": 285,
-   "summary": {
-    "en": "ReWAM unifies inverse dynamics, world, and world-action models across nine representations to study how world representations shape driving planning, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard, at 59 ms with an efficient variant.",
-    "zh": "ReWAM 在统一架构下对比九种世界表征（VAE 潜变量、视觉基础特征、BEV 特征）对自动驾驶规划的影响，在 navtest 达 91.6 PDMS、navhard 达 39.3 EPDMS，轻量变体 59 ms 保持 91.6 PDMS，比生成未来世界快 3.6 倍。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.20272",
    "title": "Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models",
    "authors": [
@@ -2602,6 +2550,58 @@
    "summary": {
     "en": "Te-LAWM jointly learns a multi-step action abstraction, an abstract-action-conditioned dynamics model and a prior policy; rolling out the prior in this world model generates subgoals for a value-based model-free policy, matching or beating model-based and model-free baselines on long-horizon navigation and manipulation tasks.",
     "zh": "Te-LAWM 联合学习多步动作抽象、以抽象动作为条件的多步动力学模型和先验策略，通过在该世界模型中展开先验策略生成子目标，引导价值型无模型策略完成目标条件强化学习，在长视界导航与操作任务上持平或大幅超越代表性基于模型与无模型基线。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.22746",
+   "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
+   "authors": [
+    "Dongxu Wei",
+    "Minqing Huang",
+    "Tingguang Zhou",
+    "Hangning Zhou",
+    "Feiyang Tan",
+    "Mu Yang",
+    "Peidong Liu"
+   ],
+   "abstract": "World-action models (WAMs) learn future scene dynamics alongside actions for autonomous driving, yet how world representations affect planning remains unclear. We propose ReWAM, a unified framework for studying how world representations shape planning. Under a common architecture, ReWAM instantiates inverse dynamics model, world model, and world-action model across nine representations spanning VAE latents, visual foundation features, and driving-specific BEV features, while making even implicit foundation latents visually inspectable as videos. We evaluate these models progressively through action recovery, appearance-agnostic world-action consistency, and planning, revealing aligned representation trends and an advantage for visual foundation representations. Within the same framework, we further compare world-action interaction paradigms and introduce a new method that directs world-prediction supervision to action generation during training while retaining action-only inference. ReWAM achieves strong planning performance, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard. Its efficient variant retains 91.6 PDMS on navtest at 59 ms, 3.6x faster than inference with future-world generation.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-14T17:29:26Z",
+   "updated": "2026-12-14T17:29:26Z",
+   "comment": "Under Review",
+   "listed": "2026-12-15",
+   "listed_by": "hf",
+   "tags": [
+    "VLM",
+    "world model",
+    "driving",
+    "reasoning"
+   ],
+   "hf_upvotes": 8,
+   "ax_votes": 4,
+   "ax_visits": 81,
+   "heat": 20.1,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Westlake University",
+     "ror": "05hfa4n20"
+    },
+    {
+     "name": "Afari Intelligent Drive"
+    }
+   ],
+   "thumb": "data/thumbs/2612.22746.jpg",
+   "thumb_w": 640,
+   "thumb_h": 285,
+   "summary": {
+    "en": "ReWAM unifies inverse dynamics, world, and world-action models across nine representations to study how world representations shape driving planning, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard, at 59 ms with an efficient variant.",
+    "zh": "ReWAM 在统一架构下对比九种世界表征（VAE 潜变量、视觉基础特征、BEV 特征）对自动驾驶规划的影响，在 navtest 达 91.6 PDMS、navhard 达 39.3 EPDMS，轻量变体 59 ms 保持 91.6 PDMS，比生成未来世界快 3.6 倍。"
    },
    "summary_source": "deepseek-flash"
   },

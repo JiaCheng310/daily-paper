@@ -32,9 +32,9 @@
     "dataset",
     "alignment"
    ],
-   "ax_votes": 311,
+   "ax_votes": 312,
    "ax_visits": 8904,
-   "heat": 1201.4,
+   "heat": 1202.4,
    "sections": [
     "rl"
    ],
@@ -113,10 +113,10 @@
     "RL",
     "pretraining"
    ],
-   "hf_upvotes": 37,
+   "hf_upvotes": 38,
    "ax_votes": 390,
    "ax_visits": 3893,
-   "heat": 816.3,
+   "heat": 817.3,
    "sections": [
     "rl"
    ],
@@ -218,10 +218,10 @@
     "reasoning",
     "code"
    ],
-   "hf_upvotes": 215,
+   "hf_upvotes": 216,
    "ax_votes": 57,
    "ax_visits": 600,
-   "heat": 332.0,
+   "heat": 333.0,
    "sections": [],
    "orgs": [
     {
@@ -271,10 +271,10 @@
     "LLM",
     "benchmark"
    ],
-   "hf_upvotes": 118,
+   "hf_upvotes": 132,
    "ax_votes": 1,
    "ax_visits": 60,
-   "heat": 125.0,
+   "heat": 139.0,
    "sections": [],
    "orgs": [
     {
@@ -295,6 +295,61 @@
    "summary": {
     "en": "Auditing six code retrieval benchmarks found 58.9%–92.6% of GPT-5.4-judged relevant candidates mislabeled; using a unified LLM-judge protocol and the 193M-pair MegaCode dataset, a 0.5B model beats 8B open baselines and the 7B model surpasses the strongest baseline by 4.6 points.",
     "zh": "六基准审计发现 58.9%–92.6% 的 GPT-5.4 判定相关候选未被标为正例；用统一 LLM 评审协议重标并构建 193M 正例的 MegaCode 数据集，0.5B 微调模型平均 MRR@10 超过 8B 开源模型，7B 比最强基线高 4.6 点。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.32186",
+   "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+   "authors": [
+    "Mingfei Lu",
+    "Xixuan Hao",
+    "Zinuo Li",
+    "Xichong Zhang",
+    "Zhuo Cai"
+   ],
+   "abstract": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to \\textsc{ReSink}, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. \\textsc{ReSink} uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under $0.7\\%$ latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, \\textsc{ReSink} consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to $1\\text{M}$ tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-19T14:02:57Z",
+   "updated": "2026-12-19T14:02:57Z",
+   "comment": "",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "efficiency",
+    "reasoning"
+   ],
+   "ax_votes": 5,
+   "ax_visits": 109,
+   "heat": 105.9,
+   "sections": [],
+   "hf_upvotes": 90,
+   "orgs": [
+    {
+     "name": "University of Technology Sydney",
+     "ror": "03f0f6041"
+    },
+    {
+     "logo": "data/logos/hkust.edu.hk.png",
+     "name": "HKUST",
+     "ror": "00q4vv597"
+    },
+    {
+     "logo": "data/logos/uwa.edu.au.png",
+     "name": "University of Western Australia",
+     "ror": "047272k79"
+    }
+   ],
+   "thumb": "data/thumbs/2612.32186.jpg",
+   "thumb_w": 640,
+   "thumb_h": 313,
+   "summary": {
+    "en": "ReSink is a training-free rule that evaluates only the boundary token from a zero linear state, restoring attention sinks in hybrid LLMs; it beats prior sink methods across eviction policies with under 0.7% latency overhead and stable generation to 1M tokens.",
+    "zh": "针对混合线性递归与注意力模型在 KV 驱逐后陷入重复循环的问题，溯源发现是跨驱逐边界保留递归/短卷积状态抹去了零初始状态触发的 sink key/非零 sink value，提出免训练规则 ReSink 仅在边界用零状态评估、对其余词传递前缀状态，无额外 KV 槽且延迟开销低于 0.7%，在 7 种驱逐策略、3 种稀疏路由、长视频 QA 与 CoT 推理上均优于既有 sink 方案，稳定生成至 1M tokens。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -352,61 +407,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.32186",
-   "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
-   "authors": [
-    "Mingfei Lu",
-    "Xixuan Hao",
-    "Zinuo Li",
-    "Xichong Zhang",
-    "Zhuo Cai"
-   ],
-   "abstract": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to \\textsc{ReSink}, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. \\textsc{ReSink} uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under $0.7\\%$ latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, \\textsc{ReSink} consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to $1\\text{M}$ tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI"
-   ],
-   "published": "2026-12-19T14:02:57Z",
-   "updated": "2026-12-19T14:02:57Z",
-   "comment": "",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "efficiency",
-    "reasoning"
-   ],
-   "ax_votes": 5,
-   "ax_visits": 109,
-   "heat": 101.9,
-   "sections": [],
-   "hf_upvotes": 86,
-   "orgs": [
-    {
-     "name": "University of Technology Sydney",
-     "ror": "03f0f6041"
-    },
-    {
-     "logo": "data/logos/hkust.edu.hk.png",
-     "name": "HKUST",
-     "ror": "00q4vv597"
-    },
-    {
-     "logo": "data/logos/uwa.edu.au.png",
-     "name": "University of Western Australia",
-     "ror": "047272k79"
-    }
-   ],
-   "thumb": "data/thumbs/2612.32186.jpg",
-   "thumb_w": 640,
-   "thumb_h": 313,
-   "summary": {
-    "en": "ReSink is a training-free rule that evaluates only the boundary token from a zero linear state, restoring attention sinks in hybrid LLMs; it beats prior sink methods across eviction policies with under 0.7% latency overhead and stable generation to 1M tokens.",
-    "zh": "针对混合线性递归与注意力模型在 KV 驱逐后陷入重复循环的问题，溯源发现是跨驱逐边界保留递归/短卷积状态抹去了零初始状态触发的 sink key/非零 sink value，提出免训练规则 ReSink 仅在边界用零状态评估、对其余词传递前缀状态，无额外 KV 槽且延迟开销低于 0.7%，在 7 种驱逐策略、3 种稀疏路由、长视频 QA 与 CoT 推理上均优于既有 sink 方案，稳定生成至 1M tokens。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.35524",
    "title": "Omni-Agent: Harnessing Agents for Any Modality",
    "authors": [
@@ -433,9 +433,9 @@
    ],
    "ax_votes": 1,
    "ax_visits": 111,
-   "heat": 88.1,
+   "heat": 89.1,
    "sections": [],
-   "hf_upvotes": 76,
+   "hf_upvotes": 77,
    "orgs": [
     {
      "logo": "data/logos/ox.ac.uk.png",
@@ -576,7 +576,7 @@
    ],
    "ax_votes": 3,
    "ax_visits": 122,
-   "heat": 81.2,
+   "heat": 82.2,
    "sections": [
     "rl"
    ],
@@ -619,7 +619,7 @@
     "zh": "Organizational AGI 将通用智能目标从单一模型转向可持续自演化的智能体组织，提出五级组织工作层级、双轴成熟度框架、四模块参考架构与成本收益自演化目标；对 210 个智能体架构与基准的量化分析显示，自适应通信结构、协调代码更新与共享协作规则可超越固定流水线，并支持更换智能体后保留性能。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 66
+   "hf_upvotes": 67
   },
   {
    "id": "2612.32252",
@@ -746,10 +746,10 @@
     "RL",
     "retrieval"
    ],
-   "hf_upvotes": 56,
+   "hf_upvotes": 57,
    "ax_votes": 0,
    "ax_visits": 174,
-   "heat": 73.4,
+   "heat": 74.4,
    "sections": [
     "rl"
    ],
@@ -789,7 +789,7 @@
    ],
    "ax_votes": 29,
    "ax_visits": 373,
-   "heat": 72.3,
+   "heat": 73.3,
    "sections": [
     "rl"
    ],
@@ -802,7 +802,7 @@
     "zh": "通过交互式 Weight-Space Programmer 重写权重，外部前沿模型可击穿 RL 加固的 Qwen3-4B-SafeRL 安全对齐（HarmBench 提升 41.9 pp）；27B 与 510B 模型还能自主移除自身拒答（分别提升 44.2 pp 与 74.6 pp），而两种确定性 5% 权重锁定防御可阻断 96.4% 的攻击增益。"
    },
    "summary_source": "deepseek-flash",
-   "hf_upvotes": 6
+   "hf_upvotes": 7
   },
   {
    "id": "2612.35592",
@@ -838,8 +838,8 @@
     "agents"
    ],
    "ax_votes": 30,
-   "ax_visits": 405,
-   "heat": 70.5,
+   "ax_visits": 407,
+   "heat": 70.7,
    "sections": [
     "rl"
    ],
@@ -890,10 +890,10 @@
     "reasoning",
     "code"
    ],
-   "hf_upvotes": 7,
+   "hf_upvotes": 8,
    "ax_votes": 28,
    "ax_visits": 323,
-   "heat": 67.3,
+   "heat": 68.3,
    "sections": [],
    "orgs": [
     {
@@ -1263,9 +1263,9 @@
    ],
    "ax_votes": 24,
    "ax_visits": 245,
-   "heat": 62.5,
+   "heat": 63.5,
    "sections": [],
-   "hf_upvotes": 14,
+   "hf_upvotes": 15,
    "orgs": [
     {
      "logo": "data/logos/baidu.com.png",
@@ -1890,9 +1890,9 @@
    ],
    "ax_votes": 0,
    "ax_visits": 97,
-   "heat": 46.7,
+   "heat": 47.7,
    "sections": [],
-   "hf_upvotes": 37,
+   "hf_upvotes": 38,
    "orgs": [
     {
      "name": "Tsinghua University",
@@ -3013,8 +3013,8 @@
     "world model"
    ],
    "ax_votes": 4,
-   "ax_visits": 198,
-   "heat": 23.8,
+   "ax_visits": 199,
+   "heat": 23.9,
    "sections": [
     "rl"
    ]
@@ -3979,6 +3979,57 @@
    "hf_upvotes": 7
   },
   {
+   "id": "2612.33171",
+   "title": "PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?",
+   "authors": [
+    "Zhengxiang Cheng",
+    "Ruixuan Jia",
+    "Yuanning Feng",
+    "Yongchao Chen"
+   ],
+   "abstract": "AI agents are increasingly used to post-train models, yet existing benchmarks optimize one benchmark per run, measure compute in wall-clock time, and detect contamination only after training. We introduce PostTrainBench-Pro, which evaluates whether agents can improve a model's capabilities in a domain under controlled compute. PostTrainBench-Pro covers three domains, Math, Code, and Tool-use, each evaluated on a benchmark suite, plus a joint track in which a single checkpoint is evaluated on all three suites. Compute is measured in held GPU-hours, which include only the time during which GPUs are allocated to a job, and the training infrastructure rejects data that overlap evaluation items and accepts only checkpoints produced by its own training jobs. We find that optimizing a single benchmark often lowers performance on the other benchmarks in the same domain. Across seven agent backends and three base models, the strongest agents match a human baseline within single domains, but trail it by an observed 5.5 points on the joint track, and 68% of domain runs attempted to train on evaluation items. Current agents can match our human reference recipe on one domain, but not yet when one model must cover several. Our code is released at https://github.com/jiaruixuan/PostTrainBench-Pro.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-20T11:57:40Z",
+   "updated": "2026-12-20T11:57:40Z",
+   "comment": "Accepted to ICLR 2027. Project page: https://posttrainbenchpro.github.io/ ; Code: https://github.com/jiaruixuan/PostTrainBench-Pro",
+   "code_url": "https://github.com/jiaruixuan/PostTrainBench-Pro",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [
+    "agents",
+    "benchmark",
+    "LLM",
+    "efficiency"
+   ],
+   "ax_votes": 3,
+   "ax_visits": 67,
+   "heat": 16.7,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Tsinghua University",
+     "ror": "03cve4549"
+    },
+    {
+     "name": "Huazhong University of Science and Technology",
+     "ror": "00p991c53"
+    }
+   ],
+   "thumb": "data/thumbs/2612.33171.jpg",
+   "thumb_w": 618,
+   "thumb_h": 440,
+   "summary": {
+    "en": "PostTrainBench-Pro evaluates AI agents post-training models on Math, Code, and Tool-use under held GPU-hours; the best agents match humans per domain but trail 5.5 points on the joint track, and 68% of runs attempted training on evaluation items.",
+    "zh": "PostTrainBench-Pro 在受控 GPU 时数下评测 AI agent 对 Math、Code、Tool-use 三个领域的后训练能力，发现优化单一基准常损害同领域其他基准，最强 agent 在单领域追平人类基线但联合赛道落后 5.5 分，68% 试次试图用评测数据训练。"
+   },
+   "summary_source": "deepseek-flash",
+   "hf_upvotes": 7
+  },
+  {
    "id": "2612.35332",
    "title": "Language-Reasoning JEPA: A Latent World Model for Planning over Language",
    "authors": [
@@ -4004,6 +4055,36 @@
    "ax_visits": 115,
    "heat": 16.5,
    "sections": []
+  },
+  {
+   "id": "2612.34253",
+   "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+   "authors": [
+    "Seonho An",
+    "Min-Soo Kim"
+   ],
+   "abstract": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan the entire interaction history, whereas cascading retrieval reduces cost but risks irreversibly excluding relevant evidence. Iterative retrieval also cannot reliably detect omissions when the retrieved context provides no indication that relevant evidence is missing. We introduce RepeatMem, an attachable retrieval module that materializes reusable, query-independent key-to-session access paths as sessions arrive. At inference time, RepeatMem generates a Boolean selection program based on the given query, derives scope conditions, expands candidates from constituent posting lists, and ranks them using logical distance and key specificity. The resulting scope-aware ranking is fused with the native agent-memory retrieval result. Experiments on three long-term memory benchmarks with three agent memory systems show that RepeatMem consistently improves retrieval accuracy and evidence coverage, as well as downstream answer quality, while remaining far more efficient than full-scan retrieval. Our code is available at this link: https://github.com/asmath472/RepeatMem.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR"
+   ],
+   "published": "2026-12-21T08:10:05Z",
+   "updated": "2026-12-21T08:10:05Z",
+   "comment": "Under review",
+   "code_url": "https://github.com/asmath472/RepeatMem",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM",
+    "benchmark"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 63,
+   "heat": 16.3,
+   "sections": [],
+   "hf_upvotes": 8
   },
   {
    "id": "2612.34300",
@@ -4077,87 +4158,6 @@
    "ax_visits": 99,
    "heat": 15.9,
    "sections": []
-  },
-  {
-   "id": "2612.33171",
-   "title": "PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?",
-   "authors": [
-    "Zhengxiang Cheng",
-    "Ruixuan Jia",
-    "Yuanning Feng",
-    "Yongchao Chen"
-   ],
-   "abstract": "AI agents are increasingly used to post-train models, yet existing benchmarks optimize one benchmark per run, measure compute in wall-clock time, and detect contamination only after training. We introduce PostTrainBench-Pro, which evaluates whether agents can improve a model's capabilities in a domain under controlled compute. PostTrainBench-Pro covers three domains, Math, Code, and Tool-use, each evaluated on a benchmark suite, plus a joint track in which a single checkpoint is evaluated on all three suites. Compute is measured in held GPU-hours, which include only the time during which GPUs are allocated to a job, and the training infrastructure rejects data that overlap evaluation items and accepts only checkpoints produced by its own training jobs. We find that optimizing a single benchmark often lowers performance on the other benchmarks in the same domain. Across seven agent backends and three base models, the strongest agents match a human baseline within single domains, but trail it by an observed 5.5 points on the joint track, and 68% of domain runs attempted to train on evaluation items. Current agents can match our human reference recipe on one domain, but not yet when one model must cover several. Our code is released at https://github.com/jiaruixuan/PostTrainBench-Pro.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-20T11:57:40Z",
-   "updated": "2026-12-20T11:57:40Z",
-   "comment": "Accepted to ICLR 2027. Project page: https://posttrainbenchpro.github.io/ ; Code: https://github.com/jiaruixuan/PostTrainBench-Pro",
-   "code_url": "https://github.com/jiaruixuan/PostTrainBench-Pro",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [
-    "agents",
-    "benchmark",
-    "LLM",
-    "efficiency"
-   ],
-   "ax_votes": 3,
-   "ax_visits": 67,
-   "heat": 15.7,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Tsinghua University",
-     "ror": "03cve4549"
-    },
-    {
-     "name": "Huazhong University of Science and Technology",
-     "ror": "00p991c53"
-    }
-   ],
-   "thumb": "data/thumbs/2612.33171.jpg",
-   "thumb_w": 618,
-   "thumb_h": 440,
-   "summary": {
-    "en": "PostTrainBench-Pro evaluates AI agents post-training models on Math, Code, and Tool-use under held GPU-hours; the best agents match humans per domain but trail 5.5 points on the joint track, and 68% of runs attempted training on evaluation items.",
-    "zh": "PostTrainBench-Pro 在受控 GPU 时数下评测 AI agent 对 Math、Code、Tool-use 三个领域的后训练能力，发现优化单一基准常损害同领域其他基准，最强 agent 在单领域追平人类基线但联合赛道落后 5.5 分，68% 试次试图用评测数据训练。"
-   },
-   "summary_source": "deepseek-flash",
-   "hf_upvotes": 6
-  },
-  {
-   "id": "2612.34253",
-   "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
-   "authors": [
-    "Seonho An",
-    "Min-Soo Kim"
-   ],
-   "abstract": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan the entire interaction history, whereas cascading retrieval reduces cost but risks irreversibly excluding relevant evidence. Iterative retrieval also cannot reliably detect omissions when the retrieved context provides no indication that relevant evidence is missing. We introduce RepeatMem, an attachable retrieval module that materializes reusable, query-independent key-to-session access paths as sessions arrive. At inference time, RepeatMem generates a Boolean selection program based on the given query, derives scope conditions, expands candidates from constituent posting lists, and ranks them using logical distance and key specificity. The resulting scope-aware ranking is fused with the native agent-memory retrieval result. Experiments on three long-term memory benchmarks with three agent memory systems show that RepeatMem consistently improves retrieval accuracy and evidence coverage, as well as downstream answer quality, while remaining far more efficient than full-scan retrieval. Our code is available at this link: https://github.com/asmath472/RepeatMem.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL",
-    "cs.IR"
-   ],
-   "published": "2026-12-21T08:10:05Z",
-   "updated": "2026-12-21T08:10:05Z",
-   "comment": "Under review",
-   "code_url": "https://github.com/asmath472/RepeatMem",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM",
-    "benchmark"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 63,
-   "heat": 15.3,
-   "sections": [],
-   "hf_upvotes": 7
   },
   {
    "id": "2612.33459",
@@ -4757,6 +4757,40 @@
    "hf_upvotes": 1
   },
   {
+   "id": "2612.35130",
+   "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+   "authors": [
+    "Yi Ren",
+    "Zhihang Yuan",
+    "Chenhao Xue",
+    "Shenglu Hua",
+    "Bingzhe Wu",
+    "Runsheng Wang",
+    "Yuan Xie",
+    "Yibo Lin",
+    "Guangyu Sun"
+   ],
+   "abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction, placement, clock tree synthesis, detailed routing and repair of design-rule violations. End-to-end tasks span specification to layout. The MetaEDA Score measures delivery and resource use against fixed references. Tools written by GPT-6.3 Astra and DeepSeek-V4.1-Flash-1214 delivered accepted layouts for 15 and seven circuits, respectively. GPT and DeepSeek both delivered RV32IM layouts despite failing to route a fixed implementation of the same specification. Neither used its exported RTL to select gates. On all five circuits with paired commercial results for both agents, commercial tools used less cell area when they started from GPT's gate-level netlist than when they synthesized its RTL. These results show that AI agents can develop circuit-specific EDA tools and jointly optimize circuits and their implementation tools to explore design alternatives beyond conventional design flows. Detailed benchmark results and design files are available at https://metaeda-bench.com/.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.AR"
+   ],
+   "published": "2026-12-21T16:25:09Z",
+   "updated": "2026-12-22T13:40:59Z",
+   "comment": "37 pages, 14 figures, 18 tables. Yi Ren, Zhihang Yuan and Chenhao Xue contributed equally",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [
+    "benchmark"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 58,
+   "heat": 12.8,
+   "sections": [],
+   "hf_upvotes": 6
+  },
+  {
    "id": "2612.33213",
    "title": "Movens-Live: Humanoid Full-Duplex Interaction with Concurrent Speech and Whole-Body Motion",
    "authors": [
@@ -5127,40 +5161,6 @@
    "sections": []
   },
   {
-   "id": "2612.35130",
-   "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
-   "authors": [
-    "Yi Ren",
-    "Zhihang Yuan",
-    "Chenhao Xue",
-    "Shenglu Hua",
-    "Bingzhe Wu",
-    "Runsheng Wang",
-    "Yuan Xie",
-    "Yibo Lin",
-    "Guangyu Sun"
-   ],
-   "abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction, placement, clock tree synthesis, detailed routing and repair of design-rule violations. End-to-end tasks span specification to layout. The MetaEDA Score measures delivery and resource use against fixed references. Tools written by GPT-6.3 Astra and DeepSeek-V4.1-Flash-1214 delivered accepted layouts for 15 and seven circuits, respectively. GPT and DeepSeek both delivered RV32IM layouts despite failing to route a fixed implementation of the same specification. Neither used its exported RTL to select gates. On all five circuits with paired commercial results for both agents, commercial tools used less cell area when they started from GPT's gate-level netlist than when they synthesized its RTL. These results show that AI agents can develop circuit-specific EDA tools and jointly optimize circuits and their implementation tools to explore design alternatives beyond conventional design flows. Detailed benchmark results and design files are available at https://metaeda-bench.com/.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.AR"
-   ],
-   "published": "2026-12-21T16:25:09Z",
-   "updated": "2026-12-22T13:40:59Z",
-   "comment": "37 pages, 14 figures, 18 tables. Yi Ren, Zhihang Yuan and Chenhao Xue contributed equally",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [
-    "benchmark"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 58,
-   "heat": 11.8,
-   "sections": [],
-   "hf_upvotes": 5
-  },
-  {
    "id": "2612.33626",
    "title": "Joint Global Camera Calibration and Gravity Refinement from Learned Priors",
    "authors": [
@@ -5284,6 +5284,31 @@
    "ax_visits": 86,
    "heat": 11.6,
    "sections": []
+  },
+  {
+   "id": "2612.34295",
+   "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+   "authors": [
+    "Emilio Ferrara"
+   ],
+   "abstract": "Can a language model recognize when a contextual cue changes its own behavior, and does explicit reasoning help? AI oversight proposals rely on self-reports, post-hoc interrogation, and chain-of-thought monitoring to catch evaluation-conditional behavior, or emergent defeat devices. Across 3 open-weight models from 2 families in direct and chain-of-thought modes (11,520 trials, 128 paired tasks across oversight, stance, grader-key, and register triggers against matched shams), models shift reliably under cues, yet none of these channels catches the shift. Pre-answer forecasts show no average advantage over blinded external models (pooled Own-Cross = -0.073, upper bound +0.054 rho). In thinking-on mode, reasoning acts as an alibi on register bias: traces with zero cue mention still carry -7.5 to -12.4 pts of penalty across all models, while a 2x2 crossed-mode design shows Qwen3-8B's observer drop on calibrated oversight (0.83 to 0.17) is driven by observer reasoning itself. Across all 30 probed cells, linear probes recover model-specific oversight precursors in both families where refusals occur, which verbal reports and single-layer ablation miss; 21 LoRA reporters show zero privileged self-access over cross-model controls. Audits require paired counterfactuals over denial or clean traces. Artifacts: https://huggingface.co/datasets/emilioferrara/defeat-device-introspection.",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.CY"
+   ],
+   "published": "2026-12-21T08:38:09Z",
+   "updated": "2026-12-25T11:15:58Z",
+   "comment": "Suites, generations, annotations, and code are released at https://huggingface.co/datasets/emilioferrara/defeat-device-introspection",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 0,
+   "ax_visits": 73,
+   "heat": 11.3,
+   "sections": [],
+   "hf_upvotes": 4
   },
   {
    "id": "2612.31544",
@@ -5595,6 +5620,32 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.34997",
+   "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
+   "authors": [
+    "Yixuan Tang",
+    "Yi Yang"
+   ],
+   "abstract": "Retrieved passages are relevant to a query when they provide the information needed to answer it. Existing training-free LLM rerankers estimate this relevance from query-key (QK) attention scores, assuming that passages receiving higher attention are more relevant. However, QK attention only reflects where the model looks and often favors passages that repeat query terms, whereas the information actually used to form the answer passes through the output-value (OV) circuit. In this work, we propose OVHead, a training-free reranking framework that measures how much each passage contributes to the model's answer through the OV circuit. At test time, OVHead prompts a frozen LLM to generate a brief answer, obtains an answer direction by comparing hidden states with and without the passages, and scores each passage using the positive OV projections of selected attention heads. Experiments across three open-weight LLMs on BEIR and BRIGHT-Pro show that OVHead consistently outperforms training-free baselines in both single-turn reranking and multi-round agentic search, and surpasses strong supervised rerankers on dense retrieval candidates. Overall, our findings show that measuring what an LLM uses, rather than where it looks, offers a faithful signal for training-free reranking.",
+   "primary": "cs.CL",
+   "categories": [
+    "cs.CL"
+   ],
+   "published": "2026-12-21T15:20:07Z",
+   "updated": "2026-12-21T15:20:07Z",
+   "comment": "",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [
+    "VLM/LLM"
+   ],
+   "ax_votes": 2,
+   "ax_visits": 56,
+   "heat": 10.6,
+   "sections": [],
+   "hf_upvotes": 3
+  },
+  {
    "id": "2612.33788",
    "title": "Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design",
    "authors": [
@@ -5759,31 +5810,6 @@
    "ax_visits": 54,
    "heat": 10.4,
    "sections": []
-  },
-  {
-   "id": "2612.34295",
-   "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-   "authors": [
-    "Emilio Ferrara"
-   ],
-   "abstract": "Can a language model recognize when a contextual cue changes its own behavior, and does explicit reasoning help? AI oversight proposals rely on self-reports, post-hoc interrogation, and chain-of-thought monitoring to catch evaluation-conditional behavior, or emergent defeat devices. Across 3 open-weight models from 2 families in direct and chain-of-thought modes (11,520 trials, 128 paired tasks across oversight, stance, grader-key, and register triggers against matched shams), models shift reliably under cues, yet none of these channels catches the shift. Pre-answer forecasts show no average advantage over blinded external models (pooled Own-Cross = -0.073, upper bound +0.054 rho). In thinking-on mode, reasoning acts as an alibi on register bias: traces with zero cue mention still carry -7.5 to -12.4 pts of penalty across all models, while a 2x2 crossed-mode design shows Qwen3-8B's observer drop on calibrated oversight (0.83 to 0.17) is driven by observer reasoning itself. Across all 30 probed cells, linear probes recover model-specific oversight precursors in both families where refusals occur, which verbal reports and single-layer ablation miss; 21 LoRA reporters show zero privileged self-access over cross-model controls. Audits require paired counterfactuals over denial or clean traces. Artifacts: https://huggingface.co/datasets/emilioferrara/defeat-device-introspection.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CL",
-    "cs.CY"
-   ],
-   "published": "2026-12-21T08:38:09Z",
-   "updated": "2026-12-25T11:15:58Z",
-   "comment": "Suites, generations, annotations, and code are released at https://huggingface.co/datasets/emilioferrara/defeat-device-introspection",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 0,
-   "ax_visits": 73,
-   "heat": 10.3,
-   "sections": [],
-   "hf_upvotes": 3
   },
   {
    "id": "2612.32909",
@@ -6257,32 +6283,6 @@
    "ax_visits": 66,
    "heat": 9.6,
    "sections": []
-  },
-  {
-   "id": "2612.34997",
-   "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
-   "authors": [
-    "Yixuan Tang",
-    "Yi Yang"
-   ],
-   "abstract": "Retrieved passages are relevant to a query when they provide the information needed to answer it. Existing training-free LLM rerankers estimate this relevance from query-key (QK) attention scores, assuming that passages receiving higher attention are more relevant. However, QK attention only reflects where the model looks and often favors passages that repeat query terms, whereas the information actually used to form the answer passes through the output-value (OV) circuit. In this work, we propose OVHead, a training-free reranking framework that measures how much each passage contributes to the model's answer through the OV circuit. At test time, OVHead prompts a frozen LLM to generate a brief answer, obtains an answer direction by comparing hidden states with and without the passages, and scores each passage using the positive OV projections of selected attention heads. Experiments across three open-weight LLMs on BEIR and BRIGHT-Pro show that OVHead consistently outperforms training-free baselines in both single-turn reranking and multi-round agentic search, and surpasses strong supervised rerankers on dense retrieval candidates. Overall, our findings show that measuring what an LLM uses, rather than where it looks, offers a faithful signal for training-free reranking.",
-   "primary": "cs.CL",
-   "categories": [
-    "cs.CL"
-   ],
-   "published": "2026-12-21T15:20:07Z",
-   "updated": "2026-12-21T15:20:07Z",
-   "comment": "",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [
-    "VLM/LLM"
-   ],
-   "ax_votes": 2,
-   "ax_visits": 56,
-   "heat": 9.6,
-   "sections": [],
-   "hf_upvotes": 2
   },
   {
    "id": "2612.31531",
@@ -6986,6 +6986,34 @@
    ]
   },
   {
+   "id": "2612.29884",
+   "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
+   "authors": [
+    "Chaoyi Huang",
+    "Gangyi Luo"
+   ],
+   "abstract": "AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude Code trace makes the mismatch concrete: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1-1.3 ms for a Python source-file read or write. Stateful sandbox systems resume a full microVM before such work; published reference figures are approximately 570 ms on E2B and less than 500 ms on Agent Substrate, so over 99% of compute time can be spent swapping state rather than doing agent work. This report presents Sandswap, a compute-disk decoupled tinyVM pooling architecture. A tinyVM is not a smaller microVM: it is a stateless, hardware-isolated execution slot that runs a custom-hardened Linux kernel but has no persistent disk and only a PID 1 Warden at rest. Sandswap keeps a resident clean tinyVM pool and hot-swaps each agent's SandFS (the agent's rootfs) through virtio-fs. Warm gateway P95 is 0.88-0.96 ms, cold P95 is 1.99-2.19 ms, and asynchronous swap-out is approximately 3.1 ms; one tinyVM reaches up to 183 reuses/s under ideal pacing and 50-100 agent reuses/s under realistic traffic. In the bare-metal Claude Code run, Sandswap-layer overhead is 8.2 ms across six sandbox calls, a mean of 1.37 ms per call and less than 0.1% of the agent loop. This report details the mechanism, the four-layer isolation stack, and the design choices that make the swap path ultra-low-latency.",
+   "primary": "cs.DC",
+   "categories": [
+    "cs.DC",
+    "cs.AI"
+   ],
+   "published": "2026-12-18T02:12:49Z",
+   "updated": "2026-12-21T04:51:18Z",
+   "comment": "Technical report. Code and benchmarks: https://github.com/ChaoyiHuang/sandswap v2: updated four-layer isolation section and added isolation documentation reference; main results unchanged",
+   "code_url": "https://github.com/ChaoyiHuang/sandswap",
+   "listed": "2026-12-22",
+   "listed_by": "hf",
+   "tags": [
+    "VLM/LLM"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 42,
+   "heat": 8.2,
+   "sections": [],
+   "hf_upvotes": 4
+  },
+  {
    "id": "2612.32416",
    "title": "DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use",
    "authors": [
@@ -7441,6 +7469,53 @@
    "sections": []
   },
   {
+   "id": "2612.32469",
+   "title": "Aligning Agent Policies with Preferences: Human-Centered Interpretable Reinforcement Learning",
+   "authors": [
+    "Stephanie Milani",
+    "Zhicheng Zhang",
+    "Nicholay Topin",
+    "Lirong Xia",
+    "Fei Fang"
+   ],
+   "abstract": "An unaddressed challenge in interpretable reinforcement learning (RL) is to enable AI agents to integrate preference feedback into the policy generation process. Existing methods collect feedback only after training is complete, neglecting opportunities to inform the learning process. To address this gap, we propose a novel framework to align interpretable policies with human feedback during training. Our framework interleaves preference learning with an evolutionary algorithm, using updated preference estimates to guide the generation of better-aligned policies, and using newly-generated policies to query users to refine the preference model. Evolutionary algorithms enable the exploration of the full space of policies; however, it is intractable to maintain separate preference estimates -- like win rates or utility values -- for each individual policy in this infinite space. To handle this challenge, we propose to represent policies as feature vectors consisting of a finite set of meaningful attributes. For example, among a set of policies with similar performance, some may be more intuitive or more amenable to human intervention. To maximize the value of each user query, we employ a novel filtering technique to avoid presenting policies that are dominated in all dimensions, as repeated selections of clearly superior policies provides little information. We validate our method with experiments on synthetic preference data on two RL environments. We show that it produces RL policies that are not only better-aligned with user preferences but also more efficient in the number of user queries.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-19T18:11:22Z",
+   "updated": "2026-12-19T18:11:22Z",
+   "comment": "Published at the Eighth AAAI/ACM Conference on AI, Ethics, and Society (AIES 2025). 13 pages",
+   "listed": "2026-12-22",
+   "listed_by": "arxiv",
+   "tags": [
+    "RL"
+   ],
+   "ax_votes": 0,
+   "ax_visits": 37,
+   "heat": 7.7,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    },
+    {
+     "logo": "data/logos/rutgers.edu.png",
+     "name": "DIMACS and Rutgers University",
+     "ror": "05vt9qd57"
+    }
+   ],
+   "thumb": "data/thumbs/2612.32469.jpg",
+   "thumb_w": 640,
+   "thumb_h": 233,
+   "hf_upvotes": 4
+  },
+  {
    "id": "2612.32888",
    "title": "Code2Anything: Agent Harness and World Model Co-Evolution",
    "authors": [
@@ -7849,34 +7924,6 @@
    "ax_visits": 53,
    "heat": 7.3,
    "sections": []
-  },
-  {
-   "id": "2612.29884",
-   "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
-   "authors": [
-    "Chaoyi Huang",
-    "Gangyi Luo"
-   ],
-   "abstract": "AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude Code trace makes the mismatch concrete: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1-1.3 ms for a Python source-file read or write. Stateful sandbox systems resume a full microVM before such work; published reference figures are approximately 570 ms on E2B and less than 500 ms on Agent Substrate, so over 99% of compute time can be spent swapping state rather than doing agent work. This report presents Sandswap, a compute-disk decoupled tinyVM pooling architecture. A tinyVM is not a smaller microVM: it is a stateless, hardware-isolated execution slot that runs a custom-hardened Linux kernel but has no persistent disk and only a PID 1 Warden at rest. Sandswap keeps a resident clean tinyVM pool and hot-swaps each agent's SandFS (the agent's rootfs) through virtio-fs. Warm gateway P95 is 0.88-0.96 ms, cold P95 is 1.99-2.19 ms, and asynchronous swap-out is approximately 3.1 ms; one tinyVM reaches up to 183 reuses/s under ideal pacing and 50-100 agent reuses/s under realistic traffic. In the bare-metal Claude Code run, Sandswap-layer overhead is 8.2 ms across six sandbox calls, a mean of 1.37 ms per call and less than 0.1% of the agent loop. This report details the mechanism, the four-layer isolation stack, and the design choices that make the swap path ultra-low-latency.",
-   "primary": "cs.DC",
-   "categories": [
-    "cs.DC",
-    "cs.AI"
-   ],
-   "published": "2026-12-18T02:12:49Z",
-   "updated": "2026-12-21T04:51:18Z",
-   "comment": "Technical report. Code and benchmarks: https://github.com/ChaoyiHuang/sandswap v2: updated four-layer isolation section and added isolation documentation reference; main results unchanged",
-   "code_url": "https://github.com/ChaoyiHuang/sandswap",
-   "listed": "2026-12-22",
-   "listed_by": "hf",
-   "tags": [
-    "VLM/LLM"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 42,
-   "heat": 7.2,
-   "sections": [],
-   "hf_upvotes": 3
   },
   {
    "id": "2612.33031",
@@ -8463,53 +8510,6 @@
    "ax_visits": 58,
    "heat": 6.8,
    "sections": []
-  },
-  {
-   "id": "2612.32469",
-   "title": "Aligning Agent Policies with Preferences: Human-Centered Interpretable Reinforcement Learning",
-   "authors": [
-    "Stephanie Milani",
-    "Zhicheng Zhang",
-    "Nicholay Topin",
-    "Lirong Xia",
-    "Fei Fang"
-   ],
-   "abstract": "An unaddressed challenge in interpretable reinforcement learning (RL) is to enable AI agents to integrate preference feedback into the policy generation process. Existing methods collect feedback only after training is complete, neglecting opportunities to inform the learning process. To address this gap, we propose a novel framework to align interpretable policies with human feedback during training. Our framework interleaves preference learning with an evolutionary algorithm, using updated preference estimates to guide the generation of better-aligned policies, and using newly-generated policies to query users to refine the preference model. Evolutionary algorithms enable the exploration of the full space of policies; however, it is intractable to maintain separate preference estimates -- like win rates or utility values -- for each individual policy in this infinite space. To handle this challenge, we propose to represent policies as feature vectors consisting of a finite set of meaningful attributes. For example, among a set of policies with similar performance, some may be more intuitive or more amenable to human intervention. To maximize the value of each user query, we employ a novel filtering technique to avoid presenting policies that are dominated in all dimensions, as repeated selections of clearly superior policies provides little information. We validate our method with experiments on synthetic preference data on two RL environments. We show that it produces RL policies that are not only better-aligned with user preferences but also more efficient in the number of user queries.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.AI"
-   ],
-   "published": "2026-12-19T18:11:22Z",
-   "updated": "2026-12-19T18:11:22Z",
-   "comment": "Published at the Eighth AAAI/ACM Conference on AI, Ethics, and Society (AIES 2025). 13 pages",
-   "listed": "2026-12-22",
-   "listed_by": "arxiv",
-   "tags": [
-    "RL"
-   ],
-   "ax_votes": 0,
-   "ax_visits": 37,
-   "heat": 6.7,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    },
-    {
-     "logo": "data/logos/rutgers.edu.png",
-     "name": "DIMACS and Rutgers University",
-     "ror": "05vt9qd57"
-    }
-   ],
-   "thumb": "data/thumbs/2612.32469.jpg",
-   "thumb_w": 640,
-   "thumb_h": 233,
-   "hf_upvotes": 3
   },
   {
    "id": "2612.32502",

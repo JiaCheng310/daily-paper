@@ -189,10 +189,10 @@
     "multimodal",
     "alignment"
    ],
-   "hf_upvotes": 113,
+   "hf_upvotes": 122,
    "ax_votes": 0,
    "ax_visits": 158,
-   "heat": 128.8,
+   "heat": 137.8,
    "sections": [],
    "orgs": [
     {
@@ -1985,134 +1985,6 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.27067",
-   "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
-   "authors": [
-    "Peter Sushko",
-    "Guang Yang",
-    "Mingqian Zheng",
-    "Shakti Senthil",
-    "Zixian Ma",
-    "Harsh Trivedi",
-    "Taylor Blanton",
-    "Taira Anderson",
-    "Ranjay Krishna",
-    "Noah A. Smith",
-    "Ashish Sabharwal",
-    "Pradeep Dasigi"
-   ],
-   "abstract": "Web agents automate complex online workflows by directly operating a web browser. The strongest agents today are built on proprietary models behind closed APIs, and the few open alternatives do not release the full details of their training procedures, leaving practitioners without a clear picture of what drives performance. To address this gap, we present MolmoWeb2, a family of fully open visual web agents at 2B, 4B, 9B, and 27B parameters that sits on the Pareto frontier of size and performance. MolmoWeb2-27B is competitive with GPT-6.2 Astra and Fable 5.2, reaching 75.3% on Online-Mind2Web and perfectly solving 46.0% of tasks on the long-horizon Odysseys benchmark, while MolmoWeb2-2B, the smallest released web agent, needs 8GB of GPU memory and runs on consumer hardware. We analyze every stage of the recipe: training data, harness design, supervised fine-tuning (SFT), reinforcement learning (RL), and safety. RL on live websites drives the largest gains. An asynchronous training loop with a single-call LLM judge as reward makes each RL step about 3x faster than the synchronous OpenWebRL loop it builds on, and RL fixes the main failure modes of the SFT model: repetition loops drop by up to 3.7x, and the agent finishes with an answer far more often (64.7% to 84.2% on DeepShop) while requiring fewer steps. RL also brings out behaviors SFT does not: the agent backtracks to recover from mistakes and reasons 3-4x more per step, lifting the 27B model from 32.7% to 41.6% on WebTailBench2. Safety is cheap to add and robust to RL: a small amount of refusal data in SFT is enough for the 2B model to refuse 96.7% of harmful tasks on WebTailBench-Refusals, and RL, which rewards task success alone, lowers this rate only slightly. We release the final models, intermediate checkpoints, data, and code, along with a Chrome extension for running MolmoWeb2 directly in the browser.",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-16T17:54:57Z",
-   "updated": "2026-12-16T17:54:57Z",
-   "comment": "",
-   "listed": "2026-12-17",
-   "listed_by": "arxiv",
-   "tags": [
-    "agents",
-    "multimodal",
-    "RL",
-    "VLM"
-   ],
-   "ax_votes": 9,
-   "ax_visits": 191,
-   "heat": 28.1,
-   "sections": [
-    "rl"
-   ],
-   "orgs": [
-    {
-     "logo": "data/logos/allenai.org.png",
-     "name": "Allen Institute for AI",
-     "ror": "05w520734"
-    },
-    {
-     "logo": "data/logos/washington.edu.png",
-     "name": "University of Washington",
-     "ror": "00cvxb145"
-    },
-    {
-     "logo": "data/logos/cmu.edu.png",
-     "name": "Carnegie Mellon University",
-     "ror": "05x2bcf33"
-    }
-   ],
-   "thumb": "data/thumbs/2612.27067.jpg",
-   "thumb_w": 450,
-   "thumb_h": 303,
-   "summary": {
-    "en": "MolmoWeb2 releases open 2B–27B visual web agents trained with asynchronous RL and an LLM-judge reward, reaching 75.3% on Online-Mind2Web and improving DeepShop task completion from 64.7% to 84.2%.",
-    "zh": "MolmoWeb2 开源 2B–27B 视觉网页智能体，采用异步 RL 训练与 LLM 评判奖励；27B 在 Online-Mind2Web 达 75.3%，RL 将 DeepShop 完成任务率从 64.7% 提至 84.2%。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
-   "id": "2612.26249",
-   "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
-   "authors": [
-    "Junsong Zhang",
-    "Ziyang Wang",
-    "Chunyu Lin",
-    "Lang Nie",
-    "Zhijie Shen",
-    "Yinxi He",
-    "Rongxin Xu",
-    "Tao Hu",
-    "Huaida Liu",
-    "Kang Liao"
-   ],
-   "abstract": "Consumer dual-fisheye panoramic cameras have made panoramic capture widely accessible, yet existing pipelines typically require stitching images before passing them to separate downstream models, each of which must independently handle the inherent panoramic properties (horizontal continuity and geometric distortion). Although some panoramic models support multiple tasks, they rely on stitched equirectangular projection (ERP) inputs, leaving dual-fisheye stitching as a separate step, and cover limited types of tasks. We present Lorikeet, which incorporates panoramic photography tasks like stitching, and further bridges panoramic perception and editing, making it the first multimodal model to unify 13 tasks in the panoramic community. The model unifies panoramic vision tasks through prompt-guided generation on an ERP canvas and supports panoramic language tasks through view-consistent text generation across spherical orientations. Beyond unifying these tasks, Lorikeet extends input format to camera-native, unstitched dual-fisheye views while remaining compatible with a single ERP image. All tasks and both input formats share the same framework, without task-specific output heads or adapters. We also build a panoramic multi-task dataset for joint training. Our results on the constructed test set and public benchmarks demonstrate competitive performance compared with the specialized models. To promote the development of the panoramic community, we will release the code, model, and dataset.",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV"
-   ],
-   "published": "2026-12-16T09:52:04Z",
-   "updated": "2026-12-17T09:20:00Z",
-   "comment": "Project page: https://oceanwzy.github.io/Lorikeet/",
-   "listed": "2026-12-17",
-   "listed_by": "hf",
-   "tags": [
-    "multimodal",
-    "image generation",
-    "VLM",
-    "benchmark"
-   ],
-   "hf_upvotes": 15,
-   "ax_votes": 2,
-   "ax_visits": 101,
-   "heat": 27.1,
-   "sections": [],
-   "orgs": [
-    {
-     "name": "Beijing Jiaotong University",
-     "ror": "01yj56c84"
-    },
-    {
-     "name": "Chongqing University of Posts and Telecommunications",
-     "ror": "03dgaqz26"
-    },
-    {
-     "name": "DJI"
-    },
-    {
-     "name": "NTU",
-     "ror": "02e7b5302"
-    }
-   ],
-   "thumb": "data/thumbs/2612.26249.jpg",
-   "thumb_w": 640,
-   "thumb_h": 266,
-   "summary": {
-    "en": "Lorikeet unifies 13 panoramic tasks—stitching, perception, and editing—via prompt-guided generation on an ERP canvas, accepts native unstitched dual-fisheye input, and matches specialized models on public benchmarks.",
-    "zh": "Lorikeet 在 ERP 画布上用提示引导生成统一全景拼接、感知与编辑等 13 项任务，并支持原生未拼接双鱼眼输入，无需任务专属头或适配器，在自建测试集与公开基准上性能与专用模型相当。"
-   },
-   "summary_source": "deepseek-flash"
-  },
-  {
    "id": "2612.26255",
    "title": "JevAgent: Bringing Decision Models into Agent Systems",
    "authors": [
@@ -2186,44 +2058,68 @@
    "summary_source": "deepseek-flash"
   },
   {
-   "id": "2612.26624",
-   "title": "Fundamentals of Topological Deep Learning: Domains, Operators, and Architectures",
+   "id": "2612.27067",
+   "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
    "authors": [
-    "Mustafa Hajij",
-    "Vincent P. Grande",
-    "Theodore Papamarkou",
-    "Tolga Birdal",
-    "Michael T. Schaub"
+    "Peter Sushko",
+    "Guang Yang",
+    "Mingqian Zheng",
+    "Shakti Senthil",
+    "Zixian Ma",
+    "Harsh Trivedi",
+    "Taylor Blanton",
+    "Taira Anderson",
+    "Ranjay Krishna",
+    "Noah A. Smith",
+    "Ashish Sabharwal",
+    "Pradeep Dasigi"
    ],
-   "abstract": "Topological deep learning (TDL) is the mathematical and computational framework that studies representation learning on domains equipped with higher-order relational and topological structure. In this book, we establish its foundations as a learning model specified by three coupled mathematical components: the computational domain that encodes the entities and their multi-level relations, the signals (or cochains) defined as functions on the cells of that domain, and the operators or computation that transform and propagate those signals along the domain's structural incidences.",
-   "primary": "cs.LG",
+   "abstract": "Web agents automate complex online workflows by directly operating a web browser. The strongest agents today are built on proprietary models behind closed APIs, and the few open alternatives do not release the full details of their training procedures, leaving practitioners without a clear picture of what drives performance. To address this gap, we present MolmoWeb2, a family of fully open visual web agents at 2B, 4B, 9B, and 27B parameters that sits on the Pareto frontier of size and performance. MolmoWeb2-27B is competitive with GPT-6.2 Astra and Fable 5.2, reaching 75.3% on Online-Mind2Web and perfectly solving 46.0% of tasks on the long-horizon Odysseys benchmark, while MolmoWeb2-2B, the smallest released web agent, needs 8GB of GPU memory and runs on consumer hardware. We analyze every stage of the recipe: training data, harness design, supervised fine-tuning (SFT), reinforcement learning (RL), and safety. RL on live websites drives the largest gains. An asynchronous training loop with a single-call LLM judge as reward makes each RL step about 3x faster than the synchronous OpenWebRL loop it builds on, and RL fixes the main failure modes of the SFT model: repetition loops drop by up to 3.7x, and the agent finishes with an answer far more often (64.7% to 84.2% on DeepShop) while requiring fewer steps. RL also brings out behaviors SFT does not: the agent backtracks to recover from mistakes and reasons 3-4x more per step, lifting the 27B model from 32.7% to 41.6% on WebTailBench2. Safety is cheap to add and robust to RL: a small amount of refusal data in SFT is enough for the 2B model to refuse 96.7% of harmful tasks on WebTailBench-Refusals, and RL, which rewards task success alone, lowers this rate only slightly. We release the final models, intermediate checkpoints, data, and code, along with a Chrome extension for running MolmoWeb2 directly in the browser.",
+   "primary": "cs.AI",
    "categories": [
-    "cs.LG",
-    "cs.CV",
-    "cs.SI",
-    "math.AT",
-    "stat.ML"
+    "cs.AI",
+    "cs.LG"
    ],
-   "published": "2026-12-16T14:14:58Z",
-   "updated": "2026-12-16T14:14:58Z",
-   "comment": "The first two authors contributed equally. A precursor to this book appeared as arXiv:2206.00606",
+   "published": "2026-12-16T17:54:57Z",
+   "updated": "2026-12-16T17:54:57Z",
+   "comment": "",
    "listed": "2026-12-17",
    "listed_by": "arxiv",
    "tags": [
-    "theory",
-    "interpretability"
+    "agents",
+    "multimodal",
+    "RL",
+    "VLM"
    ],
-   "ax_votes": 11,
-   "ax_visits": 152,
-   "heat": 26.2,
-   "sections": [],
-   "orgs": [],
-   "thumb": "data/thumbs/2612.26624.jpg",
-   "thumb_w": 640,
-   "thumb_h": 350,
+   "ax_votes": 9,
+   "ax_visits": 191,
+   "heat": 28.1,
+   "sections": [
+    "rl"
+   ],
+   "orgs": [
+    {
+     "logo": "data/logos/allenai.org.png",
+     "name": "Allen Institute for AI",
+     "ror": "05w520734"
+    },
+    {
+     "logo": "data/logos/washington.edu.png",
+     "name": "University of Washington",
+     "ror": "00cvxb145"
+    },
+    {
+     "logo": "data/logos/cmu.edu.png",
+     "name": "Carnegie Mellon University",
+     "ror": "05x2bcf33"
+    }
+   ],
+   "thumb": "data/thumbs/2612.27067.jpg",
+   "thumb_w": 450,
+   "thumb_h": 303,
    "summary": {
-    "en": "This book formalizes topological deep learning around three coupled components: a computational domain encoding entities and multi-level relations, signals (cochains) on its cells, and operators propagating them.",
-    "zh": "拓扑深度学习（TDL）专著将高阶关系与拓扑结构上的表示学习形式化为三个耦合组件：编码实体及多级关系的计算域、定义在胞元上的信号（cochain）以及沿结构关联传播信号的算子。"
+    "en": "MolmoWeb2 releases open 2B–27B visual web agents trained with asynchronous RL and an LLM-judge reward, reaching 75.3% on Online-Mind2Web and improving DeepShop task completion from 64.7% to 84.2%.",
+    "zh": "MolmoWeb2 开源 2B–27B 视觉网页智能体，采用异步 RL 训练与 LLM 评判奖励；27B 在 Online-Mind2Web 达 75.3%，RL 将 DeepShop 完成任务率从 64.7% 提至 84.2%。"
    },
    "summary_source": "deepseek-flash"
   },
@@ -2317,6 +2213,110 @@
    "thumb": "data/thumbs/2612.21142.jpg",
    "thumb_w": 640,
    "thumb_h": 386
+  },
+  {
+   "id": "2612.26249",
+   "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
+   "authors": [
+    "Junsong Zhang",
+    "Ziyang Wang",
+    "Chunyu Lin",
+    "Lang Nie",
+    "Zhijie Shen",
+    "Yinxi He",
+    "Rongxin Xu",
+    "Tao Hu",
+    "Huaida Liu",
+    "Kang Liao"
+   ],
+   "abstract": "Consumer dual-fisheye panoramic cameras have made panoramic capture widely accessible, yet existing pipelines typically require stitching images before passing them to separate downstream models, each of which must independently handle the inherent panoramic properties (horizontal continuity and geometric distortion). Although some panoramic models support multiple tasks, they rely on stitched equirectangular projection (ERP) inputs, leaving dual-fisheye stitching as a separate step, and cover limited types of tasks. We present Lorikeet, which incorporates panoramic photography tasks like stitching, and further bridges panoramic perception and editing, making it the first multimodal model to unify 13 tasks in the panoramic community. The model unifies panoramic vision tasks through prompt-guided generation on an ERP canvas and supports panoramic language tasks through view-consistent text generation across spherical orientations. Beyond unifying these tasks, Lorikeet extends input format to camera-native, unstitched dual-fisheye views while remaining compatible with a single ERP image. All tasks and both input formats share the same framework, without task-specific output heads or adapters. We also build a panoramic multi-task dataset for joint training. Our results on the constructed test set and public benchmarks demonstrate competitive performance compared with the specialized models. To promote the development of the panoramic community, we will release the code, model, and dataset.",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-16T09:52:04Z",
+   "updated": "2026-12-17T09:20:00Z",
+   "comment": "Project page: https://oceanwzy.github.io/Lorikeet/",
+   "listed": "2026-12-17",
+   "listed_by": "hf",
+   "tags": [
+    "multimodal",
+    "image generation",
+    "VLM",
+    "benchmark"
+   ],
+   "hf_upvotes": 15,
+   "ax_votes": 2,
+   "ax_visits": 101,
+   "heat": 27.1,
+   "sections": [],
+   "orgs": [
+    {
+     "name": "Beijing Jiaotong University",
+     "ror": "01yj56c84"
+    },
+    {
+     "name": "Chongqing University of Posts and Telecommunications",
+     "ror": "03dgaqz26"
+    },
+    {
+     "name": "DJI"
+    },
+    {
+     "name": "NTU",
+     "ror": "02e7b5302"
+    }
+   ],
+   "thumb": "data/thumbs/2612.26249.jpg",
+   "thumb_w": 640,
+   "thumb_h": 266,
+   "summary": {
+    "en": "Lorikeet unifies 13 panoramic tasks—stitching, perception, and editing—via prompt-guided generation on an ERP canvas, accepts native unstitched dual-fisheye input, and matches specialized models on public benchmarks.",
+    "zh": "Lorikeet 在 ERP 画布上用提示引导生成统一全景拼接、感知与编辑等 13 项任务，并支持原生未拼接双鱼眼输入，无需任务专属头或适配器，在自建测试集与公开基准上性能与专用模型相当。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
+   "id": "2612.26624",
+   "title": "Fundamentals of Topological Deep Learning: Domains, Operators, and Architectures",
+   "authors": [
+    "Mustafa Hajij",
+    "Vincent P. Grande",
+    "Theodore Papamarkou",
+    "Tolga Birdal",
+    "Michael T. Schaub"
+   ],
+   "abstract": "Topological deep learning (TDL) is the mathematical and computational framework that studies representation learning on domains equipped with higher-order relational and topological structure. In this book, we establish its foundations as a learning model specified by three coupled mathematical components: the computational domain that encodes the entities and their multi-level relations, the signals (or cochains) defined as functions on the cells of that domain, and the operators or computation that transform and propagate those signals along the domain's structural incidences.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.CV",
+    "cs.SI",
+    "math.AT",
+    "stat.ML"
+   ],
+   "published": "2026-12-16T14:14:58Z",
+   "updated": "2026-12-16T14:14:58Z",
+   "comment": "The first two authors contributed equally. A precursor to this book appeared as arXiv:2206.00606",
+   "listed": "2026-12-17",
+   "listed_by": "arxiv",
+   "tags": [
+    "theory",
+    "interpretability"
+   ],
+   "ax_votes": 11,
+   "ax_visits": 152,
+   "heat": 26.2,
+   "sections": [],
+   "orgs": [],
+   "thumb": "data/thumbs/2612.26624.jpg",
+   "thumb_w": 640,
+   "thumb_h": 350,
+   "summary": {
+    "en": "This book formalizes topological deep learning around three coupled components: a computational domain encoding entities and multi-level relations, signals (cochains) on its cells, and operators propagating them.",
+    "zh": "拓扑深度学习（TDL）专著将高阶关系与拓扑结构上的表示学习形式化为三个耦合组件：编码实体及多级关系的计算域、定义在胞元上的信号（cochain）以及沿结构关联传播信号的算子。"
+   },
+   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.27214",
@@ -3803,6 +3803,31 @@
    "sections": []
   },
   {
+   "id": "2612.25545",
+   "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+   "authors": [
+    "Peter D. Sharpe",
+    "Sanjay Choudhry"
+   ],
+   "abstract": "Language models have well-known scaling laws, popularized as \"Chinchilla-optimal scaling\": grow the model with the data, at about 20 tokens per parameter. We test the rule on ISLA, a transformer for boundary-driven PDEs, trained at 1.3M to 1.05B parameters on 7 to 2,011 simulation cases, AeroZoo's 3D flow problems. Counting each case's millions of volume mesh points (interior points) as tokens, the rule predicts a 640M-parameter model that grows with the data. Instead, we find that parameters added by width stop helping early: at 12 layers and fixed steps, the error stops improving beyond noise near 38M parameters at every training-set size. This plateau holds with three seeds, retuned learning rates, stronger weight decay, a second architecture, 48 layers, and a second dataset, DrivAerML (surface pressure). Parameters added by depth help modestly: at width 384, 48 layers instead of 12 lower the error 7 to 9% at fixed steps at 489 and 2,011 cases, and 7% at fixed compute at full data. Ensembling is another scaling axis: an ensemble of three seeds lowers the error a further 7% at fixed steps. Counting points overstates the data, because the unit of data is the case. With every boundary face kept, cutting each case to 20,000 interior points costs nothing measurable, while removing the same number of points by dropping cases multiplies the error about 10 times. We also build an exploratory model of the best use of a fixed budget for an accurate neural PDE surrogate: at 12 layers, solving cases should take most of it until a dataset serves about 115 to 290 training runs; at 20 runs, USD 10M buys 84,400 to 182,000 cases.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "physics.comp-ph"
+   ],
+   "published": "2026-12-15T22:00:04Z",
+   "updated": "2026-12-22T16:00:31Z",
+   "comment": "34 pages, 16 figures, 17 tables",
+   "listed": "2026-12-17",
+   "listed_by": "arxiv",
+   "tags": [],
+   "ax_votes": 2,
+   "ax_visits": 74,
+   "heat": 12.4,
+   "sections": [],
+   "hf_upvotes": 3
+  },
+  {
    "id": "2612.26609",
    "title": "PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving",
    "authors": [
@@ -4024,31 +4049,6 @@
    "heat": 11.8,
    "sections": [],
    "hf_upvotes": 1
-  },
-  {
-   "id": "2612.25545",
-   "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
-   "authors": [
-    "Peter D. Sharpe",
-    "Sanjay Choudhry"
-   ],
-   "abstract": "Language models have well-known scaling laws, popularized as \"Chinchilla-optimal scaling\": grow the model with the data, at about 20 tokens per parameter. We test the rule on ISLA, a transformer for boundary-driven PDEs, trained at 1.3M to 1.05B parameters on 7 to 2,011 simulation cases, AeroZoo's 3D flow problems. Counting each case's millions of volume mesh points (interior points) as tokens, the rule predicts a 640M-parameter model that grows with the data. Instead, we find that parameters added by width stop helping early: at 12 layers and fixed steps, the error stops improving beyond noise near 38M parameters at every training-set size. This plateau holds with three seeds, retuned learning rates, stronger weight decay, a second architecture, 48 layers, and a second dataset, DrivAerML (surface pressure). Parameters added by depth help modestly: at width 384, 48 layers instead of 12 lower the error 7 to 9% at fixed steps at 489 and 2,011 cases, and 7% at fixed compute at full data. Ensembling is another scaling axis: an ensemble of three seeds lowers the error a further 7% at fixed steps. Counting points overstates the data, because the unit of data is the case. With every boundary face kept, cutting each case to 20,000 interior points costs nothing measurable, while removing the same number of points by dropping cases multiplies the error about 10 times. We also build an exploratory model of the best use of a fixed budget for an accurate neural PDE surrogate: at 12 layers, solving cases should take most of it until a dataset serves about 115 to 290 training runs; at 20 runs, USD 10M buys 84,400 to 182,000 cases.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "physics.comp-ph"
-   ],
-   "published": "2026-12-15T22:00:04Z",
-   "updated": "2026-12-22T16:00:31Z",
-   "comment": "34 pages, 16 figures, 17 tables",
-   "listed": "2026-12-17",
-   "listed_by": "arxiv",
-   "tags": [],
-   "ax_votes": 2,
-   "ax_visits": 74,
-   "heat": 11.4,
-   "sections": [],
-   "hf_upvotes": 2
   },
   {
    "id": "2612.27227",
