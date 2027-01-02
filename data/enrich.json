@@ -41923,5 +41923,84 @@
   "h": 320,
   "thumb_kind": "figure",
   "thumb_v": 1
+ },
+ "2612.50054": {
+  "orgs": [
+   "BRAIn Lab",
+   "Yandex Research"
+  ],
+  "affils": [
+   "Hidden Tokenization Tax in\nMasked Diffusion Language Models\nEkaterina Alimaskina\nVsevolod Piskunov\nBRAIn Lab\nYandex School of Data Analysis\nYandex Research\nGleb Molodtsov\nAleksandr Beznosikov\nBRAIn Lab\nBRAIn Lab\nMasked diffusion language models generate text by revealing masked tokens, often several at once. Tokens\nrevealed together can strongly depend on one another, especially when they belong to the same word. We\nstudy how tokenization shapes these dependencies and identify words as dependency groups. Revealing\none token reduces the prediction loss of its partner more for within-word pairs than for cross-word\npairs matched on confidence, exact token distance, and decoding state. During training, independent\nmasking often leaves words partially visible, and models learn to use these fragments. In contrast,\nduring inference, confidence-ordered oracle reconstruction tends to leave words either fully visible or\nfully masked. Finer tokenization widens this mismatch and increases the loss gap between parallel\nand sequential reconstruction. Missed within-word conditioning is the largest component of this gap.\nMotivated by this, we test a simple rule that discourages revealing multiple pieces of the same predicted\nword in a single decoding step. In text infilling, it improves exact multi-piece word recovery and reduces\nexternal-LM conditional perplexity over confidence-based selection and matched shuffled groups. Thus,\nwe motivate co-designing tokenization, masking, and decoding order, especially for multilingual models.\n1 Introduction\nMasked diffusion language models (MDLMs) reconstruct text by repeatedly predicting and revealing masked\ntokens [Sahoo et al., 2024, Nie et al., 2025]. Training masks token positions independently, whereas decoding\nchooses which positions to reveal at each step, often several at once. The tokenizer defines these units of masking\nand prediction. Tokenization affects training cost and model quality [Ali et al., 2024], and finer segmentation\ncan carry a larger modeling penalty in masked diffusion than in autoregressive models [Lee et al., 2026].\nDependencies between pieces of the same word may help explain this sensitivity. A visible fragment helps\npredict the hidden pieces, but pieces predicted in parallel cannot condition on one another’s newly revealed\nvalues (Figure 1).\n(a) Segmentation\nWORD\nW\nO\nR\nD\n(b) Independent masking\n[M]\nO\n[M]\nD\nVisible siblings\nsupply evidence\n(c) Parallel revelation\nW\n[M]\n[M]\nD\nCo-commits omit\nmutual conditioning\nFigure 1: Masking and parallelism. Visible siblings help.\nParallel updates omit mutual conditioning.\nWe vary segmentation in three models sharing architec-\nture, initial weights, and vocabulary. Coarse, medium,\nand fine segmentations use progressively more pieces\nper word. We test pretrained LLaDA-8B.\nPrior work links parallel decoding errors to ignored\ntoken dependencies. Existing methods select tokens\nusing confidence-based criteria [Wu et al., 2026, Kim\net al., 2025] or spatial locality [Luxembourg et al.,\n2026, Kong et al., 2025]. We ask whether word mem-\nbership captures dependencies beyond these signals.\nWe compare same-word and cross-word pairs matched\non both prediction confidences, exact token distance,\nand decoding state. Across two corpora and all four\nmodels, revealing a partner reduces prediction loss\nmore for same-word pairs. Word membership captures dependencies that confidence and locality miss.\nWe compare which word fragments are visible during training and reconstruction. Independent masking often\nleaves words partly visible, especially under finer segmentation. Checkpoint probes on a separate segmentation\ngrid show that the prediction benefit of visible same-word pieces grows during training before stabilizing.\nConfidence-ordered reconstruction tends to leave words fully revealed or fully hidden. This pattern is consistent\n1\narXiv:2612.50054v1  [cs.CL]  31 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.50054.jpg",
+  "w": 640,
+  "h": 386,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.50054v1/figure1.svg"
+ },
+ "2612.49975": {
+  "orgs": [
+   "Artificial Intelligence Institute"
+  ],
+  "affils": [
+   "CURBING REWARD HACKING IN AI AGENT SWARMS\n1\nCurbing Reward Hacking in AI Agent Swarms Performing Knowledge Work: Evidence\nFrom Swarms of up to 100,000 Agents\nSumer S. Vaid\nArtificial Intelligence Institute, Harvard Business School\narXiv:2612.49975v1  [cs.HC]  31 Dec 2026\n"
+  ],
+  "kind": "text",
+  "source": "html+pdf",
+  "thumb": "data/thumbs/2612.49975.jpg",
+  "w": 640,
+  "h": 234,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.49975v1/fig_reasoning.svg"
+ },
+ "2612.49308": {
+  "orgs": [],
+  "affils": [
+   "January 1, 2027\nOpenLAM: A Latent Action Foundation Model for World\nModeling and Robot Control\nAuthor Contributions\n20,000+ hours of pretraining video\nHuman activities\nt\nt′\nRobot manipulation\nt\nt′\nSimulation\nt\nt′\nInteractive video\nt\nt′\nSpatial Temporal Encoder\nLatent action space\nPrior\nPosterior\nKL regularization\nLatent action\nCurrent frame\nDecoder\nt′\nt′\nt′\nt′\nTarget frames\nLARY classification\nAverage Top-1 accuracy (%) ↑\n0\n20\n40\n60\n80\n66.60\nLARY regression\nAverage action MSE ↓\n0\n0.25\n0.50\n0.75\n1.00\n0.32\nDiLA\nDreamDojo\nCLAP\nMVP-LAM\nvilla-X\nLAPA\nUniVLA\nLAPA-MAGVIT2\nLAPA-SigLIP2\nLAPA-DINOv2\nLAPA-DINOv3\nFLUX.2-dev\nOpenLAM-14B\nOpenLAM scaling\n10k updates\n50k updates\nLAM · Average Top-1 (%)\n56\n60\n64\n68\n58.44\n62.95\n63.51\n64.50\n65.77\n66.40\n66.66\n66.60\n1B\n3B\n7B\n14B\nVLA · Average success (%)\n40\n50\n60\n70\n80\n47.50\n50.00\n51.25\n53.75\n67.50\n62.50\n63.75\n78.75\n1B\n3B\n7B\n14B\nWorld model prediction\nWan + OpenLAM\nPrevious best\nMIND · VBench ↑\n61.26\n53.82\nMIND (avg.)\nTrans. NRMSE ↓\n0.353\n0.521\nnuScenes\nPSNR ↑\n21.00 dB\n16.13\nnuScenes\nSSIM ↑\n0.625\n0.589\nnuScenes\nLPIPS ↓\n0.310\n0.525\nRT-1\nLPIPS ↓\n0.232\n0.321\nRT-1\nSSIM ↑\n0.785\n0.737\nRT-1\nPSNR ↑\n19.40 dB\n18.78\nMIND (avg.)\nRot. RPE (°) ↓\n1.580\n2.205\nReal-world success (%)\nπ0.5 + OpenLAM\nπ0.5\nOpenWAM+OpenLAM\nOpenWAM\nInsert tube\n80\n25\nPlug (arm)\n85\n85\nFold box\n100\n80\nCap pen\n50\n20\nSort ducks\n65\n60\nStack blocks\n90\n55\nReturn tube\n35\n15\nPlug (hand)\n45\n10\nHang mug\n95\n85\nPack tea\n65\n50\nSimulation success (%)\nOpenWAM + OpenLAM\nPrevious best\nLIBERO\n99.4\n99.4\nLIBERO-Plus\n89.0\n71.0\nLIBERO-Pro\n23.6\n22.9\nLIBERO-OOD\n26.8\n20.5\nRoboTwin 2.0\n70.1\n69.0\nVLABench\n61.3\n59.1\nDexJoCo-X\n71.67\n70.95\nWorld model + OpenLAM\nVLA + OpenLAM\nWAM + OpenLAM\nSource\nTransfer\nReal-robot tasks\nDexterous hands\nSimulation tasks\nTube insertion\nBox folding\nPlug insertion\nPen capping\nDuck sorting\nBlock stacking\nTube return\nMug hanging\nPlug insertion\nMilk tea packing\nRoboTwin 2.0\nVLABench\nLIBERO\nDexJoCo-X\nFigure 1\nOverview of OpenLAM. Latent actions support video prediction and robot control. OpenLAM is pre-\ntrained on over 20,000 hours of videos. “Previous best” refers to the baselines listed for each task."
+  ],
+  "kind": "text",
+  "source": "pdf",
+  "thumb": "data/thumbs/2612.49308.jpg",
+  "w": 640,
+  "h": 361,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.51197": {
+  "orgs": [
+   "University of Illinois Urbana-Champaign",
+   "Google"
+  ],
+  "affils": [
+   "University of Illinois Urbana-Champaign",
+   "Google"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.51197.jpg",
+  "w": 640,
+  "h": 207,
+  "thumb_kind": "figure",
+  "thumb_v": 1
+ },
+ "2612.48212": {
+  "orgs": [
+   "UC Santa Cruz University of Oxford Tencent Hunyuan"
+  ],
+  "affils": [
+   "University of California, Santa Cruz University of Oxford Tencent Hunyuan, US"
+  ],
+  "kind": "tagged",
+  "source": "html",
+  "thumb": "data/thumbs/2612.48212.jpg",
+  "w": 640,
+  "h": 290,
+  "thumb_kind": "figure",
+  "thumb_v": 1,
+  "thumb_src": "https://arxiv.org/html/2612.48212v1/teaser.png"
  }
 }
