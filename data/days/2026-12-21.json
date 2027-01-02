@@ -634,9 +634,9 @@
     "LLM"
    ],
    "hf_upvotes": 4,
-   "ax_votes": 23,
+   "ax_votes": 24,
    "ax_visits": 227,
-   "heat": 49.7,
+   "heat": 50.7,
    "sections": [
     "rl"
    ],
@@ -1863,6 +1863,45 @@
    "summary_source": "deepseek-flash"
   },
   {
+   "id": "2612.30467",
+   "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
+   "authors": [
+    "Jinyu Tian",
+    "Tianlin Zhang",
+    "Chenchen Liu",
+    "Yongchuan Zhu"
+   ],
+   "abstract": "Does weight averaging of fine-tuned language models genuinely combine each parent's specialized knowledge, or does it preserve shared capabilities while quietly erasing branch-exclusive facts? We investigate this retention asymmetry, where flat loss barriers and strong overall scores mask selective forgetting: a merged Llama-3-8B checkpoint beats both parents on aggregate candidate-strip accuracy while losing 33-49% of parent-exclusive items. We introduce MergeWorld, a controlled environment with exact fact-level provenance, paired with controlled OLMo-2-1B interventions and five 1.5B-8B fine-tuned merges. Across controlled and real merges, we uncover pervasive Silent Exclusive-Fact Loss: equal-weight averaging retains only 29-47% of branch-exclusive facts in MergeWorld, a selective drop that aggregate storing-parent loss cannot quantify or localize, whereas thresholded per-fact $Δ\\mathrm{NLL}$ screens individual lost facts. Fixed-setting TIES fails to rescue concentrated facts post hoc, yet pre-merge training obeys an Allocation Law: splitting a fixed per-fact exposure budget equally across branches lifts MergeWorld retention from 23-29% to 69-98% and OLMo-2-1B retention by +28 to +32 percentage points. Mechanistic tests show that weight dilution and drift interference erode singly-stored facts, while concave single-branch dose response converts split exposures into dilution-resistant dual-branch storage. Overall, weight averaging acts as a consensus filter that favors shared capabilities over unique facts, requiring pre-merge exposure allocation when training is controllable and scale-invariant, fact-level auditing on fixed checkpoints.",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-18T10:30:29Z",
+   "updated": "2026-12-27T09:48:37Z",
+   "comment": "",
+   "listed": "2026-12-21",
+   "listed_by": "arxiv",
+   "tags": [
+    "LLM",
+    "interpretability",
+    "alignment"
+   ],
+   "ax_votes": 1,
+   "ax_visits": 65,
+   "heat": 15.5,
+   "sections": [],
+   "hf_upvotes": 8,
+   "orgs": [],
+   "thumb": "data/thumbs/2612.30467.jpg",
+   "thumb_w": 640,
+   "thumb_h": 335,
+   "summary": {
+    "en": "Using MergeWorld and OLMo-2-1B merges, the study shows equal-weight averaging retains only 29-47% of branch-exclusive facts, while splitting pre-merge exposure budgets lifts retention to 69-98%.",
+    "zh": "在 MergeWorld 与 OLMo-2-1B 上探究模型合并的知识保留，发现等权平均只保留 29-47% 分支独有事实，而预合并时均分事实曝光预算可将保留率提升至 69-98%。"
+   },
+   "summary_source": "deepseek-flash"
+  },
+  {
    "id": "2612.29645",
    "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
    "authors": [
@@ -2090,45 +2129,6 @@
    "thumb": "data/thumbs/2612.30257.jpg",
    "thumb_w": 640,
    "thumb_h": 376
-  },
-  {
-   "id": "2612.30467",
-   "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-   "authors": [
-    "Jinyu Tian",
-    "Tianlin Zhang",
-    "Chenchen Liu",
-    "Yongchuan Zhu"
-   ],
-   "abstract": "Does weight averaging of fine-tuned language models genuinely combine each parent's specialized knowledge, or does it preserve shared capabilities while quietly erasing branch-exclusive facts? We investigate this retention asymmetry, where flat loss barriers and strong overall scores mask selective forgetting: a merged Llama-3-8B checkpoint beats both parents on aggregate candidate-strip accuracy while losing 33-49% of parent-exclusive items. We introduce MergeWorld, a controlled environment with exact fact-level provenance, paired with controlled OLMo-2-1B interventions and five 1.5B-8B fine-tuned merges. Across controlled and real merges, we uncover pervasive Silent Exclusive-Fact Loss: equal-weight averaging retains only 29-47% of branch-exclusive facts in MergeWorld, a selective drop that aggregate storing-parent loss cannot quantify or localize, whereas thresholded per-fact $Δ\\mathrm{NLL}$ screens individual lost facts. Fixed-setting TIES fails to rescue concentrated facts post hoc, yet pre-merge training obeys an Allocation Law: splitting a fixed per-fact exposure budget equally across branches lifts MergeWorld retention from 23-29% to 69-98% and OLMo-2-1B retention by +28 to +32 percentage points. Mechanistic tests show that weight dilution and drift interference erode singly-stored facts, while concave single-branch dose response converts split exposures into dilution-resistant dual-branch storage. Overall, weight averaging acts as a consensus filter that favors shared capabilities over unique facts, requiring pre-merge exposure allocation when training is controllable and scale-invariant, fact-level auditing on fixed checkpoints.",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG"
-   ],
-   "published": "2026-12-18T10:30:29Z",
-   "updated": "2026-12-27T09:48:37Z",
-   "comment": "",
-   "listed": "2026-12-21",
-   "listed_by": "arxiv",
-   "tags": [
-    "LLM",
-    "interpretability",
-    "alignment"
-   ],
-   "ax_votes": 1,
-   "ax_visits": 65,
-   "heat": 15.5,
-   "sections": [],
-   "hf_upvotes": 8,
-   "orgs": [],
-   "thumb": "data/thumbs/2612.30467.jpg",
-   "thumb_w": 640,
-   "thumb_h": 335,
-   "summary": {
-    "en": "Using MergeWorld and OLMo-2-1B merges, the study shows equal-weight averaging retains only 29-47% of branch-exclusive facts, while splitting pre-merge exposure budgets lifts retention to 69-98%.",
-    "zh": "在 MergeWorld 与 OLMo-2-1B 上探究模型合并的知识保留，发现等权平均只保留 29-47% 分支独有事实，而预合并时均分事实曝光预算可将保留率提升至 69-98%。"
-   },
-   "summary_source": "deepseek-flash"
   },
   {
    "id": "2612.29983",
@@ -2378,9 +2378,9 @@
    ],
    "ax_votes": 0,
    "ax_visits": 43,
-   "heat": 12.3,
+   "heat": 13.3,
    "sections": [],
-   "hf_upvotes": 8
+   "hf_upvotes": 9
   },
   {
    "id": "2612.29977",
